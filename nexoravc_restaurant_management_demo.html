@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NexoraVC AI-Powered Restaurant Management System: QR table ordering, live kitchen display, menu management, payment ledger and AI business insights.">
+<title>AI-Powered Restaurant Management System | NexoraVC</title>
+<style>
+:root{
+  --navy:#081524;
+  --navy2:#10243a;
+  --navy-deep:#071422;
+  --teal:#10b7a5;
+  --teal-deep:#078e85;
+  --teal-hover:#55d9ca;
+  --blue:#1685bd;
+  --cyan:#64e1df;
+  --ink:#142338;
+  --muted:#627287;
+  --bg:#f5f8fb;
+  --white:#fff;
+  --line:#e2e9ef;
+  --radius:20px;
+  --amber:#a86a00;
+  --amber-bg:#fff5e3;
+  --amber-line:rgba(215,139,24,.28);
+  --danger:#b83842;
+  --danger-bg:#fff1f2;
+  --danger-line:rgba(217,75,85,.28);
+  --info:#0e5a8a;
+  --info-bg:#eaf4fc;
+  --info-line:rgba(22,133,189,.28);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+/* =========================================================
+   SHARED WEBSITE SHELL (MATCHES NEXORAVC MES PAGES)
+   ========================================================= */
+.container{width:min(1160px,92%);margin:auto}
+.container-wide{width:min(1260px,94%);margin:auto}
+
+.nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(8,21,36,.95);
+  backdrop-filter:blur(12px);
+  color:white;
+  border-bottom:1px solid #ffffff1a;
+}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.logo{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:20px;
+}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.8px;font-weight:600}
+.links{display:flex;gap:24px;align-items:center;font-size:14px;color:#d3deeb}
+.links a:hover{color:var(--cyan)}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--teal);
+  color:#06202b;
+  padding:12px 19px;
+  border-radius:12px;
+  font-weight:750;
+  font-size:14px;
+  border:1px solid transparent;
+  transition:.2s var(--ease);
+}
+.btn:hover{transform:translateY(-2px);background:var(--teal-hover)}
+.btn.outline{background:transparent;border-color:#ffffff55;color:white}
+.btn.outline:hover{background:rgba(100,225,223,.12);border-color:var(--cyan);color:#fff}
+.btn.light{background:white;color:var(--navy)}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(ellipse at 75% 35%,#173c56 0%,transparent 48%),
+    linear-gradient(130deg,#071422,#102b43 75%,#083c4c);
+  color:white;
+  padding:92px 0 80px;
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:48px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,4.8vw,60px);line-height:1.09;letter-spacing:-1.8px;margin:20px 0}
+.hero p{color:#c4d5e4;font-size:17.5px;max-width:600px;margin:0}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.tagline{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;color:#b9d0e0;font-size:13px}
+.tagline span{border:1px solid #ffffff24;padding:7px 12px;border-radius:100px;background:rgba(255,255,255,.04)}
+
+.hero-visual{
+  position:relative;
+  min-height:390px;
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(100,225,223,.18),transparent 52%),
+    radial-gradient(circle at 85% 85%,rgba(22,133,189,.24),transparent 55%),
+    linear-gradient(160deg,rgba(12,35,56,.88),rgba(7,20,34,.94));
+  border:1px solid #ffffff24;
+  box-shadow:0 25px 70px #0005;
+}
+.visual-overlay{
+  position:absolute;
+  inset:18px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:12px;
+}
+.tile{
+  background:rgba(8,21,36,.72);
+  border:1px solid #ffffff26;
+  border-radius:17px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.tile .icon{font-size:26px;color:var(--cyan);line-height:1}
+.tile strong{display:block;font-size:16px;color:#fff;margin-bottom:2px}
+.tile span{font-size:12.5px;color:#b7c9d8;line-height:1.4}
+
+/* Sections & Marketing Cards */
+.section{padding:80px 0}
+.section.alt{background:var(--bg)}
+.heading{max-width:780px;margin-bottom:34px}
+.heading h1,.heading h2{font-size:clamp(28px,3.4vw,42px);line-height:1.2;margin:12px 0;letter-spacing:-1px;color:var(--ink)}
+.heading p{color:var(--muted);font-size:16.5px;margin:0}
+.heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.heading-row .heading{margin-bottom:0}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--teal-deep);
+  background:#e7f8f5;
+  border:1px solid rgba(16,183,165,.22);
+  border-radius:100px;
+  padding:6px 11px;
+  text-transform:uppercase;
+}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:white;
+  border:1px solid var(--line);
+  padding:25px;
+  border-radius:var(--radius);
+  transition:.2s var(--ease);
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #11283d12}
+.card .icon{font-size:28px;color:#0a948b;line-height:1}
+.card h3{margin:12px 0 8px;font-size:19.5px;color:var(--ink)}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+
+.architecture{background:var(--navy);color:white;border-radius:26px;padding:32px;border:1px solid rgba(100,225,223,.14)}
+.archrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.archnode{
+  flex:1;
+  min-width:170px;
+  text-align:center;
+  padding:20px 14px;
+  border:1px solid #ffffff28;
+  border-radius:15px;
+  background:#ffffff08;
+}
+.archnode strong{display:block;font-size:15.5px;margin-bottom:3px}
+.archnode small{color:#b9cbd9;font-size:12.5px}
+.arrow{text-align:center;color:var(--cyan);font-size:14px;font-weight:700;letter-spacing:1.4px;margin:14px 0}
+
+.cta{padding:72px 0;background:linear-gradient(120deg,#e8f8f5,#edf5fc);border-top:1px solid #dce8ee}
+.cta-box{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.cta h2{font-size:clamp(26px,3.2vw,40px);line-height:1.2;margin:10px 0;letter-spacing:-.8px;color:var(--ink)}
+.cta p{color:var(--muted);max-width:650px;margin:0}
+
+.footer{background:var(--navy-deep);color:#c3d3df;padding:50px 0 24px}
+.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.footer h4{color:white;margin:0 0 12px}
+.footer p,.footer a{color:#b7c7d5;font-size:14px}
+.footer a:hover{color:var(--cyan)}
+.footerlinks{display:grid;gap:9px}
+.copyright{border-top:1px solid #ffffff1a;margin-top:32px;padding-top:20px;font-size:12px;color:#8da2b4}
+
+/* =========================================================
+   INTERACTIVE SMART RESTAURANT WORKSPACE (SCOPED .rs-*)
+   Styled with exact NexoraVC palette, isolated from .card tilt
+   ========================================================= */
+.rs-workspace-section{
+  padding:28px 0 78px;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.rs-back-home{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 15px;
+  margin-bottom:20px;
+  border-radius:11px;
+  background:#ffffff;
+  border:1px solid var(--line);
+  color:var(--ink);
+  font-size:13.5px;
+  font-weight:700;
+  box-shadow:0 3px 10px rgba(8,21,36,.04);
+  transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);
+}
+.rs-back-home span{display:inline-block;transition:transform .2s var(--ease)}
+.rs-back-home:hover{
+  background:#ebf8f6;
+  border-color:rgba(16,183,165,.45);
+  color:var(--teal-deep);
+  box-shadow:0 8px 20px rgba(8,21,36,.07);
+}
+.rs-back-home:hover span{transform:translateX(-3px)}
+.rs-shell{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 24px 64px rgba(8,21,36,.09);
+}
+.rs-topbar{
+  background:linear-gradient(95deg,var(--navy-deep) 0%,var(--navy) 65%,#0b2b42 100%);
+  color:#fff;
+  padding:14px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  border-bottom:1px solid rgba(100,225,223,.22);
+}
+.rs-topbar-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.rs-topbar-logo{
+  width:36px;
+  height:36px;
+  padding:5px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  box-shadow:0 6px 18px rgba(16,183,165,.28);
+}
+.rs-topbar-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.rs-topbar-title{font-weight:800;font-size:14.5px;letter-spacing:.2px;line-height:1.2}
+.rs-topbar-title small{display:block;font-size:10px;letter-spacing:1.6px;color:var(--cyan);font-weight:700;margin-top:2px}
+.rs-topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+.rs-mode-switch{
+  display:inline-flex;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;
+  padding:3px;
+  gap:2px;
+}
+.rs-mode-btn{
+  border:0;
+  background:transparent;
+  color:#c6d8e7;
+  font-size:12px;
+  font-weight:700;
+  padding:6px 13px;
+  border-radius:999px;
+  transition:.2s var(--ease);
+  white-space:nowrap;
+}
+.rs-mode-btn:hover{color:#fff}
+.rs-mode-btn.is-active{
+  background:var(--teal);
+  color:#05202b;
+}
+
+.rs-env-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border-radius:999px;
+  padding:6px 11px;
+  font-size:11px;
+  font-weight:750;
+  background:rgba(100,225,223,.12);
+  border:1px solid rgba(100,225,223,.3);
+  color:var(--cyan);
+  white-space:nowrap;
+}
+.rs-env-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 8px rgba(100,225,223,.85);
+}
+
+.rs-layout{
+  display:grid;
+  grid-template-columns:238px minmax(0,1fr);
+  min-height:600px;
+}
+.rs-side{
+  padding:20px 14px;
+  background:#f8fbfd;
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+}
+.rs-eyebrow{
+  font-size:10.5px;
+  color:#7a8da1;
+  font-weight:800;
+  letter-spacing:1.4px;
+  padding:6px 12px 10px;
+  text-transform:uppercase;
+}
+.rs-nav-list{display:grid;gap:3px}
+.rs-nav{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 12px;
+  border-radius:12px;
+  border:1px solid transparent;
+  background:transparent;
+  color:#4c6074;
+  text-align:left;
+  font-size:13.5px;
+  font-weight:650;
+  transition:.18s var(--ease);
+}
+.rs-nav-label{display:flex;align-items:center;gap:10px;min-width:0}
+.rs-nav-ico{
+  width:20px;
+  text-align:center;
+  font-size:15px;
+  color:#6c8196;
+  flex-shrink:0;
+}
+.rs-nav-count{
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 7px;
+  border-radius:999px;
+  background:#e7eef4;
+  color:#3c5166;
+}
+.rs-nav:hover{
+  background:#edf6f5;
+  color:var(--ink);
+}
+.rs-nav.is-active{
+  background:var(--navy);
+  color:#fff;
+  border-color:rgba(100,225,223,.25);
+  box-shadow:0 8px 20px rgba(8,21,36,.16);
+}
+.rs-nav.is-active .rs-nav-ico{color:var(--cyan)}
+.rs-nav.is-active .rs-nav-count{background:rgba(100,225,223,.2);color:var(--cyan)}
+
+.rs-side-note{
+  margin-top:auto;
+  padding:14px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+.rs-side-note b{color:var(--ink)}
+.rs-reset-btn{
+  margin-top:10px;
+  width:100%;
+  padding:8px 10px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:#41566a;
+  font-size:11.5px;
+  font-weight:700;
+  transition:.18s ease;
+}
+.rs-reset-btn:hover{
+  border-color:rgba(16,183,165,.45);
+  color:var(--teal-deep);
+  background:#ebf8f6;
+}
+
+.rs-main{
+  padding:26px 28px;
+  min-width:0;
+  background:#ffffff;
+}
+.rs-pagehead{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  margin-bottom:22px;
+  flex-wrap:wrap;
+}
+.rs-pagehead h3{
+  font-size:24px;
+  margin:0 0 4px;
+  letter-spacing:-.6px;
+  color:var(--ink);
+  line-height:1.2;
+}
+.rs-sub{color:var(--muted);font-size:13.5px;line-height:1.45}
+
+/* Workspace Buttons */
+.rs-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 15px;
+  border-radius:11px;
+  border:1px solid transparent;
+  background:var(--teal);
+  color:#06202b;
+  font-weight:750;
+  font-size:13px;
+  white-space:nowrap;
+  transition:.18s var(--ease);
+}
+.rs-btn:hover{background:var(--teal-hover);transform:translateY(-1px)}
+.rs-btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.rs-btn.secondary{
+  background:#f1f6fa;
+  border-color:#dce5ee;
+  color:#20364d;
+}
+.rs-btn.secondary:hover{
+  background:#e7f6f4;
+  border-color:rgba(16,183,165,.42);
+  color:var(--teal-deep);
+}
+.rs-btn.dark{
+  background:var(--navy);
+  color:#fff;
+  border-color:rgba(100,225,223,.22);
+}
+.rs-btn.dark:hover{background:#102b43;color:var(--cyan)}
+.rs-btn.danger{
+  background:var(--danger-bg);
+  border-color:var(--danger-line);
+  color:var(--danger);
+}
+.rs-btn.small{padding:7px 12px;font-size:12px;border-radius:9px}
+
+/* Workspace Cards & Grids */
+.rs-grid{display:grid;gap:16px}
+.rs-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.rs-two{grid-template-columns:1.32fr 1fr}
+.rs-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 4px 16px rgba(8,21,36,.035);
+}
+.rs-stat{
+  position:relative;
+  overflow:hidden;
+}
+.rs-stat::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--blue));
+  opacity:.85;
+}
+.rs-stat-label{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.2px}
+.rs-stat-value{font-size:27px;font-weight:800;margin:8px 0 3px;letter-spacing:-.8px;color:var(--ink)}
+.rs-stat-foot{font-size:11.5px;color:#78899c}
+
+.rs-card-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+  font-weight:750;
+  font-size:15px;
+  color:var(--ink);
+}
+.rs-card-title small{color:var(--muted);font-weight:500;font-size:12px}
+
+/* Tables */
+.rs-table-wrap{overflow:auto}
+.rs-table{border-collapse:collapse;width:100%;font-size:12.5px}
+.rs-table th{
+  text-align:left;
+  color:#718499;
+  font-weight:750;
+  font-size:11px;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  padding:10px;
+  border-bottom:1px solid var(--line);
+  background:#f8fbfd;
+}
+.rs-table td{
+  padding:12px 10px;
+  border-bottom:1px solid #eef3f7;
+  vertical-align:middle;
+  white-space:nowrap;
+}
+.rs-table tbody tr:last-child td{border-bottom:none}
+.rs-table tbody tr:hover td{background:#f9fcfd}
+.rs-item-cell{white-space:normal!important;min-width:220px}
+.rs-item-desc{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+
+/* Status Pills */
+.rs-status{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.3px;
+  padding:5px 9px;
+  border-radius:999px;
+  border:1px solid transparent;
+  background:var(--info-bg);
+  color:var(--info);
+  border-color:var(--info-line);
+}
+.rs-status.preparing,.rs-status.pending{
+  background:var(--amber-bg);
+  color:var(--amber);
+  border-color:var(--amber-line);
+}
+.rs-status.ready,.rs-status.paid,.rs-status.available{
+  background:#e7f8f5;
+  color:var(--teal-deep);
+  border-color:rgba(16,183,165,.3);
+}
+.rs-status.completed{
+  background:#edf2f6;
+  color:#425468;
+  border-color:#d8e2eb;
+}
+
+/* Progress Bar */
+.rs-bar{height:8px;background:#e9eff5;border-radius:999px;overflow:hidden}
+.rs-bar i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--teal),var(--blue));
+  border-radius:999px;
+  transition:width .35s var(--ease);
+}
+
+/* Notice */
+.rs-notice{
+  padding:12px 14px;
+  border-radius:12px;
+  background:#eef8f6;
+  border:1px solid rgba(16,183,165,.28);
+  color:#0a5d58;
+  font-size:12.5px;
+  line-height:1.5;
+}
+.rs-notice b{color:#06423f}
+
+/* AI Dark Card inside Workspace */
+.rs-ai-card{
+  background:
+    radial-gradient(circle at 92% 18%,rgba(100,225,223,.18),transparent 46%),
+    linear-gradient(135deg,#071422 0%,#0f2942 72%,#0b3b4c 100%);
+  border:1px solid rgba(100,225,223,.26);
+  color:#eaf3fa;
+}
+.rs-ai-card .rs-sub{color:#b7cbd9}
+.rs-ai-card b{color:#fff}
+.rs-ai-icon{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:rgba(100,225,223,.14);
+  border:1px solid rgba(100,225,223,.34);
+  color:var(--cyan);
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  font-weight:900;
+  flex-shrink:0;
+}
+.rs-ai-row{
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+}
+.rs-ai-row b{display:block;font-size:13px;margin-bottom:3px;color:var(--cyan)}
+.rs-ai-row p{margin:0;font-size:12.5px;color:#cbdce8;line-height:1.5}
+
+/* Row helper */
+.rs-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rs-row.grow>*{flex:1;min-width:120px}
+
+/* Filter Tabs */
+.rs-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.rs-tab{
+  padding:8px 13px;
+  border-radius:999px;
+  background:#f4f8fb;
+  border:1px solid var(--line);
+  font-size:12px;
+  color:#52667a;
+  font-weight:700;
+  transition:.18s ease;
+}
+.rs-tab:hover{border-color:rgba(16,183,165,.45);color:var(--ink)}
+.rs-tab.is-active{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:var(--cyan);
+}
+
+/* Order Cards */
+.rs-order-list{display:grid;gap:12px}
+.rs-order-card{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px 16px;
+  background:#fff;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.rs-order-card:hover{
+  border-color:rgba(16,183,165,.4);
+  box-shadow:0 8px 22px rgba(8,21,36,.06);
+}
+.rs-order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.rs-order-items{font-size:12.5px;color:#4f6378;line-height:1.65}
+.rs-order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+
+/* Kitchen Display Board */
+.rs-kitchen-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rs-kitchen-col{
+  background:#f2f6fa;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px;
+  min-height:280px;
+}
+.rs-kitchen-col h4{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  letter-spacing:1.1px;
+  color:var(--ink);
+  margin:2px 4px 12px;
+  text-transform:uppercase;
+}
+.rs-kitchen-col-badge{
+  padding:2px 8px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid var(--line);
+  font-size:11px;
+  color:var(--muted);
+}
+.rs-kitchen-ticket{
+  background:#fff;
+  border-radius:13px;
+  padding:14px;
+  margin-bottom:10px;
+  border:1px solid var(--line);
+  box-shadow:0 3px 12px rgba(8,21,36,.04);
+}
+.rs-kitchen-ticket strong{font-size:14px;color:var(--ink)}
+.rs-kitchen-ticket p{font-size:12.5px;color:#4f6378;line-height:1.6;margin:10px 0 12px}
+
+/* Forms */
+.rs-field{display:grid;gap:6px;margin-bottom:12px}
+.rs-field label{
+  font-size:10.5px;
+  letter-spacing:.9px;
+  color:#52667a;
+  font-weight:800;
+  text-transform:uppercase;
+}
+.rs-field input,.rs-field select,.rs-field textarea{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #d5e0ea;
+  border-radius:10px;
+  background:#fff;
+  outline:none;
+  color:var(--ink);
+  font-size:13.5px;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.rs-field input:focus,.rs-field select:focus,.rs-field textarea:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(16,183,165,.15);
+}
+
+/* Customer Table View (Inside Workspace) */
+.rs-customer-wrap{padding:24px 28px;background:#f9fbfd}
+.rs-customer-head{
+  background:
+    radial-gradient(ellipse at 85% 25%,rgba(100,225,223,.22) 0%,transparent 48%),
+    linear-gradient(125deg,#071422 0%,#102b43 72%,#083c4c 100%);
+  color:#fff;
+  border-radius:20px;
+  padding:26px 28px;
+  margin-bottom:22px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  border:1px solid rgba(100,225,223,.22);
+}
+.rs-customer-head h3{margin:10px 0 6px;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.7px;color:#fff}
+.rs-customer-head p{margin:0;color:#c4d5e4;font-size:14px;max-width:520px}
+.rs-table-picker{
+  min-width:190px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;
+  padding:12px 14px;
+}
+.rs-table-picker label{display:block;font-size:10px;letter-spacing:1.2px;font-weight:800;color:var(--cyan);margin-bottom:6px;text-transform:uppercase}
+.rs-table-picker select{
+  width:100%;
+  padding:8px 10px;
+  border-radius:9px;
+  border:1px solid rgba(255,255,255,.2);
+  background:var(--navy);
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+  outline:none;
+}
+
+.rs-customer-grid{
+  display:grid;
+  grid-template-columns:1.6fr 1fr;
+  gap:20px;
+  align-items:start;
+}
+.rs-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rs-food{
+  overflow:hidden;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  transition:border-color .18s ease,box-shadow .2s ease,transform .2s var(--ease);
+}
+.rs-food:hover{
+  transform:translateY(-3px);
+  border-color:rgba(16,183,165,.45);
+  box-shadow:0 12px 26px rgba(8,21,36,.08);
+}
+.rs-food-visual{
+  height:108px;
+  display:grid;
+  place-items:center;
+  font-size:44px;
+  position:relative;
+  background:linear-gradient(135deg,#e7f8f5,#eef5fc);
+  border-bottom:1px solid var(--line);
+}
+.rs-food-cat{
+  position:absolute;
+  top:10px;
+  left:10px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  color:var(--navy);
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(8,21,36,.08);
+  padding:3px 8px;
+  border-radius:999px;
+}
+.rs-food-body{padding:14px;display:flex;flex-direction:column;flex:1}
+.rs-food-body h4{font-size:14.5px;margin:0 0 4px;color:var(--ink)}
+.rs-food-body p{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.45;flex:1}
+.rs-food-bottom{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;color:var(--ink)}
+
+.rs-cart-sticky{position:sticky;top:92px}
+.rs-cart-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid #edf2f6;
+  font-size:12.5px;
+}
+.rs-qty{display:flex;align-items:center;gap:7px}
+.rs-qty button{
+  width:25px;
+  height:25px;
+  border-radius:7px;
+  border:1px solid rgba(16,183,165,.32);
+  background:#e7f8f5;
+  color:var(--teal-deep);
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  padding:0;
+}
+.rs-qty button:hover{background:var(--teal);color:#06202b}
+.rs-empty{text-align:center;padding:28px 16px;color:#7a8da1;font-size:13px}
+.rs-footnote{font-size:11.5px;color:#7a8da1;margin-top:16px;line-height:1.5}
+.rs-hidden{display:none!important}
+.rs-muted{color:var(--muted)}
+
+/* Modal & Toast (above navbar z-index:1000 and RAG assistant z-index:1200) */
+.rs-modal-back{
+  position:fixed;
+  inset:0;
+  background:rgba(7,20,34,.7);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:1300;
+}
+.rs-modal{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px;
+  width:min(490px,100%);
+  max-height:90vh;
+  overflow:auto;
+  box-shadow:0 28px 70px rgba(0,0,0,.35);
+}
+.rs-modal h3{margin:0 0 5px;font-size:21px;color:var(--ink);letter-spacing:-.4px}
+.rs-modal-sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+.rs-close{
+  float:right;
+  width:32px;
+  height:32px;
+  border:1px solid var(--line);
+  background:#f3f7fa;
+  color:var(--ink);
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  font-size:15px;
+}
+.rs-close:hover{background:#e7f8f5;border-color:rgba(16,183,165,.4);color:var(--teal-deep)}
+
+/* Toast placed bottom-left so it never overlaps floating RAG assistant */
+.rs-toast{
+  position:fixed;
+  bottom:24px;
+  left:24px;
+  background:var(--navy);
+  color:#fff;
+  border:1px solid rgba(100,225,223,.35);
+  padding:12px 16px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:600;
+  z-index:1400;
+  display:none;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media(max-width:1024px){
+  .rs-layout{grid-template-columns:1fr}
+  .rs-side{
+    padding:10px 12px;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:68px;
+    z-index:15;
+    flex-direction:row;
+    align-items:center;
+    overflow-x:auto;
+  }
+  .rs-eyebrow,.rs-side-note{display:none}
+  .rs-nav-list{display:flex;gap:6px;flex-wrap:nowrap}
+  .rs-nav{white-space:nowrap;width:auto;padding:9px 12px}
+  .rs-customer-grid{grid-template-columns:1fr}
+  .rs-cart-sticky{position:static}
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{min-height:330px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .rs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rs-two,.rs-kitchen-grid{grid-template-columns:1fr}
+  .cta-box{display:block}
+  .cta .btn{margin-top:20px}
+  .footergrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .links{display:none}
+  .hero{padding:66px 0 58px}
+  .hero-visual{min-height:300px}
+  .visual-overlay{inset:12px;gap:8px}
+  .tile{padding:13px}
+  .tile strong{font-size:14px}
+  .cards,.footergrid{grid-template-columns:1fr}
+  .section,.rs-workspace-section{padding:54px 0}
+  .rs-topbar{padding:12px 14px;flex-direction:column;align-items:flex-start}
+  .rs-topbar-right{width:100%;justify-content:space-between}
+  .rs-main,.rs-customer-wrap{padding:16px}
+  .rs-pagehead h3{font-size:20px}
+  .rs-menu-grid{grid-template-columns:1fr}
+  .rs-stats{gap:10px}
+  .rs-card{padding:14px}
+  .rs-stat-value{font-size:23px}
+  .rs-customer-head{padding:20px}
+  .rs-env-pill{display:none}
+  .rs-toast{left:14px;right:14px;bottom:84px;text-align:center}
+  .navin{height:68px}
+}
+</style>
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-mark.svg">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="manufacturing-engineering.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span>
+      <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <nav class="links">
+      <a href="manufacturing-engineering.html">Home</a>
+      <a href="platform-architecture.html">Architecture</a>
+      <a href="mes-product.html">MES</a>
+      <a href="industrial-ai.html">Industrial AI</a>
+    </nav>
+    <a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a>
+  </div>
+</header>
+
+<main>
+  <!-- INTERACTIVE SMART RESTAURANT DEMO WORKSPACE -->
+  <section class="rs-workspace-section" id="workspace">
+    <div class="container-wide">
+      <a class="rs-back-home" href="index.html"><span aria-hidden="true">←</span>Back to Home</a>
+      <div class="heading-row">
+        <div class="heading">
+          <span class="pill">Interactive Demo</span>
+          <h1>Smart Restaurant Workspace</h1>
+          <p>Switch between the restaurant operations console and the guest table-ordering experience. Orders placed in Customer View sync immediately to Orders, Kitchen Display, Payments and AI Insights.</p>
+        </div>
+      </div>
+
+      <div class="rs-shell">
+        <div class="rs-topbar">
+          <div class="rs-topbar-brand">
+            <span class="rs-topbar-logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="24" height="20"></span>
+            <div class="rs-topbar-title">
+              NexoraVC Smart Restaurant
+              <small>OPERATIONS &amp; TABLE SERVICE DEMO</small>
+            </div>
+          </div>
+          <div class="rs-topbar-right">
+            <span class="rs-env-pill"><span class="rs-env-dot" aria-hidden="true"></span>Demo environment</span>
+            <div class="rs-mode-switch" role="tablist" aria-label="Workspace view mode">
+              <button type="button" class="rs-mode-btn is-active" id="modeAdminBtn" role="tab" aria-selected="true" onclick="switchMode('admin')">Admin Console</button>
+              <button type="button" class="rs-mode-btn" id="modeCustomerBtn" role="tab" aria-selected="false" onclick="switchMode('customer')">Customer View</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="appShell" class="rs-layout">
+          <aside class="rs-side" aria-label="Restaurant workspace navigation">
+            <div class="rs-eyebrow">Workspace</div>
+            <div class="rs-nav-list">
+              <button type="button" class="rs-nav is-active" data-page="overview">
+                <span class="rs-nav-label"><span class="rs-nav-ico">▦</span>Overview</span>
+              </button>
+              <button type="button" class="rs-nav" data-page="orders">
+                <span class="rs-nav-label"><span class="rs-nav-ico">☷</span>Orders</span>
+                <span class="rs-nav-count" id="navOrdersCount">0</span>
+              </button>
+              <button type="button" class="rs-nav" data-page="kitchen">
+                <span class="rs-nav-label"><span class="rs-nav-ico">♨</span>Kitchen display</span>
+                <span class="rs-nav-count" id="navKitchenCount">0</span>
+              </button>
+              <button type="button" class="rs-nav" data-page="menu">
+                <span class="rs-nav-label"><span class="rs-nav-ico">☰</span>Menu management</span>
+              </button>
+              <button type="button" class="rs-nav" data-page="payments">
+                <span class="rs-nav-label"><span class="rs-nav-ico">₹</span>Payments</span>
+              </button>
+              <button type="button" class="rs-nav" data-page="insights">
+                <span class="rs-nav-label"><span class="rs-nav-ico">✧</span>AI insights</span>
+              </button>
+              <button type="button" class="rs-nav" data-page="customer">
+                <span class="rs-nav-label"><span class="rs-nav-ico">▣</span>Customer view</span>
+              </button>
+            </div>
+            <div class="rs-side-note">
+              <b>Quick demo tip</b><br>
+              Open <b>Customer view</b> to place a table order, then watch it flow into Orders, Kitchen and AI Insights.
+              <button type="button" class="rs-reset-btn" onclick="resetDemoData()">Reset demo data</button>
+            </div>
+          </aside>
+          <div class="rs-main" id="main"></div>
+        </div>
+
+        <div id="customerApp" class="rs-customer-wrap rs-hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES SECTION -->
+  <section class="section">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Capabilities</span>
+        <h2>Built for modern dining and multi-table operations</h2>
+        <p>Every workflow connects front-of-house guest ordering, back-of-house kitchen execution, billing reconciliation and operational intelligence.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">▣</div>
+          <h3>QR Table Ordering</h3>
+          <p>Guests browse live menus, filter categories, adjust quantities and place orders directly from their table without waiting for a server.</p>
+        </article>
+        <article class="card">
+          <div class="icon">♨</div>
+          <h3>Live Kitchen Display</h3>
+          <p>Structured New, Preparing and Ready lanes keep chefs synchronized on priorities, table numbers and ticket throughput.</p>
+        </article>
+        <article class="card">
+          <div class="icon">☰</div>
+          <h3>Menu &amp; Price Control</h3>
+          <p>Add new dishes, update pricing, edit descriptions and toggle item availability instantly across every customer-facing screen.</p>
+        </article>
+        <article class="card">
+          <div class="icon">₹</div>
+          <h3>Payment &amp; Billing Ledger</h3>
+          <p>Track collected revenue, pending counter settlements and recorded transaction entries ready for gateway integration.</p>
+        </article>
+        <article class="card">
+          <div class="icon">✧</div>
+          <h3>AI Business Insights</h3>
+          <p>Surface top-selling dishes, average ticket value, payment follow-ups and recommended shift actions from live order records.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⌘</div>
+          <h3>Integration Ready</h3>
+          <p>Architected to connect with POS hardware, UPI/card gateways, cloud databases, thermal printers and multi-branch reporting APIs.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECTED ARCHITECTURE SECTION -->
+  <section class="section alt">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Connected Operations</span>
+        <h2>One connected flow from guest table to business insight.</h2>
+        <p>Just like NexoraVC’s open industrial platforms, our Smart Restaurant system connects every touchpoint around a single live data flow.</p>
+      </div>
+      <div class="architecture">
+        <div class="archrow">
+          <div class="archnode"><strong>Guest Experience</strong><small>QR Menu · Table Cart · Checkout</small></div>
+          <div class="archnode"><strong>Operations Console</strong><small>Orders · Menu · Payment Ledger</small></div>
+          <div class="archnode"><strong>Kitchen Display</strong><small>New · Preparing · Ready Queue</small></div>
+        </div>
+        <div class="arrow">↕ &nbsp; REAL-TIME ORDER &amp; DATA SYNC &nbsp; ↕</div>
+        <div class="archrow">
+          <div class="archnode"><strong>AI Intelligence Layer</strong><small>Demand Patterns · Menu Performance · Reconciliation · Decision Support</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta">
+    <div class="container cta-box">
+      <div>
+        <span class="pill">Let's Start</span>
+        <h2>Bring AI-powered operations to your restaurant.</h2>
+        <p>Talk with NexoraVC about customizing this system with live payment gateways, QR table tents, real-time kitchen screens and AI forecasting.</p>
+      </div>
+      <a class="btn" href="nexoravc-enquiry-page.html">Contact Our Team</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer-contact">
+  <div class="container">
+    <div class="footergrid">
+      <div>
+        <a class="brand" href="manufacturing-engineering.html">
+          <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span>
+          <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+        </a>
+        <p>Connecting manufacturing operations, equipment, enterprise systems and AI-powered business applications.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <div class="footerlinks">
+          <a href="platform-architecture.html">Architecture</a>
+          <a href="mes-product.html">MES</a>
+          <a href="mom.html">MOM</a>
+          <a href="qms.html">QMS</a>
+          <a href="wms.html">WMS</a>
+          <a href="equipment-management.html">Equipment Management</a>
+          <a href="industrial-ai.html">Industrial AI</a>
+          <a href="connectivity.html">Connectivity</a>
+        </div>
+      </div>
+      <div>
+        <h4>AI Products &amp; Contact</h4>
+        <div class="footerlinks">
+          <a href="nexoravc_restaurant_management_demo.html">AI Restaurant Management</a>
+          <a href="discrete-manufacturing.html">Discrete Manufacturing</a>
+          <a href="process-manufacturing.html">Process Manufacturing</a>
+          <a href="photovoltaics.html">Photovoltaics &amp; New Energy</a>
+          <a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> NexoraVC. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="rs-modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <div class="rs-modal" id="modal"></div>
+</div>
+<div class="rs-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const initialMenu = [
+  {id:1,name:"Truffle Mushroom Pizza",category:"Pizza",price:349,emoji:"🍕",desc:"Wood-fired crust, mushroom, truffle cream",active:true},
+  {id:2,name:"Classic Veg Burger",category:"Burgers",price:219,emoji:"🍔",desc:"Grilled patty, lettuce, house sauce",active:true},
+  {id:3,name:"Paneer Tikka Bowl",category:"Mains",price:289,emoji:"🥘",desc:"Smoky paneer, rice, mint chutney",active:true},
+  {id:4,name:"Garden Fresh Salad",category:"Starters",price:179,emoji:"🥗",desc:"Seasonal greens, seeds, citrus dressing",active:true},
+  {id:5,name:"Cold Coffee",category:"Beverages",price:129,emoji:"🥤",desc:"Chilled coffee with creamy foam",active:true},
+  {id:6,name:"Chocolate Brownie",category:"Desserts",price:149,emoji:"🍫",desc:"Warm brownie with chocolate ganache",active:true}
+];
+
+function defaultOrders() {
+  return [
+    {id:"NX-1042",table:3,items:[{name:"Paneer Tikka Bowl",qty:2,price:289},{name:"Cold Coffee",qty:1,price:129}],total:707,status:"Preparing",payment:"Paid",created:Date.now()-1000*60*12},
+    {id:"NX-1043",table:5,items:[{name:"Truffle Mushroom Pizza",qty:1,price:349}],total:349,status:"New",payment:"Pending",created:Date.now()-1000*60*4},
+    {id:"NX-1044",table:2,items:[{name:"Garden Fresh Salad",qty:1,price:179},{name:"Chocolate Brownie",qty:1,price:149}],total:328,status:"Ready",payment:"Paid",created:Date.now()-1000*60*22}
+  ];
+}
+
+function readStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+let menu = readStore("nex_menu", initialMenu.map(x => ({...x})));
+let orders = readStore("nex_orders", defaultOrders());
+let payments = readStore("nex_payments", []);
+let cart = {};
+let tableNo = 4;
+let currentPage = "overview";
+let currentOrderFilter = "All";
+let currentMenuCat = "All";
+let lastOrderBanner = "";
+let toastTimer = null;
+
+const save = () => {
+  try {
+    localStorage.setItem("nex_menu", JSON.stringify(menu));
+    localStorage.setItem("nex_orders", JSON.stringify(orders));
+    localStorage.setItem("nex_payments", JSON.stringify(payments));
+  } catch (e) {}
+};
+
+const esc = s => String(s == null ? "" : s)
+  .replace(/&/g,"&amp;")
+  .replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;")
+  .replace(/'/g,"&#39;");
+
+const money = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+const fmtTime = t => new Date(t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+const statusClass = s => String(s || "").toLowerCase();
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+}
+
+function updateCounts() {
+  const activeOrders = orders.filter(o => o.status !== "Completed").length;
+  const kitchenCount = orders.filter(o => ["New","Preparing","Ready"].includes(o.status)).length;
+  const oEl = document.getElementById("navOrdersCount");
+  const kEl = document.getElementById("navKitchenCount");
+  if (oEl) oEl.textContent = activeOrders;
+  if (kEl) kEl.textContent = kitchenCount;
+}
+
+function setModeButtons(mode) {
+  const adminBtn = document.getElementById("modeAdminBtn");
+  const custBtn = document.getElementById("modeCustomerBtn");
+  const isCust = mode === "customer";
+  if (adminBtn) {
+    adminBtn.classList.toggle("is-active", !isCust);
+    adminBtn.setAttribute("aria-selected", String(!isCust));
+  }
+  if (custBtn) {
+    custBtn.classList.toggle("is-active", isCust);
+    custBtn.setAttribute("aria-selected", String(isCust));
+  }
+}
+
+function switchMode(mode) {
+  if (mode === "customer") {
+    setPage("customer");
+  } else {
+    document.getElementById("customerApp").classList.add("rs-hidden");
+    document.getElementById("appShell").classList.remove("rs-hidden");
+    setModeButtons("admin");
+    setPage(currentPage === "customer" ? "overview" : currentPage);
+  }
+}
+
+function setPage(p) {
+  currentPage = p;
+  document.querySelectorAll(".rs-nav").forEach(b => {
+    b.classList.toggle("is-active", b.dataset.page === p);
+  });
+  if (p === "customer") {
+    setModeButtons("customer");
+    renderCustomer();
+  } else {
+    document.getElementById("customerApp").classList.add("rs-hidden");
+    document.getElementById("appShell").classList.remove("rs-hidden");
+    setModeButtons("admin");
+    render();
+  }
+}
+
+document.querySelectorAll(".rs-nav").forEach(b => {
+  b.addEventListener("click", () => setPage(b.dataset.page));
+});
+
+function pageHead(title, sub, action = "") {
+  return `<div class="rs-pagehead"><div><h3>${title}</h3><div class="rs-sub">${sub}</div></div>${action}</div>`;
+}
+
+function stat(label, value, foot) {
+  return `<div class="rs-card rs-stat"><div class="rs-stat-label">${label}</div><div class="rs-stat-value">${value}</div><div class="rs-stat-foot">${foot}</div></div>`;
+}
+
+function render() {
+  updateCounts();
+  const el = document.getElementById("main");
+  if (!el) return;
+  if (currentPage === "overview") el.innerHTML = overview();
+  else if (currentPage === "orders") el.innerHTML = ordersPage();
+  else if (currentPage === "kitchen") el.innerHTML = kitchenPage();
+  else if (currentPage === "menu") el.innerHTML = menuPage();
+  else if (currentPage === "payments") el.innerHTML = paymentsPage();
+  else if (currentPage === "insights") el.innerHTML = insightsPage();
+}
+
+function overview() {
+  const today = orders.filter(o => new Date(o.created).toDateString() === new Date().toDateString());
+  const revenue = today.filter(o => o.payment === "Paid").reduce((s, o) => s + o.total, 0);
+  const pending = orders.filter(o => o.status === "New").length;
+  const paid = orders.filter(o => o.payment === "Paid").length;
+
+  const recentRows = orders
+    .slice()
+    .sort((a, b) => b.created - a.created)
+    .slice(0, 5)
+    .map(o => `<tr>
+      <td><b>${esc(o.id)}</b><br><span class="rs-muted" style="font-size:11px">${fmtTime(o.created)}</span></td>
+      <td>Table ${o.table}</td>
+      <td><b>${money(o.total)}</b></td>
+      <td><span class="rs-status ${statusClass(o.status)}">${esc(o.status)}</span></td>
+    </tr>`).join("");
+
+  const pipelineRows = ["New","Preparing","Ready","Completed"].map(s => {
+    const n = orders.filter(o => o.status === s).length;
+    const pct = orders.length ? Math.max(4, Math.round(n / orders.length * 100)) : 0;
+    return `<div style="margin:14px 0">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px">
+        <b style="color:var(--ink)">${s}</b>
+        <span class="rs-muted">${n} order${n === 1 ? "" : "s"}</span>
+      </div>
+      <div class="rs-bar"><i style="width:${orders.length ? pct : 0}%"></i></div>
+    </div>`;
+  }).join("");
+
+  return pageHead(
+    "Restaurant Operations Overview",
+    "Live snapshot of today’s orders, kitchen flow and collected revenue.",
+    `<button type="button" class="rs-btn" onclick="setPage('customer')">＋ New table order</button>`
+  ) +
+  `<div class="rs-grid rs-stats">
+    ${stat("Today's orders", today.length, "Live order count")}
+    ${stat("Today's revenue", money(revenue), "Paid orders only")}
+    ${stat("Awaiting acceptance", pending, "Needs admin attention")}
+    ${stat("Paid orders", paid, "Across all demo orders")}
+  </div>
+  <div class="rs-grid rs-two">
+    <div class="rs-card">
+      <div class="rs-card-title">Recent orders <small>Latest activity</small></div>
+      ${orders.length ? `<div class="rs-table-wrap"><table class="rs-table"><thead><tr><th>Order</th><th>Table</th><th>Amount</th><th>Status</th></tr></thead><tbody>${recentRows}</tbody></table></div>` : `<div class="rs-empty">No orders yet.</div>`}
+    </div>
+    <div class="rs-card">
+      <div class="rs-card-title">Service snapshot <small>Order pipeline</small></div>
+      ${pipelineRows}
+      <div class="rs-notice" style="margin-top:16px"><b>Tip:</b> Keep the Kitchen Display open during peak service to move orders smoothly from New to Ready.</div>
+    </div>
+  </div>
+  <div class="rs-grid rs-two" style="margin-top:16px">
+    <div class="rs-card">
+      <div class="rs-card-title">Quick actions <small>Jump straight in</small></div>
+      <div class="rs-row grow">
+        <button type="button" class="rs-btn secondary" onclick="setPage('orders')">Manage orders</button>
+        <button type="button" class="rs-btn secondary" onclick="setPage('kitchen')">Open kitchen</button>
+        <button type="button" class="rs-btn secondary" onclick="setPage('menu')">Edit menu</button>
+      </div>
+    </div>
+    <div class="rs-card rs-ai-card">
+      <div class="rs-row" style="justify-content:space-between;flex-wrap:nowrap">
+        <div class="rs-row" style="flex-wrap:nowrap;min-width:0">
+          <div class="rs-ai-icon">✧</div>
+          <div style="min-width:0">
+            <b>AI business assistant</b>
+            <div class="rs-sub">Turn live order records into practical shift insights.</div>
+          </div>
+        </div>
+        <button type="button" class="rs-btn small" onclick="setPage('insights')">View insights</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function ordersPage() {
+  const list = currentOrderFilter === "All"
+    ? orders
+    : orders.filter(o => o.status === currentOrderFilter);
+  const tabs = ["All","New","Preparing","Ready","Completed"].map(s =>
+    `<button type="button" class="rs-tab${currentOrderFilter === s ? " is-active" : ""}" onclick="filterOrders('${s}')">${s === "All" ? "All orders" : s}</button>`
+  ).join("");
+
+  return pageHead(
+    "Order management",
+    "Review, accept and track every table order in real time.",
+    `<button type="button" class="rs-btn" onclick="setPage('customer')">＋ Create order</button>`
+  ) +
+  `<div class="rs-tabs">${tabs}</div><div id="ordersList" class="rs-order-list">${orderCards(list)}</div>`;
+}
+
+function orderCards(list) {
+  if (!list.length) return `<div class="rs-card rs-empty">No matching orders in this status.</div>`;
+  return list.slice().sort((a, b) => b.created - a.created).map(o => `<div class="rs-order-card">
+    <div class="rs-order-top">
+      <div>
+        <b style="font-size:15px;color:var(--ink)">${esc(o.id)}</b>
+        <div class="rs-sub">Table ${o.table} · ${fmtTime(o.created)}</div>
+      </div>
+      <div style="text-align:right">
+        <span class="rs-status ${statusClass(o.status)}">${esc(o.status)}</span>
+        <div style="font-weight:800;margin-top:6px;font-size:15px;color:var(--ink)">${money(o.total)}</div>
+      </div>
+    </div>
+    <div class="rs-order-items">${o.items.map(i => `<b>${i.qty} ×</b> ${esc(i.name)}`).join("<br>")}</div>
+    <div class="rs-order-actions">
+      ${o.status === "New" ? `<button type="button" class="rs-btn small" onclick="updateStatus('${esc(o.id)}','Preparing')">Accept order</button>` : ""}
+      ${o.status === "Preparing" ? `<button type="button" class="rs-btn small" onclick="updateStatus('${esc(o.id)}','Ready')">Mark ready</button>` : ""}
+      ${o.status === "Ready" ? `<button type="button" class="rs-btn small" onclick="updateStatus('${esc(o.id)}','Completed')">Complete</button>` : ""}
+      ${o.payment !== "Paid" ? `<button type="button" class="rs-btn secondary small" onclick="markPaid('${esc(o.id)}')">Mark paid</button>` : `<span class="rs-status paid">Paid</span>`}
+    </div>
+  </div>`).join("");
+}
+
+function filterOrders(status) {
+  currentOrderFilter = status;
+  render();
+}
+
+function updateStatus(id, s) {
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  o.status = s;
+  save();
+  render();
+  toast(`Order ${id} moved to ${s}`);
+}
+
+function markPaid(id) {
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  o.payment = "Paid";
+  payments.push({
+    id: "PAY-" + Date.now().toString().slice(-6),
+    order: id,
+    table: o.table,
+    amount: o.total,
+    method: "Cash / Admin",
+    status: "Paid",
+    created: Date.now()
+  });
+  save();
+  render();
+  toast(`Payment recorded for ${id}`);
+}
+
+function kitchenPage() {
+  const groups = ["New","Preparing","Ready"];
+  return pageHead(
+    "Kitchen display system",
+    "Live kitchen queue · Tickets update immediately as status changes.",
+    `<span class="pill">● Live demo board</span>`
+  ) +
+  `<div class="rs-grid rs-kitchen-grid">
+    ${groups.map(s => {
+      const items = orders.filter(o => o.status === s);
+      return `<div class="rs-kitchen-col">
+        <h4>${s} <span class="rs-kitchen-col-badge">${items.length}</span></h4>
+        ${items.map(o => `<div class="rs-kitchen-ticket">
+          <div class="rs-order-top" style="margin-bottom:4px">
+            <strong>Table ${o.table}</strong>
+            <span class="rs-status ${statusClass(s)}">${s}</span>
+          </div>
+          <div class="rs-sub" style="font-size:12px">${esc(o.id)} · ${fmtTime(o.created)}</div>
+          <p>${o.items.map(i => `<b>${i.qty}×</b> ${esc(i.name)}`).join("<br>")}</p>
+          ${s === "New"
+            ? `<button type="button" class="rs-btn small" style="width:100%" onclick="updateStatus('${esc(o.id)}','Preparing')">Start preparing</button>`
+            : s === "Preparing"
+              ? `<button type="button" class="rs-btn small" style="width:100%" onclick="updateStatus('${esc(o.id)}','Ready')">Mark ready</button>`
+              : `<button type="button" class="rs-btn secondary small" style="width:100%" onclick="updateStatus('${esc(o.id)}','Completed')">Served / complete</button>`}
+        </div>`).join("") || `<div class="rs-empty">No ${s.toLowerCase()} orders</div>`}
+      </div>`;
+    }).join("")}
+  </div>
+  <div class="rs-footnote">For a production deployment, connect this board to a real-time WebSocket backend and dedicated kitchen display screen.</div>`;
+}
+
+function menuPage() {
+  return pageHead(
+    "Menu management",
+    "Add items, update pricing and control what guests can order.",
+    `<button type="button" class="rs-btn" onclick="openMenuModal()">＋ Add menu item</button>`
+  ) +
+  `<div class="rs-card">
+    <div class="rs-table-wrap">
+      <table class="rs-table">
+        <thead>
+          <tr><th>Item</th><th>Category</th><th>Price</th><th>Visibility</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          ${menu.map(m => `<tr>
+            <td class="rs-item-cell"><b>${esc(m.emoji)} ${esc(m.name)}</b><span class="rs-item-desc">${esc(m.desc)}</span></td>
+            <td>${esc(m.category)}</td>
+            <td><b>${money(m.price)}</b></td>
+            <td><span class="rs-status ${m.active ? "available" : "pending"}">${m.active ? "Available" : "Hidden"}</span></td>
+            <td>
+              <button type="button" class="rs-btn secondary small" onclick="toggleMenu(${m.id})">${m.active ? "Hide" : "Show"}</button>
+              <button type="button" class="rs-btn secondary small" onclick="openMenuModal(${m.id})">Edit</button>
+            </td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function toggleMenu(id) {
+  const m = menu.find(x => x.id === id);
+  if (!m) return;
+  m.active = !m.active;
+  save();
+  render();
+  toast(`${m.name} is now ${m.active ? "visible" : "hidden"} on guest menu`);
+}
+
+function openMenuModal(id) {
+  const m = menu.find(x => x.id === id) || {};
+  showModal(`
+    <button type="button" class="rs-close" aria-label="Close modal" onclick="closeModal()">✕</button>
+    <h3>${id ? "Edit menu item" : "Add menu item"}</h3>
+    <div class="rs-modal-sub">Changes update the digital table menu instantly.</div>
+    <form id="menuForm">
+      <div class="rs-field">
+        <label>Item name</label>
+        <input name="name" required value="${esc(m.name || "")}" placeholder="e.g. Masala Chai">
+      </div>
+      <div class="rs-row grow">
+        <div class="rs-field">
+          <label>Category</label>
+          <input name="category" required value="${esc(m.category || "")}" placeholder="e.g. Beverages">
+        </div>
+        <div class="rs-field">
+          <label>Price (₹)</label>
+          <input name="price" type="number" min="1" required value="${esc(m.price || "")}" placeholder="199">
+        </div>
+      </div>
+      <div class="rs-row grow">
+        <div class="rs-field" style="max-width:110px">
+          <label>Emoji</label>
+          <input name="emoji" value="${esc(m.emoji || "🍽️")}">
+        </div>
+        <div class="rs-field">
+          <label>Description</label>
+          <input name="desc" value="${esc(m.desc || "")}" placeholder="Short dish description">
+        </div>
+      </div>
+      <div class="rs-row" style="justify-content:flex-end;margin-top:8px">
+        <button type="button" class="rs-btn secondary" onclick="closeModal()">Cancel</button>
+        <button class="rs-btn" type="submit">Save item</button>
+      </div>
+    </form>
+  `);
+  document.getElementById("menuForm").onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const parsed = {
+      name: String(d.name || "").trim(),
+      category: String(d.category || "Mains").trim(),
+      price: Math.max(1, Number(d.price) || 1),
+      emoji: String(d.emoji || "🍽️").trim() || "🍽️",
+      desc: String(d.desc || "").trim()
+    };
+    if (id && m.id) {
+      Object.assign(m, parsed);
+    } else {
+      menu.push({id: Date.now(), ...parsed, active: true});
+    }
+    save();
+    closeModal();
+    render();
+    toast("Menu item saved");
+  };
+}
+
+function paymentsPage() {
+  const all = payments.slice().reverse();
+  const paidOrders = orders.filter(o => o.payment === "Paid");
+  const collected = paidOrders.reduce((s, o) => s + o.total, 0);
+  const pendingAmt = orders.filter(o => o.payment !== "Paid").reduce((s, o) => s + o.total, 0);
+
+  return pageHead(
+    "Payments & billing",
+    "Track payment status, pending counter settlements and collected revenue.",
+    `<span class="pill">Demo payment ledger</span>`
+  ) +
+  `<div class="rs-grid rs-stats">
+    ${stat("Paid orders", paidOrders.length, "Orders marked paid")}
+    ${stat("Collected", money(collected), "Across all paid orders")}
+    ${stat("Pending", money(pendingAmt), "Awaiting payment")}
+    ${stat("Payment entries", all.length, "Recorded transactions")}
+  </div>
+  <div class="rs-card">
+    <div class="rs-card-title">Payment ledger <small>Recent settlements</small></div>
+    <div class="rs-table-wrap">
+      <table class="rs-table">
+        <thead>
+          <tr><th>Payment ID</th><th>Order</th><th>Table</th><th>Amount</th><th>Method</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          ${all.map(p => `<tr>
+            <td><b>${esc(p.id)}</b></td>
+            <td>${esc(p.order)}</td>
+            <td>Table ${p.table}</td>
+            <td><b>${money(p.amount)}</b></td>
+            <td>${esc(p.method)}</td>
+            <td><span class="rs-status paid">${esc(p.status)}</span></td>
+          </tr>`).join("") || `<tr><td colspan="6" class="rs-empty">No payment records yet. Complete a demo checkout from Customer view or mark an order paid.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="rs-notice" style="margin-top:16px"><b>Gateway note:</b> Online payment processing is simulated in this prototype. Production deployments connect directly to live UPI/card providers and GST invoicing.</div>`;
+}
+
+function insightsPage() {
+  const paid = orders.filter(o => o.payment === "Paid");
+  const rev = paid.reduce((s, o) => s + o.total, 0);
+  const count = orders.reduce((s, o) => s + o.items.reduce((a, i) => a + i.qty, 0), 0);
+  const byItem = {};
+  orders.forEach(o => o.items.forEach(i => { byItem[i.name] = (byItem[i.name] || 0) + i.qty; }));
+  const top = Object.entries(byItem).sort((a, b) => b[1] - a[1])[0];
+  const pendingPay = orders.filter(o => o.payment !== "Paid").length;
+  const newCount = orders.filter(o => o.status === "New").length;
+
+  return pageHead(
+    "AI business insights",
+    "Decision-support highlights generated from your current restaurant order records.",
+    `<span class="pill">✧ AI assistant preview</span>`
+  ) +
+  `<div class="rs-grid rs-stats">
+    ${stat("Recorded revenue", money(rev), "Paid order value")}
+    ${stat("Items ordered", count, "Total item quantity")}
+    ${stat("Average paid order", money(paid.length ? Math.round(rev / paid.length) : 0), "Average ticket value")}
+    ${stat("Payment follow-ups", pendingPay, "Orders not marked paid")}
+  </div>
+  <div class="rs-grid rs-two">
+    <div class="rs-card rs-ai-card">
+      <div class="rs-row" style="flex-wrap:nowrap;margin-bottom:16px">
+        <div class="rs-ai-icon">✧</div>
+        <div>
+          <b style="font-size:15px">AI-generated observations</b>
+          <div class="rs-sub">Rule-based preview using live demo order records</div>
+        </div>
+      </div>
+      <div class="rs-grid" style="gap:11px">
+        <div class="rs-ai-row">
+          <b>Menu performance</b>
+          <p>${top ? `${esc(top[0])} is currently the top-ordered item (${top[1]} unit${top[1] === 1 ? "" : "s"}). Verify ingredient prep stock ahead of peak hours.` : "Place orders in Customer view to identify your best-selling items."}</p>
+        </div>
+        <div class="rs-ai-row">
+          <b>Payment operations</b>
+          <p>${pendingPay ? `${pendingPay} order(s) remain unpaid. Reconcile counter settlements before closing the shift.` : "All recorded orders are reconciled and marked as paid."}</p>
+        </div>
+        <div class="rs-ai-row">
+          <b>Service operations</b>
+          <p>${newCount ? `${newCount} new order(s) are waiting for acceptance. Keep the kitchen queue moving.` : "No new orders are waiting for acceptance right now."}</p>
+        </div>
+      </div>
+    </div>
+    <div class="rs-card">
+      <div class="rs-card-title">Suggested next actions <small>Shift playbook</small></div>
+      <div class="rs-order-list">
+        <div class="rs-order-card">
+          <b style="font-size:13.5px;color:var(--ink)">01 · Reduce order delays</b>
+          <p class="rs-sub" style="margin:4px 0 0">Monitor elapsed time between New, Preparing and Ready lanes during dinner rushes.</p>
+        </div>
+        <div class="rs-order-card">
+          <b style="font-size:13.5px;color:var(--ink)">02 · Optimize menu planning</b>
+          <p class="rs-sub" style="margin:4px 0 0">Compare daily item demand before updating combos, placement or raw-material par levels.</p>
+        </div>
+        <div class="rs-order-card">
+          <b style="font-size:13.5px;color:var(--ink)">03 · Reconcile settlements</b>
+          <p class="rs-sub" style="margin:4px 0 0">Match payment gateway payout IDs directly with order IDs once live billing is active.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rs-footnote">This preview uses transparent, rule-based summaries over local demo data—not a live machine-learning model. Forecasting and natural-language analytics connect to historical backend data in production.</div>`;
+}
+
+function renderCustomer() {
+  updateCounts();
+  document.getElementById("appShell").classList.add("rs-hidden");
+  const root = document.getElementById("customerApp");
+  root.classList.remove("rs-hidden");
+
+  const activeItems = menu.filter(m => m.active);
+  const categories = ["All", ...Array.from(new Set(activeItems.map(m => m.category)))];
+  if (!categories.includes(currentMenuCat)) currentMenuCat = "All";
+  const visibleItems = currentMenuCat === "All"
+    ? activeItems
+    : activeItems.filter(m => m.category === currentMenuCat);
+
+  root.innerHTML = `
+    <div class="rs-customer-head">
+      <div>
+        <span class="rs-env-pill"><span class="rs-env-dot" aria-hidden="true"></span>Table service · Live menu</span>
+        <h3>Good food, right at your table.</h3>
+        <p>Browse our digital menu, select your table number, place your order and simulate checkout from any device.</p>
+      </div>
+      <div class="rs-table-picker">
+        <label for="tableSelect">Your table</label>
+        <select id="tableSelect" onchange="tableNo=+this.value">
+          ${Array.from({length:20}, (_, i) => i + 1).map(n => `<option value="${n}" ${tableNo === n ? "selected" : ""}>Table ${n}</option>`).join("")}
+        </select>
+      </div>
+    </div>
+
+    <div class="rs-pagehead" style="margin-bottom:14px">
+      <div>
+        <h3 style="font-size:20px">Explore our menu</h3>
+        <div class="rs-sub">Freshly prepared · Orders sync live with the Admin Console &amp; Kitchen Board</div>
+      </div>
+      <button type="button" class="rs-btn secondary small" onclick="switchMode('admin')">← Back to Admin</button>
+    </div>
+
+    <div class="rs-tabs">
+      ${categories.map(c => `<button type="button" class="rs-tab${currentMenuCat === c ? " is-active" : ""}" onclick="filterCustomerMenu('${esc(c)}')">${esc(c)}</button>`).join("")}
+    </div>
+
+    <div class="rs-customer-grid">
+      <div class="rs-menu-grid">
+        ${visibleItems.map(m => `<div class="rs-card rs-food">
+          <div class="rs-food-visual">
+            <span class="rs-food-cat">${esc(m.category)}</span>
+            <span aria-hidden="true">${esc(m.emoji)}</span>
+          </div>
+          <div class="rs-food-body">
+            <h4>${esc(m.name)}</h4>
+            <p>${esc(m.desc)}</p>
+            <div class="rs-food-bottom">
+              <span>${money(m.price)}</span>
+              <button type="button" class="rs-btn small" onclick="addCart(${m.id})">Add +</button>
+            </div>
+          </div>
+        </div>`).join("") || `<div class="rs-card rs-empty">No menu items available in this category.</div>`}
+      </div>
+      <div id="cartPanel" class="rs-cart-sticky"></div>
+    </div>
+    <div class="rs-footnote">Demo ordering experience · Orders submitted here immediately appear in Orders, Kitchen Display, Payments and AI Insights.</div>
+  `;
+  renderCart();
+}
+
+function filterCustomerMenu(cat) {
+  currentMenuCat = cat;
+  renderCustomer();
+}
+
+function addCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  lastOrderBanner = "";
+  renderCart();
+  toast("Added to your order");
+}
+
+function changeQty(id, delta) {
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) delete cart[id];
+  renderCart();
+}
+
+function renderCart() {
+  const panel = document.getElementById("cartPanel");
+  if (!panel) return;
+  const items = Object.entries(cart)
+    .map(([id, q]) => ({m: menu.find(x => x.id == id), q}))
+    .filter(x => x.m);
+  const total = items.reduce((s, x) => s + x.m.price * x.q, 0);
+  const totalQty = items.reduce((s, x) => s + x.q, 0);
+
+  panel.innerHTML = `
+    ${lastOrderBanner ? `<div class="rs-notice" style="margin-bottom:12px">${lastOrderBanner}</div>` : ""}
+    <div class="rs-card">
+      <div class="rs-card-title">Your order <small>${totalQty} item${totalQty === 1 ? "" : "s"}</small></div>
+      ${items.length ? items.map(x => `<div class="rs-cart-item">
+        <div style="min-width:0">
+          <b style="color:var(--ink)">${esc(x.m.name)}</b>
+          <div class="rs-muted" style="font-size:11.5px">${money(x.m.price)} each</div>
+        </div>
+        <div class="rs-qty">
+          <button type="button" aria-label="Decrease quantity" onclick="changeQty(${x.m.id},-1)">−</button>
+          <b>${x.q}</b>
+          <button type="button" aria-label="Increase quantity" onclick="changeQty(${x.m.id},1)">+</button>
+        </div>
+        <b style="color:var(--ink)">${money(x.m.price * x.q)}</b>
+      </div>`).join("") : `<div class="rs-empty">Your cart is empty. Add something from the menu to get started.</div>`}
+      <div style="display:flex;justify-content:space-between;padding:14px 0 4px;font-weight:800;font-size:15.5px;color:var(--ink)">
+        <span>Total</span>
+        <span>${money(total)}</span>
+      </div>
+      <button type="button" class="rs-btn" style="width:100%;margin-top:12px" ${items.length ? "" : "disabled"} onclick="checkout()">Continue to checkout →</button>
+    </div>
+  `;
+}
+
+function checkout() {
+  const items = Object.entries(cart)
+    .map(([id, q]) => ({m: menu.find(x => x.id == id), q}))
+    .filter(x => x.m);
+  if (!items.length) return;
+  const total = items.reduce((s, x) => s + x.m.price * x.q, 0);
+
+  showModal(`
+    <button type="button" class="rs-close" aria-label="Close modal" onclick="closeModal()">✕</button>
+    <h3>Complete your order</h3>
+    <div class="rs-modal-sub">Table ${tableNo} · Review your items and select a demo payment method.</div>
+    <div class="rs-card" style="background:#f6fafc;margin-bottom:15px">
+      <div style="font-size:13px">
+        ${items.map(x => `<div style="display:flex;justify-content:space-between;padding:5px 0"><span>${x.q} × ${esc(x.m.name)}</span><b>${money(x.m.price * x.q)}</b></div>`).join("")}
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px;color:var(--ink)">
+        <span>Total</span><span>${money(total)}</span>
+      </div>
+    </div>
+    <div class="rs-field">
+      <label for="payMethod">Payment method</label>
+      <select id="payMethod">
+        <option>UPI (demo)</option>
+        <option>Card (demo)</option>
+        <option>Pay at counter</option>
+      </select>
+    </div>
+    <div class="rs-notice">Demo checkout only: no real payment will be charged. Connect a live gateway before accepting guest payments.</div>
+    <button type="button" class="rs-btn" style="width:100%;margin-top:15px" onclick="placeOrder(${total})">Place order · ${money(total)}</button>
+  `);
+}
+
+function nextOrderId() {
+  const nums = orders.map(o => parseInt(String(o.id).replace(/\D+/g, ""), 10)).filter(n => !isNaN(n));
+  return "NX-" + ((nums.length ? Math.max(...nums) : 1044) + 1);
+}
+
+function placeOrder(total) {
+  const method = document.getElementById("payMethod").value;
+  const id = nextOrderId();
+  const paid = method !== "Pay at counter";
+  const items = Object.entries(cart)
+    .map(([itemId, q]) => {
+      const m = menu.find(x => x.id == itemId);
+      return m ? {name: m.name, qty: q, price: m.price} : null;
+    })
+    .filter(Boolean);
+
+  orders.push({
+    id,
+    table: tableNo,
+    items,
+    total,
+    status: "New",
+    payment: paid ? "Paid" : "Pending",
+    created: Date.now()
+  });
+
+  if (paid) {
+    payments.push({
+      id: "PAY-" + Date.now().toString().slice(-6),
+      order: id,
+      table: tableNo,
+      amount: total,
+      method,
+      status: "Paid",
+      created: Date.now()
+    });
+  }
+
+  cart = {};
+  lastOrderBanner = `<b>✓ Order ${esc(id)} placed!</b><br>Sent live to Orders &amp; Kitchen Display. ${paid ? "Demo payment recorded." : "Please pay at the counter."}`;
+  save();
+  updateCounts();
+  closeModal();
+  renderCart();
+  toast(`Order ${id} sent to kitchen!`);
+}
+
+function resetDemoData() {
+  menu = initialMenu.map(x => ({...x}));
+  orders = defaultOrders();
+  payments = [];
+  cart = {};
+  currentOrderFilter = "All";
+  currentMenuCat = "All";
+  lastOrderBanner = "";
+  save();
+  render();
+  toast("Demo data restored to defaults");
+}
+
+function showModal(content) {
+  document.getElementById("modal").innerHTML = content;
+  document.getElementById("modalBack").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modalBack").style.display = "none";
+}
+
+document.getElementById("modalBack").addEventListener("click", e => {
+  if (e.target.id === "modalBack") closeModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NEXORAVC Human Resource Management System Portal">
+<title>NEXORAVC HRMS Portal</title>
+<link rel="icon" type="image/png" href="assets/nexoravc-mark.png">
+<link rel="apple-touch-icon" href="assets/nexoravc-mark.png">
+<style>
+:root{
+  --background:#0b1224;
+  --surface:#111d36;
+  --surface-elevated:#152544;
+  --foreground:#f8fafc;
+  --foreground-muted:rgba(226,232,240,.72);
+  --border-subtle:rgba(148,163,184,.22);
+  --accent:#14b8a6;
+  --accent-hover:#2dd4bf;
+  --accent-soft:rgba(20,184,166,.16);
+  --highlight:#38bdf8;
+}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.3) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,.28);border-radius:9999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(45,212,191,.45)}
+
+html{min-height:100%;background-color:#0b1224;-webkit-font-smoothing:antialiased}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background-color:#0b1224;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 12% 8%,rgba(45,212,191,.16),transparent 60%),
+    radial-gradient(ellipse 70% 55% at 88% 12%,rgba(99,102,241,.2),transparent 60%),
+    linear-gradient(145deg,rgba(11,18,36,.72) 0%,rgba(16,31,58,.62) 48%,rgba(12,38,56,.76) 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  color:#f8fafc;
+  font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif;
+  line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+select option{background-color:#0f1c34;color:#f8fafc}
+svg.ico{display:block;flex-shrink:0}
+
+/* Glass panel */
+.glass-panel{
+  background:linear-gradient(180deg,rgba(11,20,40,.62) 0%,rgba(11,20,40,.48) 100%);
+  border:1px solid rgba(148,163,184,.28);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+
+/* Animations */
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes drawerSlideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+@keyframes overlayFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes toastPop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.animate-fade-up{animation:fadeSlideUp .32s cubic-bezier(.22,1,.36,1) both}
+.animate-drawer-in{animation:drawerSlideIn .28s cubic-bezier(.22,1,.36,1) both}
+.animate-overlay-in{animation:overlayFadeIn .2s ease-out both}
+.animate-toast{animation:toastPop .24s cubic-bezier(.22,1,.36,1) both}
+
+/* Tile gradients (exact Tailwind equivalents) */
+.g-teal-cyan{background:linear-gradient(135deg,#14b8a6,#0891b2)}
+.g-sky-blue{background:linear-gradient(135deg,#0ea5e9,#2563eb)}
+.g-indigo-violet{background:linear-gradient(135deg,#6366f1,#7c3aed)}
+.g-cyan-teal{background:linear-gradient(135deg,#06b6d4,#0d9488)}
+.g-emerald-teal{background:linear-gradient(135deg,#10b981,#0d9488)}
+.g-blue-indigo{background:linear-gradient(135deg,#3b82f6,#4f46e5)}
+.g-violet-purple{background:linear-gradient(135deg,#8b5cf6,#9333ea)}
+.g-slate{background:linear-gradient(135deg,#64748b,#334155)}
+.g-teal-emerald{background:linear-gradient(135deg,#14b8a6,#059669)}
+.g-sky-cyan{background:linear-gradient(135deg,#0ea5e9,#0891b2)}
+.g-indigo-blue{background:linear-gradient(135deg,#6366f1,#2563eb)}
+.g-teal4-cyan6{background:linear-gradient(135deg,#2dd4bf,#0891b2)}
+.g-indigo4-violet6{background:linear-gradient(135deg,#818cf8,#7c3aed)}
+.g-sky4-blue6{background:linear-gradient(135deg,#38bdf8,#2563eb)}
+.g-cyan4-teal6{background:linear-gradient(135deg,#22d3ee,#0d9488)}
+.g-emerald4-teal6{background:linear-gradient(135deg,#34d399,#0d9488)}
+.g-blue4-indigo6{background:linear-gradient(135deg,#60a5fa,#4f46e5)}
+.g-violet4-indigo6{background:linear-gradient(135deg,#a78bfa,#4f46e5)}
+.g-teal4-emerald6{background:linear-gradient(135deg,#2dd4bf,#059669)}
+.g-sky4-cyan6{background:linear-gradient(135deg,#38bdf8,#0891b2)}
+.g-indigo4-blue6{background:linear-gradient(135deg,#818cf8,#2563eb)}
+.g-cyan4-sky6{background:linear-gradient(135deg,#22d3ee,#0284c7)}
+.g-purple4-indigo6{background:linear-gradient(135deg,#c084fc,#4f46e5)}
+
+/* =========================================================
+   PORTAL NAVBAR (Matches PortalNavbar.tsx)
+   ========================================================= */
+.portal-nav{
+  position:sticky;
+  top:0;
+  z-index:40;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  background:rgba(11,20,40,.72);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+.nav-inner{
+  max-width:80rem;
+  height:64px;
+  margin:0 auto;
+  padding:0 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.nav-brand{display:flex;align-items:center;gap:12px;white-space:nowrap;border-radius:12px;padding:4px 0}
+.nav-brand-box{
+  width:36px;height:36px;border-radius:12px;background:#fff;padding:2px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  box-shadow:0 8px 20px rgba(14,165,233,.22);border:1px solid rgba(255,255,255,.4);
+  transition:transform .2s ease;
+}
+.nav-brand:hover .nav-brand-box{transform:scale(1.05)}
+.nav-brand-box img{width:100%;height:100%;object-fit:contain;display:block}
+.nav-brand-text{display:flex;flex-direction:column;line-height:1}
+.nav-brand-main{font-size:18px;font-weight:700;letter-spacing:.14em;color:#fff}
+.nav-brand-sub{margin-top:4px;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:rgba(94,234,212,.9)}
+
+.nav-tools{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nav-search-wrap{display:flex;align-items:center;gap:6px}
+.nav-search-input{
+  height:36px;width:208px;border-radius:999px;border:1px solid rgba(45,212,191,.4);
+  background:rgba(255,255,255,.08);padding:0 14px;font-size:13.5px;color:#fff;outline:none;
+}
+.nav-search-input::placeholder{color:#94a3b8}
+.nav-search-input:focus{border-color:#5eead4;background:rgba(255,255,255,.12)}
+.nav-icon-btn{
+  position:relative;width:36px;height:36px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#e2e8f0;transition:background .18s,color .18s;
+}
+.nav-icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-badge{
+  position:absolute;right:2px;top:2px;min-width:16px;height:16px;padding:0 4px;
+  border-radius:999px;background:linear-gradient(90deg,#2dd4bf,#22d3ee);
+  color:#020617;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 2px #0b1428;
+}
+.nav-pop-wrap{position:relative}
+.nav-dropdown{
+  position:absolute;right:0;top:calc(100% + 10px);min-width:240px;
+  border-radius:16px;border:1px solid rgba(203,213,225,.2);
+  background:rgba(13,26,51,.96);color:#f1f5f9;
+  box-shadow:0 24px 55px rgba(0,0,0,.45);backdrop-filter:blur(22px);
+  padding:8px;display:none;z-index:50;animation:fadeSlideUp .2s cubic-bezier(.22,1,.36,1) both;
+}
+.nav-dropdown.is-open{display:block}
+.nav-dropdown.w-80{width:320px}
+.nav-dd-title{
+  display:flex;align-items:center;gap:6px;padding:6px 10px;
+  font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(94,234,212,.9);
+}
+.nav-dd-item{
+  width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;
+  border-radius:12px;text-align:left;font-size:13.5px;color:#e2e8f0;transition:.16s ease;
+}
+.nav-dd-item:hover{background:rgba(45,212,191,.15);color:#fff}
+.nav-dd-note{
+  width:100%;text-align:left;padding:10px 12px;border-radius:12px;transition:.16s ease;display:block;
+}
+.nav-dd-note:hover{background:rgba(255,255,255,.08)}
+.nav-dd-note b{display:block;font-size:13.5px;font-weight:500;color:#fff}
+.nav-dd-note span{display:block;font-size:12px;color:rgba(203,213,225,.8);margin-top:2px;white-space:normal;line-height:1.4}
+.nav-dd-sep{border-top:1px solid rgba(255,255,255,.1);margin:6px 0}
+.nav-dd-head{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.nav-dd-head strong{font-size:14px;color:#fff}
+.nav-dd-link{font-size:11.5px;color:#5eead4;font-weight:600}
+.nav-dd-link:hover{text-decoration:underline}
+
+.nav-profile-btn{
+  display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);
+  transition:.18s ease;
+}
+.nav-profile-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(45,212,191,.35)}
+.nav-avatar{
+  width:30px;height:30px;border-radius:999px;
+  background:linear-gradient(135deg,#2dd4bf,#0284c7);
+  color:#020617;font-size:11.5px;font-weight:800;display:grid;place-items:center;
+}
+.nav-profile-meta{text-align:left;line-height:1.1}
+.nav-profile-name{display:block;font-size:12.5px;font-weight:600;color:#fff}
+.nav-profile-role{display:block;font-size:10px;color:#5eead4;margin-top:2px}
+.nav-unread-dot{width:7px;height:7px;border-radius:999px;background:#2dd4bf;flex-shrink:0;margin-top:5px}
+
+/* Main container */
+main.portal-main{flex:1}
+.wrap{max-width:80rem;margin:0 auto;padding:32px 16px 64px}
+
+/* Greeting Header */
+.hero-row{
+  display:flex;flex-direction:column;gap:20px;padding-bottom:28px;
+}
+.role-pill{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  border:1px solid rgba(45,212,191,.25);background:rgba(45,212,191,.1);
+  padding:4px 12px;font-size:11px;font-weight:500;text-transform:uppercase;
+  letter-spacing:.14em;color:#99f6e4;
+}
+.hero-title{margin:12px 0 0;font-size:clamp(28px,3.2vw,36px);font-weight:600;letter-spacing:-.02em;color:#fff;line-height:1.15}
+.hero-grad{
+  background:linear-gradient(90deg,#5eead4,#a5f3fc,#7dd3fc);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{margin:6px 0 0;font-size:14px;color:rgba(203,213,225,.85)}
+.inline-search{position:relative;width:100%;max-width:288px}
+.inline-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94a3b8;pointer-events:none}
+.inline-search input{
+  width:100%;height:44px;border-radius:16px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.06);padding:0 36px 0 40px;font-size:14px;color:#fff;
+  backdrop-filter:blur(12px);outline:none;transition:.18s ease;
+}
+.inline-search input::placeholder{color:#94a3b8}
+.inline-search input:focus{border-color:rgba(45,212,191,.6);background:rgba(255,255,255,.1);box-shadow:0 0 0 3px rgba(45,212,191,.18)}
+.inline-clear{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;border-radius:999px;display:grid;place-items:center;color:#94a3b8;
+}
+.inline-clear:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* Section headings */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px}
+.sec-title{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:rgba(94,234,212,.9)}
+.sec-badge{border-radius:999px;background:rgba(45,212,191,.15);padding:2px 10px;font-size:11px;font-weight:500;color:#99f6e4;border:1px solid rgba(45,212,191,.25)}
+.sec-count{border-radius:999px;background:rgba(255,255,255,.07);padding:2px 8px;font-size:11px;font-weight:500;color:#cbd5e1}
+.sec-hint{font-size:11px;color:#94a3b8}
+
+/* HR Admin Panel */
+.admin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.admin-card{
+  display:flex;align-items:center;gap:14px;border-radius:16px;padding:16px;text-align:left;
+  transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.admin-card:hover{transform:translateY(-2px);border-color:rgba(45,212,191,.45);background:rgba(255,255,255,.09);box-shadow:0 12px 28px rgba(20,184,166,.12)}
+.tile-sq-md{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .2s}
+.admin-card:hover .tile-sq-md{transform:scale(1.05)}
+.admin-meta{flex:1;min-width:0}
+.admin-meta strong{display:block;font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-meta span{display:block;font-size:11px;color:#94a3b8;margin-top:2px}
+.chev{color:#64748b;transition:transform .2s,color .2s}
+.admin-card:hover .chev,.qa-btn:hover .chev,.mod-card:hover .chev{transform:translateX(2px);color:#5eead4}
+
+/* Horizontal ESS underline tabs */
+.tabbar{
+  display:flex;align-items:center;gap:28px;overflow-x:auto;
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+.tab-btn{
+  position:relative;margin-bottom:-1px;padding-bottom:12px;white-space:nowrap;flex-shrink:0;
+  font-size:14px;color:rgba(203,213,225,.8);transition:color .16s;
+}
+.tab-btn:hover{color:#fff}
+.tab-btn.is-active{font-weight:600;color:#5eead4}
+.tab-btn.is-active::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:999px;
+  background:linear-gradient(90deg,#2dd4bf,#22d3ee);box-shadow:0 0 10px rgba(45,212,191,.7);
+}
+
+/* Main 12-col split */
+.ess-split{margin-top:32px;display:grid;grid-template-columns:4fr 8fr;gap:40px;align-items:start}
+.qa-panel{border-radius:24px;padding:10px}
+.qa-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.qa-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-radius:16px;padding:10px 12px;text-align:left;color:#f1f5f9;transition:background .16s,color .16s;
+}
+.qa-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.qa-btn.is-active{background:rgba(45,212,191,.15);color:#fff;box-shadow:inset 0 0 0 1px rgba(45,212,191,.35)}
+.qa-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tile-sq-sm{width:32px;height:32px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.22);transition:transform .2s}
+.qa-btn:hover .tile-sq-sm{transform:scale(1.05)}
+.qa-label{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Apps 4-col grid */
+.apps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.app-tile{
+  display:flex;flex-direction:column;align-items:center;border-radius:16px;
+  padding:20px 12px;text-align:center;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.app-tile:hover{transform:translateY(-4px);border-color:rgba(45,212,191,.45);background:rgba(255,255,255,.09);box-shadow:0 18px 34px rgba(20,184,166,.12)}
+.tile-sq-lg{
+  width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.28);transition:transform .2s;
+}
+.app-tile:hover .tile-sq-lg{transform:scale(1.05)}
+.app-label{
+  margin-top:14px;max-width:10.5rem;font-size:13px;font-weight:500;line-height:1.35;color:#f1f5f9;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+/* Proposal Modules grid */
+.mods-sec{margin-top:40px}
+.mods-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mod-card{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-radius:16px;padding:16px;text-align:left;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.mod-card:hover{transform:translateY(-2px);border-color:rgba(45,212,191,.45);background:rgba(255,255,255,.09)}
+.mod-card small{display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#5eead4}
+.mod-card strong{display:block;margin-top:2px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Sub-page controls (Core HR, Payroll, Attendance, etc.) */
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:#cbd5e1;transition:color .16s}
+.back-link:hover{color:#5eead4}
+.sub-head{margin-top:16px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.sub-eyebrow{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#5eead4;margin:0}
+.sub-title{margin:6px 0 0;font-size:clamp(26px,3vw,32px);font-weight:600;letter-spacing:-.02em;color:#fff}
+.sub-desc{margin:4px 0 0;font-size:12.5px;color:#94a3b8}
+
+.input{
+  height:40px;width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.06);padding:0 12px;font-size:13.5px;color:#fff;outline:none;transition:.16s;
+}
+textarea.input{height:auto;min-height:80px;padding:10px 12px;resize:vertical}
+.input::placeholder{color:#94a3b8}
+.input:focus{border-color:rgba(45,212,191,.7);background:rgba(255,255,255,.1)}
+.btn-primary{
+  display:inline-flex;height:40px;align-items:center;justify-content:center;gap:8px;
+  border-radius:12px;background:linear-gradient(90deg,#2dd4bf,#06b6d4);padding:0 16px;
+  font-size:13.5px;font-weight:600;color:#020617;box-shadow:0 8px 20px rgba(20,184,166,.22);
+  transition:.18s ease;white-space:nowrap;
+}
+.btn-primary:hover{background:linear-gradient(90deg,#5eead4,#22d3ee)}
+.btn-secondary{
+  display:inline-flex;height:36px;align-items:center;justify-content:center;gap:6px;
+  border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);
+  padding:0 12px;font-size:12px;font-weight:500;color:#f1f5f9;transition:.16s;white-space:nowrap;
+}
+.btn-secondary:hover{border-color:rgba(45,212,191,.4);background:rgba(255,255,255,.12)}
+.btn-danger{
+  display:inline-flex;height:32px;align-items:center;justify-content:center;gap:4px;
+  border-radius:10px;border:1px solid rgba(248,113,113,.35);background:rgba(239,68,68,.12);
+  padding:0 10px;font-size:11.5px;font-weight:500;color:#fca5a5;
+}
+.btn-danger:hover{background:rgba(239,68,68,.22)}
+
+.sub-card{border-radius:20px;padding:20px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.stat-val{font-size:28px;font-weight:700;color:#fff;margin-top:6px;letter-spacing:-.02em}
+.stat-lbl{font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.form-grid.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form-field label{display:block;font-size:11.5px;color:#cbd5e1;margin-bottom:5px;font-weight:500}
+.span-2{grid-column:span 2}
+.span-full{grid-column:1 / -1}
+
+.table-wrap{overflow:auto;margin-top:12px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;white-space:nowrap}
+.tbl td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.07);color:#e2e8f0;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.badge{
+  display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;
+  font-size:11px;font-weight:500;border:1px solid rgba(45,212,191,.3);
+  background:rgba(45,212,191,.15);color:#99f6e4;
+}
+.badge.sky{border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.15);color:#bae6fd}
+.badge.amber{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.15);color:#fde68a}
+.badge.rose{border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.15);color:#fecdd3}
+.empty{padding:28px 16px;text-align:center;font-size:13px;color:#94a3b8}
+.bar-track{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#2dd4bf,#38bdf8)}
+
+/* Slide-over Drawer (EssModuleDrawer.tsx) */
+.drawer-overlay{
+  position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.58);
+  backdrop-filter:blur(4px);display:none;justify-content:flex-end;
+  animation:overlayFadeIn .2s ease-out both;
+}
+.drawer-overlay.is-open{display:flex}
+.drawer-panel{
+  width:min(460px,100%);height:100%;background:#0b152a;
+  border-left:1px solid rgba(148,163,184,.25);box-shadow:-20px 0 60px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;animation:drawerSlideIn .28s cubic-bezier(.22,1,.36,1) both;
+}
+.drawer-head{
+  padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;gap:14px;
+}
+.drawer-body{flex:1;overflow:auto;padding:22px}
+.drawer-card{border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);padding:16px;margin-bottom:14px}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:60;display:none;align-items:center;gap:10px;
+  border-radius:16px;border:1px solid rgba(45,212,191,.35);background:rgba(12,27,51,.96);
+  padding:12px 16px;font-size:13.5px;font-weight:500;color:#fff;
+  box-shadow:0 20px 45px rgba(0,0,0,.45);backdrop-filter:blur(18px);
+  animation:toastPop .24s cubic-bezier(.22,1,.36,1) both;
+}
+.toast.is-open{display:flex}
+
+/* Unified footer (matches rest of website) */
+.nx-unified-footer{background:#071422;color:#c3d3df;padding:50px 0 26px;border-top:1px solid rgba(255,255,255,.1)}
+.nx-footer-inner{width:min(1160px,92%);margin:0 auto}
+.nx-footer-grid{display:grid;grid-template-columns:2fr 1.15fr 1fr;gap:36px}
+.nx-footer-brand{display:inline-flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:16px;letter-spacing:.3px}
+.nx-logo{width:40px;height:40px;padding:6px;border-radius:12px;background:linear-gradient(135deg,#10b7a5,#1685bd);display:grid;place-items:center;flex-shrink:0}
+.nx-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.nx-footer-brand small{display:block;color:#64e1df;font-size:9.5px;letter-spacing:1.7px;font-weight:700;line-height:1.25}
+.nx-footer-desc{margin:14px 0 0;max-width:410px;color:#9eb5c8;font-size:14px;line-height:1.6}
+.nx-unified-footer h4{margin:0 0 13px;color:#fff;font-size:15px;font-weight:750}
+.nx-footer-links{display:grid;gap:9px}
+.nx-footer-links a{color:#b7c7d5;font-size:14px;line-height:1.45;transition:color .18s}
+.nx-footer-links a:hover{color:#64e1df}
+.nx-footer-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:20px}
+.nx-footer-copy{font-size:12.5px;color:#8da2b4}
+.nx-footer-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.nx-footer-soc-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#eaf3fa;font-size:13px;font-weight:650;line-height:1;transition:.2s}
+.nx-footer-soc-btn svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
+.nx-footer-soc-btn:hover{transform:translateY(-2px);color:#fff}
+.nx-footer-soc-btn.nx-linkedin:hover{background:rgba(10,102,194,.26);border-color:rgba(10,102,194,.7)}
+.nx-footer-soc-btn.nx-whatsapp:hover{background:rgba(37,211,102,.22);border-color:rgba(37,211,102,.65)}
+.nx-footer-soc-btn.nx-mail:hover{background:rgba(16,183,165,.24);border-color:rgba(100,225,223,.68)}
+@media(max-width:900px){.nx-footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.nx-footer-grid{grid-template-columns:1fr;gap:26px}.nx-footer-bottom{flex-direction:column;align-items:flex-start}}
+
+/* Fixed left vertical social rail */
+.nx-social-rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:10px;padding:8px;border-radius:18px;background:rgba(11,20,40,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(148,163,184,.28);box-shadow:0 14px 36px rgba(0,0,0,.38)}
+.nx-social-rail-btn{position:relative;width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:#e2e8f0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s,color .2s}
+.nx-social-rail-btn svg{width:18px;height:18px;fill:currentColor;display:block}
+.nx-social-rail-tip{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(-6px);padding:6px 12px;border-radius:999px;background:rgba(11,20,40,.96);border:1px solid rgba(45,212,191,.38);color:#f8fafc;font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,.36);transition:opacity .18s,transform .2s}
+.nx-social-rail-btn:hover,.nx-social-rail-btn:focus-visible{transform:translateX(2px) scale(1.05);color:#fff;outline:none}
+.nx-social-rail-btn:hover .nx-social-rail-tip,.nx-social-rail-btn:focus-visible .nx-social-rail-tip{opacity:1;transform:translateY(-50%) translateX(0)}
+.nx-social-rail-btn.nx-linkedin:hover{background:rgba(10,102,194,.34);border-color:rgba(10,102,194,.8);box-shadow:0 6px 18px rgba(10,102,194,.38)}
+.nx-social-rail-btn.nx-whatsapp:hover{background:rgba(37,211,102,.28);border-color:rgba(37,211,102,.78);box-shadow:0 6px 18px rgba(37,211,102,.34)}
+.nx-social-rail-btn.nx-mail:hover{background:rgba(20,184,166,.32);border-color:rgba(45,212,191,.8);box-shadow:0 6px 18px rgba(20,184,166,.36)}
+@media(max-width:640px){.nx-social-rail{left:8px;gap:8px;padding:6px;border-radius:14px}.nx-social-rail-btn{width:35px;height:35px;border-radius:10px}.nx-social-rail-btn svg{width:16px;height:16px}}
+
+/* Responsive */
+@media(min-width:768px){
+  .nav-inner{padding:0 32px}
+  .wrap{padding:40px 32px 64px}
+  .hero-row{flex-direction:row;align-items:flex-end;justify-content:space-between}
+}
+@media(max-width:1024px){
+  .ess-split{grid-template-columns:1fr;gap:28px}
+  .admin-grid,.mods-grid,.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .apps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .nav-search-wrap,.nav-hide-sm,.nav-profile-meta{display:none}
+  .admin-grid,.mods-grid,.stat-grid,.form-grid,.form-grid.cols2{grid-template-columns:1fr}
+  .span-2{grid-column:auto}
+  .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tabbar{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- Exact Glassmorphic PortalNavbar -->
+<header class="portal-nav" id="portalNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand" onclick="goHome(event)">
+      <span class="nav-brand-box">
+        <img src="assets/nexoravc-mark.png" alt="NexoraVC Logo">
+      </span>
+      <span class="nav-brand-text">
+        <span class="nav-brand-main">NEXORAVC</span>
+        <span class="nav-brand-sub">HRMS Portal</span>
+      </span>
+    </a>
+
+    <div class="nav-tools">
+      <div class="nav-search-wrap">
+        <input type="search" id="navSearchInput" class="nav-search-input" placeholder="Search apps & actions..." aria-label="Search portal" style="display:none" oninput="onSearch(this.value)">
+        <button type="button" class="nav-icon-btn" title="Search (Ctrl+K)" aria-label="Search" onclick="toggleNavSearch()">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="nav-icon-btn nav-hide-sm" title="Home" aria-label="Home" onclick="goHome(event)">
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </button>
+
+      <!-- Favorites -->
+      <div class="nav-pop-wrap nav-hide-sm">
+        <button type="button" class="nav-icon-btn" title="Favorites" aria-label="Favorites" onclick="toggleDropdown('favMenu')">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+        <div class="nav-dropdown" id="favMenu">
+          <div class="nav-dd-title">Pinned Shortcuts</div>
+          <button type="button" class="nav-dd-item" onclick="openModule('qa-documents')">★ Document Records</button>
+          <button type="button" class="nav-dd-item" onclick="openRoute('attendance-leave')">★ My Attendance Report</button>
+          <button type="button" class="nav-dd-item" onclick="openModule('app-taxation-declaration')">★ Taxation Declaration</button>
+          <button type="button" class="nav-dd-item" onclick="openModule('app-policy-handbook')">★ Policy Handbook</button>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="nav-pop-wrap nav-hide-sm">
+        <button type="button" class="nav-icon-btn" title="Announcements" aria-label="Announcements" onclick="toggleDropdown('annMenu')">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+        </button>
+        <div class="nav-dropdown w-80" id="annMenu">
+          <div class="nav-dd-title">HR Announcements</div>
+          <button type="button" class="nav-dd-note" onclick="openModule('app-taxation-declaration')"><b>FY 2026-27 Taxation Declaration</b><span>Review your tax regime &amp; 80C/HRA declarations before 15 Jan 2027.</span></button>
+          <button type="button" class="nav-dd-note" onclick="openModule('app-mediclaim-guide')"><b>Updated Group Mediclaim Guide</b><span>New cashless network hospitals added across major Indian cities.</span></button>
+          <button type="button" class="nav-dd-note" onclick="openModule('qa-eligible-jobs')"><b>Eligible Jobs</b><span>View eligible internal job opportunities.</span></button>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="nav-pop-wrap">
+        <button type="button" class="nav-icon-btn" title="Notifications" aria-label="Notifications" onclick="toggleDropdown('notifMenu')">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="nav-badge" id="notifBadge">2</span>
+        </button>
+        <div class="nav-dropdown w-80" id="notifMenu" style="padding:0">
+          <div class="nav-dd-head">
+            <strong>Notifications</strong>
+            <button type="button" class="nav-dd-link" onclick="markAllRead()">Mark all read</button>
+          </div>
+          <div id="notifList" style="padding:8px"></div>
+        </div>
+      </div>
+
+      <!-- Profile Menu -->
+      <div class="nav-pop-wrap">
+        <button type="button" class="nav-profile-btn" onclick="toggleDropdown('profileMenu')" aria-label="Profile menu">
+          <span class="nav-avatar">NV</span>
+          <span class="nav-profile-meta">
+            <span class="nav-profile-name">NexoraVC User</span>
+            <span class="nav-profile-role" id="navRoleLabel">HR Admin</span>
+          </span>
+          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" id="profileMenu">
+          <div style="padding:8px 10px">
+            <strong style="display:block;font-size:13.5px;color:#fff">NexoraVC User</strong>
+            <span style="display:block;font-size:11.5px;color:#94a3b8">nexoravc@gmail.com</span>
+          </div>
+          <div class="nav-dd-sep"></div>
+          <button type="button" class="nav-dd-item" onclick="switchRole('HR Admin')">Switch to HR Admin View</button>
+          <button type="button" class="nav-dd-item" onclick="switchRole('Employee')">Switch to Employee View</button>
+          <div class="nav-dd-sep"></div>
+          <a href="index.html" class="nav-dd-item" style="color:#5eead4">← Back to NexoraVC Website</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="portal-main">
+  <div class="wrap" id="appRoot"></div>
+</main>
+
+<footer class="nx-unified-footer" id="footer-contact">
+  <div class="nx-footer-inner">
+    <div class="nx-footer-grid">
+      <div>
+        <a class="nx-footer-brand" href="manufacturing-engineering.html">
+          <span class="nx-logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
+          <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+        </a>
+        <p class="nx-footer-desc">Connecting manufacturing operations, equipment, enterprise systems and AI-powered business applications.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <div class="nx-footer-links">
+          <a href="nexoravc-enquiry-page.html">Enterprise Software Development</a>
+          <a href="nexoravc-enquiry-page.html">Talent Acquisition</a>
+          <a href="manufacturing-engineering.html">Industrial Automation &amp; Digital Transformation</a>
+          <a href="training.html">Training &amp; Development</a>
+        </div>
+      </div>
+      <div>
+        <h4>Demos &amp; Contact</h4>
+        <div class="nx-footer-links">
+          <a href="iot-platform.html">Live IoT Platform</a>
+          <a href="nexoravc_restaurant_management_demo.html">AI Restaurant Management</a>
+          <a href="hrms-portal.html">AI HRMS Portal</a>
+          <a href="about-us.html">About Us</a>
+          <a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="nx-footer-bottom">
+      <div class="nx-footer-copy">© 2026 NEXORAVC PRIVATE LIMITED. All rights reserved.</div>
+      <div class="nx-footer-socials">
+        <a class="nx-footer-soc-btn nx-linkedin" href="https://www.linkedin.com/company/nexora-vc/posts/" target="_blank" rel="noopener noreferrer" aria-label="NexoraVC on LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span>
+        </a>
+        <a class="nx-footer-soc-btn nx-whatsapp" href="https://wa.me/918920119581" target="_blank" rel="noopener noreferrer" aria-label="NexoraVC on WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41z"/></svg><span>WhatsApp</span>
+        </a>
+        <a class="nx-footer-soc-btn nx-mail" href="mailto:nexoravc@gmail.com" aria-label="Email NexoraVC at nexoravc@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg><span>Mail</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Fixed Vertical Left Social Rail -->
+<aside class="nx-social-rail" aria-label="Connect with NexoraVC">
+  <a class="nx-social-rail-btn nx-linkedin" href="https://www.linkedin.com/company/nexora-vc/posts/" target="_blank" rel="noopener noreferrer" aria-label="NexoraVC on LinkedIn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+    <span class="nx-social-rail-tip">LinkedIn</span>
+  </a>
+  <a class="nx-social-rail-btn nx-whatsapp" href="https://wa.me/918920119581" target="_blank" rel="noopener noreferrer" aria-label="NexoraVC on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41z"/></svg>
+    <span class="nx-social-rail-tip">WhatsApp</span>
+  </a>
+  <a class="nx-social-rail-btn nx-mail" href="mailto:nexoravc@gmail.com" aria-label="Email NexoraVC at nexoravc@gmail.com">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>
+    <span class="nx-social-rail-tip">Mail</span>
+  </a>
+</aside>
+
+<!-- Slide-Over EssModuleDrawer -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="if(event.target===this)closeDrawer()">
+  <aside class="drawer-panel" role="dialog" aria-modal="true" id="drawerPanel"></aside>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toastEl" role="status" aria-live="polite">
+  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+const CHEV_SVG = '<svg class="ico chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+const ICONS = {
+  folder: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
+  camera: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+  userPlus: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>',
+  id: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4"/><path d="M14 14h4"/></svg>',
+  clip: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>',
+  globe: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
+  bell: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+  logout: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>',
+  brief: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  layers: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  award: '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+  trend: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+  cog: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>',
+  bank: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+  cal: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+  heart: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+  book: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  file: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>',
+  fileCheck: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="m9 15 2 2 4-4"/></svg>',
+  badge: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>',
+  contact: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>',
+  shield: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>',
+  grad: '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+  userCheck: '<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>',
+  users: '<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  clock: '<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  chart: '<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M8 18v-2M12 18v-6M16 18v-4"/></svg>',
+};
+
+const ESS_TABS = ["Me", "Employees Letters", "Payroll", "Approvals", "My Public Info", "Help Desk"];
+
+const HR_ADMIN_ITEMS = [
+  { id:"hr-attendance-detail", kind:"HR Admin", label:"Attendance Detail", icon:"userCheck", g:"g-teal4-cyan6", tabs:["Me","Approvals"], previewText:"View daily attendance status for all registered employees.", previewValue:"HR View" },
+  { id:"hr-registration-detail", kind:"HR Admin", label:"Registration Detail", icon:"users", g:"g-sky4-blue6", tabs:["Me","My Public Info"], previewText:"Review registered employee accounts, IDs, roles, and work emails.", previewValue:"HR View" },
+  { id:"hr-login-logout-time", kind:"HR Admin", label:"Login & Logout Time", icon:"clock", g:"g-indigo4-violet6", tabs:["Me","Approvals"], previewText:"Track employee check-in (login) and check-out (logout) timestamps.", previewValue:"HR View" },
+  { id:"hr-attendance-report", kind:"HR Admin", label:"Attendance Report", icon:"chart", g:"g-emerald4-teal6", tabs:["Me","Payroll","Approvals"], previewText:"Consolidated company-wide attendance summary and report export.", previewValue:"HR View" }
+];
+
+const QUICK_ACTIONS = [
+  { id:"qa-documents", kind:"Quick Action", label:"Document Records", icon:"folder", g:"g-teal-cyan", tabs:["Me","Employees Letters","Help Desk"], previewText:"8 verified KYC, appointment & relieving documents archived.", previewValue:"8 Files" },
+  { id:"qa-change-photo", kind:"Quick Action", label:"Change Photo", icon:"camera", g:"g-sky-blue", tabs:["Me","My Public Info"], previewText:"Upload or update your profile photo across directory & ID badge.", previewValue:"JPG / PNG" },
+  { id:"qa-additional-personal", kind:"Quick Action", label:"Additional Personal Info", icon:"userPlus", g:"g-indigo-violet", tabs:["Me","My Public Info"], previewText:"Manage blood group, marital status, languages & personal details.", previewValue:"Self-Service" },
+  { id:"qa-identification", kind:"Quick Action", label:"Identification Info", icon:"id", g:"g-cyan-teal", tabs:["Me","Employees Letters","Help Desk"], previewText:"Verified PAN, Aadhaar, passport & UAN identification records.", previewValue:"Verified" },
+  { id:"qa-attendance-report", kind:"Quick Action", label:"My Attendance Report", icon:"clip", g:"g-emerald-teal", tabs:["Me","Approvals","Payroll"], previewText:"Open the calendar to select a date range and view daily attendance.", previewValue:"Calendar View", route:"attendance-leave" },
+  { id:"qa-public-info", kind:"Quick Action", label:"My Public Info", icon:"globe", g:"g-blue-indigo", tabs:["Me","My Public Info"], previewText:"Preview and edit details visible to colleagues in the directory.", previewValue:"Directory Profile" },
+  { id:"qa-notification-settings", kind:"Quick Action", label:"Notification Settings", icon:"bell", g:"g-violet-purple", tabs:["Me","Help Desk"], previewText:"Configure email, approval, payroll & announcement alerts.", previewValue:"Enabled" },
+  { id:"qa-resignation", kind:"Quick Action", label:"Resignation", icon:"logout", g:"g-slate", tabs:["Me","Approvals","Employees Letters"], previewText:"Submit resignation request, track notice period & exit clearance.", previewValue:"Exit Workflow" },
+  { id:"qa-employment-info", kind:"Quick Action", label:"Employment Info", icon:"brief", g:"g-teal-emerald", tabs:["Me","Employees Letters","Payroll"], previewText:"Role, department, reporting manager, work location & joining date.", previewValue:"Active" },
+  { id:"qa-additional-assignment", kind:"Quick Action", label:"Additional Assignment Info", icon:"layers", g:"g-sky-cyan", tabs:["Me","Approvals"], previewText:"View secondary roles, project allocations & extra responsibilities.", previewValue:"Assignments" },
+  { id:"qa-eligible-jobs", kind:"Quick Action", label:"Eligible Jobs", icon:"award", g:"g-indigo-blue", tabs:["Me","My Public Info"], previewText:"Explore internal job postings and mobility roles matching your profile.", previewValue:"4 Open Roles" }
+];
+
+const APP_TILES = [
+  { id:"app-career-performance", kind:"App", label:"Career and Performance", icon:"trend", g:"g-teal4-cyan6", tabs:["Me","Approvals"], previewText:"Track annual goals, appraisals, feedback & career progression.", previewValue:"FY 2026-27", route:"career-performance" },
+  { id:"app-roles-delegations", kind:"App", label:"Roles and Delegations", icon:"cog", g:"g-indigo4-violet6", tabs:["Me","Approvals"], previewText:"Manage assigned roles, proxy approvers & temporary delegations.", previewValue:"Access Control", route:"roles-delegations" },
+  { id:"app-preclearance-shares", kind:"App", label:"Preclearance for Transaction in NEXORAVC Shares", icon:"bank", g:"g-sky4-blue6", tabs:["Me","Approvals","Help Desk"], previewText:"Submit compliance preclearance requests for company share trading.", previewValue:"Compliance" },
+  { id:"app-ld-calendar", kind:"App", label:"L&D Quarterly Calendar", icon:"cal", g:"g-cyan4-teal6", tabs:["Me","Help Desk"], previewText:"Upcoming workshops, leadership tracks & mandatory training sessions.", previewValue:"Q4 Schedule" },
+  { id:"app-mediclaim-guide", kind:"App", label:"Group Mediclaim Policy Guide", icon:"heart", g:"g-emerald4-teal6", tabs:["Me","Help Desk"], previewText:"Cashless hospital network, coverage limits & claim process guide.", previewValue:"Health Policy" },
+  { id:"app-policy-handbook", kind:"App", label:"Policy Handbook", icon:"book", g:"g-blue4-indigo6", tabs:["Me","Help Desk","Employees Letters"], previewText:"Company HR policies, code of conduct, leave & travel guidelines.", previewValue:"Handbook" },
+  { id:"app-taxation-declaration", kind:"App", label:"Taxation Declaration", icon:"file", g:"g-violet4-indigo6", tabs:["Me","Payroll"], previewText:"Declare tax regime, Section 80C, NPS & HRA exemptions for FY 2026-27.", previewValue:"FY 2026-27" },
+  { id:"app-form-12bb", kind:"App", label:"Undertaking (Form 12BB) and Tax Savings", icon:"fileCheck", g:"g-teal4-emerald6", tabs:["Me","Payroll"], previewText:"Submit Form 12BB investment proofs and tax saving undertakings.", previewValue:"Form 12BB" },
+  { id:"app-id-card-request", kind:"App", label:"ID Card Request", icon:"badge", g:"g-sky4-cyan6", tabs:["Me","My Public Info","Help Desk"], previewText:"Request a new, updated, or replacement employee ID badge.", previewValue:"Self-Service" },
+  { id:"app-visiting-card-request", kind:"App", label:"Visiting Card Request", icon:"contact", g:"g-indigo4-blue6", tabs:["Me","My Public Info","Help Desk"], previewText:"Order official printed or digital business cards with your details.", previewValue:"Self-Service" },
+  { id:"app-safety", kind:"App", label:"NEXORAVC Safety App", icon:"shield", g:"g-cyan4-sky6", tabs:["Me","Help Desk"], previewText:"Report workplace safety observations, incidents & emergency contacts.", previewValue:"EHS Safety" },
+  { id:"app-learning-experience", kind:"App", label:"My Learning Experience", icon:"grad", g:"g-purple4-indigo6", tabs:["Me","My Public Info"], previewText:"Browse assigned courses, certifications & learning progress.", previewValue:"LMS Portal" }
+];
+
+const PROPOSAL_MODULES = [
+  { route:"core-hr", title:"Core HR Management", section:"Section 3.A" },
+  { route:"payroll", title:"Payroll Management", section:"Section 3.B" },
+  { route:"attendance-leave", title:"Attendance & Leave", section:"Section 3.C" },
+  { route:"statutory-compliance", title:"Statutory Compliance", section:"Section 3.D" },
+  { route:"career-performance", title:"Performance Management", section:"Section 3.E" },
+  { route:"ess-requests", title:"ESS Requests & Helpdesk", section:"Section 3.F" },
+  { route:"analytics", title:"HR Analytics & Exports", section:"Sections 3.G & 6" },
+  { route:"roles-delegations", title:"Roles, RBAC & Audit Logs", section:"Sections 4 & 6" }
+];
+
+const ALL_ITEMS = [...HR_ADMIN_ITEMS, ...QUICK_ACTIONS, ...APP_TILES];
+
+function readStore(k, f){ try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; }catch(e){ return f; } }
+function writeStore(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+const makeId = p => p + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,6);
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const money = n => "₹" + Number(n||0).toLocaleString("en-IN");
+
+let route = "home";
+let userRole = "HR Admin";
+let activeTab = "Me";
+let searchQuery = "";
+let toastTimer = null;
+let notifications = [
+  { id:"n1", title:"Form 12BB investment proof window is open for FY 2026-27", time:"10m ago", unread:true, moduleId:"app-form-12bb" },
+  { id:"n2", title:"Monthly attendance summary ready for review", time:"2h ago", unread:true, moduleId:"qa-attendance-report" },
+  { id:"n3", title:"New Q4 L&D workshops added to the calendar", time:"Yesterday", unread:false, moduleId:"app-ld-calendar" }
+];
+
+let employees = readStore("nexoravc_core_employees", []);
+let docs = readStore("nexoravc_docs", [
+  { id:"d1", name:"Appointment Letter.pdf", category:"Employment", date:"14 Jan 2024", status:"Verified" },
+  { id:"d2", name:"PAN Card Copy.pdf", category:"KYC", date:"15 Jan 2024", status:"Verified" },
+  { id:"d3", name:"Aadhaar eKYC.pdf", category:"KYC", date:"15 Jan 2024", status:"Verified" },
+  { id:"d4", name:"Increment Letter FY26.pdf", category:"Payroll", date:"02 Apr 2026", status:"Verified" }
+]);
+let attendance = readStore("nexoravc_att_daily", []);
+let leaves = readStore("nexoravc_att_leaves", []);
+let payrollRuns = readStore("nexoravc_payroll_runs", []);
+let compRules = readStore("nexoravc_compliance_rules", []);
+let compAudit = readStore("nexoravc_compliance_audit", []);
+let goals = readStore("nexoravc_perf_goals", []);
+let expenses = readStore("nexoravc_ess_expenses", []);
+let tickets = readStore("nexoravc_ess_helpdesk", []);
+let delegations = readStore("nexoravc_rbac_delegations", []);
+
+function greeting(){ const h = new Date().getHours(); return h<12?"Good morning":h<17?"Good afternoon":"Good evening"; }
+
+function showToast(msg){
+  const el = document.getElementById("toastEl");
+  document.getElementById("toastText").textContent = msg;
+  el.classList.add("is-open");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove("is-open"), 3200);
+}
+
+function downloadCsv(filename, headers, rows){
+  const cell = v => '"' + String(v==null?"":v).replace(/"/g,'""') + '"';
+  const csv = [headers.map(cell).join(","), ...rows.map(r=>r.map(cell).join(","))].join("\r\n");
+  const blob = new Blob([csv], { type:"text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+  showToast("Exported " + filename);
+}
+
+function renderNotifs(){
+  const unread = notifications.filter(n=>n.unread).length;
+  const badge = document.getElementById("notifBadge");
+  badge.style.display = unread ? "flex" : "none";
+  badge.textContent = unread;
+  document.getElementById("notifList").innerHTML = notifications.map(n=>`
+    <button type="button" class="nav-dd-note" onclick="clickNotif('${n.id}')">
+      <div style="display:flex;align-items:flex-start;gap:8px">
+        ${n.unread?'<span class="nav-unread-dot"></span>':'<span style="width:7px;flex-shrink:0"></span>'}
+        <div><b>${esc(n.title)}</b><span>${esc(n.time)}</span></div>
+      </div>
+    </button>
+  `).join("");
+}
+
+function clickNotif(id){
+  const n = notifications.find(x=>x.id===id);
+  if(n){ n.unread = false; renderNotifs(); closeDropdowns(); if(n.moduleId) openModule(n.moduleId); }
+}
+function markAllRead(){ notifications.forEach(n=>n.unread=false); renderNotifs(); }
+function closeDropdowns(){ document.querySelectorAll(".nav-dropdown").forEach(d=>d.classList.remove("is-open")); }
+function toggleDropdown(id){
+  const el = document.getElementById(id);
+  const open = el.classList.contains("is-open");
+  closeDropdowns();
+  if(!open) el.classList.add("is-open");
+}
+function toggleNavSearch(){
+  const inp = document.getElementById("navSearchInput");
+  const show = inp.style.display === "none";
+  inp.style.display = show ? "block" : "none";
+  if(show) inp.focus();
+}
+function switchRole(r){ userRole = r; document.getElementById("navRoleLabel").textContent = r; closeDropdowns(); render(); showToast("Switched to " + r + " view"); }
+function goHome(e){ if(e) e.preventDefault(); route = "home"; closeDropdowns(); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function openRoute(r){ route = r; closeDropdowns(); closeDrawer(); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function setTab(t){ activeTab = t; render(); }
+function onSearch(v){ searchQuery = v; if(route !== "home") route = "home"; render(); }
+function clearSearch(){ searchQuery = ""; const inp = document.getElementById("navSearchInput"); if(inp) inp.value = ""; render(); }
+
+function render(){
+  renderNotifs();
+  const root = document.getElementById("appRoot");
+  if(route === "home") root.innerHTML = renderHome();
+  else if(route === "core-hr") root.innerHTML = renderCoreHr();
+  else if(route === "payroll") root.innerHTML = renderPayroll();
+  else if(route === "attendance-leave") root.innerHTML = renderAttendance();
+  else if(route === "statutory-compliance") root.innerHTML = renderCompliance();
+  else if(route === "career-performance") root.innerHTML = renderPerformance();
+  else if(route === "ess-requests") root.innerHTML = renderEssRequests();
+  else if(route === "analytics") root.innerHTML = renderAnalytics();
+  else if(route === "roles-delegations") root.innerHTML = renderRoles();
+}
+
+function renderHome(){
+  const q = searchQuery.trim().toLowerCase();
+  const visQA = QUICK_ACTIONS.filter(x=>x.tabs.includes(activeTab) && (!q || x.label.toLowerCase().includes(q) || x.previewText.toLowerCase().includes(q)));
+  const visApps = APP_TILES.filter(x=>x.tabs.includes(activeTab) && (!q || x.label.toLowerCase().includes(q) || x.previewText.toLowerCase().includes(q)));
+
+  const adminSection = userRole === "HR Admin" ? `
+    <section class="animate-fade-up" style="margin-bottom:32px">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          HR Admin Panel
+        </h2>
+        <span class="sec-badge">HR Access</span>
+      </div>
+      <div class="admin-grid">
+        ${HR_ADMIN_ITEMS.map(item=>`
+          <button type="button" class="glass-panel admin-card" onclick="openModule('${item.id}')">
+            <span class="tile-sq-md ${item.g}">${ICONS[item.icon]}</span>
+            <span class="admin-meta"><strong>${esc(item.label)}</strong><span>Click to view details</span></span>
+            ${CHEV_SVG}
+          </button>
+        `).join("")}
+      </div>
+    </section>` : "";
+
+  return `
+    <header class="hero-row animate-fade-up">
+      <div>
+        <span class="role-pill">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          ${esc(userRole)} · NEX-001
+        </span>
+        <h1 class="hero-title">${greeting()}, <span class="hero-grad">NexoraVC User</span></h1>
+        <p class="hero-sub">Human Resources &amp; Operations • India</p>
+      </div>
+      <div class="inline-search">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" placeholder="Filter quick actions or apps..." value="${esc(searchQuery)}" oninput="onSearch(this.value)" aria-label="Filter dashboard modules">
+        ${searchQuery?`<button type="button" class="inline-clear" onclick="clearSearch()" aria-label="Clear">✕</button>`:""}
+      </div>
+    </header>
+
+    ${adminSection}
+
+    <nav class="tabbar" role="tablist" aria-label="ESS sections">
+      ${ESS_TABS.map(t=>`<button type="button" role="tab" aria-selected="${activeTab===t}" class="tab-btn${activeTab===t?" is-active":""}" onclick="setTab('${esc(t)}')">${esc(t)}</button>`).join("")}
+    </nav>
+
+    <div class="ess-split">
+      <section>
+        <div class="sec-head">
+          <h2 class="sec-title">Quick Actions</h2>
+          <span class="sec-count">${visQA.length}</span>
+        </div>
+        <div class="glass-panel qa-panel">
+          ${visQA.length ? `<ul class="qa-list">${visQA.map(item=>`
+            <li><button type="button" class="qa-btn" onclick="openModule('${item.id}')">
+              <span class="qa-left">
+                <span class="tile-sq-sm ${item.g}">${ICONS[item.icon]}</span>
+                <span class="qa-label">${esc(item.label)}</span>
+              </span>
+              ${CHEV_SVG}
+            </button></li>
+          `).join("")}</ul>` : `<p class="empty">No quick actions match your filter.</p>`}
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2 class="sec-title">Apps</h2>
+          <span class="sec-hint">Click any tile to launch workspace</span>
+        </div>
+        ${visApps.length ? `<div class="apps-grid">${visApps.map(app=>`
+          <button type="button" class="glass-panel app-tile" onclick="openModule('${app.id}')">
+            <span class="tile-sq-lg ${app.g}">${ICONS[app.icon]}</span>
+            <span class="app-label">${esc(app.label)}</span>
+          </button>
+        `).join("")}</div>` : `<div class="glass-panel sub-card empty">No apps match “${esc(searchQuery)}”.<br><button type="button" class="btn-secondary" style="margin-top:12px" onclick="searchQuery='';activeTab='Me';render()">Reset Filters</button></div>`}
+      </section>
+    </div>
+
+    <section class="mods-sec">
+      <div class="sec-head">
+        <h2 class="sec-title">Proposal Modules (Sections 3.A–3.G, 4 &amp; 6)</h2>
+        <span class="sec-hint">Dedicated pages</span>
+      </div>
+      <div class="mods-grid">
+        ${PROPOSAL_MODULES.map(m=>`
+          <button type="button" class="glass-panel mod-card" onclick="openRoute('${m.route}')">
+            <div style="min-width:0"><small>${esc(m.section)}</small><strong>${esc(m.title)}</strong></div>
+            ${CHEV_SVG}
+          </button>
+        `).join("")}
+      </div>
+    </section>`;
+}
+
+function subHeader(eyebrow, title, rightHtml="", desc=""){
+  return `
+    <button type="button" class="back-link" onclick="goHome()">← Back to Dashboard</button>
+    <header class="sub-head">
+      <div><p class="sub-eyebrow">${esc(eyebrow)}</p><h1 class="sub-title">${esc(title)}</h1>${desc?`<p class="sub-desc">${esc(desc)}</p>`:""}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${rightHtml}</div>
+    </header>`;
+}
+
+function renderCoreHr(){
+  return subHeader("Section 3.A · Core HR Management","Core HR Management",
+    `<button type="button" class="btn-secondary" onclick="exportEmployees()">↓ Export Employees CSV</button>`) +
+  `<div class="stat-grid">
+    <div class="glass-panel sub-card"><div class="stat-lbl">Employees</div><div class="stat-val">${employees.length}</div></div>
+    <div class="glass-panel sub-card"><div class="stat-lbl">Active</div><div class="stat-val">${employees.filter(e=>e.status==="Active").length}</div></div>
+    <div class="glass-panel sub-card"><div class="stat-lbl">Onboarding</div><div class="stat-val">${employees.filter(e=>e.status==="Onboarding").length}</div></div>
+    <div class="glass-panel sub-card"><div class="stat-lbl">Departments</div><div class="stat-val">${new Set(employees.map(e=>e.department).filter(Boolean)).size}</div></div>
+  </div>
+  <div class="glass-panel sub-card" style="margin-top:20px">
+    <form onsubmit="addEmployee(event)">
+      <div class="form-grid">
+        <div class="form-field"><label>Employee ID *</label><input class="input" name="employeeId" required placeholder="NV-101"></div>
+        <div class="form-field"><label>Full Name *</label><input class="input" name="name" required placeholder="Full Name"></div>
+        <div class="form-field"><label>Email</label><input class="input" name="email" type="email" placeholder="name@company.com"></div>
+        <div class="form-field"><label>Department</label><input class="input" name="department" placeholder="Engineering"></div>
+        <div class="form-field"><label>Designation</label><input class="input" name="designation" placeholder="Lead Engineer"></div>
+        <div class="form-field"><label>Location</label><input class="input" name="location" placeholder="City"></div>
+        <div class="form-field"><label>State</label><input class="input" name="state" placeholder="State"></div>
+        <div class="form-field"><label>Status</label><select class="input" name="status"><option>Active</option><option>Onboarding</option><option>Separated</option></select></div>
+        <div class="form-field" style="display:flex;align-items:flex-end"><button type="submit" class="btn-primary" style="width:100%">＋ Add Employee</button></div>
+      </div>
+    </form>
+  </div>
+  <div class="glass-panel sub-card" style="margin-top:16px">
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>Employee ID</th><th>Name</th><th>Department</th><th>Location</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${employees.map(e=>`<tr><td><b>${esc(e.employeeId)}</b></td><td>${esc(e.name)}</td><td>${esc(e.department||"-")}</td><td>${esc([e.location,e.state].filter(Boolean).join(", ")||"-")}</td><td><span class="badge${e.status==="Onboarding"?" amber":e.status==="Separated"?" rose":""}">${esc(e.status)}</span></td><td><button type="button" class="btn-danger" onclick="delEmployee('${e.id}')">Remove</button></td></tr>`).join("") || `<tr><td colspan="6" class="empty">No employee records saved yet.</td></tr>`}</tbody></table></div>
+  </div>`;
+}
+
+function renderPayroll(){
+  const total = payrollRuns.reduce((s,r)=>s+(Number(r.netPay)||0),0);
+  return subHeader("Section 3.B · Payroll Management (Multi-Location & Multi-State)","Payroll Management",
+    `<button type="button" class="btn-secondary" onclick="exportPayroll()">↓ Export Payroll Register</button>`) +
+  `<div class="stat-grid">
+    <div class="glass-panel sub-card"><div class="stat-lbl">Entries</div><div class="stat-val">${payrollRuns.length}</div></div>
+    <div class="glass-panel sub-card"><div class="stat-lbl">Total Net Pay</div><div class="stat-val">${money(total)}</div></div>
+    <div class="glass-panel sub-card"><div class="stat-lbl">Locations</div><div class="stat-val">${new Set(payrollRuns.map(r=>r.location).filter(Boolean)).size}</div></div>
+    <div class="glass-panel sub-card"><div class="stat-lbl">Processed</div><div class="stat-val">${payrollRuns.filter(r=>r.status==="Processed").length}</div></div>
+  </div>
+  <div class="glass-panel sub-card" style="margin-top:20px">
+    <form onsubmit="addPayroll(event)">
+      <div class="form-grid">
+        <div class="form-field"><label>Employee ID *</label><input class="input" name="employeeId" required placeholder="NV-101"></div>
+        <div class="form-field"><label>Pay Month *</label><input class="input" name="payMonth" type="month" required></div>
+        <div class="form-field"><label>Location</label><input class="input" name="location" placeholder="City"></div>
+        <div class="form-field"><label>State</label><input class="input" name="state" placeholder="State"></div>
+        <div class="form-field"><label>Earnings (₹)</label><input class="input" name="earnings" type="number" min="0" placeholder="0"></div>
+        <div class="form-field"><label>Deductions (₹)</label><input class="input" name="deductions" type="number" min="0" placeholder="0"></div>
+        <div class="form-field"><label>Reimbursements (₹)</label><input class="input" name="reimbursements" type="number" min="0" placeholder="0"></div>
+        <div class="form-field"><label>Arrears (₹)</label><input class="input" name="arrears" type="number" min="0" placeholder="0"></div>
+        <div class="form-field" style="display:flex;align-items:flex-end"><button type="submit" class="btn-primary" style="width:100%">＋ Add Payroll Run</button></div>
+      </div>
+    </form>
+  </div>
+  <div class="glass-panel sub-card" style="margin-top:16px">
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>Emp ID</th><th>Month</th><th>Location</th><th>Earnings</th><th>Deductions</th><th>Net Pay</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>${payrollRuns.map(r=>`<tr><td><b>${esc(r.employeeId)}</b></td><td>${esc(r.payMonth)}</td><td>${esc([r.location,r.state].filter(Boolean).join(", ")||"-")}</td><td>${money(r.earnings)}</td><td>${money(r.deductions)}</td><td><b>${money(r.netPay)}</b></td><td><span class="badge${r.status==="Draft"?" amber":""}">${esc(r.status)}</span></td><td style="display:flex;gap:6px">${r.status==="Draft"?`<button type="button" class="btn-secondary" onclick="markProcessed('${r.id}')">Process</button>`:""}<button type="button" class="btn-secondary" onclick="exportPayslip('${r.id}')">Payslip</button><button type="button" class="btn-danger" onclick="delPayroll('${r.id}')">Remove</button></td></tr>`).join("") || `<tr><td colspan="8" class="empty">No payroll entries saved yet.</td></tr>`}</tbody></table></div>
+  </div>`;
+}
+
+function renderAttendance(){
+  return subHeader("Section 3.C · Attendance & Leave Management","Attendance & Leave",
+    `<button type="button" class="btn-secondary" onclick="exportAttendance()">↓ Export Attendance</button><button type="button" class="btn-secondary" onclick="exportLeaves()">↓ Export Leave</button>`) +
+  `<div class="ess-split" style="grid-template-columns:1fr 1fr;gap:18px;margin-top:20px">
+    <div class="glass-panel sub-card">
+      <h3 style="margin:0 0 12px;font-size:15px">Log Daily Attendance</h3>
+      <form onsubmit="addAttendance(event)"><div class="form-grid cols2">
+        <div class="form-field"><label>Employee ID *</label><input class="input" name="employeeId" required placeholder="NV-101"></div>
+        <div class="form-field"><label>Date *</label><input class="input" name="date" type="date" required></div>
+        <div class="form-field"><label>Check In</label><input class="input" name="checkIn" type="time"></div>
+        <div class="form-field"><label>Check Out</label><input class="input" name="checkOut" type="time"></div>
+        <div class="form-field"><label>Status</label><select class="input" name="status"><option>Present</option><option>Absent</option><option>Half Day</option><option>Regularization Requested</option></select></div>
+        <div class="form-field"><label>Location</label><input class="input" name="location" placeholder="Office / Plant"></div>
+        <div class="span-full"><button type="submit" class="btn-primary">＋ Save Attendance</button></div>
+      </div></form>
+    </div>
+    <div class="glass-panel sub-card">
+      <h3 style="margin:0 0 12px;font-size:15px">Submit Leave Request</h3>
+      <form onsubmit="addLeave(event)"><div class="form-grid cols2">
+        <div class="form-field"><label>Employee ID *</label><input class="input" name="employeeId" required placeholder="NV-101"></div>
+        <div class="form-field"><label>Leave Type</label><input class="input" name="leaveType" placeholder="Casual / Sick"></div>
+        <div class="form-field"><label>From *</label><input class="input" name="fromDate" type="date" required></div>
+        <div class="form-field"><label>To *</label><input class="input" name="toDate" type="date" required></div>
+        <div class="form-field span-full"><label>Reason</label><input class="input" name="reason" placeholder="Reason"></div>
+        <div class="span-full"><button type="submit" class="btn-primary">＋ Apply Leave</button></div>
+      </div></form>
+    </div>
+  </div>
+  <div class="glass-panel sub-card" style="margin-top:16px">
+    <h3 style="margin:0;font-size:15px">Attendance Records (${attendance.length})</h3>
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>Emp ID</th><th>Date</th><th>In</th><th>Out</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${attendance.map(a=>`<tr><td><b>${esc(a.employeeId)}</b></td><td>${esc(a.date)}</td><td>${esc(a.checkIn||"-")}</td><td>${esc(a.checkOut||"-")}</td><td><span class="badge${a.status==="Absent"?" rose":a.status==="Half Day"?" amber":""}">${esc(a.status)}</span></td><td><button type="button" class="btn-danger" onclick="delAtt('${a.id}')">Remove</button></td></tr>`).join("") || `<tr><td colspan="6" class="empty">No attendance records yet.</td></tr>`}</tbody></table></div>
+  </div>
+  <div class="glass-panel sub-card" style="margin-top:16px">
+    <h3 style="margin:0;font-size:15px">Leave Requests (${leaves.length})</h3>
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>Emp ID</th><th>Type</th><th>Dates</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${leaves.map(l=>`<tr><td><b>${esc(l.employeeId)}</b></td><td>${esc(l.leaveType||"-")}</td><td>${esc(l.fromDate)} → ${esc(l.toDate)}</td><td><span class="badge${l.status==="Pending"?" amber":l.status==="Rejected"?" rose":""}">${esc(l.status)}</span></td><td style="display:flex;gap:6px">${l.status==="Pending"?`<button type="button" class="btn-secondary" onclick="setLeave('${l.id}','Approved')">Approve</button><button type="button" class="btn-danger" onclick="setLeave('${l.id}','Rejected')">Reject</button>`:""}<button type="button" class="btn-danger" onclick="delLeave('${l.id}')">Delete</button></td></tr>`).join("") || `<tr><td colspan="5" class="empty">No leave requests yet.</td></tr>`}</tbody></table></div>
+  </div>`;
+}
+
+function renderCompliance(){
+  return subHeader("Section 3.D · Statutory Compliance","Statutory Compliance",
+    `<button type="button" class="btn-secondary" onclick="exportCompliance()">↓ Export Compliance CSV</button>`) +
+  `<div class="glass-panel sub-card" style="margin-top:20px">
+    <form onsubmit="addRule(event)"><div class="form-grid">
+      <div class="form-field"><label>Category</label><select class="input" name="category"><option>EPF / PF</option><option>ESIC</option><option>Professional Tax</option><option>Labour Welfare Fund</option><option>Income Tax / TDS</option><option>Labour Law</option></select></div>
+      <div class="form-field"><label>State</label><input class="input" name="state" placeholder="Maharashtra / All India"></div>
+      <div class="form-field"><label>Effective Date *</label><input class="input" name="effectiveDate" type="date" required></div>
+      <div class="form-field span-2"><label>Rule Name *</label><input class="input" name="ruleName" required placeholder="Rule description"></div>
+      <div class="form-field"><label>Value / Note</label><input class="input" name="valueOrNote" placeholder="Rate or cap"></div>
+      <div class="span-full"><button type="submit" class="btn-primary">＋ Add Rule</button></div>
+    </div></form>
+  </div>
+  <div class="ess-split" style="grid-template-columns:1.4fr 1fr;gap:18px;margin-top:16px">
+    <div class="glass-panel sub-card"><h3 style="margin:0;font-size:15px">Rules (${compRules.length})</h3>
+      <div class="table-wrap"><table class="tbl"><thead><tr><th>Category</th><th>Rule</th><th>Effective</th><th>Action</th></tr></thead>
+      <tbody>${compRules.map(r=>`<tr><td><span class="badge">${esc(r.category)}</span></td><td>${esc(r.ruleName)}</td><td>${esc(r.effectiveDate)}</td><td><button type="button" class="btn-danger" onclick="delRule('${r.id}')">Remove</button></td></tr>`).join("") || `<tr><td colspan="4" class="empty">No compliance rules configured.</td></tr>`}</tbody></table></div>
+    </div>
+    <div class="glass-panel sub-card"><h3 style="margin:0 0 10px;font-size:15px">Audit History</h3>
+      ${compAudit.slice(0,8).map(a=>`<div style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px"><b>${esc(a.action)}</b><div style="font-size:11px;color:#94a3b8;margin-top:2px">${esc(a.timestamp)} · ${esc(a.actor)}</div></div>`).join("") || `<p class="empty">No audit entries yet.</p>`}
+    </div>
+  </div>`;
+}
+
+function renderPerformance(){
+  return subHeader("Section 3.E · Career & Performance Management","Career & Performance") +
+  `<div class="glass-panel sub-card" style="margin-top:20px">
+    <form onsubmit="addGoal(event)"><div class="form-grid">
+      <div class="form-field span-2"><label>Goal / KRA *</label><input class="input" name="title" required placeholder="e.g. Complete PLC Commissioning Certification"></div>
+      <div class="form-field"><label>Target Date</label><input class="input" name="due" type="date"></div>
+      <div class="span-full"><button type="submit" class="btn-primary">＋ Add Goal</button></div>
+    </div></form>
+  </div>
+  <div class="glass-panel sub-card" style="margin-top:16px">
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>Goal</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${goals.map(g=>`<tr><td><b>${esc(g.title)}</b></td><td>${esc(g.due||"-")}</td><td><span class="badge${g.status==="Completed"?"":" sky"}">${esc(g.status)}</span></td><td><button type="button" class="btn-secondary" onclick="toggleGoal('${g.id}')">${g.status==="Completed"?"Reopen":"Complete"}</button></td></tr>`).join("") || `<tr><td colspan="4" class="empty">No goals created yet.</td></tr>`}</tbody></table></div>
+  </div>`;
+}
+
+function renderEssRequests(){
+  return subHeader("Section 3.F · ESS Requests & Helpdesk","ESS Requests & Helpdesk") +
+  `<div class="ess-split" style="grid-template-columns:1fr 1fr;gap:18px;margin-top:20px">
+    <div class="glass-panel sub-card">
+      <h3 style="margin:0 0 12px;font-size:15px">Submit Expense Claim</h3>
+      <form onsubmit="addExpense(event)"><div class="form-grid cols2">
+        <div class="form-field"><label>Category *</label><input class="input" name="category" required placeholder="Travel / Food"></div>
+        <div class="form-field"><label>Amount (₹) *</label><input class="input" name="amount" type="number" min="1" required placeholder="0"></div>
+        <div class="form-field span-full"><label>Date *</label><input class="input" name="date" type="date" required></div>
+        <div class="span-full"><button type="submit" class="btn-primary">＋ Submit Claim</button></div>
+      </div></form>
+      <div class="table-wrap"><table class="tbl"><thead><tr><th>Category</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody>${expenses.map(x=>`<tr><td>${esc(x.category)}</td><td>${money(x.amount)}</td><td><span class="badge amber">${esc(x.status)}</span></td></tr>`).join("") || `<tr><td colspan="3" class="empty">No expense claims.</td></tr>`}</tbody></table></div>
+    </div>
+    <div class="glass-panel sub-card">
+      <h3 style="margin:0 0 12px;font-size:15px">HR Helpdesk Ticket</h3>
+      <form onsubmit="addTicket(event)"><div class="form-grid cols2">
+        <div class="form-field span-full"><label>Subject *</label><input class="input" name="subject" required placeholder="Payslip / Policy query"></div>
+        <div class="form-field span-full"><label>Description</label><textarea class="input" name="description" placeholder="Details..."></textarea></div>
+        <div class="span-full"><button type="submit" class="btn-primary">＋ Raise Ticket</button></div>
+      </div></form>
+      <div class="table-wrap"><table class="tbl"><thead><tr><th>Subject</th><th>Status</th></tr></thead>
+      <tbody>${tickets.map(t=>`<tr><td>${esc(t.subject)}</td><td><span class="badge sky">${esc(t.status)}</span></td></tr>`).join("") || `<tr><td colspan="2" class="empty">No tickets raised.</td></tr>`}</tbody></table></div>
+    </div>
+  </div>`;
+}
+
+function renderAnalytics(){
+  const byDept = {};
+  employees.forEach(e=>{ const k = e.department||"Unassigned"; byDept[k]=(byDept[k]||0)+1; });
+  const totalPay = payrollRuns.reduce((s,r)=>s+(Number(r.netPay)||0),0);
+  const absents = attendance.filter(a=>a.status==="Absent").length;
+  return subHeader("Section 3.G & Section 6 · HR Analytics, Management Dashboard & Exports","HR Analytics & Reports",
+    `<button type="button" class="btn-secondary" onclick="exportEmployees()">↓ Employees</button><button type="button" class="btn-secondary" onclick="exportAttendance()">↓ Attendance</button><button type="button" class="btn-secondary" onclick="exportPayroll()">↓ Payroll</button>`,
+    "All counts and totals are calculated live from saved records.") +
+  `<div class="stat-grid">
+    <div class="glass-panel sub-card"><div class="stat-lbl">Total Headcount</div><div class="stat-val">${employees.length}</div></div>
+    <div class="glass-panel sub-card"><div class="stat-lbl">Absent Logs</div><div class="stat-val">${absents}</div></div>
+    <div class="glass-panel sub-card"><div class="stat-lbl">Pending Leaves</div><div class="stat-val">${leaves.filter(l=>l.status==="Pending").length}</div></div>
+    <div class="glass-panel sub-card"><div class="stat-lbl">Payroll Total</div><div class="stat-val">${money(totalPay)}</div></div>
+  </div>
+  <div class="glass-panel sub-card" style="margin-top:16px">
+    <h3 style="margin:0 0 12px;font-size:15px">Headcount by Department</h3>
+    ${Object.entries(byDept).map(([k,v])=>`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(k)}</span><b>${v}</b></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(6,Math.round(v/employees.length*100))}%"></div></div></div>`).join("") || `<p class="empty">Add employees in Core HR to view breakdowns.</p>`}
+  </div>`;
+}
+
+function renderRoles(){
+  return subHeader("Sections 4 & 6 · Roles, RBAC & Audit Logs","Roles and Delegations") +
+  `<div class="glass-panel sub-card" style="margin-top:20px">
+    <form onsubmit="addDelegation(event)"><div class="form-grid">
+      <div class="form-field"><label>Role / Scope *</label><input class="input" name="role" required placeholder="Leave Approver"></div>
+      <div class="form-field"><label>Delegate To *</label><input class="input" name="delegate" required placeholder="Employee ID"></div>
+      <div class="form-field"><label>Valid Until</label><input class="input" name="until" type="date"></div>
+      <div class="span-full"><button type="submit" class="btn-primary">＋ Assign Delegation</button></div>
+    </div></form>
+  </div>
+  <div class="glass-panel sub-card" style="margin-top:16px">
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>Role / Scope</th><th>Delegate</th><th>Valid Until</th><th>Action</th></tr></thead>
+    <tbody>${delegations.map(d=>`<tr><td><b>${esc(d.role)}</b></td><td>${esc(d.delegate)}</td><td>${esc(d.until||"-")}</td><td><button type="button" class="btn-danger" onclick="delDelegation('${d.id}')">Revoke</button></td></tr>`).join("") || `<tr><td colspan="4" class="empty">No active delegations.</td></tr>`}</tbody></table></div>
+  </div>`;
+}
+
+/* Slide-over drawer matching EssModuleDrawer.tsx */
+function openModule(id){
+  const item = ALL_ITEMS.find(x=>x.id===id);
+  if(!item) return;
+  if(item.route){ openRoute(item.route); return; }
+  const extra = id === "qa-documents" ? `
+    <div class="drawer-card">
+      <p style="margin:0 0 10px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#5eead4">Archived Documents</p>
+      ${docs.map(d=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div><b style="font-size:13px;color:#fff">${esc(d.name)}</b><span style="display:block;font-size:11px;color:#94a3b8">${esc(d.category)} · ${esc(d.date)}</span></div><span class="badge">${esc(d.status)}</span></div>`).join("")}
+    </div>` : "";
+  document.getElementById("drawerPanel").innerHTML = `
+    <div class="drawer-head">
+      <span class="tile-sq-md ${item.g}">${ICONS[item.icon]}</span>
+      <div style="flex:1;min-width:0">
+        <span style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#5eead4;font-weight:600">${esc(item.kind)}</span>
+        <h3 style="margin:2px 0 0;font-size:16px;color:#fff">${esc(item.label)}</h3>
+      </div>
+      <button type="button" class="nav-icon-btn" onclick="closeDrawer()" aria-label="Close drawer">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:12px;color:#94a3b8">Status</span>
+          <span class="badge">${esc(item.previewValue||"Ready")}</span>
+        </div>
+        <p style="margin:0;font-size:13.5px;color:#e2e8f0;line-height:1.55">${esc(item.previewText)}</p>
+      </div>
+      ${extra}
+      <button type="button" class="btn-primary" style="width:100%" onclick="showToast('${esc(item.label)} request submitted');closeDrawer()">Open / Submit Action</button>
+    </div>`;
+  document.getElementById("drawerOverlay").classList.add("is-open");
+}
+function closeDrawer(){ document.getElementById("drawerOverlay").classList.remove("is-open"); }
+
+/* CRUD handlers */
+function addEmployee(e){ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); employees.unshift({id:makeId("emp"),employeeId:d.employeeId.trim().toUpperCase(),name:d.name.trim(),email:d.email||"",department:d.department||"",designation:d.designation||"",location:d.location||"",state:d.state||"",status:d.status||"Active"}); writeStore("nexoravc_core_employees",employees); render(); showToast("Employee saved"); }
+function delEmployee(id){ employees=employees.filter(x=>x.id!==id); writeStore("nexoravc_core_employees",employees); render(); }
+function exportEmployees(){ downloadCsv("employees.csv",["Employee ID","Name","Email","Department","Designation","Location","State","Status"],employees.map(e=>[e.employeeId,e.name,e.email,e.department,e.designation,e.location,e.state,e.status])); }
+
+function addPayroll(e){ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); const ea=+d.earnings||0,de=+d.deductions||0,re=+d.reimbursements||0,ar=+d.arrears||0; payrollRuns.unshift({id:makeId("pay"),employeeId:d.employeeId.trim().toUpperCase(),payMonth:d.payMonth,location:d.location||"",state:d.state||"",earnings:ea,deductions:de,reimbursements:re,arrears:ar,netPay:ea+re+ar-de,status:"Draft"}); writeStore("nexoravc_payroll_runs",payrollRuns); render(); showToast("Payroll entry added"); }
+function markProcessed(id){ const r=payrollRuns.find(x=>x.id===id); if(r){r.status="Processed";writeStore("nexoravc_payroll_runs",payrollRuns);render();} }
+function delPayroll(id){ payrollRuns=payrollRuns.filter(x=>x.id!==id); writeStore("nexoravc_payroll_runs",payrollRuns); render(); }
+function exportPayroll(){ downloadCsv("payroll-register.csv",["Employee ID","Pay Month","Location","State","Earnings","Deductions","Reimbursements","Arrears","Net Pay","Status"],payrollRuns.map(r=>[r.employeeId,r.payMonth,r.location,r.state,r.earnings,r.deductions,r.reimbursements,r.arrears,r.netPay,r.status])); }
+function exportPayslip(id){ const r=payrollRuns.find(x=>x.id===id); if(!r)return; downloadCsv(`payslip-${r.employeeId}-${r.payMonth}.csv`,["Field","Amount"],[["Employee ID",r.employeeId],["Pay Month",r.payMonth],["Earnings",r.earnings],["Deductions",r.deductions],["Reimbursements",r.reimbursements],["Arrears",r.arrears],["Net Pay",r.netPay]]); }
+
+function addAttendance(e){ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); attendance.unshift({id:makeId("att"),employeeId:d.employeeId.trim().toUpperCase(),date:d.date,checkIn:d.checkIn||"",checkOut:d.checkOut||"",status:d.status,location:d.location||""}); writeStore("nexoravc_att_daily",attendance); render(); showToast("Attendance logged"); }
+function delAtt(id){ attendance=attendance.filter(x=>x.id!==id); writeStore("nexoravc_att_daily",attendance); render(); }
+function addLeave(e){ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); leaves.unshift({id:makeId("lv"),employeeId:d.employeeId.trim().toUpperCase(),leaveType:d.leaveType||"",fromDate:d.fromDate,toDate:d.toDate,reason:d.reason||"",status:"Pending"}); writeStore("nexoravc_att_leaves",leaves); render(); showToast("Leave request submitted"); }
+function setLeave(id,s){ const l=leaves.find(x=>x.id===id); if(l){l.status=s;writeStore("nexoravc_att_leaves",leaves);render();} }
+function delLeave(id){ leaves=leaves.filter(x=>x.id!==id); writeStore("nexoravc_att_leaves",leaves); render(); }
+function exportAttendance(){ downloadCsv("attendance-records.csv",["Employee ID","Date","Check In","Check Out","Status","Location"],attendance.map(a=>[a.employeeId,a.date,a.checkIn,a.checkOut,a.status,a.location])); }
+function exportLeaves(){ downloadCsv("leave-records.csv",["Employee ID","Leave Type","From","To","Reason","Status"],leaves.map(l=>[l.employeeId,l.leaveType,l.fromDate,l.toDate,l.reason,l.status])); }
+
+function addRule(e){ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); compRules.unshift({id:makeId("rule"),category:d.category,state:d.state||"",ruleName:d.ruleName.trim(),effectiveDate:d.effectiveDate,valueOrNote:d.valueOrNote||""}); compAudit.unshift({id:makeId("ca"),timestamp:new Date().toLocaleString("en-IN"),actor:userRole,action:`Added ${d.category} rule: ${d.ruleName}`}); writeStore("nexoravc_compliance_rules",compRules); writeStore("nexoravc_compliance_audit",compAudit); render(); showToast("Rule added"); }
+function delRule(id){ compRules=compRules.filter(x=>x.id!==id); writeStore("nexoravc_compliance_rules",compRules); render(); }
+function exportCompliance(){ downloadCsv("statutory-compliance-rules.csv",["Category","State","Rule Name","Effective Date","Value / Note"],compRules.map(r=>[r.category,r.state,r.ruleName,r.effectiveDate,r.valueOrNote])); }
+
+function addGoal(e){ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); goals.unshift({id:makeId("g"),title:d.title.trim(),due:d.due||"",status:"In Progress"}); writeStore("nexoravc_perf_goals",goals); render(); showToast("Goal added"); }
+function toggleGoal(id){ const g=goals.find(x=>x.id===id); if(g){g.status=g.status==="Completed"?"In Progress":"Completed";writeStore("nexoravc_perf_goals",goals);render();} }
+
+function addExpense(e){ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); expenses.unshift({id:makeId("exp"),category:d.category,amount:+d.amount||0,date:d.date,status:"Pending"}); writeStore("nexoravc_ess_expenses",expenses); render(); showToast("Expense submitted"); }
+function addTicket(e){ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); tickets.unshift({id:makeId("tk"),subject:d.subject,description:d.description||"",status:"Open"}); writeStore("nexoravc_ess_helpdesk",tickets); render(); showToast("Ticket raised"); }
+
+function addDelegation(e){ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); delegations.unshift({id:makeId("del"),role:d.role,delegate:d.delegate,until:d.until||""}); writeStore("nexoravc_rbac_delegations",delegations); render(); showToast("Delegation assigned"); }
+function delDelegation(id){ delegations=delegations.filter(x=>x.id!==id); writeStore("nexoravc_rbac_delegations",delegations); render(); }
+
+document.addEventListener("click", e=>{ if(!e.target.closest(".nav-pop-wrap")) closeDropdowns(); });
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape"){ closeDropdowns(); closeDrawer(); }
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); const inp=document.getElementById("navSearchInput"); inp.style.display="block"; inp.focus(); }
+});
+
+render();
+</script>
+</body>
+</html>

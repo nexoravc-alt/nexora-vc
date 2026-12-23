@@ -1,26 +1,643 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Nexoravc MES connects manufacturing operations, equipment, enterprise systems and industrial intelligence through an open manufacturing platform.">
-<title>Nexoravc MES | Open Industrial Digital Platform</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NexoraVC Private Limited — Practical solutions in Industrial Automation & Digitalisation, Manufacturing Engineering, Business & HR Consulting, and Industrial Training.">
+<title>NexoraVC Private Limited | Industrial Automation, Engineering &amp; Training</title>
 <style>
-:root{--navy:#081524;--navy2:#10243a;--teal:#10b7a5;--cyan:#64e1df;--ink:#142338;--muted:#627287;--bg:#f5f8fb;--white:#fff;--line:#e2e9ef;--radius:20px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:white;line-height:1.6}a{color:inherit;text-decoration:none}.container{width:min(1160px,92%);margin:auto}.nav{position:sticky;top:0;z-index:20;background:rgba(8,21,36,.95);backdrop-filter:blur(12px);color:white;border-bottom:1px solid #ffffff1a}.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center;font-weight:900;font-size:20px}.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.8px;font-weight:600}.links{display:flex;gap:24px;align-items:center;font-size:14px;color:#d3deeb}.links a:hover{color:var(--cyan)}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:#06202b;padding:12px 19px;border-radius:12px;font-weight:750;border:1px solid transparent;transition:.2s}.btn:hover{transform:translateY(-2px);background:#55d9ca}.btn.outline{background:transparent;border-color:#ffffff55;color:white}.btn.light{background:white;color:var(--navy)}.hero{background:radial-gradient(ellipse at 75% 35%,#173c56 0%,transparent 48%),linear-gradient(130deg,#071422,#102b43 75%,#083c4c);color:white;padding:100px 0 85px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,5vw,65px);line-height:1.09;letter-spacing:-2px;margin:20px 0}.hero p{color:#c4d5e4;font-size:18px;max-width:630px}.hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.hero-visual{position:relative;min-height:400px;border-radius:28px;background:linear-gradient(180deg,#12334b88,#08152499),url('https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=85') center/cover;border:1px solid #ffffff22;box-shadow:0 25px 70px #0005}.visual-overlay{position:absolute;inset:18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}.tile{background:#0a1d2bcc;border:1px solid #ffffff24;border-radius:17px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(8px)}.tile .icon{font-size:28px;color:var(--cyan)}.tile strong{font-size:16px}.tile span{font-size:12px;color:#b7c9d8}.tagline{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;color:#b9d0e0;font-size:13px}.tagline span{border:1px solid #ffffff24;padding:8px 11px;border-radius:100px}.section{padding:82px 0}.section.alt{background:var(--bg)}.heading{max-width:780px;margin-bottom:38px}.heading h2{font-size:clamp(30px,3.5vw,44px);line-height:1.2;margin:12px 0;letter-spacing:-1px}.heading p{color:var(--muted);font-size:17px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);padding:25px;border-radius:var(--radius);transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #11283d12}.card .icon{font-size:29px;color:#0a948b}.card h3{margin:12px 0 8px;font-size:20px}.card p{margin:0;color:var(--muted);font-size:14px}.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#078e85;background:#e7f8f5;border-radius:100px;padding:6px 10px;text-transform:uppercase}.architecture{background:var(--navy);color:white;border-radius:26px;padding:32px}.archrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.archnode{flex:1;min-width:150px;text-align:center;padding:20px 12px;border:1px solid #ffffff30;border-radius:15px;background:#ffffff08}.archnode strong{display:block}.archnode small{color:#b9cbd9}.arrow{text-align:center;color:var(--cyan);font-size:25px;margin:10px}.industries{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.industry{border-radius:22px;overflow:hidden;min-height:320px;position:relative;background-size:cover;background-position:center;color:white;display:flex;align-items:end}.industry:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#071522ee,#07152220)}.industry div{position:relative;padding:25px}.industry h3{font-size:24px;margin:0 0 8px}.industry p{color:#d1deea;font-size:14px;margin:0}.connect{background:linear-gradient(130deg,#0b1d30,#0c3a4d);color:white}.connect .heading p{color:#c1d3e2}.protocols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.protocol{padding:22px;border:1px solid #ffffff22;background:#ffffff08;border-radius:16px}.protocol h3{margin:0 0 6px}.protocol p{color:#bed0df;margin:0;font-size:14px}.cta{padding:75px 0;background:linear-gradient(120deg,#e8f8f5,#edf5fc)}.cta-box{display:flex;align-items:center;justify-content:space-between;gap:28px}.cta h2{font-size:clamp(28px,3.5vw,42px);line-height:1.2;margin:10px 0}.cta p{color:var(--muted);max-width:670px}.footer{background:#071422;color:#c3d3df;padding:50px 0 24px}.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}.footer h4{color:white}.footer p,.footer a{color:#b7c7d5;font-size:14px}.footerlinks{display:grid;gap:9px}.copyright{border-top:1px solid #ffffff1a;margin-top:32px;padding-top:20px;font-size:12px;color:#8da2b4}.mobilemenu{display:none}.contact-form{display:grid;gap:12px;max-width:560px}.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:13px;border-radius:12px;border:1px solid #ccd8e2;font:inherit}.contact-form textarea{min-height:120px}.note{font-size:12px;color:#6d7e8f}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visual{min-height:330px}.cards{grid-template-columns:repeat(2,1fr)}.industries{grid-template-columns:1fr 1fr}.protocols{grid-template-columns:1fr 1fr}.links{gap:12px}.cta-box{display:block}.footergrid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.links{display:none}.mobilemenu{display:block;color:white}.hero{padding:70px 0}.hero-visual{min-height:300px}.cards,.industries,.protocols,.footergrid{grid-template-columns:1fr}.section{padding:62px 0}.visual-overlay{inset:12px;gap:8px}.tile{padding:12px}.tile strong{font-size:14px}.navin{height:68px}}
+:root{
+  --navy:#081524;
+  --navy-brand:#0b2640;
+  --navy-deep:#061728;
+  --teal:#10b7a5;
+  --teal-deep:#0d9692;
+  --cyan:#64e1df;
+  --ink:#0b243b;
+  --muted:#4b5e71;
+  --line:#dce4ec;
+  --bg:#f5f8fb;
+  --white:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.55;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+
+/* =========================================================
+   HERO — DIAGONAL NAVY + SMART FACTORY SPLIT
+   ========================================================= */
+.nvc-hero.hero{
+  position:relative;
+  padding:0;
+  min-height:clamp(460px,58vh,620px);
+  background:linear-gradient(135deg,#071a2d 0%,#0b2842 62%,#0a233b 100%);
+  color:var(--white);
+  overflow:hidden;
+  display:flex;
+  align-items:stretch;
+}
+
+/* Right smart factory visual */
+.nvc-hero-photo{
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:65%;
+  background-color:#dfe9f2;
+  background-image:url('assets/hero-smart-factory.jpg');
+  background-size:cover;
+  background-position:62% center;
+  z-index:0;
+}
+.nvc-hero-photo::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(8,24,42,.22) 0%,rgba(8,24,42,.03) 26%,transparent 70%);
+  pointer-events:none;
+}
+
+/* Diagonal navy left wedge matching poster */
+.nvc-hero-wedge{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(16,183,165,.16) 0%,transparent 52%),
+    linear-gradient(145deg,#07192b 0%,#0b2741 68%,#082036 100%);
+  clip-path:polygon(0 0,53% 0,38.5% 100%,0 100%);
+  pointer-events:none;
+}
+
+/* Signature diagonal teal accent stripes along the seam */
+.nvc-hero-ribbon-back{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background:linear-gradient(180deg,rgba(16,183,165,.18) 0%,rgba(16,183,165,.55) 100%);
+  clip-path:polygon(52.6% 0,54.2% 0,40.2% 100%,38.1% 100%);
+  pointer-events:none;
+}
+.nvc-hero-ribbon-front{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background:linear-gradient(180deg,rgba(16,183,165,0) 56%,rgba(16,183,165,.9) 56%,rgba(13,150,146,.95) 100%);
+  clip-path:polygon(36.7% 100%,39.3% 73%,43.6% 73%,40.6% 100%);
+  opacity:.92;
+  pointer-events:none;
+}
+
+.nvc-hero-inner{
+  position:relative;
+  z-index:3;
+  width:min(1260px,92%);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  padding:clamp(48px,6vw,78px) 0;
+}
+.nvc-hero-copy{
+  max-width:clamp(320px,34vw,460px);
+}
+
+/* Wordmark matching poster */
+.nvc-wordmark{
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:20px;
+}
+.nvc-wordmark-logo{
+  width:clamp(54px,5vw,66px);
+  height:clamp(54px,5vw,66px);
+  padding:9px;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--teal),#1685bd);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  box-shadow:0 10px 26px rgba(16,183,165,.32);
+}
+.nvc-wordmark-logo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.nvc-wordmark-text{
+  display:inline-flex;
+  flex-direction:column;
+}
+.nvc-wordmark-main{
+  font-size:clamp(38px,4.4vw,58px);
+  font-weight:800;
+  letter-spacing:-1.4px;
+  line-height:.98;
+  color:var(--white);
+}
+.nvc-wordmark-main span{
+  color:#1cb8aa;
+}
+.nvc-wordmark-sub{
+  margin-top:7px;
+  font-size:clamp(14px,1.45vw,19px);
+  font-weight:400;
+  letter-spacing:1.1px;
+  color:#e4eef7;
+}
+.nvc-accent-bar{
+  width:56px;
+  height:5px;
+  border-radius:3px;
+  background:linear-gradient(90deg,var(--teal),var(--cyan));
+  margin:4px 0 28px;
+}
+.nvc-hero h1{
+  margin:0 0 20px;
+  font-size:clamp(36px,4.4vw,56px);
+  line-height:1.09;
+  letter-spacing:-1.5px;
+  font-weight:800;
+  color:var(--white);
+}
+.nvc-hero p{
+  margin:0;
+  font-size:clamp(16px,1.5vw,21px);
+  line-height:1.48;
+  color:#dbe7f2;
+  max-width:440px;
+  font-weight:400;
+}
+
+/* Keep ambient orb from interactive.js inside hero layer cleanly */
+.nvc-hero.hero.nx-ambient-host > .container{
+  z-index:3;
+}
+.nvc-hero .nx-ambient-orb{
+  z-index:2;
+}
+
+/* =========================================================
+   2x2 SERVICES QUADRANT GRID
+   ========================================================= */
+.nvc-services{
+  flex:1;
+  background:var(--white);
+  display:flex;
+  align-items:stretch;
+}
+.nvc-services-grid{
+  width:min(1260px,92%);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  padding:clamp(22px,3.2vw,42px) 0;
+}
+.nvc-quadrant{
+  --mx:50%;
+  --my:50%;
+  --nvc-spot:0;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  padding:clamp(30px,3.8vw,50px) clamp(26px,4vw,62px);
+  color:var(--ink);
+  overflow:hidden;
+  transition:background .28s cubic-bezier(.22,1,.36,1),color .25s ease;
+}
+
+/* Hairline cross dividers matching poster */
+.nvc-quadrant:nth-child(1){
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.nvc-quadrant:nth-child(2){
+  border-bottom:1px solid var(--line);
+}
+.nvc-quadrant:nth-child(3){
+  border-right:1px solid var(--line);
+}
+
+/* Cursor-reactive spotlight overlay matching interactive.css */
+.nvc-quadrant::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:var(--nvc-spot);
+  background:radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(16,183,165,.11),
+    rgba(100,225,223,.04) 44%,
+    transparent 72%
+  );
+  transition:opacity .28s ease;
+  z-index:0;
+}
+.nvc-quadrant:hover,
+.nvc-quadrant:focus-visible{
+  --nvc-spot:1;
+  background:#f8fcfc;
+  outline:none;
+}
+.nvc-quadrant:focus-visible{
+  box-shadow:inset 0 0 0 2px rgba(16,183,165,.65);
+}
+.nvc-quadrant > *{
+  position:relative;
+  z-index:1;
+}
+
+/* Custom navy + teal line icons matching poster */
+.nvc-icon{
+  width:clamp(68px,6.4vw,88px);
+  height:clamp(68px,6.4vw,88px);
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  transition:transform .32s cubic-bezier(.22,1,.36,1);
+}
+.nvc-quadrant:hover .nvc-icon{
+  transform:translateY(-3px) scale(1.03);
+}
+.nvc-icon svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.nvc-icon .s-navy{
+  stroke:#0c2944;
+  stroke-width:2.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+}
+.nvc-icon .s-teal{
+  stroke:#12a79e;
+  stroke-width:2.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+}
+.nvc-icon .f-teal{
+  fill:#12a79e;
+}
+
+.nvc-quadrant h2{
+  margin:0 0 12px;
+  font-size:clamp(22px,2.2vw,30px);
+  font-weight:800;
+  line-height:1.18;
+  letter-spacing:-.5px;
+  color:#0a253d;
+  transition:color .22s ease;
+}
+.nvc-quadrant:hover h2{
+  color:#08394e;
+}
+.nvc-quadrant p{
+  margin:0;
+  font-size:clamp(14.5px,1.25vw,17.5px);
+  line-height:1.5;
+  color:#41566a;
+  max-width:440px;
+}
+
+/* Subtle interactive link cue for Manufacturing Engineering */
+.nvc-quad-link{
+  margin-top:16px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:.2px;
+  color:#0b9a92;
+  transition:gap .24s cubic-bezier(.22,1,.36,1),color .2s ease;
+}
+.nvc-quad-link svg{
+  width:15px;
+  height:15px;
+  stroke:currentColor;
+  stroke-width:2.3;
+  fill:none;
+  transition:transform .24s cubic-bezier(.22,1,.36,1);
+}
+.nvc-quadrant:hover .nvc-quad-link{
+  gap:10px;
+  color:#077d76;
+}
+.nvc-quadrant:hover .nvc-quad-link svg{
+  transform:translateX(3px);
+}
+
+/* =========================================================
+   BOTTOM TEAL CTA BANNER WITH ANGLED GEOMETRIC RIBBONS
+   ========================================================= */
+.nvc-cta{
+  position:relative;
+  background:linear-gradient(95deg,#10a6a0 0%,#0f9b98 76%,#0d8988 100%);
+  color:var(--white);
+  overflow:hidden;
+  display:block;
+}
+/* Right corner angled dark-teal & navy geometric ribbons matching poster */
+.nvc-cta::before{
+  content:'';
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:clamp(150px,22vw,310px);
+  background:#0a7d7f;
+  clip-path:polygon(38% 0,72% 0,34% 100%,0 100%);
+  pointer-events:none;
+}
+.nvc-cta::after{
+  content:'';
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:clamp(110px,16vw,230px);
+  background:#08223a;
+  clip-path:polygon(62% 0,100% 0,100% 100%,14% 100%);
+  pointer-events:none;
+}
+.nvc-cta-inner{
+  position:relative;
+  z-index:2;
+  width:min(1260px,92%);
+  margin:0 auto;
+  padding:clamp(22px,2.8vw,34px) 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.nvc-cta-text{
+  font-size:clamp(22px,2.7vw,36px);
+  font-weight:750;
+  letter-spacing:-.5px;
+  line-height:1.18;
+  color:var(--white);
+  transition:transform .28s cubic-bezier(.22,1,.36,1);
+}
+.nvc-cta:hover .nvc-cta-text{
+  transform:translateX(6px);
+}
+.nvc-cta-action{
+  position:relative;
+  z-index:3;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-right:clamp(18px,7vw,110px);
+  padding:11px 20px;
+  border-radius:999px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.42);
+  color:var(--white);
+  font-size:14px;
+  font-weight:700;
+  white-space:nowrap;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  transition:background .22s ease,border-color .22s ease,transform .22s cubic-bezier(.22,1,.36,1);
+}
+.nvc-cta:hover .nvc-cta-action{
+  background:var(--white);
+  border-color:var(--white);
+  color:#08223a;
+  transform:translateY(-1px);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media(max-width:960px){
+  .nvc-hero.hero{
+    flex-direction:column;
+    min-height:0;
+  }
+  .nvc-hero-wedge,
+  .nvc-hero-ribbon-back,
+  .nvc-hero-ribbon-front{
+    display:none;
+  }
+  .nvc-hero-inner{
+    padding:48px 0 42px;
+  }
+  .nvc-hero-copy{
+    max-width:600px;
+  }
+  .nvc-hero-photo{
+    position:relative;
+    width:100%;
+    height:clamp(260px,46vw,380px);
+    order:2;
+    border-top:5px solid var(--teal);
+  }
+  .nvc-hero-photo::after{
+    background:linear-gradient(180deg,rgba(8,24,42,.2) 0%,transparent 35%);
+  }
+  .nvc-cta-action{
+    margin-right:0;
+  }
+}
+
+@media(max-width:720px){
+  .nvc-services-grid{
+    grid-template-columns:1fr;
+    padding:12px 0;
+  }
+  .nvc-quadrant{
+    padding:28px 18px;
+  }
+  .nvc-quadrant:nth-child(1),
+  .nvc-quadrant:nth-child(2),
+  .nvc-quadrant:nth-child(3){
+    border-right:none;
+    border-bottom:1px solid var(--line);
+  }
+  .nvc-cta-inner{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:24px 0 28px;
+  }
+  .nvc-cta::before,
+  .nvc-cta::after{
+    opacity:.65;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .nvc-quadrant,
+  .nvc-quadrant::before,
+  .nvc-icon,
+  .nvc-quad-link,
+  .nvc-cta-text,
+  .nvc-cta-action{
+    transition:none !important;
+  }
+}
 </style>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(8,21,36,.95);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid #ffffff1a}
+.navin{width:min(1160px,92%);margin:auto;height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;color:#fff}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center;font-weight:900;font-size:20px}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.8px;font-weight:600}
+.links{display:flex;gap:24px;align-items:center;font-size:14px;color:#d3deeb}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:#06202b;padding:12px 19px;border-radius:12px;font-weight:750;border:1px solid transparent;transition:.2s}
+</style>
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-mark.svg">
 </head>
 <body>
-<header class="nav"><div class="container navin"><a class="brand" href="#home"><span class="logo">N</span><span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><nav class="links"><a href="#platform">Platform</a><a href="platform-architecture.html">Architecture</a><a href="mes-product.html">MES</a><a href="mom.html">MOM</a><a href="qms.html">QMS</a><a href="wms.html">WMS</a><a href="equipment-management.html">Equipment</a><a href="connectivity.html">Connectivity</a><a href="industrial-ai.html">Industrial AI</a></nav><a class="btn" href="#contact">Talk to Our Team</a></div></header>
+
+<header class="nav"><div class="container navin"><a class="brand" href="index.html"><span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span><span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><nav class="links"><a href="manufacturing-engineering.html">Home</a><a href="platform-architecture.html">Architecture</a><a href="mes-product.html">MES</a><a href="mom.html">MOM</a><a href="qms.html">QMS</a><a href="wms.html">WMS</a><a href="equipment-management.html">Equipment</a><a href="connectivity.html">Connectivity</a><a href="industrial-ai.html">Industrial AI</a><a href="manufacturing-engineering.html#services">Services</a><a href="iot-platform.html">Demo</a><a href="blogs.html">Blogs</a></nav><a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a></div></header>
+
 <main>
-<section class="hero" id="home"><div class="container hero-grid"><div><div class="eyebrow">Open Industrial Digitalization Platform</div><h1>Make Your Next Manufacturing Challenge the Start of Digital Transformation.</h1><p>Connect manufacturing operations, equipment, enterprise systems and industrial intelligence with an open platform built for real-world manufacturing.</p><div class="actions"><a class="btn" href="#platform">Explore Our Platform</a><a class="btn outline" href="#contact">Request a Demo</a></div><div class="tagline"><span>MES & ERP</span><span>OPC UA & PLC</span><span>SECS/GEM</span><span>Industrial AI</span></div></div><div class="hero-visual"><div class="visual-overlay"><div class="tile"><div class="icon">◈</div><strong>Production Operations</strong><span>Execution · Tracking · Traceability</span></div><div class="tile"><div class="icon">⌘</div><strong>Connected Equipment</strong><span>PLC · OPC UA · SECS/GEM</span></div><div class="tile"><div class="icon">▦</div><strong>Quality & Materials</strong><span>QMS · WMS · Lifecycle</span></div><div class="tile"><div class="icon">✧</div><strong>Industrial Intelligence</strong><span>Analytics · AI · Insights</span></div></div></div></div></section>
-<section class="section" id="platform"><div class="container"><div class="heading"><span class="pill">Unified Platform</span><h2>One Platform. Every Manufacturing Operation Connected.</h2><p>Bring shop-floor operations, enterprise systems and industrial data together with a modular, open architecture that evolves with your factory.</p></div><div class="cards"><article class="card"><div class="icon">▣</div><h3>Manufacturing Execution System</h3><p>Work orders, production tracking, routing, genealogy, traceability, dispatching and real-time shop-floor execution.</p></article><article class="card"><div class="icon">⌘</div><h3>Manufacturing Operations Management</h3><p>Coordinate production resources, workflows, planning, operations and performance across manufacturing.</p></article><article class="card"><div class="icon">✓</div><h3>Quality Management System</h3><p>Inspection plans, process quality, non-conformance, corrective actions and quality traceability.</p></article><article class="card"><div class="icon">⚙</div><h3>Equipment Management</h3><p>Equipment lifecycle, maintenance, downtime, performance, reliability and preventive maintenance.</p></article><article class="card"><div class="icon">▤</div><h3>Warehouse Management</h3><p>Inventory, material movement, warehouse execution, material traceability and shop-floor supply.</p></article><article class="card"><div class="icon">✧</div><h3>Industrial AI</h3><p>Turn operational data into insights through analytics, anomaly detection and intelligent optimization.</p></article></div></div></section>
-<section class="section alt" id="solutions"><div class="container"><div class="heading"><span class="pill">Modular & Scalable</span><h2>Start with a Challenge. Expand Across Your Factory.</h2><p>Deploy the capabilities you need, integrate with your existing systems and scale at your own pace.</p></div><div class="architecture"><div class="archrow"><div class="archnode"><strong>Enterprise Layer</strong><small>ERP · Planning · Business Apps</small></div><div class="archnode"><strong>Operations Layer</strong><small>MES · MOM · QMS · WMS</small></div><div class="archnode"><strong>Intelligence Layer</strong><small>Industrial AI · Analytics</small></div></div><div class="arrow">↕ &nbsp; OPEN INTEGRATION &nbsp; ↕</div><div class="archrow"><div class="archnode"><strong>Connectivity Layer</strong><small>OPC UA · PLC · APIs · SECS/GEM</small></div></div><div class="arrow">↕</div><div class="archrow"><div class="archnode"><strong>Shop Floor & Equipment</strong><small>Machines · Sensors · Lines · Robots</small></div></div></div></div></section>
-<section class="section" id="industries"><div class="container"><div class="heading"><span class="pill">Manufacturing Focus</span><h2>Technology Grounded in Manufacturing Reality.</h2><p>Solutions shaped around production environments, process requirements, equipment and real operating constraints.</p></div><div class="industries"><article class="industry" style="background-image:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80')"><div><h3>Discrete Manufacturing</h3><p>Assembly, machining, routing, genealogy, production tracking and shop-floor execution.</p></div></article><article class="industry" style="background-image:url('https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=900&q=80')"><div><h3>Process Manufacturing</h3><p>Process operations, batch workflows, process monitoring, quality and data integration.</p></div></article><article class="industry" style="background-image:url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80')"><div><h3>New Energy & Photovoltaics</h3><p>Manufacturing traceability, process control, quality, equipment connectivity and digital operations.</p></div></article></div></div></section>
-<section class="section connect" id="connectivity"><div class="container"><div class="heading"><span class="pill">Industrial Integration</span><h2>Connect the Machines. Unlock the Data.</h2><p>Integrate equipment, automation, manufacturing systems and enterprise applications through industrial connectivity and open interfaces.</p></div><div class="protocols"><article class="protocol"><h3>OPC UA</h3><p>Structured industrial data exchange and interoperability across automation systems.</p></article><article class="protocol"><h3>PLC Connectivity</h3><p>Connect controllers, machine signals, process data and shop-floor automation.</p></article><article class="protocol"><h3>SECS/GEM</h3><p>Host-to-equipment communication and automation for semiconductor and compatible equipment.</p></article><article class="protocol"><h3>HSMS / SECS-II</h3><p>Equipment communication and data exchange using applicable industry standards.</p></article><article class="protocol"><h3>ERP Integration</h3><p>Connect business systems, production orders, materials and operational reporting.</p></article><article class="protocol"><h3>APIs & Data</h3><p>Enable application integration and build a connected foundation for industrial analytics.</p></article></div></div></section>
-<section class="section alt" id="more-solutions"><div class="container"><div class="heading"><span class="pill">Explore Solutions</span><h2>Manufacturing applications across your operation.</h2><p>Explore dedicated capabilities and solution pages.</p></div><div class="cards"><article class="card"><div class="icon">◈</div><h3><a href="mes-product.html">MES →</a></h3><p>Manufacturing execution and traceability.</p></article><article class="card"><div class="icon">◈</div><h3><a href="mom.html">MOM →</a></h3><p>Manufacturing operations coordination.</p></article><article class="card"><div class="icon">◈</div><h3><a href="qms.html">QMS →</a></h3><p>Connected quality processes.</p></article><article class="card"><div class="icon">◈</div><h3><a href="wms.html">WMS →</a></h3><p>Material flow and inventory.</p></article><article class="card"><div class="icon">◈</div><h3><a href="equipment-management.html">Equipment Management →</a></h3><p>Maintenance and equipment lifecycle.</p></article><article class="card"><div class="icon">◈</div><h3><a href="equipment-automation.html">Equipment Automation →</a></h3><p>Machine and controller connectivity.</p></article><article class="card"><div class="icon">◈</div><h3><a href="industrial-ai.html">Industrial AI →</a></h3><p>Analytics and intelligence.</p></article><article class="card"><div class="icon">◈</div><h3><a href="connectivity.html">Connectivity →</a></h3><p>OPC UA, PLC and SECS/GEM.</p></article><article class="card"><div class="icon">◈</div><h3><a href="discrete-manufacturing.html">Discrete Manufacturing →</a></h3><p>Digital workflows for discrete operations.</p></article><article class="card"><div class="icon">◈</div><h3><a href="process-manufacturing.html">Process Manufacturing →</a></h3><p>Process production and records.</p></article><article class="card"><div class="icon">◈</div><h3><a href="photovoltaics.html">Photovoltaics & New Energy →</a></h3><p>Solar and new energy manufacturing.</p></article></div></div></section><section class="section" id="about"><div class="container"><div class="heading"><span class="pill">Our Approach</span><h2>Your Factory. Your Data. Your Digital Future.</h2><p>We believe manufacturing digital transformation should be open, modular and driven by real operational needs. Start with one machine, process or production line. Expand across operations, systems and facilities as your transformation evolves.</p></div><div class="cards"><article class="card"><h3>Open by Design</h3><p>Integration-focused architecture built to connect diverse equipment and systems.</p></article><article class="card"><h3>Manufacturing First</h3><p>Solutions grounded in factory processes, operational constraints and practical needs.</p></article><article class="card"><h3>Built to Scale</h3><p>Modular capabilities that can grow from a pilot to a wider digital manufacturing ecosystem.</p></article></div></div></section>
-<section class="cta" id="contact"><div class="container cta-box"><div><span class="pill">Let's Start</span><h2>Ready to Connect Your Manufacturing Operations?</h2><p>Share your manufacturing challenge with us. Let's explore how Nexoravc MES can help you build a more connected, transparent and intelligent operation.</p></div><div><a class="btn" href="mailto:info@nexoravc.com?subject=Nexoravc%20MES%20Demo%20Request">Request a Demo</a></div></div></section>
+  <!-- Top Diagonal Hero -->
+  <section class="hero nvc-hero" id="home" aria-label="NexoraVC Private Limited Overview">
+    <div class="nvc-hero-photo" role="img" aria-label="Modern smart manufacturing facility with industrial robotic arm and production overview monitor"></div>
+    <div class="nvc-hero-wedge" aria-hidden="true"></div>
+    <div class="nvc-hero-ribbon-back" aria-hidden="true"></div>
+    <div class="nvc-hero-ribbon-front" aria-hidden="true"></div>
+
+    <div class="container nvc-hero-inner">
+      <div class="nvc-hero-copy">
+        <div class="nvc-wordmark" aria-label="NexoraVC Private Limited">
+          <span class="nvc-wordmark-logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="44" height="37"></span>
+          <span class="nvc-wordmark-text">
+            <span class="nvc-wordmark-main">Nexora<span>VC</span></span>
+            <span class="nvc-wordmark-sub">Private Limited</span>
+          </span>
+        </div>
+        <div class="nvc-accent-bar" aria-hidden="true"></div>
+        <h1>Industrial Automation, Engineering &amp; Training</h1>
+        <p>Practical solutions for manufacturers, growing businesses and technical institutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2x2 Core Pillars Grid -->
+  <section class="nvc-services" aria-label="Core Services">
+    <div class="nvc-services-grid">
+
+      <!-- 1. Industrial Automation & Digitalisation -->
+      <a class="nvc-quadrant" href="mailto:nexoravc@gmail.com?subject=Industrial%20Automation%20%26%20Digitalisation%20Inquiry">
+        <span class="nvc-icon" aria-hidden="true">
+          <svg viewBox="0 0 88 88">
+            <rect class="s-navy" x="14" y="70" width="38" height="8" rx="2"/>
+            <path class="s-navy" d="M22 70l3-10h16l3 10"/>
+            <circle class="s-navy" cx="33" cy="52" r="7"/>
+            <path class="s-navy" d="M28 46L17 31M39 48L26 24"/>
+            <circle class="s-navy" cx="20" cy="24" r="6.5"/>
+            <path class="s-navy" d="M25 20l21-7M26 27l23-5"/>
+            <circle class="s-navy" cx="53" cy="17" r="6"/>
+            <path class="s-teal" d="M59 19l5 9"/>
+            <circle class="s-teal" cx="65" cy="32" r="4"/>
+            <path class="s-teal" d="M61 35l-6 7 3 8M69 35l6 7-3 8"/>
+            <path class="s-teal" d="M58 50h3M69 50h3"/>
+            <circle class="f-teal" cx="33" cy="52" r="2.2"/>
+            <circle class="f-teal" cx="20" cy="24" r="2"/>
+            <circle class="f-teal" cx="53" cy="17" r="1.9"/>
+          </svg>
+        </span>
+        <h2>Industrial Automation &amp; Digitalisation</h2>
+        <p>PLC, SCADA &amp; HMI &bull; MES &amp; Industry 4.0 &bull; Plant control towers</p>
+      </a>
+
+      <!-- 2. Manufacturing Engineering (links to the existing MES index page) -->
+      <a class="nvc-quadrant" href="manufacturing-engineering.html" aria-label="Manufacturing Engineering — Open Nexoravc MES Platform">
+        <span class="nvc-icon" aria-hidden="true">
+          <svg viewBox="0 0 88 88">
+            <path class="s-navy" d="M38 11h12l2.6 8.2c2.2.7 4.3 1.6 6.2 2.8l7.8-3.8 8.5 8.5-3.8 7.8c1.2 1.9 2.1 4 2.8 6.2L82 43.3v12l-8.2 2.6c-.7 2.2-1.6 4.3-2.8 6.2l3.8 7.8-8.5 8.5-7.8-3.8c-1.9 1.2-4 2.1-6.2 2.8L50 87.6H38l-2.6-8.2c-2.2-.7-4.3-1.6-6.2-2.8l-7.8 3.8-8.5-8.5 3.8-7.8c-1.2-1.9-2.1-4-2.8-6.2L6 55.3v-12l8.2-2.6c.7-2.2 1.6-4.3 2.8-6.2l-3.8-7.8 8.5-8.5 7.8 3.8c1.9-1.2 4-2.1 6.2-2.8L38 11z" transform="translate(0,-5.3)"/>
+            <circle class="s-teal" cx="44" cy="44" r="14.5"/>
+          </svg>
+        </span>
+        <h2>Manufacturing Engineering</h2>
+        <p>Solar &amp; electrical manufacturing &bull; Robotics &amp; warehouse automation &bull; Vision inspection &amp; laser solutions</p>
+        <span class="nvc-quad-link">
+          Explore MES Platform
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+
+      <!-- 3. Business & HR Consulting -->
+      <a class="nvc-quadrant" href="mailto:nexoravc@gmail.com?subject=Business%20%26%20HR%20Consulting%20Inquiry">
+        <span class="nvc-icon" aria-hidden="true">
+          <svg viewBox="0 0 88 88">
+            <circle class="s-navy" cx="18" cy="36" r="9"/>
+            <path class="s-navy" d="M6 67c0-9.5 5.4-16 12-16 3.1 0 5.9 1.4 8 3.8"/>
+            <circle class="s-navy" cx="70" cy="36" r="9"/>
+            <path class="s-navy" d="M82 67c0-9.5-5.4-16-12-16-3.1 0-5.9 1.4-8 3.8"/>
+            <circle class="s-teal" cx="44" cy="28" r="11.5"/>
+            <path class="s-teal" d="M23 70c0-13 9.2-22 21-22s21 9 21 22"/>
+          </svg>
+        </span>
+        <h2>Business &amp; HR Consulting</h2>
+        <p>Recruitment &bull; HR consulting &bull; Business development</p>
+      </a>
+
+      <!-- 4. Industrial Training -->
+      <a class="nvc-quadrant" href="mailto:nexoravc@gmail.com?subject=Industrial%20Training%20Inquiry">
+        <span class="nvc-icon" aria-hidden="true">
+          <svg viewBox="0 0 88 88">
+            <path class="s-navy" d="M8 35l36-15 36 15-36 15L8 35z"/>
+            <path class="s-navy" d="M22 41v15c0 5.5 9.8 11 22 11s22-5.5 22-11V41"/>
+            <path class="s-teal" d="M74 37.5v19"/>
+            <path class="s-teal" d="M71 56.5h6l1.5 11h-9l1.5-11z"/>
+          </svg>
+        </span>
+        <h2>Industrial Training</h2>
+        <p>Hands-on programs for colleges, polytechnics and working professionals</p>
+      </a>
+
+    </div>
+  </section>
 </main>
-<footer class="footer"><div class="container"><div class="footergrid"><div><a class="brand" href="#home"><span class="logo">N</span><span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><p>Connecting manufacturing operations, equipment, enterprise systems and industrial intelligence.</p></div><div><h4>Explore</h4><div class="footerlinks"><a href="#platform">Platform</a><a href="platform-architecture.html">Architecture</a><a href="mes-product.html">MES</a><a href="mom.html">MOM</a><a href="qms.html">QMS</a><a href="wms.html">WMS</a><a href="equipment-management.html">Equipment</a><a href="industrial-ai.html">Industrial AI</a><a href="connectivity.html">Connectivity</a><a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#connectivity">Connectivity</a></div></div><div><h4>Contact</h4><div class="footerlinks"><a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a><a href="+91 8920119581">+91 8920119581</a><a href="https://www.nexoravc.com">www.nexoravc.com</a><a href="#contact">Request a Demo</a></div></div></div><div class="copyright">© <span id="year"></span> Nexoravc MES. All rights reserved.</div></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body></html>
+
+<!-- Bottom Teal Call-to-Action Strip -->
+<a class="nvc-cta nx-magnetic" id="contact" href="mailto:nexoravc@gmail.com?subject=NexoraVC%20Project%20Inquiry">
+  <div class="nvc-cta-inner">
+    <span class="nvc-cta-text">Let&rsquo;s discuss your next project.</span>
+    <span class="nvc-cta-action">Get in Touch &rarr;</span>
+  </div>
+</a>
+
+<script>
+(function () {
+  var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!finePointer) return;
+  document.querySelectorAll(".nvc-quadrant").forEach(function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+      card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+    });
+  });
+})();
+</script>
+</body>
+</html>

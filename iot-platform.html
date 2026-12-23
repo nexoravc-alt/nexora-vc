@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Welcome to NexoraVC IoT Platform — A unified industrial intelligence platform delivering real-time OEE, ANDON monitoring, loss analysis and predictive insights across your entire shop floor.">
+<title>NexoraVC IoT Platform | Live Demo</title>
+<style>
+:root{
+  --navy:#081524;
+  --navy-deep:#050b1a;
+  --grid-bg:#060c1d;
+  --teal:#10b7a5;
+  --teal-hover:#55d9ca;
+  --cyan:#64e1df;
+  --ink:#f1f6fc;
+  --muted:#95a6be;
+  --line:rgba(255,255,255,.11);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--navy-deep)}
+body{
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background-color:var(--grid-bg);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% 0%,rgba(22,133,189,.28),transparent 62%),
+    radial-gradient(ellipse 55% 40% at 15% 18%,rgba(16,183,165,.16),transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 24%,rgba(99,102,241,.16),transparent 62%),
+    linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);
+  background-size:auto,auto,auto,46px 46px,46px 46px;
+  background-attachment:fixed;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.container{width:min(1180px,92%);margin:auto}
+
+/* Shared NexoraVC header/footer fallback */
+.nav{position:sticky;top:0;z-index:20;background:rgba(8,21,36,.95);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid #ffffff1a}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center;font-weight:900;font-size:20px}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.8px;font-weight:600}
+.links{display:flex;gap:24px;align-items:center;font-size:14px;color:#d3deeb}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--teal);color:#06202b;padding:12px 19px;border-radius:12px;
+  font-weight:750;font-size:14px;border:1px solid transparent;transition:.2s var(--ease);
+}
+.btn:hover{transform:translateY(-2px);background:var(--teal-hover)}
+
+.footer{background:#050b16;color:#c3d3df;padding:50px 0 24px;border-top:1px solid rgba(255,255,255,.08)}
+.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.footer h4{color:#fff;margin:0 0 12px}
+.footer p,.footer a{color:#9eb3c8;font-size:14px}
+.footer a:hover{color:var(--cyan)}
+.footerlinks{display:grid;gap:9px}
+.copyright{border-top:1px solid #ffffff14;margin-top:32px;padding-top:20px;font-size:12px;color:#788fa6}
+
+/* =========================================================
+   HUB VIEW (Matches uploaded IoT Platform screenshot)
+   ========================================================= */
+.iot-wrap{width:min(1260px,93%);margin:0 auto;padding:24px 0 72px}
+.iot-top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.iot-back-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+  color:#dce8f5;font-size:12.5px;font-weight:650;backdrop-filter:blur(10px);transition:.18s ease;
+}
+.iot-back-btn:hover{background:rgba(16,183,165,.18);border-color:rgba(100,225,223,.5);color:var(--cyan)}
+
+.iot-hero{text-align:center;padding:18px 0 38px;max-width:860px;margin:0 auto}
+.iot-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+  background:rgba(16,38,70,.72);border:1px solid rgba(96,165,250,.32);
+  color:#7dd3fc;font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;
+  box-shadow:0 6px 24px rgba(14,165,233,.14);
+}
+.iot-eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 10px #38bdf8}
+.iot-hero h1{
+  margin:20px 0 14px;
+  font-size:clamp(34px,5.2vw,58px);
+  line-height:1.08;
+  letter-spacing:-1.8px;
+  font-weight:800;
+  background:linear-gradient(100deg,#dbeafe 0%,#67e8f9 48%,#5eead4 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.iot-hero p{margin:0 auto;max-width:650px;color:#9eb2ca;font-size:clamp(14.5px,1.4vw,17px);line-height:1.55}
+
+.iot-stat-strip{
+  display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 24px;
+  margin-top:26px;padding:11px 22px;border-radius:999px;
+  background:rgba(12,24,48,.78);border:1px solid rgba(148,163,184,.2);
+  backdrop-filter:blur(14px);font-size:12.5px;color:#9cb0c8;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+}
+.iot-stat-strip b{color:#f1f6fc;font-weight:800;margin-right:4px}
+
+.iot-sec-label{
+  text-align:center;font-size:11px;font-weight:800;letter-spacing:2.2px;
+  text-transform:uppercase;color:#7e93ae;margin:6px 0 22px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+
+/* 3-Column Dark Glowing Module Cards */
+.iot-hub-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.mod-card{
+  --accent:#3b82f6;
+  --accent-soft:rgba(59,130,246,.16);
+  --accent-glow:rgba(59,130,246,.26);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+  padding:20px;
+  border-radius:18px;
+  border:1px solid rgba(148,163,184,.16);
+  border-left:2.5px solid var(--accent);
+  background:
+    radial-gradient(ellipse 85% 65% at 14% 0%,var(--accent-soft),transparent 62%),
+    linear-gradient(180deg,rgba(14,26,52,.92) 0%,rgba(8,16,34,.96) 100%);
+  box-shadow:0 12px 30px rgba(0,0,0,.32);
+  transition:transform .24s var(--ease),border-color .24s ease,box-shadow .24s ease;
+  overflow:hidden;
+  min-height:224px;
+}
+.mod-card:hover,.mod-card:focus-visible{
+  transform:translateY(-5px);
+  border-color:var(--accent);
+  box-shadow:0 20px 44px rgba(0,0,0,.44),0 0 28px var(--accent-glow);
+  outline:none;
+}
+.mod-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;
+}
+.mod-icon{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  color:#fff;flex-shrink:0;
+  background:linear-gradient(145deg,var(--accent),var(--accent-2,var(--accent)));
+  box-shadow:0 10px 24px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.mod-icon svg{width:24px;height:24px;display:block}
+.mod-meta{text-align:right;max-width:65%}
+.mod-meta-lbl{
+  display:block;font-size:9px;font-weight:800;letter-spacing:1.1px;
+  text-transform:uppercase;color:#6e83a0;margin-bottom:5px;
+}
+.mod-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.mod-tag{
+  padding:2px 6px;border-radius:5px;font-size:9px;font-weight:700;
+  color:#cbd5e1;background:rgba(255,255,255,.06);border:1px solid var(--accent-soft);
+}
+
+.mod-title{margin:0 0 7px;font-size:16.5px;font-weight:750;color:#f8fafc;letter-spacing:-.2px;line-height:1.25}
+.mod-desc{margin:0;font-size:12px;color:#8fa3bc;line-height:1.5;flex:1}
+
+/* Plant Utility 2x2 live mini readouts (exact match to screenshot) */
+.mod-mini-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px;
+}
+.mod-mini{
+  padding:7px 9px;border-radius:8px;
+  background:rgba(5,12,26,.65);border:1px solid rgba(56,189,248,.22);
+}
+.mod-mini small{display:block;font-size:8.5px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:#748aa6}
+.mod-mini b{display:block;font-size:12.5px;font-weight:800;color:#e0f2fe;margin-top:1px;font-variant-numeric:tabular-nums}
+
+.mod-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;
+}
+.live-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+  color:#34d399;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.34);
+}
+.live-pill i{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+.mod-arrow{
+  width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);color:#cbd5e1;font-size:13px;transition:.2s var(--ease);
+}
+.mod-card:hover .mod-arrow{background:var(--accent);color:#04121f;transform:translateX(2px)}
+
+/* =========================================================
+   DETAIL DASHBOARD VIEW (When a module card is clicked)
+   ========================================================= */
+.dash-shell{
+  border-radius:22px;overflow:hidden;
+  border:1px solid rgba(148,163,184,.22);
+  background:rgba(9,18,38,.9);
+  backdrop-filter:blur(16px);
+  box-shadow:0 24px 64px rgba(0,0,0,.45);
+}
+.dash-topbar{
+  padding:14px 20px;background:rgba(6,13,28,.92);border-bottom:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.dash-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.dash-select{
+  height:34px;padding:0 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);color:#f1f6fc;font-size:12px;font-weight:600;outline:none;
+}
+.dash-select option{background:#081524;color:#fff}
+.dash-live-btn{
+  display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;
+  border:1px solid rgba(52,211,153,.4);background:rgba(16,185,129,.15);color:#6ee7b7;
+  font-size:11.5px;font-weight:750;
+}
+.dash-live-btn.is-paused{border-color:rgba(251,191,36,.4);background:rgba(245,158,11,.15);color:#fde68a}
+.dash-clock{font-size:11.5px;color:#94a3b8;font-variant-numeric:tabular-nums}
+
+.dash-body{padding:22px 24px 28px}
+.dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.dash-head h2{margin:0 0 3px;font-size:24px;color:#fff;letter-spacing:-.5px}
+.dash-sub{font-size:12.5px;color:#94a3b8}
+
+.dash-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;
+  border:1px solid transparent;background:var(--teal);color:#06202b;font-weight:750;font-size:12px;
+}
+.dash-btn:hover{background:var(--teal-hover)}
+.dash-btn.sec{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#e2e8f0}
+.dash-btn.sec:hover{background:rgba(100,225,223,.14);border-color:var(--cyan);color:#fff}
+.dash-btn.sm{padding:5px 10px;font-size:11px;border-radius:8px}
+
+.d-grid{display:grid;gap:14px;margin-bottom:16px}
+.d-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.d-cols-2{grid-template-columns:1.2fr 1fr}
+.d-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.d-cols-even{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.d-card{
+  background:rgba(13,24,48,.78);border:1px solid rgba(148,163,184,.16);
+  border-radius:16px;padding:16px;
+}
+.d-card-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:13.5px;font-weight:750;color:#f1f6fc}
+.d-card-title small{color:#8fa3bc;font-weight:500;font-size:11.5px}
+.d-kpi-lbl{font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#8fa3bc}
+.d-kpi-val{font-size:26px;font-weight:800;color:#fff;margin:6px 0 2px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+.d-kpi-foot{font-size:11.5px;color:#5eead4;font-weight:600}
+.d-kpi-foot.warn{color:#fbbf24}
+.d-kpi-foot.danger{color:#fb7185}
+
+.d-twrap{overflow:auto}
+.d-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.d-tbl th{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.1);font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#8fa3bc;white-space:nowrap}
+.d-tbl td{padding:10px;border-bottom:1px solid rgba(255,255,255,.06);color:#e2e8f0;white-space:nowrap}
+.d-tbl tbody tr:last-child td{border-bottom:0}
+.d-tbl tbody tr.clickable{cursor:pointer}
+.d-tbl tbody tr.clickable:hover td{background:rgba(100,225,223,.08)}
+
+.d-st{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:750;border:1px solid transparent}
+.d-st.run,.d-st.ok,.d-st.pass,.d-st.active{background:rgba(16,185,129,.16);color:#6ee7b7;border-color:rgba(16,185,129,.35)}
+.d-st.warn,.d-st.due,.d-st.hold{background:rgba(245,158,11,.16);color:#fde68a;border-color:rgba(245,158,11,.35)}
+.d-st.down,.d-st.fail{background:rgba(244,63,94,.16);color:#fda4af;border-color:rgba(244,63,94,.35)}
+.d-st.info{background:rgba(56,189,248,.16);color:#bae6fd;border-color:rgba(56,189,248,.35)}
+
+.d-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
+.d-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#14b8a6,#38bdf8)}
+.d-bar.warn i{background:linear-gradient(90deg,#f59e0b,#f97316)}
+.d-bar.danger i{background:linear-gradient(90deg,#f43f5e,#dc2626)}
+
+.d-andon{border-radius:16px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:8px;border:1px solid rgba(255,255,255,.16)}
+.d-andon.run{background:linear-gradient(135deg,#065f46,#0d9488)}
+.d-andon.warn{background:linear-gradient(135deg,#92400e,#d97706)}
+.d-andon.down{background:linear-gradient(135deg,#881337,#e11d48)}
+
+.d-arch-btn{width:100%;text-align:left;padding:13px 15px;border-radius:13px;border:1px solid rgba(148,163,184,.2);background:rgba(255,255,255,.04);color:#e2e8f0;transition:.16s}
+.d-arch-btn:hover,.d-arch-btn.is-selected{border-color:#2dd4bf;background:rgba(20,184,166,.16)}
+.d-arch-btn small{display:block;font-size:10px;font-weight:800;letter-spacing:1.2px;color:#5eead4;text-transform:uppercase}
+.d-arch-btn strong{display:block;font-size:14.5px;margin:2px 0;color:#fff}
+.d-arch-btn span{font-size:11.5px;color:#9eb2ca}
+.d-chip{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(45,212,191,.14);color:#99f6e4;border:1px solid rgba(45,212,191,.3)}
+
+.d-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.d-tab{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#cbd5e1;font-size:12px;font-weight:700}
+.d-tab.is-active{background:var(--teal);border-color:var(--teal);color:#041e26}
+
+/* Modal & Toast */
+.iot-modal-back{position:fixed;inset:0;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:1300}
+.iot-modal{background:#0b162d;border:1px solid rgba(100,225,223,.3);border-radius:20px;padding:24px;width:min(520px,100%);max-height:90vh;overflow:auto;color:#f1f6fc;box-shadow:0 28px 70px rgba(0,0,0,.55)}
+.iot-close{float:right;width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font-size:15px}
+.iot-toast{position:fixed;bottom:24px;left:24px;background:#0c1e3a;color:#fff;border:1px solid rgba(100,225,223,.4);padding:11px 16px;border-radius:12px;font-size:12.5px;font-weight:600;z-index:1400;display:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+
+.iot-hidden{display:none!important}
+
+/* Quick bottom CTA */
+.iot-cta{
+  margin-top:44px;padding:28px 32px;border-radius:22px;
+  border:1px solid rgba(100,225,223,.25);
+  background:radial-gradient(ellipse at 85% 20%,rgba(16,183,165,.22),transparent 52%),linear-gradient(125deg,rgba(10,25,52,.94),rgba(8,36,52,.94));
+  display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+}
+.iot-cta h3{margin:0 0 4px;font-size:21px;color:#fff}
+.iot-cta p{margin:0;color:#a5bad0;font-size:14px}
+
+@media(max-width:1024px){
+  .iot-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .d-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .d-cols-2,.d-cols-3,.d-cols-even{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .links{display:none}
+  .navin{height:68px}
+  .iot-hub-grid{grid-template-columns:1fr}
+  .iot-stat-strip{border-radius:18px;gap:10px 16px;padding:12px 16px}
+  .dash-body{padding:16px}
+  .d-kpis{grid-template-columns:1fr 1fr}
+  .footergrid{grid-template-columns:1fr}
+  .dash-clock{display:none}
+}
+</style>
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-mark.svg">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="manufacturing-engineering.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span>
+      <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <nav class="links"><a href="manufacturing-engineering.html">Home</a></nav>
+    <a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a>
+  </div>
+</header>
+
+<main class="iot-wrap">
+  <div class="iot-top-bar">
+    <a class="iot-back-btn" href="index.html">← Back to Home</a>
+    <button type="button" class="iot-back-btn iot-hidden" id="backToHubBtn" onclick="showHub()">▦ All Dashboard Modules</button>
+  </div>
+
+  <!-- HUB VIEW (matches uploaded screenshot) -->
+  <div id="hubView">
+    <section class="iot-hero">
+      <span class="iot-eyebrow"><span class="iot-eyebrow-dot"></span>Industrial IoT · Real-Time Analytics</span>
+      <h1>Welcome to NexoraVC<br>IoT Platform</h1>
+      <p>A unified industrial intelligence platform delivering real-time OEE, ANDON monitoring, loss analysis and predictive insights — across your entire shop floor.</p>
+      <div class="iot-stat-strip">
+        <span><b>20</b>Machines Live</span>
+        <span><b>6</b>Departments</span>
+        <span><b>16</b>Dashboard Modules</span>
+        <span><b>∞</b>Real-Time Updates</span>
+        <span><b>0</b>Database Required</span>
+      </div>
+    </section>
+
+    <div class="iot-sec-label">▦ Select a Dashboard Module</div>
+    <div class="iot-hub-grid" id="hubGrid"></div>
+
+    <div class="iot-cta">
+      <div>
+        <h3>Want this NexoraVC IoT Platform connected to your actual machines?</h3>
+        <p>Connect PLCs, OPC UA, MQTT, SCADA, injection molding presses, CNC machines and energy meters with our engineering team.</p>
+      </div>
+      <a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE DETAIL DASHBOARD VIEW -->
+  <div id="dashView" class="iot-hidden">
+    <div class="dash-shell">
+      <div class="dash-topbar">
+        <div class="dash-controls">
+          <button type="button" class="dash-btn sec" onclick="showHub()">← All Modules</button>
+          <select id="plantSelect" class="dash-select" onchange="onFilterChange()" aria-label="Plant">
+            <option>Plant A — Pune</option>
+            <option>Plant B — Noida</option>
+            <option>Plant C — Chennai</option>
+          </select>
+          <select id="shiftSelect" class="dash-select" onchange="onFilterChange()" aria-label="Shift">
+            <option>Shift A (06:00–14:00)</option>
+            <option>Shift B (14:00–22:00)</option>
+            <option>Shift C (22:00–06:00)</option>
+          </select>
+        </div>
+        <div class="dash-controls">
+          <button type="button" id="liveToggleBtn" class="dash-live-btn" onclick="toggleLive()">
+            <span style="width:7px;height:7px;border-radius:50%;background:currentColor"></span>
+            <span id="liveToggleText">Live Feed ON</span>
+          </button>
+          <span class="dash-clock" id="iotClock">--:--:--</span>
+        </div>
+      </div>
+      <div class="dash-body" id="dashBody"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footergrid">
+      <div>
+        <a class="brand" href="manufacturing-engineering.html">
+          <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span>
+          <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+        </a>
+        <p>Connecting manufacturing operations, equipment, enterprise systems and AI-powered business applications.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <div class="footerlinks">
+          <a href="nexoravc-enquiry-page.html">Enterprise Software Development</a>
+          <a href="nexoravc-enquiry-page.html">Talent Acquisition</a>
+          <a href="manufacturing-engineering.html">Industrial Automation &amp; Digital Transformation</a>
+          <a href="training.html">Training &amp; Development</a>
+        </div>
+      </div>
+      <div>
+        <h4>Demos &amp; Contact</h4>
+        <div class="footerlinks">
+          <a href="iot-platform.html">Live IoT Platform</a>
+          <a href="nexoravc_restaurant_management_demo.html">AI Restaurant Management</a>
+          <a href="hrms-portal.html">AI HRMS Portal</a>
+          <a href="about-us.html">About Us</a>
+          <a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> NEXORAVC PRIVATE LIMITED. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="iot-modal-back" id="iotModalBack" role="dialog" aria-modal="true">
+  <div class="iot-modal" id="iotModal"></div>
+</div>
+<div class="iot-toast" id="iotToast" role="status" aria-live="polite"></div>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const ICO = {
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+  drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  asm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>',
+  cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
+  plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h4"/></svg>',
+  wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  wh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg>'
+};
+
+const MODULES = [
+  { id:"shop-floor", title:"Shop Floor Dashboard", icon:"grid", accent:"#3b82f6", accent2:"#6366f1", soft:"rgba(59,130,246,.2)", glow:"rgba(59,130,246,.3)", desc:"Real-time ANDON board, OEE metrics, hourly production tracking, six big losses and machine-level drill-down across active lines." },
+  { id:"injection-molding", title:"Injection Molding Dashboard", icon:"drop", accent:"#10b981", accent2:"#059669", soft:"rgba(16,185,129,.2)", glow:"rgba(16,185,129,.3)", desc:"6-machine live simulation: barrel temperatures, mold temps, shot production, OEE, cycle time analysis and real-time parameter trending." },
+  { id:"cnc", title:"CNC Machine Dashboard", icon:"gear", accent:"#a855f7", accent2:"#7c3aed", soft:"rgba(168,85,247,.2)", glow:"rgba(168,85,247,.32)", meta:"Machines", tags:["VMC","HMC","Lathe","5-Axis"], desc:"Live simulation: spindle RPM, feed rate, tool life, OEE components, production vs target, ANDON board and alarm tracking." },
+  { id:"press-shop", title:"Press Shop Dashboard", icon:"bolt", accent:"#f97316", accent2:"#ea580c", soft:"rgba(249,115,22,.2)", glow:"rgba(249,115,22,.3)", meta:"Presses", tags:["Hydraulic","Eccentric","Progressive"], desc:"Live simulation: SPM, tonnage, die temperature, vibration, die life, shot counters, OEE and real-time alarm tracking." },
+  { id:"assembly", title:"Assembly Line Dashboard", icon:"asm", accent:"#06b6d4", accent2:"#0284c7", soft:"rgba(6,182,212,.2)", glow:"rgba(6,182,212,.3)", desc:"Conveyor speed, DC tool torque, barcode traceability, takt vs cycle time, station ANDON, operator calls and hourly production trends." },
+  { id:"quality", title:"Quality Management", icon:"check", accent:"#f59e0b", accent2:"#d97706", soft:"rgba(245,158,11,.2)", glow:"rgba(245,158,11,.3)", desc:"SPC X-bar charts, Cp/Cpk analysis, defect Pareto, CAPA tracking, inspection log and real-time quality gate status." },
+  { id:"energy", title:"Energy Monitoring", icon:"bolt", accent:"#84cc16", accent2:"#16a34a", soft:"rgba(132,204,22,.18)", glow:"rgba(132,204,22,.3)", desc:"kW/kWh/cost/CO₂, 24-hr load curve, power factor, feeder health, peak demand, shift energy, SEC and real-time alert panel." },
+  { id:"maintenance", title:"Predictive Maintenance", icon:"cpu", accent:"#f43f5e", accent2:"#be123c", soft:"rgba(244,63,94,.2)", glow:"rgba(244,63,94,.3)", desc:"Vibration, temperature, motor load current, lubrication level & hydraulic pressure — live machine health, fault alerts & mold PM tracking." },
+  { id:"planning", title:"Production Planning", icon:"plan", accent:"#eab308", accent2:"#ca8a04", soft:"rgba(234,179,8,.18)", glow:"rgba(234,179,8,.28)", meta:"Planning", tags:["Schedule","Capacity","Shifts"], desc:"Weekly schedule, capacity planning, 3-shift operator assignments, work-order tracking with on-time delivery KPIs." },
+  { id:"utilities", title:"Plant Utility Monitoring", icon:"wave", accent:"#0ea5e9", accent2:"#0369a1", soft:"rgba(14,165,233,.2)", glow:"rgba(14,165,233,.32)", meta:"Utilities", tags:["Compressed Air","Water","Steam"], desc:"Air compressors, chilled water, cooling towers, steam lines, effluent quality and electrical feeders with utilization %.", mini:[{k:"Compressed Air",v:"6.5 bar"},{k:"Chill Water",v:"12 °C"},{k:"Steam",v:"8.5 barg"},{k:"Total Power",v:"510 kW"}] },
+  { id:"mold-die", title:"Mold & Die Management", icon:"layers", accent:"#6366f1", accent2:"#4338ca", soft:"rgba(99,102,241,.22)", glow:"rgba(99,102,241,.3)", meta:"Identification", tags:["RFID","Barcode"], desc:"Molds & dies tracked across Press & IMM machines — total shot count, running status, PM alerts, life-over tracking and RFID/Barcode ID." },
+  { id:"warehouse", title:"Warehouse Management", icon:"wh", accent:"#60a5fa", accent2:"#2563eb", soft:"rgba(96,165,250,.2)", glow:"rgba(96,165,250,.3)", meta:"Logistics", tags:["FIFO","RACK","GRN/DO"], desc:"FIFO rack management, inward GRN, outward dispatch, bin heatmap, stock alerts and zone utilization dashboard." },
+  { id:"iot-arch", title:"IoT Architecture & Data Flow", icon:"asm", accent:"#22c55e", accent2:"#15803d", soft:"rgba(34,197,94,.2)", glow:"rgba(34,197,94,.3)", meta:"Data Flow", tags:["MQTT","OPC UA","Modbus"], desc:"5-layer live architecture diagram — Field devices, Edge gateways, Protocol transport, Platform core and dashboards with real-time metrics." },
+  { id:"andon", title:"ANDON Dashboard", icon:"asm", accent:"#16a34a", accent2:"#15803d", soft:"rgba(22,163,74,.2)", glow:"rgba(22,163,74,.3)", meta:"Machine Status", tags:["PLC","Sensors"], desc:"Visual alert system signaling line problems in real time. Enables quick escalation, reduces downtime, improves quality and shop-floor flow." },
+  { id:"realtime", title:"Real Time Monitoring System", icon:"plan", accent:"#f59e0b", accent2:"#d97706", soft:"rgba(245,158,11,.18)", glow:"rgba(245,158,11,.28)", meta:"Machine Status", tags:["PLC","Sensors"], desc:"Live multi-machine telemetry matrix streaming cycle times, loads, temperatures and vibration with instant fault drill-down." },
+  { id:"analysis", title:"Analysis Report", icon:"chart", accent:"#22c55e", accent2:"#0d9488", soft:"rgba(34,197,94,.2)", glow:"rgba(34,197,94,.3)", meta:"Reports", tags:["OEE","CSV","KPIs"], desc:"Shift & daily executive summaries, downtime Pareto, energy intensity analysis and one-click CSV report download." }
+];
+
+let state = { view: null, live: true, plant: "Plant A — Pune", shift: "Shift A (06:00–14:00)", archLayer: 0, rtFilter: "All" };
+
+let machines = [
+  { id:"IMM-01", type:"Injection Molding", line:"Line 1", status:"run", oee:86, parts:1240, target:1400, temp:232, load:74, cycle:28.4, rpm:0, vibration:1.8, kwh:42.6 },
+  { id:"IMM-02", type:"Injection Molding", line:"Line 1", status:"run", oee:81, parts:1118, target:1400, temp:229, load:69, cycle:30.1, rpm:0, vibration:2.1, kwh:39.2 },
+  { id:"IMM-03", type:"Injection Molding", line:"Line 1", status:"warn", oee:64, parts:812, target:1300, temp:244, load:88, cycle:33.8, rpm:0, vibration:4.3, kwh:46.8 },
+  { id:"CNC-01", type:"CNC Machine", line:"Line 2", status:"run", oee:89, parts:468, target:520, temp:36, load:62, cycle:42.0, rpm:11850, vibration:1.2, kwh:28.5 },
+  { id:"CNC-02", type:"CNC Machine", line:"Line 2", status:"run", oee:84, parts:422, target:520, temp:39, load:71, cycle:44.5, rpm:10900, vibration:1.7, kwh:31.1 },
+  { id:"CNC-03", type:"CNC Machine", line:"Line 2", status:"down", oee:41, parts:184, target:500, temp:51, load:0, cycle:0, rpm:0, vibration:0.2, kwh:4.2 },
+  { id:"PRS-01", type:"Press Shop", line:"Line 3", status:"run", oee:83, parts:3820, target:4200, temp:44, load:78, cycle:2.1, rpm:28, vibration:2.4, kwh:54.0 },
+  { id:"PRS-02", type:"Press Shop", line:"Line 3", status:"warn", oee:70, parts:2910, target:4000, temp:48, load:85, cycle:2.4, rpm:24, vibration:3.7, kwh:51.3 },
+  { id:"ASM-01", type:"Assembly Line", line:"Line 4", status:"run", oee:91, parts:642, target:700, temp:27, load:82, cycle:38.0, rpm:0, vibration:0.9, kwh:18.4 },
+  { id:"ASM-02", type:"Assembly Line", line:"Line 4", status:"run", oee:88, parts:608, target:700, temp:28, load:79, cycle:39.2, rpm:0, vibration:1.0, kwh:17.6 }
+];
+
+let andonAlerts = [
+  { id:"AN-1", station:"CNC-03 · Line 2", level:"down", title:"Spindle Overload Fault", elapsed:"14m 22s", owner:"Maintenance Team", ack:false },
+  { id:"AN-2", station:"IMM-03 · Line 1", level:"warn", title:"Zone 3 Temp High (+12°C)", elapsed:"08m 10s", owner:"Process Engg.", ack:false },
+  { id:"AN-3", station:"PRS-02 · Line 3", level:"warn", title:"Coil Material Low (<15%)", elapsed:"05m 45s", owner:"Material Supply", ack:false },
+  { id:"AN-4", station:"IMM-01 · Line 1", level:"run", title:"Running Normal — Cycle OK", elapsed:"Shift A", owner:"Auto Mode", ack:true },
+  { id:"AN-5", station:"CNC-01 · Line 2", level:"run", title:"Tool Life 78% — On Target", elapsed:"Shift A", owner:"Auto Mode", ack:true },
+  { id:"AN-6", station:"ASM-01 · Line 4", level:"run", title:"Takt Balanced · FPY 98.9%", elapsed:"Shift A", owner:"Auto Mode", ack:true }
+];
+
+let energySeries = [482, 496, 488, 514, 508, 522, 510, 526, 518, 531, 516, 510];
+const ARCH_LAYERS = [
+  { tag:"Layer 1 · Field Devices", title:"Machines, PLCs, Sensors & Energy Meters", summary:"Injection molding presses, CNC controllers, hydraulic presses, assembly robots, vibration/temp sensors and power meters.", specs:["Cycle & stroke pulses","Barrel zone °C","Spindle RPM / load","3-phase kW / PF meters"] },
+  { tag:"Layer 2 · Edge Gateways", title:"Industrial Edge Gateways & Store-Forward", summary:"Collects high-frequency OT signals securely with local buffering and zero impact on PLC cycle times.", specs:["OPC UA","MQTT / Sparkplug B","Modbus TCP / RTU","SECS/GEM"] },
+  { tag:"Layer 3 · Protocol Transport", title:"Real-Time Broker & Time-Series Storage", summary:"Stream ingestion normalizes tags, validates timestamps and persists historical telemetry for trend & audit analysis.", specs:["Sub-second pub/sub","Time-series DB","Tag mapping","Alarm logs"] },
+  { tag:"Layer 4 · Platform Core", title:"OEE Engine, Loss Analysis & Predictive AI", summary:"Computes live OEE, detects vibration/thermal anomalies, tracks mold/tool life and schedules work orders.", specs:["OEE (A × P × Q)","Anomaly detection","RUL forecasting","Defect Pareto"] },
+  { tag:"Layer 5 · Applications", title:"Dashboards, ANDON, Alerts & ERP Reports", summary:"Role-based screens for operators, supervisors, maintenance teams and leadership across TVs, desktops and phones.", specs:["ANDON Boards","Shift KPI TVs","Alerts","CSV & ERP Sync"] }
+];
+
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const statusLabel = s => s==="run"?"Running":s==="warn"?"Warning":s==="down"?"Breakdown":s;
+const avgOee = list => list.length ? Math.round(list.reduce((s,m)=>s+m.oee,0)/list.length) : 0;
+let toastTimer = null;
+const toast = m => { const el=document.getElementById("iotToast"); el.textContent=m; el.style.display="block"; clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.style.display="none",2500); };
+
+function renderHub(){
+  document.getElementById("hubGrid").innerHTML = MODULES.map(m => `
+    <button type="button" class="mod-card" style="--accent:${m.accent};--accent-2:${m.accent2};--accent-soft:${m.soft};--accent-glow:${m.glow}" onclick="openModule('${m.id}')">
+      <div class="mod-top">
+        <span class="mod-icon">${ICO[m.icon]}</span>
+        ${m.tags ? `<div class="mod-meta"><span class="mod-meta-lbl">${esc(m.meta||"")}</span><div class="mod-tags">${m.tags.map(t=>`<span class="mod-tag">${esc(t)}</span>`).join("")}</div></div>` : ""}
+      </div>
+      <h2 class="mod-title">${esc(m.title)}</h2>
+      <p class="mod-desc">${esc(m.desc)}</p>
+      ${m.mini ? `<div class="mod-mini-grid">${m.mini.map(x=>`<div class="mod-mini"><small>${esc(x.k)}</small><b>${esc(x.v)}</b></div>`).join("")}</div>` : ""}
+      <div class="mod-foot">
+        <span class="live-pill"><i></i>Live Now</span>
+        <span class="mod-arrow" aria-hidden="true">→</span>
+      </div>
+    </button>
+  `).join("");
+}
+
+function showHub(){
+  state.view = null;
+  document.getElementById("dashView").classList.add("iot-hidden");
+  document.getElementById("hubView").classList.remove("iot-hidden");
+  document.getElementById("backToHubBtn").classList.add("iot-hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openModule(id){
+  state.view = id;
+  document.getElementById("hubView").classList.add("iot-hidden");
+  document.getElementById("dashView").classList.remove("iot-hidden");
+  document.getElementById("backToHubBtn").classList.remove("iot-hidden");
+  renderDash();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function onFilterChange(){
+  state.plant = document.getElementById("plantSelect").value;
+  state.shift = document.getElementById("shiftSelect").value;
+  renderDash();
+  toast("Showing " + state.plant);
+}
+
+function toggleLive(){
+  state.live = !state.live;
+  document.getElementById("liveToggleBtn").classList.toggle("is-paused", !state.live);
+  document.getElementById("liveToggleText").textContent = state.live ? "Live Feed ON" : "Paused";
+}
+
+function svgBars(items, maxVal, color="#14b8a6", h=155){
+  const w=520, pad=28, bw=Math.max(20, Math.floor((w-pad*2)/items.length)-12);
+  const gap=(w-pad*2-bw*items.length)/Math.max(1,items.length-1);
+  return `<svg viewBox="0 0 ${w} ${h+30}" style="width:100%;height:auto;display:block">
+    <line x1="${pad}" y1="${h}" x2="${w-pad}" y2="${h}" stroke="rgba(255,255,255,.12)"/>
+    ${items.map((it,i)=>{
+      const x=pad+i*(bw+gap), bh=Math.max(4,Math.round((it.val/(maxVal||1))*(h-24))), y=h-bh;
+      return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${it.color||color}"/>
+        <text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f6fc">${it.labelVal||it.val}</text>
+        <text x="${x+bw/2}" y="${h+18}" text-anchor="middle" font-size="10.5" fill="#8fa3bc">${esc(it.lbl)}</text>`;
+    }).join("")}
+  </svg>`;
+}
+
+function svgSpark(vals, stroke="#2dd4bf", h=140){
+  const w=520, pad=12, min=Math.min(...vals)-12, max=Math.max(...vals)+12;
+  const pts=vals.map((v,i)=>`${(pad+(i/(vals.length-1))*(w-pad*2)).toFixed(1)},${(h-pad-((v-min)/(max-min||1))*(h-pad*2)).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">
+    <polygon points="${pad},${h-pad} ${pts} ${w-pad},${h-pad}" fill="${stroke}" opacity="0.16"/>
+    <polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function svgGauge(pct, lbl, color="#2dd4bf"){
+  const r=40, c=2*Math.PI*r, off=c*(1-Math.max(0,Math.min(100,pct))/100);
+  return `<div style="text-align:center">
+    <svg viewBox="0 0 104 104" width="104" height="104" style="display:block;margin:0 auto">
+      <circle cx="52" cy="52" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9"/>
+      <circle cx="52" cy="52" r="${r}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 52 52)"/>
+      <text x="52" y="57" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${pct}%</text>
+    </svg>
+    <div style="font-size:12px;color:#9eb2ca;font-weight:600;margin-top:4px">${esc(lbl)}</div>
+  </div>`;
+}
+
+const dHead = (t, sub, act="") => `<div class="dash-head"><div><h2>${esc(t)}</h2><div class="dash-sub">${esc(state.plant)} · ${esc(state.shift)} · ${esc(sub)}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap">${act}</div></div>`;
+const dKpi = (l, v, f, c="") => `<div class="d-card"><div class="d-kpi-lbl">${esc(l)}</div><div class="d-kpi-val">${v}</div><div class="d-kpi-foot ${c}">${esc(f)}</div></div>`;
+
+function renderDash(){
+  const v = state.view;
+  if(!v) return;
+  const oee = avgOee(machines);
+  const parts = machines.reduce((s,m)=>s+m.parts,0);
+  let html = "";
+
+  if(v==="shop-floor"){
+    html = dHead("Shop Floor Dashboard","Live OEE, machine status & shift output",`<button type="button" class="dash-btn" onclick="exportReport()">↓ Export CSV</button>`) +
+      `<div class="d-grid d-kpis">${dKpi("Overall OEE",oee+"%","Target 85%")}${dKpi("Active Machines",machines.filter(m=>m.status==="run").length+" / "+machines.length,"Live monitoring")}${dKpi("Total Output",parts.toLocaleString("en-IN"),"Shift count")}${dKpi("Active Alarms",andonAlerts.filter(a=>a.level!=="run"&&!a.ack).length,"ANDON queue","warn")}</div>
+      <div class="d-grid d-cols-2"><div class="d-card"><div class="d-card-title">Line-wise OEE <small>Live %</small></div>${svgBars(["Line 1","Line 2","Line 3","Line 4"].map(ln=>({lbl:ln,val:avgOee(machines.filter(m=>m.line===ln)),labelVal:avgOee(machines.filter(m=>m.line===ln))+"%"})),100)}</div><div class="d-card"><div class="d-card-title">OEE Breakdown</div><div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px;padding:10px 0">${svgGauge(Math.min(99,oee+8),"Availability","#2dd4bf")}${svgGauge(Math.min(99,oee+4),"Performance","#38bdf8")}${svgGauge(98,"Quality","#34d399")}</div></div></div>
+      <div class="d-card"><div class="d-card-title">Machine Telemetry Matrix <small>Click any row</small></div><div class="d-twrap"><table class="d-tbl"><thead><tr><th>Machine</th><th>Type</th><th>Line</th><th>OEE</th><th>Output</th><th>Load</th><th>Status</th></tr></thead><tbody>${machines.map(m=>`<tr class="clickable" onclick="openMachineModal('${m.id}')"><td><b>${m.id}</b></td><td>${m.type}</td><td>${m.line}</td><td><b>${m.oee}%</b></td><td>${m.parts} / ${m.target}</td><td>${m.load}%</td><td><span class="d-st ${m.status}">${statusLabel(m.status)}</span></td></tr>`).join("")}</tbody></table></div></div>`;
+  } else if(v==="injection-molding"){
+    const imms = machines.filter(m=>m.type==="Injection Molding");
+    html = dHead("Injection Molding Dashboard","Barrel temperatures, cycle times & shot counters") +
+      `<div class="d-grid d-kpis">${dKpi("Molding OEE",avgOee(imms)+"%","Line 1")}${dKpi("Total Shots",imms.reduce((s,m)=>s+m.parts,0).toLocaleString("en-IN"),"4-cavity molds")}${dKpi("Avg Cycle",(imms.reduce((s,m)=>s+m.cycle,0)/imms.length).toFixed(1)+" s","Target 29.0 s")}${dKpi("Peak Barrel",Math.max(...imms.map(m=>m.temp))+" °C","Limit 245 °C","warn")}</div>
+      <div class="d-grid d-cols-3">${imms.map(m=>`<div class="d-card"><div class="d-card-title"><span>${m.id} · 250T</span><span class="d-st ${m.status}">${statusLabel(m.status)}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:10px"><div><span class="dash-sub">Temp</span><br><b>${m.temp} °C</b></div><div><span class="dash-sub">Cycle</span><br><b>${m.cycle} s</b></div><div><span class="dash-sub">Load</span><br><b>${m.load}%</b></div><div><span class="dash-sub">Shots</span><br><b>${m.parts}</b></div></div><div class="d-bar${m.status==="warn"?" warn":""}"><i style="width:${Math.min(100,Math.round(m.parts/m.target*100))}%"></i></div></div>`).join("")}</div>`;
+  } else if(v==="cnc"){
+    const cncs = machines.filter(m=>m.type==="CNC Machine");
+    html = dHead("CNC Machine Dashboard","Spindle RPM, load, coolant & tool life") +
+      `<div class="d-grid d-cols-3">${cncs.map((m,i)=>`<div class="d-card"><div class="d-card-title"><span>${m.id} · VMC</span><span class="d-st ${m.status}">${statusLabel(m.status)}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:10px"><div><span class="dash-sub">RPM</span><br><b>${m.rpm.toLocaleString("en-IN")}</b></div><div><span class="dash-sub">Load</span><br><b>${m.load}%</b></div><div><span class="dash-sub">Coolant</span><br><b>${m.temp} °C</b></div><div><span class="dash-sub">Parts</span><br><b>${m.parts}</b></div></div><div class="dash-sub" style="margin-bottom:5px">Tool life (${[68,18,44][i]}%)</div><div class="d-bar${i===1?" warn":i===2?" danger":""}"><i style="width:${[68,18,44][i]}%"></i></div></div>`).join("")}</div>`;
+  } else if(v==="press-shop"){
+    const prs = machines.filter(m=>m.type==="Press Shop");
+    html = dHead("Press Shop Dashboard","Strokes/min, tonnage load & die life") +
+      `<div class="d-grid d-cols-even">${prs.map(m=>`<div class="d-card"><div class="d-card-title"><span>${m.id} · 400T</span><span class="d-st ${m.status}">${statusLabel(m.status)}</span></div><div style="display:flex;align-items:center;justify-content:space-around;gap:14px;flex-wrap:wrap">${svgGauge(m.load,"Tonnage Load",m.load>82?"#f59e0b":"#2dd4bf")}<div style="font-size:13px;display:grid;gap:6px"><div><span class="dash-sub">Active Die:</span> <b>DIE-${m.id.slice(-2)}A</b></div><div><span class="dash-sub">SPM:</span> <b>${m.rpm}</b></div><div><span class="dash-sub">Oil Temp:</span> <b>${m.temp} °C</b></div><div><span class="dash-sub">Strokes:</span> <b>${m.parts.toLocaleString("en-IN")}</b></div></div></div></div>`).join("")}</div>`;
+  } else if(v==="assembly"){
+    html = dHead("Assembly Line Dashboard","Takt balance & station cycle times") +
+      `<div class="d-grid d-kpis">${dKpi("Line OEE","89%","6 stations")}${dKpi("Takt Target","40 s","Stn 3: 43s","warn")}${dKpi("FPY","98.9%","EOL test")}${dKpi("Built",machines.filter(m=>m.type==="Assembly Line").reduce((s,m)=>s+m.parts,0),"Shift output")}</div>
+      <div class="d-card"><div class="d-card-title">Station Cycle Time (s)</div>${svgBars([{lbl:"Stn 1",val:36},{lbl:"Stn 2",val:38},{lbl:"Stn 3",val:43,color:"#f59e0b"},{lbl:"Stn 4",val:35},{lbl:"Stn 5",val:37},{lbl:"EOL",val:34}],52,"#06b6d4")}</div>`;
+  } else if(v==="quality"){
+    html = dHead("Quality Management","FPY, PPM, defect Pareto & inspection lots") +
+      `<div class="d-grid d-kpis">${dKpi("FPY","98.4%","+0.6%")}${dKpi("PPM","1,580","Target <1,500","warn")}${dKpi("Lots Passed","28 / 30","2 on hold","warn")}${dKpi("Open CAPAs","3","1 urgent")}</div>
+      <div class="d-card"><div class="d-card-title">Defect Pareto</div>${svgBars([{lbl:"Flash",val:42,color:"#f43f5e"},{lbl:"Burr",val:29,color:"#f59e0b"},{lbl:"Dim OOT",val:19,color:"#38bdf8"},{lbl:"Scratch",val:14},{lbl:"Short Shot",val:9},{lbl:"Label",val:5}],48)}</div>`;
+  } else if(v==="energy"){
+    html = dHead("Energy Monitoring","Real-time kW demand, PF & solar/grid split") +
+      `<div class="d-grid d-kpis">${dKpi("Total Power",energySeries[energySeries.length-1]+" kW","Limit 600 kW")}${dKpi("Today","3,428 kWh","₹27,424 est.")}${dKpi("Power Factor","0.97","Optimal")}${dKpi("Solar Share","28%","Rooftop PV")}</div>
+      <div class="d-card"><div class="d-card-title">Live 12-Interval Load Curve (kW)</div>${svgSpark(energySeries,"#84cc16",165)}</div>`;
+  } else if(v==="maintenance"){
+    html = dHead("Predictive Maintenance","Vibration, temperature & RUL alerts") +
+      `<div class="d-grid d-kpis">${dKpi("Fleet Health","87/100","2 alerts","warn")}${dKpi("Critical","1","CNC-03 bearing","danger")}${dKpi("MTBF","418 hrs","+11%")}${dKpi("MTTR","38 min","Target <45m")}</div>
+      <div class="d-card"><div class="d-card-title">Maintenance Queue</div><div class="d-twrap"><table class="d-tbl"><thead><tr><th>Asset</th><th>Health</th><th>RUL</th><th>Action</th></tr></thead><tbody><tr><td><b>CNC-03</b></td><td>48%</td><td>14 hrs</td><td><span class="d-st down">Inspect Bearing</span></td></tr><tr><td><b>IMM-03</b></td><td>66%</td><td>52 hrs</td><td><span class="d-st warn">Heater Check</span></td></tr><tr><td><b>PRS-02</b></td><td>74%</td><td>96 hrs</td><td><span class="d-st info">Lubrication PM</span></td></tr></tbody></table></div></div>`;
+  } else if(v==="planning"){
+    html = dHead("Production Planning","Active work orders & shift schedule adherence") +
+      `<div class="d-card"><div class="d-twrap"><table class="d-tbl"><thead><tr><th>WO</th><th>Item</th><th>Line</th><th>Plan</th><th>Actual</th><th>Progress</th><th>Status</th></tr></thead><tbody>
+      ${[{w:"WO-8821",i:"Housing Cover A",l:"Line 1",p:4000,d:3170,s:"active"},{w:"WO-8822",i:"CNC Flange B",l:"Line 2",p:1500,d:1074,s:"warn"},{w:"WO-8823",i:"Bracket Stamp C",l:"Line 3",p:8200,d:6730,s:"active"},{w:"WO-8824",i:"Control Sub-Asm",l:"Line 4",p:1400,d:1250,s:"active"}].map(o=>`<tr><td><b>${o.w}</b></td><td>${o.i}</td><td>${o.l}</td><td>${o.p}</td><td><b>${o.d}</b></td><td style="min-width:130px"><div class="d-bar${o.s==="warn"?" warn":""}"><i style="width:${Math.round(o.d/o.p*100)}%"></i></div></td><td><span class="d-st ${o.s}">${o.s==="warn"?"Delayed":"On Track"}</span></td></tr>`).join("")}
+      </tbody></table></div></div>`;
+  } else if(v==="utilities"){
+    html = dHead("Plant Utility Monitoring","Compressed air, chilled water, steam & power") +
+      `<div class="d-grid d-kpis">${dKpi("Compressed Air","6.5 bar","142 CFM · OK")}${dKpi("Chill Water","12 °C","Return 16.4 °C")}${dKpi("Steam","8.5 barg","Boiler OK")}${dKpi("Total Power",energySeries[energySeries.length-1]+" kW","3-phase feeder")}</div>
+      <div class="d-grid d-cols-3"><div class="d-card">${svgGauge(86,"Air Pressure","#0ea5e9")}</div><div class="d-card">${svgGauge(72,"Water Quota","#2dd4bf")}</div><div class="d-card">${svgGauge(91,"Chiller Efficiency","#34d399")}</div></div>`;
+  } else if(v==="mold-die"){
+    html = dHead("Mold & Die Management","Shot counts, PM intervals & RFID/Barcode IDs") +
+      `<div class="d-card"><div class="d-twrap"><table class="d-tbl"><thead><tr><th>Tool</th><th>Name</th><th>Shots</th><th>Limit</th><th>Life</th><th>Status</th></tr></thead><tbody>
+      ${[{id:"MLD-101",n:"Housing Cover 4-Cav",s:82400,l:100000,st:"active"},{id:"MLD-104",n:"Sensor Bezel 8-Cav",s:94100,l:100000,st:"due"},{id:"DIE-01A",n:"Bracket Blank 400T",s:142000,l:200000,st:"active"},{id:"DIE-02A",n:"Reinforce Plate",s:186500,l:200000,st:"due"}].map(m=>`<tr><td><b>${m.id}</b></td><td>${m.n}</td><td>${m.s.toLocaleString("en-IN")}</td><td>${m.l.toLocaleString("en-IN")}</td><td style="min-width:130px"><div class="d-bar${m.s/m.l>=.9?" warn":""}"><i style="width:${Math.round(m.s/m.l*100)}%"></i></div></td><td><span class="d-st ${m.st}">${m.st==="due"?"PM Due":"Active"}</span></td></tr>`).join("")}
+      </tbody></table></div></div>`;
+  } else if(v==="warehouse"){
+    html = dHead("Warehouse Management","FIFO rack occupancy, WIP buffer & dispatch readiness") +
+      `<div class="d-grid d-kpis">${dKpi("Occupancy","78%","1,248 / 1,600 bins")}${dKpi("RM Stock","14.2 days","Healthy")}${dKpi("WIP Pallets","112","Lines 1–4")}${dKpi("Pending Picks","6","2 urgent","warn")}</div>
+      <div class="d-grid d-cols-3"><div class="d-card">${svgGauge(82,"Raw Material","#60a5fa")}</div><div class="d-card">${svgGauge(64,"WIP Buffer","#38bdf8")}</div><div class="d-card">${svgGauge(88,"Finished Goods","#2dd4bf")}</div></div>`;
+  } else if(v==="iot-arch"){
+    const sel = ARCH_LAYERS[state.archLayer];
+    html = dHead("IoT Architecture & Data Flow","Click any layer to inspect protocols & data responsibilities") +
+      `<div class="d-grid d-cols-2"><div class="d-card">${ARCH_LAYERS.map((l,i)=>`<button type="button" class="d-arch-btn${state.archLayer===i?" is-selected":""}" style="margin-bottom:8px" onclick="state.archLayer=${i};renderDash()"><small>${esc(l.tag)}</small><strong>${esc(l.title)}</strong><span>${l.specs.join(" · ")}</span></button>`).join("")}</div><div class="d-card"><span class="d-st ok">${esc(sel.tag)}</span><h3 style="margin:12px 0 8px;color:#fff;font-size:20px">${esc(sel.title)}</h3><p style="color:#a5bad0;font-size:14px">${esc(sel.summary)}</p><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:14px">${sel.specs.map(s=>`<span class="d-chip">${esc(s)}</span>`).join("")}</div></div></div>`;
+  } else if(v==="andon"){
+    html = dHead("ANDON Dashboard","Acknowledge or resolve live shop-floor escalations") +
+      `<div class="d-grid d-cols-3">${andonAlerts.map(a=>`<div class="d-andon ${a.level}"><div style="display:flex;justify-content:space-between;align-items:center"><b>${esc(a.station)}</b><span style="font-size:10px;font-weight:800;text-transform:uppercase;background:rgba(255,255,255,.22);padding:2px 8px;border-radius:999px">${a.level==="run"?"OK":a.level}</span></div><div style="font-size:13px">${esc(a.title)}</div><div style="font-size:11px;opacity:.82">${esc(a.owner)} · ${esc(a.elapsed)}</div>${a.level!=="run"?`<div style="display:flex;gap:8px;margin-top:6px">${!a.ack?`<button type="button" class="dash-btn sm" style="background:#fff;color:#081524" onclick="ackAndon('${a.id}')">Acknowledge</button>`:""}<button type="button" class="dash-btn sm sec" onclick="resolveAndon('${a.id}')">Resolve</button></div>`:""}</div>`).join("")}</div>`;
+  } else if(v==="realtime"){
+    const list = state.rtFilter==="All" ? machines : machines.filter(m=>m.status===state.rtFilter);
+    html = dHead("Real Time Monitoring System","Live telemetry stream updating every 2.5 seconds") +
+      `<div class="d-tabs">${["All","run","warn","down"].map(f=>`<button type="button" class="d-tab${state.rtFilter===f?" is-active":""}" onclick="state.rtFilter='${f}';renderDash()">${f==="All"?"All ("+machines.length+")":statusLabel(f)}</button>`).join("")}</div>
+      <div class="d-card"><div class="d-twrap"><table class="d-tbl"><thead><tr><th>Machine</th><th>Type</th><th>Status</th><th>OEE</th><th>Temp</th><th>Load</th><th>Vib</th><th>kWh</th></tr></thead><tbody>${list.map(m=>`<tr class="clickable" onclick="openMachineModal('${m.id}')"><td><b>${m.id}</b></td><td>${m.type}</td><td><span class="d-st ${m.status}">${statusLabel(m.status)}</span></td><td><b>${m.oee}%</b></td><td>${m.temp} °C</td><td>${m.load}%</td><td>${m.vibration}</td><td>${m.kwh}</td></tr>`).join("")}</tbody></table></div></div>`;
+  } else if(v==="analysis"){
+    html = dHead("Analysis Report","Shift KPIs, downtime drivers & downloadable CSV report",`<button type="button" class="dash-btn" onclick="exportReport()">↓ Download CSV Report</button>`) +
+      `<div class="d-grid d-kpis">${dKpi("Shift OEE",oee+"%","+2.1% vs prev")}${dKpi("Total Output",parts.toLocaleString("en-IN"),"4 lines")}${dKpi("Downtime","163 min","Top: Tool Change","warn")}${dKpi("Energy/pc","0.29 kWh","-4.5% vs target")}</div>
+      <div class="d-card"><div class="d-card-title">Top Downtime Reasons (min)</div>${svgBars([{lbl:"Tool Chg",val:48,color:"#f59e0b"},{lbl:"Bearing",val:36,color:"#f43f5e"},{lbl:"Mat Wait",val:28,color:"#38bdf8"},{lbl:"Heater",val:22},{lbl:"Setup",val:18},{lbl:"Other",val:11}],56)}</div>`;
+  }
+  document.getElementById("dashBody").innerHTML = html;
+}
+
+function ackAndon(id){ const a=andonAlerts.find(x=>x.id===id); if(a){ a.ack=true; renderDash(); toast("Acknowledged "+a.station); } }
+function resolveAndon(id){ const a=andonAlerts.find(x=>x.id===id); if(a){ a.level="run"; a.title="Resolved — Running Normal"; a.ack=true; renderDash(); toast("Resolved "+a.station); } }
+
+function openMachineModal(id){
+  const m = machines.find(x=>x.id===id); if(!m) return;
+  document.getElementById("iotModal").innerHTML = `<button type="button" class="iot-close" onclick="closeModal()">✕</button><span class="d-st ${m.status}">${statusLabel(m.status)}</span><h3 style="margin:10px 0 4px;font-size:21px;color:#fff">${m.id} — ${m.type}</h3><div class="dash-sub" style="margin-bottom:16px">${state.plant} · ${m.line}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="d-card"><div class="d-kpi-lbl">OEE</div><div class="d-kpi-val">${m.oee}%</div></div><div class="d-card"><div class="d-kpi-lbl">Output</div><div class="d-kpi-val">${m.parts}</div></div><div class="d-card"><div class="d-kpi-lbl">Temp</div><div class="d-kpi-val">${m.temp}°C</div></div><div class="d-card"><div class="d-kpi-lbl">Vibration</div><div class="d-kpi-val">${m.vibration}</div></div></div>`;
+  document.getElementById("iotModalBack").style.display = "flex";
+}
+function closeModal(){ document.getElementById("iotModalBack").style.display = "none"; }
+document.getElementById("iotModalBack").addEventListener("click", e=>{ if(e.target.id==="iotModalBack") closeModal(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+function exportReport(){
+  const cell = v => '"' + String(v==null?"":v).replace(/"/g,'""') + '"';
+  const headers = ["Plant","Shift","Machine ID","Type","Line","Status","OEE %","Output","Target","Temp C","Load %","Vibration","kWh"];
+  const rows = machines.map(m=>[state.plant,state.shift,m.id,m.type,m.line,statusLabel(m.status),m.oee,m.parts,m.target,m.temp,m.load,m.vibration,m.kwh]);
+  const csv = [headers.map(cell).join(","), ...rows.map(r=>r.map(cell).join(","))].join("\r\n");
+  const blob = new Blob([csv], { type:"text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href=url; a.download="nexoravc-iot-shift-report.csv"; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+  toast("Downloaded nexoravc-iot-shift-report.csv");
+}
+
+function tickTelemetry(){
+  document.getElementById("iotClock").textContent = new Date().toLocaleTimeString([],{hour12:false});
+  if(!state.live) return;
+  machines.forEach(m=>{
+    if(m.status==="run"){ m.parts += Math.random()>.35?1:0; m.kwh = Number((m.kwh+0.08).toFixed(1)); }
+  });
+  energySeries.push(Math.max(475,Math.min(545,energySeries[energySeries.length-1]+Math.round((Math.random()-.48)*10))));
+  if(energySeries.length>12) energySeries.shift();
+  if(state.view && ["shop-floor","injection-molding","cnc","press-shop","energy","utilities","realtime"].includes(state.view)) renderDash();
+}
+
+renderHub();
+document.getElementById("iotClock").textContent = new Date().toLocaleTimeString([],{hour12:false});
+setInterval(tickTelemetry, 2500);
+</script>
+</body>
+</html>

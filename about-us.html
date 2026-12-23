@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="About NexoraVC Private Limited — Our Story, Our Expertise and Success Stories in Industrial Automation, Enterprise Software, Talent Acquisition and Training.">
+<title>About Us | NexoraVC</title>
+<style>
+:root{
+  --navy:#081524;
+  --navy2:#10243a;
+  --navy-deep:#071422;
+  --teal:#10b7a5;
+  --teal-deep:#078e85;
+  --teal-hover:#55d9ca;
+  --blue:#1685bd;
+  --cyan:#64e1df;
+  --ink:#142338;
+  --muted:#627287;
+  --bg:#f5f8fb;
+  --white:#fff;
+  --line:#e2e9ef;
+  --radius:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(8,21,36,.95);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid #ffffff1a}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;font-weight:900;font-size:20px}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.8px;font-weight:600}
+.links{display:flex;gap:24px;align-items:center;font-size:14px;color:#d3deeb}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--teal);color:#06202b;padding:12px 19px;border-radius:12px;
+  font-weight:750;font-size:14px;border:1px solid transparent;transition:.2s var(--ease);
+}
+.btn:hover{transform:translateY(-2px);background:var(--teal-hover)}
+.btn.outline{background:transparent;border-color:#ffffff55;color:#fff}
+.btn.outline:hover{background:rgba(100,225,223,.12);border-color:var(--cyan)}
+
+.hero{
+  background:radial-gradient(ellipse at 75% 35%,#173c56 0%,transparent 48%),linear-gradient(130deg,#071422,#102b43 75%,#083c4c);
+  color:#fff;padding:86px 0 74px;overflow:hidden;
+}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,4.8vw,58px);line-height:1.09;letter-spacing:-1.8px;margin:18px 0}
+.hero p{color:#c4d5e4;font-size:17.5px;max-width:680px;margin:0}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+.section{padding:80px 0;scroll-margin-top:76px}
+.section.alt{background:var(--bg)}
+.heading{max-width:780px;margin-bottom:36px}
+.heading h2{font-size:clamp(28px,3.5vw,42px);line-height:1.2;margin:12px 0;letter-spacing:-1px;color:var(--ink)}
+.heading p{color:var(--muted);font-size:16.5px;margin:0}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;
+  letter-spacing:1px;color:var(--teal-deep);background:#e7f8f5;
+  border:1px solid rgba(16,183,165,.22);border-radius:100px;padding:6px 11px;text-transform:uppercase;
+}
+
+.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch}
+.story-panel{
+  background:radial-gradient(circle at 90% 15%,rgba(100,225,223,.16),transparent 48%),linear-gradient(135deg,#071422,#0f2942 75%,#0b3b4c);
+  border:1px solid rgba(100,225,223,.22);border-radius:24px;padding:30px;color:#eaf3fa;
+  display:flex;flex-direction:column;justify-content:center;gap:18px;
+}
+.story-stat strong{display:block;font-size:18px;color:var(--cyan);margin-bottom:3px}
+.story-stat span{color:#c4d5e4;font-size:14px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:#fff;border:1px solid var(--line);padding:26px;border-radius:var(--radius);
+  transition:.2s var(--ease);
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #11283d12}
+.card .icon{font-size:28px;color:#0a948b;line-height:1}
+.card h3{margin:12px 0 8px;font-size:19.5px;color:var(--ink)}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.58}
+.tag{
+  display:inline-block;margin-top:14px;font-size:11px;font-weight:750;
+  color:var(--teal-deep);background:#e7f8f5;border-radius:999px;padding:4px 10px;
+}
+
+/* Executive Leadership Profile Card */
+.leader-card{
+  display:grid;
+  grid-template-columns:320px minmax(0,1fr);
+  gap:36px;
+  align-items:start;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:32px;
+  box-shadow:0 22px 58px rgba(8,21,36,.08);
+}
+.leader-media{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+.leader-photo-wrap{
+  width:100%;
+  aspect-ratio:4/5;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(16,183,165,.28);
+  background:linear-gradient(145deg,#eef5fa,#e6f6f4);
+  box-shadow:0 16px 36px rgba(8,21,36,.12);
+}
+.leader-photo-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+  display:block;
+}
+.leader-edu{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  padding:10px 14px;
+  border-radius:12px;
+  background:#f2f9f8;
+  border:1px solid rgba(16,183,165,.26);
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+  text-align:center;
+}
+.leader-edu span{color:var(--teal-deep);font-weight:800}
+
+.leader-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-bottom:18px;
+  border-bottom:1px solid #e9eff5;
+}
+.leader-name-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.leader-name-row h3{
+  margin:0;
+  font-size:clamp(26px,3vw,34px);
+  letter-spacing:-.8px;
+  line-height:1.15;
+  color:var(--ink);
+}
+.leader-role{
+  margin:6px 0 0;
+  font-size:15.5px;
+  font-weight:700;
+  color:var(--teal-deep);
+}
+.leader-linkedin{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#0a66c2;
+  color:#fff !important;
+  box-shadow:0 8px 18px rgba(10,102,194,.26);
+  transition:transform .2s var(--ease),background .2s ease,box-shadow .2s ease;
+  flex-shrink:0;
+}
+.leader-linkedin:hover{
+  transform:translateY(-2px) scale(1.05);
+  background:#004182;
+  box-shadow:0 12px 24px rgba(10,102,194,.36);
+}
+.leader-linkedin svg{width:19px;height:19px;fill:currentColor;display:block}
+
+.leader-block{margin-top:22px}
+.leader-block-title{
+  margin:0 0 10px;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:var(--teal-deep);
+}
+.leader-block p{
+  margin:0 0 12px;
+  color:#43576b;
+  font-size:15px;
+  line-height:1.68;
+}
+.leader-block p:last-child{margin-bottom:0}
+
+.leader-skills{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.leader-skills li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 13px;
+  border-radius:12px;
+  background:#f6fafc;
+  border:1px solid #e1ebf2;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.35;
+}
+.leader-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--teal);
+  flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(16,183,165,.15);
+}
+
+.leader-quote{
+  margin-top:24px;
+  padding:18px 22px;
+  border-radius:16px;
+  background:radial-gradient(circle at 92% 18%,rgba(100,225,223,.18),transparent 46%),linear-gradient(130deg,#071422 0%,#102b43 75%,#0b3b4c 100%);
+  border:1px solid rgba(100,225,223,.24);
+  color:#eaf3fa;
+}
+.leader-quote small{
+  display:block;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--cyan);
+  margin-bottom:5px;
+}
+.leader-quote p{
+  margin:0;
+  font-size:16px;
+  font-weight:650;
+  line-height:1.45;
+  color:#fff;
+}
+
+.cta{padding:72px 0;background:linear-gradient(120deg,#e8f8f5,#edf5fc);border-top:1px solid #dce8ee}
+.cta-box{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.cta h2{font-size:clamp(26px,3.2vw,40px);line-height:1.2;margin:10px 0;letter-spacing:-.8px;color:var(--ink)}
+.cta p{color:var(--muted);max-width:650px;margin:0}
+
+.footer{background:var(--navy-deep);color:#c3d3df;padding:50px 0 24px}
+.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.footer h4{color:#fff;margin:0 0 12px}
+.footer p,.footer a{color:#b7c7d5;font-size:14px}
+.footer a:hover{color:var(--cyan)}
+.footerlinks{display:grid;gap:9px}
+.copyright{border-top:1px solid #ffffff1a;margin-top:32px;padding-top:20px;font-size:12px;color:#8da2b4}
+
+@media(max-width:900px){
+  .story-grid{grid-template-columns:1fr}
+  .leader-card{grid-template-columns:1fr;padding:24px;gap:24px}
+  .leader-media{max-width:300px;margin:0 auto;width:100%}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .cta-box{display:block}
+  .cta .btn{margin-top:20px}
+  .footergrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .leader-skills{grid-template-columns:1fr}
+  .leader-card{padding:20px}
+  .links{display:none}
+  .navin{height:68px}
+  .hero{padding:64px 0 56px}
+  .section{padding:56px 0}
+  .cards,.footergrid{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-mark.svg">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="manufacturing-engineering.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span>
+      <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <nav class="links">
+      <a href="manufacturing-engineering.html">Home</a>
+      <a href="platform-architecture.html">Architecture</a>
+      <a href="mes-product.html">MES</a>
+      <a href="industrial-ai.html">Industrial AI</a>
+    </nav>
+    <a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">About NexoraVC</div>
+      <h1>Engineering Smarter. Building Better.</h1>
+      <p>NexoraVC Private Limited delivers practical solutions across industrial automation, digital transformation, enterprise software, talent acquisition and hands-on technical training.</p>
+      <div class="actions">
+        <a class="btn" href="#our-story">Our Story</a>
+        <a class="btn outline" href="#our-expertise">Our Expertise</a>
+        <a class="btn outline" href="#success-stories">Success Stories</a>
+        <a class="btn outline" href="#our-leadership">Our Leadership</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Our Story -->
+  <section class="section" id="our-story">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Our Story</span>
+        <h2>Built from real shop-floor and business challenges.</h2>
+        <p>We founded NexoraVC to bridge the gap between industrial engineering, modern digital software and skilled technical talent.</p>
+      </div>
+      <div class="story-grid">
+        <article class="card">
+          <h3>Why We Started</h3>
+          <p>Manufacturers and growing enterprises often juggle disconnected machines, spreadsheets, hiring gaps and legacy software. NexoraVC brings practical engineering discipline and modern AI-ready software together so teams can start with a real operational challenge and scale cleanly at their own pace.</p>
+          <p style="margin-top:14px">From PLC/SCADA control systems and open MES platforms to custom HRMS and smart business applications, our focus stays simple: solutions that work reliably on the ground and deliver measurable clarity.</p>
+        </article>
+        <div class="story-panel">
+          <div class="story-stat">
+            <strong>Open &amp; Practical</strong>
+            <span>Integration-first platforms designed around existing equipment and workflows.</span>
+          </div>
+          <div class="story-stat">
+            <strong>People + Technology</strong>
+            <span>Combining automation engineers, software builders and talent specialists.</span>
+          </div>
+          <div class="story-stat">
+            <strong>Built to Grow</strong>
+            <span>Start with a focused pilot and expand across lines, teams and facilities.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Our Expertise -->
+  <section class="section alt" id="our-expertise">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Our Expertise</span>
+        <h2>Four core pillars supporting modern organizations.</h2>
+        <p>Every capability is tailored to real manufacturing environments, growing businesses and technical institutions.</p>
+      </div>
+      <div class="cards" style="grid-template-columns:repeat(2,1fr)">
+        <article class="card">
+          <div class="icon">◈</div>
+          <h3>Enterprise Software Development</h3>
+          <p>Custom software, AI-powered solutions, HRMS portals, ERP integrations and modern web applications tailored to business operations.</p>
+        </article>
+        <article class="card">
+          <div class="icon">▣</div>
+          <h3>Talent Acquisition</h3>
+          <p>End-to-end technical recruitment, workforce planning, manpower deployment and specialized hiring for engineering and industrial teams.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⌘</div>
+          <h3>Industrial Automation &amp; Digital Transformation</h3>
+          <p>PLC, SCADA, HMI, MES, Industry 4.0 connectivity (OPC UA, SECS/GEM), plant control towers and smart manufacturing execution.</p>
+        </article>
+        <article class="card">
+          <div class="icon">✧</div>
+          <h3>Training &amp; Development</h3>
+          <p>Hands-on industrial automation programs, digital transformation workshops, skill development and corporate training for professionals and institutions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Success Stories -->
+  <section class="section" id="success-stories">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Success Stories</span>
+        <h2>Practical outcomes across industries and teams.</h2>
+        <p>Examples of how NexoraVC connects operations, technology and people to solve high-impact challenges.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">✓</div>
+          <h3>Connected Shop-Floor Visibility</h3>
+          <p>Helped manufacturing teams move from manual tracking to structured digital execution with machine signals, traceability and live KPI boards.</p>
+          <span class="tag">MES &amp; Automation</span>
+        </article>
+        <article class="card">
+          <div class="icon">✓</div>
+          <h3>AI-Ready Business Applications</h3>
+          <p>Delivered modular digital workspaces including employee self-service HRMS portals and smart dining order-to-kitchen management demos.</p>
+          <span class="tag">Enterprise Software</span>
+        </article>
+        <article class="card">
+          <div class="icon">✓</div>
+          <h3>Workforce &amp; Commissioning Readiness</h3>
+          <p>Supported automation, solar and electrical manufacturing teams with skilled field engineers, troubleshooting specialists and hands-on training.</p>
+          <span class="tag">Talent &amp; Training</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Our Leadership -->
+  <section class="section alt" id="our-leadership">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Our Leadership</span>
+        <h2>Leadership driving strategy, technology and growth.</h2>
+        <p>Meet the leadership shaping NexoraVC’s vision across industrial automation, enterprise software, consulting and talent solutions.</p>
+      </div>
+
+      <article class="leader-card">
+        <div class="leader-media">
+          <div class="leader-photo-wrap">
+            <img src="assets/vaibhav-singh.jpg" alt="Vaibhav Singh, Co-Founder of NexoraVC">
+          </div>
+          <div class="leader-edu"><span>Education:</span> MBA – IIT Patna</div>
+        </div>
+
+        <div class="leader-content">
+          <div class="leader-top">
+            <div>
+              <div class="leader-name-row">
+                <h3>Vaibhav Singh</h3>
+                <a class="leader-linkedin" href="https://www.linkedin.com/in/vaibhav-singh-a84848178?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Vaibhav Singh on LinkedIn" title="Connect with Vaibhav Singh on LinkedIn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+                </a>
+              </div>
+              <p class="leader-role">Co-Founder | NexoraVC</p>
+            </div>
+          </div>
+
+          <div class="leader-block">
+            <h4 class="leader-block-title">Leadership Profile</h4>
+            <p>With a strong focus on business strategy, technology innovation, and organisational growth, Vaibhav Singh leads NexoraVC&rsquo;s strategic direction, business development, and technology-driven consulting initiatives.</p>
+            <p>His vision is to empower startups and enterprises through innovative technology, engineering excellence, and talent solutions.</p>
+          </div>
+
+          <div class="leader-block">
+            <h4 class="leader-block-title">Core Expertise</h4>
+            <ul class="leader-skills">
+              <li><span class="leader-dot" aria-hidden="true"></span>Business Strategy &amp; Consulting</li>
+              <li><span class="leader-dot" aria-hidden="true"></span>Digital Transformation &amp; Industry 4.0</li>
+              <li><span class="leader-dot" aria-hidden="true"></span>Industrial Automation &amp; MES Solutions</li>
+              <li><span class="leader-dot" aria-hidden="true"></span>Enterprise Software &amp; AI Solutions</li>
+              <li><span class="leader-dot" aria-hidden="true"></span>Talent Acquisition &amp; HR Solutions</li>
+              <li><span class="leader-dot" aria-hidden="true"></span>Strategic Partnerships &amp; Business Development</li>
+            </ul>
+          </div>
+
+          <div class="leader-quote">
+            <small>Leadership Tagline</small>
+            <p>&ldquo;Building Smarter Businesses Through Technology, Strategy &amp; Innovation.&rdquo;</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-box">
+      <div>
+        <span class="pill">Let's Start</span>
+        <h2>Ready to build your next project with NexoraVC?</h2>
+        <p>Share your requirements with our team and explore how we can support your automation, software, talent or training goals.</p>
+      </div>
+      <a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footergrid">
+      <div>
+        <a class="brand" href="manufacturing-engineering.html">
+          <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span>
+          <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+        </a>
+        <p>Connecting manufacturing operations, equipment, enterprise systems and AI-powered business applications.</p>
+      </div>
+      <div>
+        <h4>About &amp; Platform</h4>
+        <div class="footerlinks">
+          <a href="#our-story">Our Story</a>
+          <a href="#our-expertise">Our Expertise</a>
+          <a href="#success-stories">Success Stories</a>
+          <a href="#our-leadership">Our Leadership</a>
+          <a href="platform-architecture.html">Architecture</a>
+          <a href="mes-product.html">MES</a>
+          <a href="industrial-ai.html">Industrial AI</a>
+        </div>
+      </div>
+      <div>
+        <h4>AI Products &amp; Contact</h4>
+        <div class="footerlinks">
+          <a href="hrms-portal.html">AI HRMS Portal</a>
+          <a href="nexoravc_restaurant_management_demo.html">AI Restaurant Management</a>
+          <a href="training.html">Training &amp; Development</a>
+          <a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> NEXORAVC PRIVATE LIMITED. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
