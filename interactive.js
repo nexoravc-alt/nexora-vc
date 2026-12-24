@@ -12,7 +12,7 @@
     (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
 
   const MENU = [
-    { id: "home", label: "Home", href: "manufacturing-engineering.html" },
+    { id: "home", label: "Home", href: "index.html" },
     {
       id: "platform",
       label: "Platform",
@@ -111,50 +111,35 @@
         },
       ],
     },
-    ...(currentFile === "manufacturing-engineering.html" ||
-    currentFile === "index.html" ||
-    currentFile === ""
-      ? [
-          {
-            id: "services",
-            label: "Services",
-            hint: "Software, talent, industrial automation & technical training services",
-            items: [
-              {
-                title: "Enterprise Software Development",
-                desc: "Custom software, AI-powered solutions, HRMS, ERP and enterprise application development.",
-                href: "nexoravc-enquiry-page.html",
-              },
-              {
-                title: "Talent Acquisition",
-                desc: "End-to-end recruitment, workforce planning and talent solutions.",
-                href: "nexoravc-enquiry-page.html",
-              },
-              {
-                title: "Industrial Automation & Digital Transformation",
-                desc: "PLC, SCADA, MES, Industry 4.0, smart manufacturing and automation solutions.",
-                href: "manufacturing-engineering.html",
-              },
-              {
-                title: "Training & Development",
-                desc: "Technical training, industrial automation programs, skill development and corporate training.",
-                href: "training.html",
-              },
-            ],
-          },
-          { id: "demo", label: "Demo", href: "iot-platform.html" },
-          { id: "blogs", label: "Blogs", href: "blogs.html" },
-        ]
-      : [
-          {
-            id: "contact",
-            label: "Contact",
-            href:
-              currentFile === "mes-product.html"
-                ? "#contact"
-                : "manufacturing-engineering.html#contact",
-          },
-        ]),
+    {
+      id: "services",
+      label: "Services",
+      hint: "Software, talent, industrial automation & technical training services",
+      items: [
+        {
+          title: "Enterprise Software Development",
+          desc: "Custom software, AI-powered solutions, HRMS, ERP and enterprise application development.",
+          href: "nexoravc-enquiry-page.html",
+        },
+        {
+          title: "Talent Acquisition",
+          desc: "End-to-end recruitment, workforce planning and talent solutions.",
+          href: "nexoravc-enquiry-page.html",
+        },
+        {
+          title: "Industrial Automation & Digital Transformation",
+          desc: "PLC, SCADA, MES, Industry 4.0, smart manufacturing and automation solutions.",
+          href: "index.html",
+        },
+        {
+          title: "Training & Development",
+          desc: "Technical training, industrial automation programs, skill development and corporate training.",
+          href: "training.html",
+        },
+      ],
+    },
+    { id: "demo", label: "Demo", href: "iot-platform.html" },
+    { id: "blogs", label: "Blogs", href: "blogs.html" },
     {
       id: "about-us",
       label: "About Us",
@@ -196,6 +181,12 @@
       return "home";
     for (const group of MENU) {
       if (
+        group.href &&
+        group.href.split("#")[0].toLowerCase() === currentFile
+      ) {
+        return group.id;
+      }
+      if (
         group.items &&
         group.items.some(
           (it) => it.href.split("#")[0].toLowerCase() === currentFile
@@ -211,14 +202,9 @@
     const header = document.querySelector("header.nav");
     if (!header) return;
 
-    // Preserve each page's existing CTA label and link target
-    const existingCta = header.querySelector("a.btn");
-    const ctaText = existingCta
-      ? existingCta.textContent.trim()
-      : "Talk to Our Team";
-    const ctaHref = existingCta
-      ? existingCta.getAttribute("href") || "nexoravc-enquiry-page.html"
-      : "nexoravc-enquiry-page.html";
+    // Keep header CTA identical on every page for consistent sizing & symmetry
+    const ctaText = "Talk to Our Team";
+    const ctaHref = "nexoravc-enquiry-page.html";
 
     const activeId = getActiveGroupId();
 
@@ -314,20 +300,15 @@
       </div>`;
     }).join("");
 
-    header.classList.add("nx-nav-ready");
-    if (
-      currentFile === "manufacturing-engineering.html" ||
-      currentFile === "index.html" ||
-      currentFile === ""
-    ) {
-      header.classList.add("nx-nav-compact");
-    }
+    header.classList.add("nx-nav-ready", "nx-nav-compact");
     header.innerHTML = `
       <div class="nx-nav-inner">
         <a class="nx-brand" href="${
-          currentFile === "manufacturing-engineering.html"
+          currentFile === "index.html" ||
+          currentFile === "manufacturing-engineering.html" ||
+          currentFile === ""
             ? "#home"
-            : "manufacturing-engineering.html"
+            : "index.html"
         }">
           <span class="nx-logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
           <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
@@ -786,6 +767,14 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41z"/></svg>';
     const mailSvg =
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>';
+    const gmailSvg =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M1.5 8.9v9.6c0 .83.67 1.5 1.5 1.5h2.5v-8.1l-4-3z"/><path fill="#34A853" d="M18.5 20H21c.83 0 1.5-.67 1.5-1.5V8.9l-4 3V20z"/><path fill="#FBBC04" d="M18.5 6.75v5.15l4-3V6.8c0-1.26-1.44-1.97-2.45-1.21L18.5 6.75z"/><path fill="#EA4335" d="M5.5 11.9V6.75L12 11.6l6.5-4.85v5.15L12 16.75 5.5 11.9z"/><path fill="#C5221F" d="M1.5 6.8v2.1l4 3V6.75L3.95 5.59C2.94 4.83 1.5 5.54 1.5 6.8z"/></svg>';
+    const globeSvg =
+      '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+    const pinSvg =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>';
+    const phoneSvg =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>';
 
     // Unified site-wide footer (replaces existing footer or appends on pages without one)
     const year = new Date().getFullYear();
@@ -793,10 +782,32 @@
       <div class="nx-footer-inner">
         <div class="nx-footer-grid">
           <div>
-            <a class="nx-footer-brand" href="manufacturing-engineering.html">
+            <a class="nx-footer-brand" href="index.html">
               <span class="nx-logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
               <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
             </a>
+            <ul class="nx-footer-contact-list">
+              <li>
+                <span class="nx-footer-contact-ico" aria-hidden="true">${phoneSvg}</span>
+                <a href="tel:+918920119581">+91 89201 19581</a>
+              </li>
+              <li>
+                <span class="nx-footer-contact-ico" aria-hidden="true">${mailSvg}</span>
+                <a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a>
+              </li>
+              <li>
+                <span class="nx-footer-contact-ico is-stroke" aria-hidden="true">${globeSvg}</span>
+                <a href="https://www.nexoravc.com" target="_blank" rel="noopener noreferrer">www.nexoravc.com</a>
+              </li>
+              <li>
+                <span class="nx-footer-contact-ico" aria-hidden="true">${linkedinSvg}</span>
+                <a href="https://www.linkedin.com/company/nexora-vc/posts/" target="_blank" rel="noopener noreferrer">nexoravc</a>
+              </li>
+              <li class="is-address">
+                <span class="nx-footer-contact-ico" aria-hidden="true">${pinSvg}</span>
+                <span>6th Floor, Tower B,<br>Bhutani Alphathum, Sector 90,<br>Noida, Uttar Pradesh &ndash; 201305</span>
+              </li>
+            </ul>
             <p class="nx-footer-desc">Connecting manufacturing operations, equipment, enterprise systems and AI-powered business applications.</p>
           </div>
           <div>
@@ -804,7 +815,7 @@
             <div class="nx-footer-links">
               <a href="nexoravc-enquiry-page.html">Enterprise Software Development</a>
               <a href="nexoravc-enquiry-page.html">Talent Acquisition</a>
-              <a href="manufacturing-engineering.html">Industrial Automation &amp; Digital Transformation</a>
+              <a href="index.html">Industrial Automation &amp; Digital Transformation</a>
               <a href="training.html">Training &amp; Development</a>
             </div>
           </div>
@@ -829,7 +840,7 @@
               ${whatsappSvg}<span>WhatsApp</span>
             </a>
             <a class="nx-footer-soc-btn nx-mail" href="mailto:nexoravc@gmail.com" aria-label="Email NexoraVC at nexoravc@gmail.com">
-              ${mailSvg}<span>Mail</span>
+              ${gmailSvg}<span>Mail</span>
             </a>
           </div>
         </div>
@@ -863,7 +874,7 @@
           <span class="nx-social-rail-tip">WhatsApp</span>
         </a>
         <a class="nx-social-rail-btn nx-mail" href="mailto:nexoravc@gmail.com" aria-label="Email NexoraVC at nexoravc@gmail.com">
-          ${mailSvg}
+          ${gmailSvg}
           <span class="nx-social-rail-tip">Mail</span>
         </a>
       `;

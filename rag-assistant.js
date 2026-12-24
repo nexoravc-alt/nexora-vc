@@ -92,20 +92,6 @@
     "text": "Link maintenance activities with operational context, equipment status and production impact to support better maintenance decisions."
   },
   {
-    "page": "index.html",
-    "href": "index.html#home",
-    "pageTitle": "NexoraVC Private Limited",
-    "section": "Industrial Automation, Engineering & Training",
-    "text": "Practical solutions for manufacturers, growing businesses and technical institutions."
-  },
-  {
-    "page": "index.html",
-    "href": "index.html",
-    "pageTitle": "NexoraVC Private Limited",
-    "section": "NexoraVC Private Limited",
-    "text": "Industrial Automation & Digitalisation: PLC, SCADA & HMI • MES & Industry 4.0 • Plant control towers | Manufacturing Engineering: Solar & electrical manufacturing • Robotics & warehouse automation • Vision inspection & laser solutions | Business & HR Consulting: Recruitment • HR consulting • Business development | Industrial Training: Hands-on programs for colleges, polytechnics and working professionals"
-  },
-  {
     "page": "industrial-ai.html",
     "href": "industrial-ai.html",
     "pageTitle": "Industrial AI",
@@ -127,176 +113,176 @@
     "text": "Industrial AI starts with reliable data, context and clear use cases. Nexoravc supports a path from connected data to analytics and progressively intelligent applications."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#home",
+    "page": "index.html",
+    "href": "index.html#home",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Make Your Next Manufacturing Challenge the Start of Digital Transformation.",
     "text": "Connect manufacturing operations, equipment, enterprise systems and industrial intelligence with an open platform built for real-world manufacturing."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#platform",
+    "page": "index.html",
+    "href": "index.html#platform",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "One Platform. Every Manufacturing Operation Connected.",
     "text": "Bring shop-floor operations, enterprise systems and industrial data together with a modular, open architecture that evolves with your factory."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#platform",
+    "page": "index.html",
+    "href": "index.html#platform",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "One Platform. Every Manufacturing Operation Connected.",
     "text": "Manufacturing Execution System: Work orders, production tracking, routing, genealogy, traceability, dispatching and real-time shop-floor execution. | Manufacturing Operations Management: Coordinate production resources, workflows, planning, operations and performance across manufacturing. | Quality Management System: Inspection plans, process quality, non-conformance, corrective actions and quality traceability."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#platform",
+    "page": "index.html",
+    "href": "index.html#platform",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "One Platform. Every Manufacturing Operation Connected.",
     "text": "Equipment Management: Equipment lifecycle, maintenance, downtime, performance, reliability and preventive maintenance. | Warehouse Management: Inventory, material movement, warehouse execution, material traceability and shop-floor supply. | Industrial AI: Turn operational data into insights through analytics, anomaly detection and intelligent optimization."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#solutions",
+    "page": "index.html",
+    "href": "index.html#solutions",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Start with a Challenge. Expand Across Your Factory.",
     "text": "Deploy the capabilities you need, integrate with your existing systems and scale at your own pace."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#industries",
+    "page": "index.html",
+    "href": "index.html#industries",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Technology Grounded in Manufacturing Reality.",
     "text": "Solutions shaped around production environments, process requirements, equipment and real operating constraints."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#industries",
+    "page": "index.html",
+    "href": "index.html#industries",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Technology Grounded in Manufacturing Reality.",
     "text": "Discrete Manufacturing: Assembly, machining, routing, genealogy, production tracking and shop-floor execution. | Process Manufacturing: Process operations, batch workflows, process monitoring, quality and data integration. | New Energy & Photovoltaics: Manufacturing traceability, process control, quality, equipment connectivity and digital operations."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#connectivity",
+    "page": "index.html",
+    "href": "index.html#connectivity",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Connect the Machines. Unlock the Data.",
     "text": "Integrate equipment, automation, manufacturing systems and enterprise applications through industrial connectivity and open interfaces."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#connectivity",
+    "page": "index.html",
+    "href": "index.html#connectivity",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Connect the Machines. Unlock the Data.",
     "text": "OPC UA: Structured industrial data exchange and interoperability across automation systems. | PLC Connectivity: Connect controllers, machine signals, process data and shop-floor automation. | SECS/GEM: Host-to-equipment communication and automation for semiconductor and compatible equipment. | HSMS / SECS-II: Equipment communication and data exchange using applicable industry standards. | ERP Integration: Connect business systems, production orders, materials and operational reporting."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#connectivity",
+    "page": "index.html",
+    "href": "index.html#connectivity",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Connect the Machines. Unlock the Data.",
     "text": "APIs & Data: Enable application integration and build a connected foundation for industrial analytics."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#more-solutions",
+    "page": "index.html",
+    "href": "index.html#more-solutions",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Manufacturing applications across your operation.",
     "text": "Explore dedicated capabilities and solution pages."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#more-solutions",
+    "page": "index.html",
+    "href": "index.html#more-solutions",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Manufacturing applications across your operation.",
     "text": "MES: Manufacturing execution and traceability. | MOM: Manufacturing operations coordination. | QMS: Connected quality processes. | WMS: Material flow and inventory. | Equipment Management: Maintenance and equipment lifecycle. | Equipment Automation: Machine and controller connectivity. | Industrial AI: Analytics and intelligence. | Connectivity: OPC UA, PLC and SECS/GEM. | Discrete Manufacturing: Digital workflows for discrete operations. | Process Manufacturing: Process production and records."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#more-solutions",
+    "page": "index.html",
+    "href": "index.html#more-solutions",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Manufacturing applications across your operation.",
     "text": "Photovoltaics & New Energy: Solar and new energy manufacturing."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#about",
+    "page": "index.html",
+    "href": "index.html#about",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Your Factory. Your Data. Your Digital Future.",
     "text": "We believe manufacturing digital transformation should be open, modular and driven by real operational needs. Start with one machine, process or production line. Expand across operations, systems and facilities as your transformation evolves."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#about",
+    "page": "index.html",
+    "href": "index.html#about",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Your Factory. Your Data. Your Digital Future.",
     "text": "Open by Design: Integration-focused architecture built to connect diverse equipment and systems. | Manufacturing First: Solutions grounded in factory processes, operational constraints and practical needs. | Built to Scale: Modular capabilities that can grow from a pilot to a wider digital manufacturing ecosystem."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#services",
+    "page": "index.html",
+    "href": "index.html#services",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Implementation & Support Services.",
     "text": "Practical engineering and deployment support to move from initial planning to connected daily operations. Operator onboarding, administrator enablement, monitoring and continuous improvement as your operations evolve. Specialized automation engineering, commissioning and technical manpower support built for demanding industrial operations. Key topics: Training & Ongoing Support →."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#services",
+    "page": "index.html",
+    "href": "index.html#services",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Implementation & Support Services.",
     "text": "MES Implementation & Rollout: Scoping, process mapping, configuration, pilot deployment and go-live support tailored to your production lines. | System & Equipment Integration: Connect ERP, PLC, OPC UA, SECS/GEM and shop-floor devices with reliable, maintainable data interfaces."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#services",
+    "page": "index.html",
+    "href": "index.html#services",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Implementation & Support Services.",
     "text": "✓Industrial Automation Solutions: End-to-end engineering expertise to design, integrate, commission and maintain reliable control and automation systems. PLC & SCADA Engineering SupportControl logic, HMI/SCADA visualization, diagnostics and system upgrades. Automation Service EngineersSkilled specialists supporting uptime, line tuning and preventive checks. Electrical & Control EngineersPanel validation, wiring checks, instrumentation and control reliability. Field Service & Commissioning EngineersOn-site installation oversight, I/O testing, start-up and smooth handover."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#services",
+    "page": "index.html",
+    "href": "index.html#services",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Implementation & Support Services.",
     "text": "✓Installation & Troubleshooting Support: Responsive on-site support, project-ready engineering capacity and specialized talent solutions to keep production moving. Technical Manpower DeploymentQualified engineers and technicians deployed for operations, shutdowns and expansions. Project-Based Engineering SupportFlexible engineering execution aligned to project scope, milestones and timelines. Technical Recruitment & Talent SolutionsTargeted sourcing for automation, electrical, control and manufacturing roles."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#internal-services",
+    "page": "index.html",
+    "href": "index.html#internal-services",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Core Operational & Internal Support.",
     "text": "Dedicated internal services that keep your manufacturing systems, processes and teams running smoothly."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#internal-services",
+    "page": "index.html",
+    "href": "index.html#internal-services",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Core Operational & Internal Support.",
     "text": "System Administration & Maintenance: User access management, routine health checks, configuration updates and preventive system maintenance. | Data Governance & Reporting: Maintain master data quality, audit readiness, traceability records and internal operational reporting. | Internal Helpdesk & Enablement: Day-to-day troubleshooting, documentation, SOP alignment and team onboarding across departments."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#add",
+    "page": "index.html",
+    "href": "index.html#add",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Extend Your Platform with Add-Ons & Integrations.",
     "text": "Add focused capabilities, connectors and digital workflows without rebuilding your core manufacturing stack."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#add",
+    "page": "index.html",
+    "href": "index.html#add",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Extend Your Platform with Add-Ons & Integrations.",
     "text": "Custom Connectors & APIs: Add integrations for existing machines, quality instruments, barcode/RFID hardware and enterprise applications. | Custom Reports & Dashboards: Build role-specific shop-floor boards, shift handovers and operational KPI views on top of live production data. | Workflow & Module Extensions: Start with core execution and add specialized rules, checklists, alerts and digital forms as requirements grow."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#blogs",
+    "page": "index.html",
+    "href": "index.html#blogs",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Insights on Connected Manufacturing.",
     "text": "Explore practical guides and architecture perspectives across industrial connectivity, execution and analytics."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#blogs",
+    "page": "index.html",
+    "href": "index.html#blogs",
     "pageTitle": "Nexoravc MES | Open Industrial Digital Platform",
     "section": "Insights on Connected Manufacturing.",
     "text": "Building a Connected Shop Floor with OPC UA & PLC: How structured machine data creates a reliable foundation for real-time visibility and traceability. | Choosing a Modular MES Architecture: Key considerations for scaling from a single-line pilot to plant-wide manufacturing execution. | Bringing Practical Industrial AI to Production: Moving from collected operational data to anomaly detection, analytics and actionable insights."
@@ -589,8 +575,8 @@
     "text": "Nexoravc MES uses a 5-layer open, modular architecture: 1) Enterprise Layer (ERP, Planning, Business Applications), 2) Operations Layer (MES, MOM, QMS, WMS), 3) Intelligence Layer (Industrial AI, Analytics), 4) Connectivity Layer (OPC UA, PLC, APIs, SECS/GEM, HSMS / SECS-II), and 5) Shop Floor & Equipment Layer (Machines, Sensors, Lines, Robots)."
   },
   {
-    "page": "manufacturing-engineering.html",
-    "href": "manufacturing-engineering.html#contact",
+    "page": "index.html",
+    "href": "index.html#contact",
     "pageTitle": "Contact & Social Links",
     "section": "Contact NexoraVC",
     "text": "You can contact NexoraVC / Nexoravc MES to request a demo, discuss a project, or inquire about training: Email: nexoravc@gmail.com | Website: www.nexoravc.com | LinkedIn: https://www.linkedin.com/company/nexora-vc/posts/ | WhatsApp: Available via the WhatsApp button at the bottom of every page."

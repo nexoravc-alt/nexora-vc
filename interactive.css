@@ -12,6 +12,12 @@
   --nx-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Reserve consistent vertical scrollbar gutter so centered header logo never shifts horizontally between short & tall pages */
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
 /* =========================================================
    SMOOTH CROSS-PAGE TRANSITIONS & ZERO-FLASH NAVBAR SHELL
    ========================================================= */
@@ -41,24 +47,20 @@ header.nav:not(.nx-nav-ready) {
   top: 0;
   z-index: 1000;
   height: 76px;
+  min-height: 76px;
   padding: 0 !important;
+  margin: 0 !important;
   overflow: hidden;
-  background: var(--nx-navy-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--nx-border);
+  background: #081524;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  box-sizing: border-box;
 }
 
 header.nav:not(.nx-nav-ready) > * {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-}
-
-@media (max-width: 1080px) {
-  header.nav:not(.nx-nav-ready) {
-    height: 68px;
-  }
 }
 
 /* =========================================================
@@ -68,41 +70,60 @@ header.nav:not(.nx-nav-ready) > * {
   position: sticky;
   top: 0;
   z-index: 1000;
-  padding: 0;
-  background: var(--nx-navy-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--nx-border);
+  width: 100%;
+  height: 76px;
+  min-height: 76px;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #081524;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
   color: #ffffff;
-  transition: background 0.25s var(--nx-ease), box-shadow 0.25s var(--nx-ease), border-color 0.25s var(--nx-ease);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.nav.nx-nav-ready *,
+.nav.nx-nav-ready *::before,
+.nav.nx-nav-ready *::after {
+  box-sizing: border-box;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
 .nav.nx-nav-ready.nx-scrolled {
-  background: rgba(6, 16, 28, 0.96);
-  border-bottom-color: rgba(100, 225, 223, 0.22);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
+  background: #081524;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
 }
 
 .nx-nav-inner {
-  width: min(1220px, 94%);
-  height: 76px;
-  margin: 0 auto;
+  width: min(1280px, 96%) !important;
+  height: 76px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 12px;
 }
 
 .nx-brand {
   display: flex;
   align-items: center;
   gap: 12px;
+  margin: 0 !important;
+  padding: 0 !important;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   font-weight: 800;
   font-size: 16px;
+  line-height: 1.25;
   letter-spacing: 0.3px;
-  color: #ffffff;
-  text-decoration: none;
+  color: #ffffff !important;
+  text-decoration: none !important;
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -142,7 +163,6 @@ header.nav:not(.nx-nav-ready) > * {
 }
 
 .nx-brand:hover .nx-logo {
-  transform: scale(1.06) rotate(-3deg);
   box-shadow: 0 8px 26px rgba(100, 225, 223, 0.42);
 }
 
@@ -602,7 +622,8 @@ header.nav:not(.nx-nav-ready) > * {
 }
 
 .nx-nav-ready.nx-nav-compact .nx-nav-inner {
-  width: min(1440px, 97%);
+  width: min(1280px, 96%);
+  height: 76px;
   gap: 10px;
 }
 
@@ -611,13 +632,15 @@ header.nav:not(.nx-nav-ready) > * {
 }
 
 .nx-nav-ready.nx-nav-compact .nx-nav-item {
-  padding: 8px 9px;
+  padding: 8px 8.5px;
   font-size: 12.5px;
+  line-height: 1;
 }
 
 .nx-nav-ready.nx-nav-compact .nx-cta-btn {
   padding: 10px 15px;
   font-size: 12.5px;
+  line-height: 1;
 }
 
 @media (max-width: 1240px) {
@@ -643,9 +666,6 @@ header.nav:not(.nx-nav-ready) > * {
   }
   .nx-mega-wrap {
     display: none !important;
-  }
-  .nx-nav-inner {
-    height: 68px;
   }
 }
 
@@ -990,22 +1010,38 @@ a.card:focus-visible {
    UNIFIED SITE-WIDE FOOTER (ALL PAGES)
    ========================================================= */
 .nx-unified-footer {
+  width: 100%;
+  margin: 0 !important;
   background: #071422;
   color: #c3d3df;
-  padding: 50px 0 26px;
+  padding: 50px 0 26px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.nx-unified-footer *,
+.nx-unified-footer *::before,
+.nx-unified-footer *::after {
+  box-sizing: border-box;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
 .nx-footer-inner {
-  width: min(1160px, 92%);
+  width: min(1280px, 96%);
   margin: 0 auto;
+  padding: 0;
 }
 
 .nx-footer-grid {
   display: grid;
   grid-template-columns: 2fr 1.15fr 1fr;
   gap: 36px;
+  align-items: start;
 }
 
 .nx-footer-brand {
@@ -1016,7 +1052,19 @@ a.card:focus-visible {
   text-decoration: none !important;
   font-weight: 800;
   font-size: 16px;
+  line-height: 1.25;
   letter-spacing: 0.3px;
+}
+
+.nx-unified-footer .nx-logo {
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--nx-teal), #1685bd);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .nx-footer-brand small {
@@ -1029,18 +1077,86 @@ a.card:focus-visible {
 }
 
 .nx-footer-desc {
-  margin: 14px 0 0;
+  margin: 16px 0 0 !important;
   max-width: 410px;
   color: #9eb5c8;
   font-size: 14px;
+  font-weight: 400;
   line-height: 1.6;
 }
 
+.nx-footer-contact-list {
+  list-style: none !important;
+  margin: 18px 0 0 !important;
+  padding: 0 !important;
+  display: grid;
+  gap: 11px;
+}
+
+.nx-footer-contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #eaf3fa;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.nx-footer-contact-list li.is-address {
+  align-items: flex-start;
+}
+
+.nx-footer-contact-list a {
+  color: #eaf3fa !important;
+  text-decoration: none !important;
+  transition: color 0.18s ease;
+}
+
+.nx-footer-contact-list a:hover {
+  color: var(--nx-cyan) !important;
+}
+
+.nx-footer-contact-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(100, 225, 223, 0.14);
+  border: 1px solid rgba(100, 225, 223, 0.28);
+  color: var(--nx-cyan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nx-footer-contact-list li.is-address .nx-footer-contact-ico {
+  margin-top: 2px;
+}
+
+.nx-footer-contact-ico svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  display: block;
+}
+
+.nx-footer-contact-ico.is-stroke svg {
+  fill: none;
+  stroke: currentColor;
+}
+
 .nx-unified-footer h4 {
-  margin: 0 0 13px;
+  margin: 0 0 13px !important;
+  padding: 0;
   color: #ffffff;
   font-size: 15px;
   font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .nx-footer-links {
@@ -1052,6 +1168,7 @@ a.card:focus-visible {
   color: #b7c7d5 !important;
   text-decoration: none !important;
   font-size: 14px;
+  font-weight: 400;
   line-height: 1.45;
   transition: color 0.18s ease;
 }
@@ -1073,6 +1190,8 @@ a.card:focus-visible {
 
 .nx-footer-copy {
   font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.4;
   color: #8da2b4;
 }
 
@@ -1111,19 +1230,48 @@ a.card:focus-visible {
   color: #ffffff !important;
 }
 
+.nx-footer-soc-btn.nx-linkedin {
+  background: #0a66c2;
+  border-color: #0a66c2;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(10, 102, 194, 0.3);
+}
+
+.nx-footer-soc-btn.nx-whatsapp {
+  background: #1fa855;
+  border-color: #1fa855;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.28);
+}
+
+.nx-footer-soc-btn.nx-mail {
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.9);
+  color: #202124 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.nx-footer-soc-btn.nx-mail svg {
+  fill: none;
+}
+
 .nx-footer-soc-btn.nx-linkedin:hover {
-  background: rgba(10, 102, 194, 0.26);
-  border-color: rgba(10, 102, 194, 0.7);
+  background: #0855a3;
+  border-color: #378fe9;
+  box-shadow: 0 6px 18px rgba(10, 102, 194, 0.45);
 }
 
 .nx-footer-soc-btn.nx-whatsapp:hover {
-  background: rgba(37, 211, 102, 0.22);
-  border-color: rgba(37, 211, 102, 0.65);
+  background: #1b954b;
+  border-color: #25d366;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.42);
 }
 
 .nx-footer-soc-btn.nx-mail:hover {
-  background: rgba(16, 183, 165, 0.24);
-  border-color: rgba(100, 225, 223, 0.68);
+  background: #f8f9fa;
+  border-color: #ffffff;
+  color: #202124 !important;
+  box-shadow: 0 6px 18px rgba(234, 67, 53, 0.32);
 }
 
 @media (max-width: 900px) {
@@ -1219,25 +1367,51 @@ a.card:focus-visible {
   transform: translateY(-50%) translateX(0);
 }
 
+.nx-social-rail-btn.nx-linkedin {
+  background: #0a66c2;
+  border-color: #0a66c2;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(10, 102, 194, 0.32);
+}
+
+.nx-social-rail-btn.nx-whatsapp {
+  background: #25d366;
+  border-color: #25d366;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.32);
+}
+
+.nx-social-rail-btn.nx-mail {
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.nx-social-rail-btn.nx-mail svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+}
+
 .nx-social-rail-btn.nx-linkedin:hover,
 .nx-social-rail-btn.nx-linkedin:focus-visible {
-  background: rgba(10, 102, 194, 0.34);
-  border-color: rgba(10, 102, 194, 0.8);
-  box-shadow: 0 6px 18px rgba(10, 102, 194, 0.38);
+  background: #0855a3;
+  border-color: #378fe9;
+  box-shadow: 0 6px 20px rgba(10, 102, 194, 0.5);
 }
 
 .nx-social-rail-btn.nx-whatsapp:hover,
 .nx-social-rail-btn.nx-whatsapp:focus-visible {
-  background: rgba(37, 211, 102, 0.28);
-  border-color: rgba(37, 211, 102, 0.78);
-  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.34);
+  background: #1fb858;
+  border-color: #4ce285;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.48);
 }
 
 .nx-social-rail-btn.nx-mail:hover,
 .nx-social-rail-btn.nx-mail:focus-visible {
-  background: rgba(16, 183, 165, 0.3);
-  border-color: rgba(100, 225, 223, 0.78);
-  box-shadow: 0 6px 18px rgba(16, 183, 165, 0.36);
+  background: #f8f9fa;
+  border-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(234, 67, 53, 0.38);
 }
 
 @media (max-width: 640px) {

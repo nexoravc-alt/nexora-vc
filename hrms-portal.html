@@ -95,37 +95,44 @@ svg.ico{display:block;flex-shrink:0}
 /* =========================================================
    PORTAL NAVBAR (Matches PortalNavbar.tsx)
    ========================================================= */
+html{overflow-y:scroll;scrollbar-gutter:stable}
 .portal-nav{
   position:sticky;
   top:0;
   z-index:40;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  background:rgba(11,20,40,.72);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
+  width:100%;
+  height:76px;
+  min-height:76px;
+  margin:0;
+  padding:0;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  background:#081524;
+  box-shadow:0 8px 24px rgba(0,0,0,.24);
+  box-sizing:border-box;
 }
 .nav-inner{
-  max-width:80rem;
-  height:64px;
+  width:min(1280px,96%);
+  height:76px;
   margin:0 auto;
-  padding:0 16px;
+  padding:0;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
+  gap:12px;
+  box-sizing:border-box;
 }
-.nav-brand{display:flex;align-items:center;gap:12px;white-space:nowrap;border-radius:12px;padding:4px 0}
+.nav-brand{display:flex;align-items:center;gap:12px;margin:0;padding:0;white-space:nowrap;flex-shrink:0;text-decoration:none}
 .nav-brand-box{
-  width:36px;height:36px;border-radius:12px;background:#fff;padding:2px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-  box-shadow:0 8px 20px rgba(14,165,233,.22);border:1px solid rgba(255,255,255,.4);
-  transition:transform .2s ease;
+  width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#10b7a5,#1685bd);padding:6px;
+  display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 6px 20px rgba(16,183,165,.28);border:none;
+  transition:box-shadow .25s ease;flex-shrink:0;
 }
-.nav-brand:hover .nav-brand-box{transform:scale(1.05)}
+.nav-brand:hover .nav-brand-box{box-shadow:0 8px 26px rgba(100,225,223,.42)}
 .nav-brand-box img{width:100%;height:100%;object-fit:contain;display:block}
-.nav-brand-text{display:flex;flex-direction:column;line-height:1}
-.nav-brand-main{font-size:18px;font-weight:700;letter-spacing:.14em;color:#fff}
-.nav-brand-sub{margin-top:4px;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:rgba(94,234,212,.9)}
+.nav-brand-text{display:flex;flex-direction:column;line-height:1.25}
+.nav-brand-main{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;font-weight:800;letter-spacing:.3px;color:#fff}
+.nav-brand-sub{margin-top:0;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.7px;color:#64e1df}
 
 .nav-tools{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .nav-search-wrap{display:flex;align-items:center;gap:6px}
@@ -403,27 +410,41 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 .toast.is-open{display:flex}
 
 /* Unified footer (matches rest of website) */
-.nx-unified-footer{background:#071422;color:#c3d3df;padding:50px 0 26px;border-top:1px solid rgba(255,255,255,.1)}
-.nx-footer-inner{width:min(1160px,92%);margin:0 auto}
-.nx-footer-grid{display:grid;grid-template-columns:2fr 1.15fr 1fr;gap:36px}
-.nx-footer-brand{display:inline-flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:16px;letter-spacing:.3px}
+.nx-unified-footer{width:100%;margin:0;background:#071422;color:#c3d3df;padding:50px 0 26px;border-top:1px solid rgba(255,255,255,.1);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.5;letter-spacing:normal;text-align:left;box-sizing:border-box}
+.nx-unified-footer *,.nx-unified-footer *::before,.nx-unified-footer *::after{box-sizing:border-box;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.nx-footer-inner{width:min(1280px,96%);margin:0 auto;padding:0}
+.nx-footer-grid{display:grid;grid-template-columns:2fr 1.15fr 1fr;gap:36px;align-items:start}
+.nx-footer-brand{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;line-height:1.25;letter-spacing:.3px}
 .nx-logo{width:40px;height:40px;padding:6px;border-radius:12px;background:linear-gradient(135deg,#10b7a5,#1685bd);display:grid;place-items:center;flex-shrink:0}
 .nx-logo img{width:100%;height:100%;object-fit:contain;display:block}
 .nx-footer-brand small{display:block;color:#64e1df;font-size:9.5px;letter-spacing:1.7px;font-weight:700;line-height:1.25}
-.nx-footer-desc{margin:14px 0 0;max-width:410px;color:#9eb5c8;font-size:14px;line-height:1.6}
-.nx-unified-footer h4{margin:0 0 13px;color:#fff;font-size:15px;font-weight:750}
+.nx-footer-desc{margin:16px 0 0;max-width:410px;color:#9eb5c8;font-size:14px;font-weight:400;line-height:1.6}
+.nx-footer-contact-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:11px}
+.nx-footer-contact-list li{display:flex;align-items:center;gap:12px;margin:0;padding:0;color:#eaf3fa;font-size:14px;font-weight:600;line-height:1.45}
+.nx-footer-contact-list li.is-address{align-items:flex-start}
+.nx-footer-contact-list a{color:#eaf3fa;text-decoration:none;transition:color .18s ease}
+.nx-footer-contact-list a:hover{color:#64e1df}
+.nx-footer-contact-ico{width:28px;height:28px;border-radius:50%;background:rgba(100,225,223,.14);border:1px solid rgba(100,225,223,.28);color:#64e1df;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.nx-footer-contact-list li.is-address .nx-footer-contact-ico{margin-top:2px}
+.nx-footer-contact-ico svg{width:14px;height:14px;fill:currentColor;display:block}
+.nx-footer-contact-ico.is-stroke svg{fill:none;stroke:currentColor}
+.nx-unified-footer h4{margin:0 0 13px;padding:0;color:#fff;font-size:15px;font-weight:750;line-height:1.3;letter-spacing:normal;text-transform:none}
 .nx-footer-links{display:grid;gap:9px}
-.nx-footer-links a{color:#b7c7d5;font-size:14px;line-height:1.45;transition:color .18s}
+.nx-footer-links a{color:#b7c7d5;text-decoration:none;font-size:14px;font-weight:400;line-height:1.45;transition:color .18s}
 .nx-footer-links a:hover{color:#64e1df}
 .nx-footer-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:20px}
-.nx-footer-copy{font-size:12.5px;color:#8da2b4}
+.nx-footer-copy{font-size:12.5px;font-weight:400;line-height:1.4;color:#8da2b4}
 .nx-footer-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .nx-footer-soc-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#eaf3fa;font-size:13px;font-weight:650;line-height:1;transition:.2s}
 .nx-footer-soc-btn svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
 .nx-footer-soc-btn:hover{transform:translateY(-2px);color:#fff}
-.nx-footer-soc-btn.nx-linkedin:hover{background:rgba(10,102,194,.26);border-color:rgba(10,102,194,.7)}
-.nx-footer-soc-btn.nx-whatsapp:hover{background:rgba(37,211,102,.22);border-color:rgba(37,211,102,.65)}
-.nx-footer-soc-btn.nx-mail:hover{background:rgba(16,183,165,.24);border-color:rgba(100,225,223,.68)}
+.nx-footer-soc-btn.nx-linkedin{background:#0a66c2;border-color:#0a66c2;color:#fff;box-shadow:0 4px 14px rgba(10,102,194,.3)}
+.nx-footer-soc-btn.nx-whatsapp{background:#1fa855;border-color:#1fa855;color:#fff;box-shadow:0 4px 14px rgba(37,211,102,.28)}
+.nx-footer-soc-btn.nx-mail{background:#fff;border-color:rgba(255,255,255,.9);color:#202124;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.nx-footer-soc-btn.nx-mail svg{fill:none}
+.nx-footer-soc-btn.nx-linkedin:hover{background:#0855a3;border-color:#378fe9;box-shadow:0 6px 18px rgba(10,102,194,.45)}
+.nx-footer-soc-btn.nx-whatsapp:hover{background:#1b954b;border-color:#25d366;box-shadow:0 6px 18px rgba(37,211,102,.42)}
+.nx-footer-soc-btn.nx-mail:hover{background:#f8f9fa;border-color:#fff;color:#202124;box-shadow:0 6px 18px rgba(234,67,53,.32)}
 @media(max-width:900px){.nx-footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.nx-footer-grid{grid-template-columns:1fr;gap:26px}.nx-footer-bottom{flex-direction:column;align-items:flex-start}}
 
@@ -434,14 +455,17 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 .nx-social-rail-tip{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(-6px);padding:6px 12px;border-radius:999px;background:rgba(11,20,40,.96);border:1px solid rgba(45,212,191,.38);color:#f8fafc;font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,.36);transition:opacity .18s,transform .2s}
 .nx-social-rail-btn:hover,.nx-social-rail-btn:focus-visible{transform:translateX(2px) scale(1.05);color:#fff;outline:none}
 .nx-social-rail-btn:hover .nx-social-rail-tip,.nx-social-rail-btn:focus-visible .nx-social-rail-tip{opacity:1;transform:translateY(-50%) translateX(0)}
-.nx-social-rail-btn.nx-linkedin:hover{background:rgba(10,102,194,.34);border-color:rgba(10,102,194,.8);box-shadow:0 6px 18px rgba(10,102,194,.38)}
-.nx-social-rail-btn.nx-whatsapp:hover{background:rgba(37,211,102,.28);border-color:rgba(37,211,102,.78);box-shadow:0 6px 18px rgba(37,211,102,.34)}
-.nx-social-rail-btn.nx-mail:hover{background:rgba(20,184,166,.32);border-color:rgba(45,212,191,.8);box-shadow:0 6px 18px rgba(20,184,166,.36)}
-@media(max-width:640px){.nx-social-rail{left:8px;gap:8px;padding:6px;border-radius:14px}.nx-social-rail-btn{width:35px;height:35px;border-radius:10px}.nx-social-rail-btn svg{width:16px;height:16px}}
+.nx-social-rail-btn.nx-linkedin{background:#0a66c2;border-color:#0a66c2;color:#fff;box-shadow:0 4px 14px rgba(10,102,194,.32)}
+.nx-social-rail-btn.nx-whatsapp{background:#25d366;border-color:#25d366;color:#fff;box-shadow:0 4px 14px rgba(37,211,102,.32)}
+.nx-social-rail-btn.nx-mail{background:#fff;border-color:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.nx-social-rail-btn.nx-mail svg{width:21px;height:21px;fill:none}
+.nx-social-rail-btn.nx-linkedin:hover{background:#0855a3;border-color:#378fe9;box-shadow:0 6px 20px rgba(10,102,194,.5)}
+.nx-social-rail-btn.nx-whatsapp:hover{background:#1fb858;border-color:#4ce285;box-shadow:0 6px 20px rgba(37,211,102,.48)}
+.nx-social-rail-btn.nx-mail:hover{background:#f8f9fa;border-color:#fff;box-shadow:0 6px 20px rgba(234,67,53,.38)}
+@media(max-width:640px){.nx-social-rail{left:8px;gap:8px;padding:6px;border-radius:14px}.nx-social-rail-btn{width:35px;height:35px;border-radius:10px}.nx-social-rail-btn svg{width:16px;height:16px}.nx-social-rail-btn.nx-mail svg{width:18px;height:18px}}
 
 /* Responsive */
 @media(min-width:768px){
-  .nav-inner{padding:0 32px}
   .wrap{padding:40px 32px 64px}
   .hero-row{flex-direction:row;align-items:flex-end;justify-content:space-between}
 }
@@ -467,11 +491,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
   <div class="nav-inner">
     <a href="#" class="nav-brand" onclick="goHome(event)">
       <span class="nav-brand-box">
-        <img src="assets/nexoravc-mark.png" alt="NexoraVC Logo">
+        <img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24">
       </span>
       <span class="nav-brand-text">
-        <span class="nav-brand-main">NEXORAVC</span>
-        <span class="nav-brand-sub">HRMS Portal</span>
+        <span class="nav-brand-main">NEXORAVC MES</span>
+        <span class="nav-brand-sub">OPEN INDUSTRIAL DIGITAL PLATFORM</span>
       </span>
     </a>
 
@@ -563,10 +587,32 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
   <div class="nx-footer-inner">
     <div class="nx-footer-grid">
       <div>
-        <a class="nx-footer-brand" href="manufacturing-engineering.html">
+        <a class="nx-footer-brand" href="index.html">
           <span class="nx-logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
           <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
         </a>
+        <ul class="nx-footer-contact-list">
+          <li>
+            <span class="nx-footer-contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg></span>
+            <a href="tel:+918920119581">+91 89201 19581</a>
+          </li>
+          <li>
+            <span class="nx-footer-contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg></span>
+            <a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a>
+          </li>
+          <li>
+            <span class="nx-footer-contact-ico is-stroke" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            <a href="https://www.nexoravc.com" target="_blank" rel="noopener noreferrer">www.nexoravc.com</a>
+          </li>
+          <li>
+            <span class="nx-footer-contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></span>
+            <a href="https://www.linkedin.com/company/nexora-vc/posts/" target="_blank" rel="noopener noreferrer">nexoravc</a>
+          </li>
+          <li class="is-address">
+            <span class="nx-footer-contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+            <span>6th Floor, Tower B,<br>Bhutani Alphathum, Sector 90,<br>Noida, Uttar Pradesh &ndash; 201305</span>
+          </li>
+        </ul>
         <p class="nx-footer-desc">Connecting manufacturing operations, equipment, enterprise systems and AI-powered business applications.</p>
       </div>
       <div>
@@ -574,7 +620,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
         <div class="nx-footer-links">
           <a href="nexoravc-enquiry-page.html">Enterprise Software Development</a>
           <a href="nexoravc-enquiry-page.html">Talent Acquisition</a>
-          <a href="manufacturing-engineering.html">Industrial Automation &amp; Digital Transformation</a>
+          <a href="index.html">Industrial Automation &amp; Digital Transformation</a>
           <a href="training.html">Training &amp; Development</a>
         </div>
       </div>
@@ -599,7 +645,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41z"/></svg><span>WhatsApp</span>
         </a>
         <a class="nx-footer-soc-btn nx-mail" href="mailto:nexoravc@gmail.com" aria-label="Email NexoraVC at nexoravc@gmail.com">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg><span>Mail</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M1.5 8.9v9.6c0 .83.67 1.5 1.5 1.5h2.5v-8.1l-4-3z"/><path fill="#34A853" d="M18.5 20H21c.83 0 1.5-.67 1.5-1.5V8.9l-4 3V20z"/><path fill="#FBBC04" d="M18.5 6.75v5.15l4-3V6.8c0-1.26-1.44-1.97-2.45-1.21L18.5 6.75z"/><path fill="#EA4335" d="M5.5 11.9V6.75L12 11.6l6.5-4.85v5.15L12 16.75 5.5 11.9z"/><path fill="#C5221F" d="M1.5 6.8v2.1l4 3V6.75L3.95 5.59C2.94 4.83 1.5 5.54 1.5 6.8z"/></svg><span>Mail</span>
         </a>
       </div>
     </div>
@@ -617,7 +663,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
     <span class="nx-social-rail-tip">WhatsApp</span>
   </a>
   <a class="nx-social-rail-btn nx-mail" href="mailto:nexoravc@gmail.com" aria-label="Email NexoraVC at nexoravc@gmail.com">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M1.5 8.9v9.6c0 .83.67 1.5 1.5 1.5h2.5v-8.1l-4-3z"/><path fill="#34A853" d="M18.5 20H21c.83 0 1.5-.67 1.5-1.5V8.9l-4 3V20z"/><path fill="#FBBC04" d="M18.5 6.75v5.15l4-3V6.8c0-1.26-1.44-1.97-2.45-1.21L18.5 6.75z"/><path fill="#EA4335" d="M5.5 11.9V6.75L12 11.6l6.5-4.85v5.15L12 16.75 5.5 11.9z"/><path fill="#C5221F" d="M1.5 6.8v2.1l4 3V6.75L3.95 5.59C2.94 4.83 1.5 5.54 1.5 6.8z"/></svg>
     <span class="nx-social-rail-tip">Mail</span>
   </a>
 </aside>
