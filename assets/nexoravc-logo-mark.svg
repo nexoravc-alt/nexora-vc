@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 162" fill="none">
+  <defs>
+    <linearGradient id="nvc-right-grad" x1="176" y1="22" x2="54" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b2757"/>
+      <stop offset="28%" stop-color="#063271"/>
+      <stop offset="56%" stop-color="#015ce0"/>
+      <stop offset="100%" stop-color="#0b86ff"/>
+    </linearGradient>
+  </defs>
+  <polygon points="0,32.4 0,149.4 33,149.4 33,92.9 112.5,154.3 112.5,121.4" fill="#0b2756"/>
+  <polygon points="32.2,0.6 32.2,44.2 191,161.4 191,15.4 154.8,15.4 154.8,90.7" fill="url(#nvc-right-grad)"/>
+</svg>
