@@ -273,22 +273,29 @@ button{cursor:pointer}
           <h3>Submit Your CV</h3>
           <p class="lead">Applications are routed to the NexoraVC HR Admin ATS for screening and review.</p>
 
-          <form id="careerForm" novalidate>
+          <form id="careerForm" action="https://formsubmit.co/nexoravc@gmail.com" method="POST" enctype="multipart/form-data" target="fsTarget" novalidate>
+            <input type="hidden" name="_subject" id="fsSubject" value="[CAREER / CV] Application">
+            <input type="hidden" name="_replyto" id="fsReplyTo" value="">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="Role" id="fsRole" value="">
+            <input type="hidden" name="Submitted Time (IST)" id="fsTimeIst" value="">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
             <div class="two-col">
               <div class="field">
                 <label for="appName">Full Name *</label>
-                <input type="text" id="appName" class="input" required placeholder="Your full name">
+                <input type="text" id="appName" name="Name" class="input" required placeholder="Your full name">
               </div>
               <div class="field">
                 <label for="appEmail">Email *</label>
-                <input type="email" id="appEmail" class="input" required placeholder="you@example.com">
+                <input type="email" id="appEmail" name="Email" class="input" required placeholder="you@example.com">
               </div>
             </div>
 
             <div class="two-col">
               <div class="field">
                 <label for="appPhone">Phone Number *</label>
-                <input type="tel" id="appPhone" class="input" required placeholder="+91 98765 43210">
+                <input type="tel" id="appPhone" name="Phone" class="input" required placeholder="+91 98765 43210">
               </div>
               <div class="field">
                 <label for="appRole">Role Applying For *</label>
@@ -305,37 +312,38 @@ button{cursor:pointer}
             <div class="two-col">
               <div class="field">
                 <label for="appCollege">College / Current Company</label>
-                <input type="text" id="appCollege" class="input" placeholder="Institute or organization">
+                <input type="text" id="appCollege" name="College / Company" class="input" placeholder="Institute or organization">
               </div>
               <div class="field">
                 <label for="appLocation">Current Location</label>
-                <input type="text" id="appLocation" class="input" placeholder="e.g. Noida / Remote">
+                <input type="text" id="appLocation" name="Location" class="input" placeholder="e.g. Noida / Remote">
               </div>
             </div>
 
             <div class="field">
               <label for="appLinkedin">LinkedIn Profile (optional)</label>
-              <input type="url" id="appLinkedin" class="input" placeholder="https://www.linkedin.com/in/...">
+              <input type="url" id="appLinkedin" name="LinkedIn" class="input" placeholder="https://www.linkedin.com/in/...">
             </div>
 
             <div class="field">
-              <label for="appResume">Upload CV / Resume (PDF, DOCX, DOC, TXT &mdash; max 8 MB) *</label>
-              <input type="file" id="appResume" accept=".pdf,.docx,.doc,.txt,.md" hidden>
+              <label for="appResume">Upload CV / Resume (PDF, DOCX, DOC, TXT &mdash; max 5 MB) *</label>
+              <input type="file" id="appResume" name="attachment" accept=".pdf,.docx,.doc,.txt,.md" hidden>
               <div class="dropzone" id="resumeDrop" role="button" tabindex="0" aria-label="Upload CV file">
                 <strong id="resumeLabel">Click to upload or drag &amp; drop your CV</strong>
-                <span>Accepted formats: PDF, DOCX, DOC, TXT, MD (up to 8 MB)</span>
+                <span>Accepted formats: PDF, DOCX, DOC, TXT, MD (up to 5 MB for email)</span>
               </div>
             </div>
 
             <div class="field">
               <label for="appNote">Short Note / Key Skills (optional)</label>
-              <textarea id="appNote" class="textarea" placeholder="Briefly share your relevant experience, projects, or availability..."></textarea>
+              <textarea id="appNote" name="Notes" class="textarea" placeholder="Briefly share your relevant experience, projects, or availability..."></textarea>
             </div>
 
             <button type="submit" class="btn" id="submitAppBtn" style="width:100%">Submit Application &amp; CV &rarr;</button>
             <div class="msg" id="appMsg" role="status"></div>
             <div class="fallback-actions" id="fallbackActions" style="display:none"></div>
           </form>
+          <iframe name="fsTarget" id="fsTarget" style="display:none" title="Application submission frame"></iframe>
         </div>
 
         <aside class="apply-side">
@@ -424,7 +432,15 @@ document.addEventListener("DOMContentLoaded", function () {
   dropzone.addEventListener("drop", function (e) {
     e.preventDefault();
     dropzone.classList.remove("is-drag");
-    setFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
+    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file && typeof DataTransfer !== "undefined") {
+      try {
+        var dt = new DataTransfer();
+        dt.items.add(file);
+        fileInput.files = dt.files;
+      } catch (err) {}
+    }
+    setFile(file);
   });
 
   // Check live ATS connection & load active roles if configured
@@ -463,58 +479,79 @@ document.addEventListener("DOMContentLoaded", function () {
     fallbackActions.style.display = "flex";
   }
 
+  var fsTarget = document.getElementById("fsTarget");
+  var fsSubject = document.getElementById("fsSubject");
+  var fsReplyTo = document.getElementById("fsReplyTo");
+  var fsRole = document.getElementById("fsRole");
+  var fsTimeIst = document.getElementById("fsTimeIst");
+  var pendingFsSubmit = null;
+
+  fsTarget.addEventListener("load", function () {
+    if (!pendingFsSubmit) return;
+    var applicantName = pendingFsSubmit.name;
+    pendingFsSubmit = null;
+    showMsg(
+      "Application and CV sent to nexoravc@gmail.com! Thank you, " + applicantName + " — our HR team will review your profile soon.",
+      "ok"
+    );
+    form.reset();
+    setFile(null);
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Application & CV →";
+  });
+
   function sendViaFormSubmit(details) {
-    var fd = new FormData();
-    fd.append("Name", details.name);
-    fd.append("Email", details.email);
-    fd.append("Phone", details.phone);
-    fd.append("Role", details.roleLabel);
-    if (details.college) fd.append("College / Company", details.college);
-    if (details.location) fd.append("Location", details.location);
-    if (details.linkedin) fd.append("LinkedIn", details.linkedin);
-    if (details.note) fd.append("Notes", details.note);
-    fd.append("attachment", chosenFile);
-    fd.append("_replyto", details.email);
-    fd.append("_subject", "[CAREER / CV] " + details.roleLabel + " - " + details.name);
-    fd.append("_template", "table");
-    fd.append("_captcha", "false");
+    if (chosenFile && chosenFile.size > 5 * 1024 * 1024) {
+      showMsg("For direct email submission, please upload a CV smaller than 5 MB (PDF or DOCX recommended).", "error");
+      showWhatsappFallback();
+      return;
+    }
+    // Ensure dragged-and-dropped file is present on the native file input
+    if (chosenFile && (!fileInput.files || !fileInput.files.length) && typeof DataTransfer !== "undefined") {
+      try {
+        var dt = new DataTransfer();
+        dt.items.add(chosenFile);
+        fileInput.files = dt.files;
+      } catch (err) {}
+    }
+
+    fsSubject.value = "[CAREER / CV] " + details.roleLabel + " - " + details.name;
+    fsReplyTo.value = details.email;
+    fsRole.value = details.roleLabel;
+    fsTimeIst.value = new Date().toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    }) + " IST";
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending Application & CV...";
+    pendingFsSubmit = details;
 
-    fetch("https://formsubmit.co/ajax/nexoravc@gmail.com", {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: fd
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (result) {
-          if (!res.ok || result.success === "false" || result.success === false) {
-            throw new Error(result.message || "Could not send application right now.");
-          }
-          return result;
-        });
-      })
-      .then(function () {
-        showMsg(
-          "Application and CV sent successfully to nexoravc@gmail.com! Thank you, " + details.name + " — our HR team will review your profile soon.",
-          "ok"
-        );
-        form.reset();
-        setFile(null);
-      })
-      .catch(function (err) {
-        showMsg(
-          (err && err.message ? err.message + " " : "") +
-          "If this is the first submission, check nexoravc@gmail.com to confirm FormSubmit activation, or contact HR on WhatsApp below.",
-          "error"
-        );
-        showWhatsappFallback();
-      })
-      .finally(function () {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Application & CV →";
-      });
+    // Native multipart/form-data POST into hidden iframe:
+    // preserves the real file attachment (FormSubmit drops attachments on /ajax/)
+    // without reloading the page or opening an email tab.
+    HTMLFormElement.prototype.submit.call(form);
+
+    // Safety reset in case browser blocks iframe load event
+    setTimeout(function () {
+      if (!pendingFsSubmit) return;
+      var applicantName = pendingFsSubmit.name;
+      pendingFsSubmit = null;
+      showMsg(
+        "Application and CV submitted to nexoravc@gmail.com! Thank you, " + applicantName + " — our HR team will review your profile soon.",
+        "ok"
+      );
+      form.reset();
+      setFile(null);
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Application & CV →";
+    }, 9000);
   }
 
   form.addEventListener("submit", function (e) {

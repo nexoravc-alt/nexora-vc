@@ -597,6 +597,16 @@
         "Email": String(data.get("Email") || "").trim(),
         "Enquiry Subject": String(data.get("Enquiry Subject") || "").trim(),
         "Message": String(data.get("Message") || "").trim(),
+        "Submitted Time (IST)": new Date().toLocaleString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        }) + " IST",
         _replyto: String(data.get("Email") || "").trim(),
         _subject: "[SERVICE ENQUIRY] " + String(data.get("Enquiry Subject") || "General").trim() + " - " + String(data.get("Company") || data.get("First Name") || "").trim(),
         _template: "table",
