@@ -2165,3 +2165,29 @@ a.card:focus-visible {
     display: none !important;
   }
 }
+
+/* =========================================================
+   UNIFIED SITE-WIDE HEADING & SUBTITLE FONT SCALE
+   (Matches #engineering-services: h2 22–28px, p 14px)
+   ========================================================= */
+.heading h2,
+.cta h2,
+.section > .container > h2,
+.track-copy h2,
+.posted-head h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+.heading p,
+.cta p,
+.hero p,
+.track-copy p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.hero p {
+  max-width: 680px;
+}
