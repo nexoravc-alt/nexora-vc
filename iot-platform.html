@@ -324,7 +324,7 @@ button{cursor:pointer}
 </style>
 <link rel="stylesheet" href="interactive.css">
 <script src="interactive.js" defer></script>
-<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-mark.svg">
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
 </head>
 <body>
 
@@ -332,7 +332,7 @@ button{cursor:pointer}
   <div class="container navin">
     <a class="brand" href="index.html">
       <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span>
-      <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+      <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
     </a>
     <nav class="links"><a href="index.html">Home</a></nav>
     <a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a>
@@ -354,7 +354,7 @@ button{cursor:pointer}
       <div class="iot-stat-strip">
         <span><b>20</b>Machines Live</span>
         <span><b>6</b>Departments</span>
-        <span><b>16</b>Dashboard Modules</span>
+        <span><b>17</b>Dashboard Modules</span>
         <span><b>∞</b>Real-Time Updates</span>
         <span><b>0</b>Database Required</span>
       </div>
@@ -408,7 +408,7 @@ button{cursor:pointer}
       <div>
         <a class="brand" href="index.html">
           <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span>
-          <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+          <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
         </a>
         <p>Connecting manufacturing operations, equipment, enterprise systems and AI-powered business applications.</p>
       </div>
@@ -475,10 +475,42 @@ const MODULES = [
   { id:"iot-arch", title:"IoT Architecture & Data Flow", icon:"asm", accent:"#22c55e", accent2:"#15803d", soft:"rgba(34,197,94,.2)", glow:"rgba(34,197,94,.3)", meta:"Data Flow", tags:["MQTT","OPC UA","Modbus"], desc:"5-layer live architecture diagram — Field devices, Edge gateways, Protocol transport, Platform core and dashboards with real-time metrics." },
   { id:"andon", title:"ANDON Dashboard", icon:"asm", accent:"#16a34a", accent2:"#15803d", soft:"rgba(22,163,74,.2)", glow:"rgba(22,163,74,.3)", meta:"Machine Status", tags:["PLC","Sensors"], desc:"Visual alert system signaling line problems in real time. Enables quick escalation, reduces downtime, improves quality and shop-floor flow." },
   { id:"realtime", title:"Real Time Monitoring System", icon:"plan", accent:"#f59e0b", accent2:"#d97706", soft:"rgba(245,158,11,.18)", glow:"rgba(245,158,11,.28)", meta:"Machine Status", tags:["PLC","Sensors"], desc:"Live multi-machine telemetry matrix streaming cycle times, loads, temperatures and vibration with instant fault drill-down." },
-  { id:"analysis", title:"Analysis Report", icon:"chart", accent:"#22c55e", accent2:"#0d9488", soft:"rgba(34,197,94,.2)", glow:"rgba(34,197,94,.3)", meta:"Reports", tags:["OEE","CSV","KPIs"], desc:"Shift & daily executive summaries, downtime Pareto, energy intensity analysis and one-click CSV report download." }
+  { id:"analysis", title:"Analysis Report", icon:"chart", accent:"#22c55e", accent2:"#0d9488", soft:"rgba(34,197,94,.2)", glow:"rgba(34,197,94,.3)", meta:"Reports", tags:["OEE","CSV","KPIs"], desc:"Shift & daily executive summaries, downtime Pareto, energy intensity analysis and one-click CSV report download." },
+  { id:"digitize-wi", title:"Digitize WI (Work Instructions)", icon:"plan", accent:"#14b8a6", accent2:"#0284c7", soft:"rgba(20,184,166,.2)", glow:"rgba(20,184,166,.32)", meta:"Paperless SOP", tags:["Checklists","Revisions","Sign-Off"], desc:"Interactive digital work instructions with step-by-step checklists, PPE safety cues, torque specs, revision control and operator sign-off." }
 ];
 
-let state = { view: null, live: true, plant: "Plant A — Pune", shift: "Shift A (06:00–14:00)", archLayer: 0, rtFilter: "All" };
+let state = { view: null, live: true, plant: "Plant A — Pune", shift: "Shift A (06:00–14:00)", archLayer: 0, rtFilter: "All", wiId: "WI-ASM-01" };
+
+const DIGITAL_WIS = [
+  {
+    id:"WI-ASM-01", title:"Control Sub-Assembly — Station 3", rev:"Rev 2.4", line:"Line 4 · ASM-01", ppe:"ESD Wrist Strap · Safety Glasses", est:"4.5 min",
+    steps:[
+      { code:"01", title:"Scan work order & housing barcode", detail:"Verify part number matches active WO before starting assembly.", check:"Barcode match OK", done:true },
+      { code:"02", title:"Seat PCB & route wiring harness", detail:"Snap board onto brass standoffs and tuck harness inside side clips.", check:"Zero pinched wires", done:true },
+      { code:"03", title:"Torque 4× M4 cover fasteners", detail:"Use DC nutrunner set to 2.2 ± 0.1 N·m in diagonal star sequence.", check:"2.2 N·m confirmed", done:false },
+      { code:"04", title:"Run quick continuity & EOL LED check", detail:"Confirm green power LED and pass signal from automated test jig.", check:"EOL status PASS", done:false },
+      { code:"05", title:"Apply QC label & advance pallet", detail:"Print serialized label and release pallet to packing buffer.", check:"Label readable", done:false }
+    ]
+  },
+  {
+    id:"WI-IMM-04", title:"Injection Molding Startup & Purge", rev:"Rev 1.8", line:"Line 1 · IMM-01", ppe:"Heat Gloves · Face Shield", est:"12 min",
+    steps:[
+      { code:"01", title:"Verify mold ID & cooling water valves", detail:"Scan RFID tag MLD-101 and confirm chiller flow at 12 °C.", check:"Flow OK · No leaks", done:true },
+      { code:"02", title:"Check barrel zone temperatures", detail:"Wait until Zones 1–4 reach 232 °C ± 3 °C soak stability.", check:"Soak time ≥ 10 min", done:false },
+      { code:"03", title:"Purge barrel & clear nozzle", detail:"Run 3 purge shots into catch tray and inspect melt clarity.", check:"No black specks", done:false },
+      { code:"04", title:"Verify first-piece visual inspection", detail:"Check flash, short shots, sink marks and log FPI result.", check:"FPI Approved", done:false }
+    ]
+  },
+  {
+    id:"WI-CNC-02", title:"CNC Tool Change & Offset Check", rev:"Rev 3.1", line:"Line 2 · CNC-01", ppe:"Cut Gloves · Safety Glasses", est:"8 min",
+    steps:[
+      { code:"01", title:"Lock spindle & confirm E-Stop safe", detail:"Ensure spindle is stopped at 0 RPM and door interlock engaged.", check:"Zero energy verified", done:true },
+      { code:"02", title:"Replace worn carbide insert", detail:"Clean tool pocket with dry air and torque clamping screw to spec.", check:"Insert seated flush", done:false },
+      { code:"03", title:"Touch-off tool length offset", detail:"Run presetter probe and update wear offset in controller table.", check:"Offset ≤ 0.02 mm", done:false },
+      { code:"04", title:"Run dry cycle & verify first part", detail:"Check surface finish and critical bore tolerance with go/no-go gauge.", check:"Tolerance OK", done:false }
+    ]
+  }
+];
 
 let machines = [
   { id:"IMM-01", type:"Injection Molding", line:"Line 1", status:"run", oee:86, parts:1240, target:1400, temp:232, load:74, cycle:28.4, rpm:0, vibration:1.8, kwh:42.6 },
@@ -678,9 +710,58 @@ function renderDash(){
     html = dHead("Analysis Report","Shift KPIs, downtime drivers & downloadable CSV report",`<button type="button" class="dash-btn" onclick="exportReport()">↓ Download CSV Report</button>`) +
       `<div class="d-grid d-kpis">${dKpi("Shift OEE",oee+"%","+2.1% vs prev")}${dKpi("Total Output",parts.toLocaleString("en-IN"),"4 lines")}${dKpi("Downtime","163 min","Top: Tool Change","warn")}${dKpi("Energy/pc","0.29 kWh","-4.5% vs target")}</div>
       <div class="d-card"><div class="d-card-title">Top Downtime Reasons (min)</div>${svgBars([{lbl:"Tool Chg",val:48,color:"#f59e0b"},{lbl:"Bearing",val:36,color:"#f43f5e"},{lbl:"Mat Wait",val:28,color:"#38bdf8"},{lbl:"Heater",val:22},{lbl:"Setup",val:18},{lbl:"Other",val:11}],56)}</div>`;
+  } else if(v==="digitize-wi"){
+    const wi = DIGITAL_WIS.find(x=>x.id===state.wiId) || DIGITAL_WIS[0];
+    const doneCount = wi.steps.filter(s=>s.done).length;
+    const pct = Math.round(doneCount / wi.steps.length * 100);
+    const totalDone = DIGITAL_WIS.reduce((acc,w)=>acc+w.steps.filter(s=>s.done).length,0);
+    const totalSteps = DIGITAL_WIS.reduce((acc,w)=>acc+w.steps.length,0);
+    html = dHead("Digitize WI (Work Instructions)","Paperless interactive SOPs, step checklists & operator sign-off",`<button type="button" class="dash-btn sec" onclick="resetWi('${wi.id}')">↺ Reset Steps</button><button type="button" class="dash-btn" onclick="signOffWi('${wi.id}')">✓ Complete &amp; Sign Off</button>`) +
+      `<div class="d-grid d-kpis">${dKpi("Active WIs",DIGITAL_WIS.length,"Controlled revisions")}${dKpi("Selected Progress",pct+"%",doneCount+" of "+wi.steps.length+" steps")}${dKpi("Overall Completion",Math.round(totalDone/totalSteps*100)+"%",totalDone+" / "+totalSteps+" checks")}${dKpi("Revision",wi.rev,"Approved · Paperless")}</div>
+      <div class="d-tabs">${DIGITAL_WIS.map(w=>`<button type="button" class="d-tab${w.id===wi.id?" is-active":""}" onclick="state.wiId='${w.id}';renderDash()">${esc(w.id)} · ${esc(w.title.split("—")[0].trim())}</button>`).join("")}</div>
+      <div class="d-grid d-cols-2">
+        <div class="d-card">
+          <div class="d-card-title"><span>${esc(wi.id)} · ${esc(wi.title)}</span><span class="d-st ok">${esc(wi.rev)}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+            <span class="d-chip">Line: ${esc(wi.line)}</span>
+            <span class="d-chip">PPE: ${esc(wi.ppe)}</span>
+            <span class="d-chip">Std Time: ${esc(wi.est)}</span>
+          </div>
+          <div class="dash-sub" style="margin-bottom:6px">Checklist completion: <b style="color:#fff">${pct}%</b></div>
+          <div class="d-bar" style="margin-bottom:14px"><i style="width:${pct}%"></i></div>
+          <div style="display:grid;gap:8px">
+            ${wi.steps.map((s,idx)=>`<label style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid ${s.done?"rgba(45,212,191,.38)":"rgba(255,255,255,.1)"};background:${s.done?"rgba(20,184,166,.12)":"rgba(255,255,255,.03)"};cursor:pointer">
+              <input type="checkbox" ${s.done?"checked":""} onchange="toggleWiStep('${wi.id}',${idx})" style="margin-top:3px;width:16px;height:16px;accent-color:#14b8a6;flex-shrink:0">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13.5px;font-weight:700;color:#fff">${esc(s.code)}. ${esc(s.title)}</div>
+                <div style="font-size:12px;color:#9eb5c8;margin-top:2px;line-height:1.45">${esc(s.detail)}</div>
+                <div style="margin-top:5px"><span class="d-st ${s.done?"ok":"info"}">${s.done?"Verified: ":"Check: "}${esc(s.check)}</span></div>
+              </div>
+            </label>`).join("")}
+          </div>
+        </div>
+        <div class="d-card">
+          <div class="d-card-title">WI Library &amp; Compliance <small>Digital SOP Control</small></div>
+          <div class="d-twrap"><table class="d-tbl"><thead><tr><th>WI Code</th><th>Line</th><th>Rev</th><th>Progress</th><th>Status</th></tr></thead><tbody>
+          ${DIGITAL_WIS.map(w=>{
+            const wd = w.steps.filter(s=>s.done).length;
+            const wp = Math.round(wd/w.steps.length*100);
+            return `<tr class="clickable" onclick="state.wiId='${w.id}';renderDash()"><td><b>${esc(w.id)}</b></td><td>${esc(w.line)}</td><td>${esc(w.rev)}</td><td><b>${wp}%</b></td><td><span class="d-st ${wp===100?"ok":wp>0?"info":"warn"}">${wp===100?"Signed Off":wp>0?"In Progress":"Pending"}</span></td></tr>`;
+          }).join("")}
+          </tbody></table></div>
+          <div style="margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(100,225,223,.08);border:1px solid rgba(100,225,223,.2);font-size:12.5px;color:#cfe4f2;line-height:1.5">
+            <b style="color:#64e1df;display:block;margin-bottom:3px">Why Digitize Work Instructions?</b>
+            Eliminates outdated printed sheets, captures timestamped operator checks, highlights safety PPE &amp; torque limits, and speeds up station onboarding.
+          </div>
+        </div>
+      </div>`;
   }
   document.getElementById("dashBody").innerHTML = html;
 }
+
+function toggleWiStep(id, idx){ const w=DIGITAL_WIS.find(x=>x.id===id); if(w && w.steps[idx]){ w.steps[idx].done=!w.steps[idx].done; renderDash(); } }
+function resetWi(id){ const w=DIGITAL_WIS.find(x=>x.id===id); if(w){ w.steps.forEach(s=>s.done=false); renderDash(); toast("Reset checklist for "+id); } }
+function signOffWi(id){ const w=DIGITAL_WIS.find(x=>x.id===id); if(w){ w.steps.forEach(s=>s.done=true); renderDash(); toast("Signed off "+id+" ("+w.rev+")"); } }
 
 function ackAndon(id){ const a=andonAlerts.find(x=>x.id===id); if(a){ a.ack=true; renderDash(); toast("Acknowledged "+a.station); } }
 function resolveAndon(id){ const a=andonAlerts.find(x=>x.id===id); if(a){ a.level="run"; a.title="Resolved — Running Normal"; a.ack=true; renderDash(); toast("Resolved "+a.station); } }

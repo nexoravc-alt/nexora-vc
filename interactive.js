@@ -378,7 +378,7 @@
             : "index.html"
         }">
           <span class="nx-logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
-          <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+          <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
         </a>
         <nav class="nx-nav-track" aria-label="Primary navigation">
           <span class="nx-nav-pill" aria-hidden="true"></span>
@@ -876,7 +876,7 @@
           <div>
             <a class="nx-footer-brand" href="index.html">
               <span class="nx-logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
-              <span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+              <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
             </a>
             <ul class="nx-footer-contact-list">
               <li>
