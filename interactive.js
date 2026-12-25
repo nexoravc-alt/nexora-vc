@@ -135,6 +135,15 @@
           title: "Training & Development",
           desc: "Technical training, industrial automation programs, skill development and corporate training.",
           href: "training.html",
+          children: [
+            { title: "Industrial Automation", href: "training.html#industrial-automation" },
+            { title: "Robotics & Automation", href: "training.html#robotics-automation" },
+            { title: "Gen AI & Agentic AI", href: "training.html#gen-ai-agentic-ai" },
+            { title: "Manufacturing Engineering", href: "training.html#manufacturing-engineering" },
+            { title: "Website Development", href: "training.html#website-development" },
+            { title: "Advanced MS Excel & VBA Macro", href: "training.html#excel-vba-macro" },
+            { title: "Power BI & Data Visualization", href: "training.html#power-bi-data-visualization" },
+          ],
         },
       ],
     },
@@ -263,6 +272,29 @@
                   item.rel ? ` rel="${item.rel}"` : ""
                 }`
               : "";
+            if (Array.isArray(item.children) && item.children.length) {
+              const subItemsHtml = item.children
+                .map(
+                  (sub) =>
+                    `<a class="nx-mega-sublink" href="${sub.href}"><span class="nx-mega-subdot" aria-hidden="true"></span><span>${sub.title}</span></a>`
+                )
+                .join("");
+              return `<div class="nx-mega-nested">
+                <div class="nx-mega-nested-head">
+                  <a class="nx-mega-link${
+                    isCurr ? " is-current" : ""
+                  }" href="${item.href}"${itemAttrs}>
+                    <span class="nx-mega-dot" aria-hidden="true"></span>
+                    <span class="nx-mega-copy">
+                      <strong>${item.title}</strong>
+                      <span>${item.desc}</span>
+                    </span>
+                  </a>
+                  <button type="button" class="nx-nested-toggle" aria-expanded="false" aria-label="Toggle ${item.title} options">${CHEVRON_SVG}</button>
+                </div>
+                <div class="nx-mega-sublist">${subItemsHtml}</div>
+              </div>`;
+            }
             return `<a class="nx-mega-link${
               isCurr ? " is-current" : ""
             }" href="${item.href}"${itemAttrs}>
@@ -298,11 +330,20 @@
                   item.rel ? ` rel="${item.rel}"` : ""
                 }`
               : "";
+            const nestedMob =
+              Array.isArray(item.children) && item.children.length
+                ? `<div class="nx-mob-nested">${item.children
+                    .map(
+                      (sub) =>
+                        `<a class="nx-mob-sublink" href="${sub.href}">${sub.title}</a>`
+                    )
+                    .join("")}</div>`
+                : "";
             return `<a class="nx-mob-link${
               isCurr ? " is-current" : ""
             }" href="${item.href}"${itemAttrs}><span class="nx-mega-dot" aria-hidden="true"></span><span>${
               item.title
-            }</span></a>`;
+            }</span></a>${nestedMob}`;
           })
           .join("");
         return `<div class="nx-mob-group${isActive ? " is-open" : ""}">
@@ -376,6 +417,17 @@
     const panels = Array.from(header.querySelectorAll(".nx-mega-panel"));
     const activeItem = header.querySelector(".nx-nav-item.is-active");
 
+    header.querySelectorAll(".nx-mega-nested").forEach((wrap) => {
+      const toggle = wrap.querySelector(".nx-nested-toggle");
+      if (!toggle) return;
+      toggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = wrap.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+    });
+
     function movePillTo(el) {
       if (!el || !pill || !track) return;
       const trackRect = track.getBoundingClientRect();
@@ -416,7 +468,15 @@
         const match = btn.getAttribute("data-nx-trigger") === id;
         btn.classList.toggle("is-open", match);
         btn.setAttribute("aria-expanded", match ? "true" : "false");
-        if (match) movePillTo(btn);
+        if (match) {
+          movePillTo(btn);
+          const hdrRect = header.getBoundingClientRect();
+          const btnRect = btn.getBoundingClientRect();
+          const panelW = megaWrap.offsetWidth || 300;
+          const desiredLeft = btnRect.left - hdrRect.left;
+          const maxLeft = Math.max(12, hdrRect.width - panelW - 12);
+          megaWrap.style.left = `${Math.max(12, Math.min(desiredLeft, maxLeft))}px`;
+        }
       });
       panels.forEach((panel) => {
         panel.classList.toggle(
