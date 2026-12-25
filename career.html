@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Careers at NexoraVC Private Limited — Join our team in industrial automation, MES, enterprise software, operational excellence, and technical talent solutions.">
+<meta name="description" content="Careers at NexoraVC Private Limited — Apply online and upload your CV for industrial automation, MES, enterprise software, operational excellence, and business development roles.">
 <title>Careers | NexoraVC</title>
 <style>
 :root{
@@ -36,6 +36,8 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 .container{width:min(1160px,92%);margin:0 auto}
 
 .nav{position:sticky;top:0;z-index:20;background:#081524;color:#fff;border-bottom:1px solid #ffffff1a}
@@ -49,10 +51,11 @@ a{color:inherit;text-decoration:none}
   font-weight:750;font-size:14px;border:1px solid transparent;transition:.2s var(--ease);
 }
 .btn:hover{transform:translateY(-2px);background:var(--teal-hover)}
+.btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
 .btn.outline{background:transparent;border-color:#ffffff55;color:#fff}
 .btn.outline:hover{background:rgba(100,225,223,.12);border-color:var(--cyan)}
 .btn.light{background:#fff;border-color:var(--line);color:var(--ink)}
-.btn.light:hover{background:#eef6fa}
+.btn.light:hover{background:#eef6fa;border-color:#b8d0dc}
 
 .hero{
   background:radial-gradient(ellipse at 78% 32%,#173c56 0%,transparent 50%),linear-gradient(130deg,#071422,#102b43 75%,#083c4c);
@@ -90,32 +93,96 @@ a{color:inherit;text-decoration:none}
   color:var(--teal-deep);background:#e7f8f5;border-radius:999px;padding:4px 10px;
 }
 
-.apply-box{
+/* Application & CV upload layout */
+.apply-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);
+  gap:26px;
+  align-items:start;
+}
+.form-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:32px;
+  box-shadow:0 16px 40px rgba(8,21,36,.06);
+}
+.form-card h3{margin:10px 0 4px;font-size:24px;letter-spacing:-.5px;color:var(--ink)}
+.form-card .lead{margin:0 0 22px;color:var(--muted);font-size:14.5px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:15px}
+.field label{
+  display:block;margin-bottom:6px;font-size:12px;font-weight:750;
+  letter-spacing:.35px;text-transform:uppercase;color:#415568;
+}
+.input,.select,.textarea{
+  width:100%;padding:11px 13px;border-radius:11px;border:1px solid #cfdce6;
+  background:#fff;color:var(--ink);font-size:14px;outline:none;transition:.16s ease;
+}
+.input:focus,.select:focus,.textarea:focus{
+  border-color:var(--teal);box-shadow:0 0 0 3px rgba(16,183,165,.14);
+}
+.textarea{min-height:96px;resize:vertical}
+
+.dropzone{
+  border:2px dashed #b9d1de;
+  border-radius:14px;
+  background:#f5fafc;
+  padding:22px 18px;
+  text-align:center;
+  cursor:pointer;
+  transition:.18s ease;
+}
+.dropzone:hover,.dropzone.is-drag{
+  border-color:var(--teal);
+  background:#e9f8f5;
+}
+.dropzone strong{display:block;font-size:14.5px;color:var(--ink);margin-bottom:3px}
+.dropzone span{display:block;font-size:12.5px;color:var(--muted)}
+.dropzone.has-file{border-style:solid;border-color:var(--teal);background:#e7f8f5}
+
+.msg{
+  display:none;margin-top:14px;padding:12px 15px;border-radius:12px;
+  font-size:13.5px;font-weight:600;line-height:1.5;
+}
+.msg.is-open{display:block}
+.msg.ok{background:#e7f8f5;color:#065f5b;border:1px solid rgba(16,183,165,.32)}
+.msg.error{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+.msg.info{background:#eef5fc;color:#1e3a5f;border:1px solid #bfdbfe}
+.fallback-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+.apply-side{
   background:radial-gradient(circle at 90% 18%,rgba(100,225,223,.18),transparent 46%),linear-gradient(130deg,#071422 0%,#102b43 75%,#0b3b4c 100%);
   border:1px solid rgba(100,225,223,.24);
   border-radius:24px;
-  padding:38px;
+  padding:30px;
   color:#eaf3fa;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:28px;
-  flex-wrap:wrap;
 }
-.apply-box h2{margin:10px 0 8px;font-size:clamp(24px,3vw,34px);color:#fff;letter-spacing:-.7px}
-.apply-box p{margin:0;color:#c4d5e4;max-width:600px;font-size:15px}
-.apply-actions{display:flex;gap:12px;flex-wrap:wrap}
+.apply-side h3{margin:10px 0 10px;font-size:21px;color:#fff}
+.apply-side p{margin:0 0 16px;color:#c4d5e4;font-size:14.5px;line-height:1.6}
+.apply-steps{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:11px}
+.apply-steps li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#dce8f2}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-top:7px;flex-shrink:0}
+.ats-status{
+  display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#eaf3fa;
+}
+.ats-status i{width:8px;height:8px;border-radius:50%;background:#fbbf24;display:inline-block}
+.ats-status.is-online i{background:#22c55e}
 
-@media(max-width:900px){
-  .cards,.cards.two{grid-template-columns:1fr}
+@media(max-width:920px){
+  .cards,.cards.two,.apply-grid{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   .hero{padding:58px 0 48px}
   .section{padding:52px 0}
-  .apply-box{padding:26px}
+  .form-card,.apply-side{padding:22px}
+  .two-col{grid-template-columns:1fr}
 }
 </style>
 <link rel="stylesheet" href="interactive.css">
+<script src="ats-config.js" defer></script>
 <script src="interactive.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-mark.svg">
 </head>
@@ -128,8 +195,8 @@ a{color:inherit;text-decoration:none}
     <h1>Build the Future of Smart Manufacturing.</h1>
     <p>Join engineers, software builders, and talent specialists delivering practical industrial automation, MES, AI, and workforce solutions across India.</p>
     <div class="actions">
-      <a class="btn" href="#areas">Explore Career Areas</a>
-      <a class="btn outline" href="#apply">Send Your Resume</a>
+      <a class="btn" href="#apply">Upload CV &amp; Apply</a>
+      <a class="btn outline" href="#areas">Explore Career Areas</a>
     </div>
   </div>
 </section>
@@ -167,7 +234,7 @@ a{color:inherit;text-decoration:none}
       <div class="heading">
         <span class="pill">Career Areas</span>
         <h2>Teams we frequently hire for.</h2>
-        <p>Don&rsquo;t see a specific listing? Send us your resume &mdash; we actively review strong engineering, software, and recruitment profiles.</p>
+        <p>Apply directly below with your CV &mdash; our HR team reviews engineering, software, business development, and recruitment profiles inside our ATS.</p>
       </div>
       <div class="cards two">
         <article class="card">
@@ -190,9 +257,9 @@ a{color:inherit;text-decoration:none}
         </article>
         <article class="card">
           <div class="icon">✧</div>
-          <h3>Talent Acquisition &amp; Training</h3>
-          <p>Technical recruitment for manufacturing &amp; automation roles, client coordination, and hands-on industrial training delivery.</p>
-          <span class="tag">People &amp; Training</span>
+          <h3>Business Development, Talent &amp; Training</h3>
+          <p>Client outreach, technical recruitment for manufacturing &amp; automation roles, and hands-on industrial training delivery.</p>
+          <span class="tag">Growth &amp; People</span>
         </article>
       </div>
     </div>
@@ -200,19 +267,328 @@ a{color:inherit;text-decoration:none}
 
   <section class="section" id="apply">
     <div class="container">
-      <div class="apply-box">
-        <div>
-          <span class="pill" style="background:rgba(100,225,223,.14);border-color:rgba(100,225,223,.32);color:#64e1df">Apply Now</span>
-          <h2>Ready to join NexoraVC?</h2>
-          <p>Email your updated resume to <strong>nexoravc@gmail.com</strong> with your area of interest, experience summary, and preferred location &mdash; or connect with our team on WhatsApp.</p>
+      <div class="apply-grid">
+        <div class="form-card">
+          <span class="pill">Apply Online</span>
+          <h3>Submit Your CV</h3>
+          <p class="lead">Applications are routed to the NexoraVC HR Admin ATS for screening and review.</p>
+
+          <form id="careerForm" novalidate>
+            <div class="two-col">
+              <div class="field">
+                <label for="appName">Full Name *</label>
+                <input type="text" id="appName" class="input" required placeholder="Your full name">
+              </div>
+              <div class="field">
+                <label for="appEmail">Email *</label>
+                <input type="email" id="appEmail" class="input" required placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="appPhone">Phone Number *</label>
+                <input type="tel" id="appPhone" class="input" required placeholder="+91 98765 43210">
+              </div>
+              <div class="field">
+                <label for="appRole">Role Applying For *</label>
+                <select id="appRole" class="select" required>
+                  <option value="bd-intern|Business Development Intern">Business Development Intern</option>
+                  <option value="|Industrial Automation & Field Engineer">Industrial Automation &amp; Field Engineer</option>
+                  <option value="|Enterprise Software / MES / AI Developer">Enterprise Software / MES / AI Developer</option>
+                  <option value="|Operational Excellence / Robotics Engineer">Operational Excellence / Robotics Engineer</option>
+                  <option value="|Talent Acquisition & Training Specialist">Talent Acquisition &amp; Training Specialist</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="appCollege">College / Current Company</label>
+                <input type="text" id="appCollege" class="input" placeholder="Institute or organization">
+              </div>
+              <div class="field">
+                <label for="appLocation">Current Location</label>
+                <input type="text" id="appLocation" class="input" placeholder="e.g. Noida / Remote">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="appLinkedin">LinkedIn Profile (optional)</label>
+              <input type="url" id="appLinkedin" class="input" placeholder="https://www.linkedin.com/in/...">
+            </div>
+
+            <div class="field">
+              <label for="appResume">Upload CV / Resume (PDF, DOCX, DOC, TXT &mdash; max 8 MB) *</label>
+              <input type="file" id="appResume" accept=".pdf,.docx,.doc,.txt,.md" hidden>
+              <div class="dropzone" id="resumeDrop" role="button" tabindex="0" aria-label="Upload CV file">
+                <strong id="resumeLabel">Click to upload or drag &amp; drop your CV</strong>
+                <span>Accepted formats: PDF, DOCX, DOC, TXT, MD (up to 8 MB)</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="appNote">Short Note / Key Skills (optional)</label>
+              <textarea id="appNote" class="textarea" placeholder="Briefly share your relevant experience, projects, or availability..."></textarea>
+            </div>
+
+            <button type="submit" class="btn" id="submitAppBtn" style="width:100%">Submit Application &amp; CV &rarr;</button>
+            <div class="msg" id="appMsg" role="status"></div>
+            <div class="fallback-actions" id="fallbackActions" style="display:none"></div>
+          </form>
         </div>
-        <div class="apply-actions">
-          <a class="btn" href="mailto:nexoravc@gmail.com?subject=Career%20Application%20-%20NexoraVC&amp;body=Hi%20NexoraVC%20Team%2C%0A%0AI%20am%20interested%20in%20opportunities%20at%20NexoraVC.%20Please%20find%20my%20resume%20attached.%0A%0AName%3A%20%0AArea%20of%20Interest%3A%20%0AExperience%3A%20%0APhone%3A%20">Email Your Resume &rarr;</a>
-          <a class="btn light" href="https://wa.me/918920119581" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-        </div>
+
+        <aside class="apply-side">
+          <div class="ats-status is-online" id="atsStatus"><i></i><span id="atsStatusText">Direct CV Submission Active</span></div>
+          <h3>How Your Application Works</h3>
+          <p>Your CV is delivered straight to the NexoraVC HR Admin team without leaving this page.</p>
+          <ul class="apply-steps">
+            <li><span class="dot" aria-hidden="true"></span>Upload your latest CV in PDF or Word format.</li>
+            <li><span class="dot" aria-hidden="true"></span>Press <strong>Submit Application &amp; CV</strong> &mdash; no email app popup needed.</li>
+            <li><span class="dot" aria-hidden="true"></span>Shortlisted candidates hear back directly via email or phone.</li>
+          </ul>
+          <p style="font-size:13px;color:#9eb5c8;margin-bottom:14px">Need to reach HR quickly?</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn light" href="https://wa.me/918920119581" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 </main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var cfg = window.NEXORAVC_ATS_CONFIG || {};
+  var baseUrl = String(cfg.apiBaseUrl || "").trim().replace(/\/+$/, "");
+  var atsOnline = false;
+
+  var form = document.getElementById("careerForm");
+  var roleSelect = document.getElementById("appRole");
+  var fileInput = document.getElementById("appResume");
+  var dropzone = document.getElementById("resumeDrop");
+  var resumeLabel = document.getElementById("resumeLabel");
+  var submitBtn = document.getElementById("submitAppBtn");
+  var appMsg = document.getElementById("appMsg");
+  var fallbackActions = document.getElementById("fallbackActions");
+  var atsStatus = document.getElementById("atsStatus");
+  var atsStatusText = document.getElementById("atsStatusText");
+
+  var chosenFile = null;
+  var ALLOWED = /\.(pdf|docx|doc|txt|md)$/i;
+
+  function showMsg(text, type) {
+    appMsg.textContent = text;
+    appMsg.className = "msg is-open " + type;
+  }
+
+  function setFile(file) {
+    fallbackActions.style.display = "none";
+    if (!file) {
+      chosenFile = null;
+      dropzone.classList.remove("has-file");
+      resumeLabel.textContent = "Click to upload or drag & drop your CV";
+      return;
+    }
+    if (!ALLOWED.test(file.name)) {
+      showMsg("Unsupported file type. Please upload a PDF, DOCX, DOC, TXT, or MD file.", "error");
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      showMsg("File is larger than 8 MB. Please upload a smaller CV.", "error");
+      return;
+    }
+    chosenFile = file;
+    dropzone.classList.add("has-file");
+    resumeLabel.textContent = "Selected: " + file.name + " (" + Math.max(1, Math.round(file.size / 1024)) + " KB)";
+    appMsg.className = "msg";
+  }
+
+  dropzone.addEventListener("click", function () { fileInput.click(); });
+  dropzone.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  fileInput.addEventListener("change", function () {
+    setFile(fileInput.files && fileInput.files[0]);
+  });
+  dropzone.addEventListener("dragover", function (e) {
+    e.preventDefault();
+    dropzone.classList.add("is-drag");
+  });
+  dropzone.addEventListener("dragleave", function () {
+    dropzone.classList.remove("is-drag");
+  });
+  dropzone.addEventListener("drop", function (e) {
+    e.preventDefault();
+    dropzone.classList.remove("is-drag");
+    setFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
+  });
+
+  // Check live ATS connection & load active roles if configured
+  if (baseUrl) {
+    fetch(baseUrl + "/api/public/jobs")
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        atsOnline = true;
+        atsStatus.classList.add("is-online");
+        atsStatusText.textContent = "Direct ATS Upload Active";
+        if (data && Array.isArray(data.jobs) && data.jobs.length) {
+          roleSelect.innerHTML = data.jobs.map(function (j) {
+            var opt = document.createElement("option");
+            opt.value = j.id + "|" + j.title;
+            opt.textContent = j.title + (j.work_mode ? " (" + j.work_mode + ")" : "");
+            return opt.outerHTML;
+          }).join("");
+        }
+      })
+      .catch(function () {
+        atsOnline = false;
+        atsStatus.classList.add("is-online");
+        atsStatusText.textContent = "Direct Email Submission Active";
+      });
+  } else {
+    atsStatus.classList.add("is-online");
+    atsStatusText.textContent = "Direct Email Submission Active";
+  }
+
+  function showWhatsappFallback() {
+    fallbackActions.innerHTML =
+      '<a class="btn light" href="https://wa.me/918920119581" target="_blank" rel="noopener noreferrer">Message HR on WhatsApp</a>';
+    fallbackActions.style.display = "flex";
+  }
+
+  function sendViaFormSubmit(details) {
+    var fd = new FormData();
+    fd.append("Name", details.name);
+    fd.append("Email", details.email);
+    fd.append("Phone", details.phone);
+    fd.append("Role", details.roleLabel);
+    if (details.college) fd.append("College / Company", details.college);
+    if (details.location) fd.append("Location", details.location);
+    if (details.linkedin) fd.append("LinkedIn", details.linkedin);
+    if (details.note) fd.append("Notes", details.note);
+    fd.append("attachment", chosenFile);
+    fd.append("_replyto", details.email);
+    fd.append("_subject", "New Career Application - " + details.roleLabel + " - " + details.name);
+    fd.append("_template", "table");
+    fd.append("_captcha", "false");
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending Application & CV...";
+
+    fetch("https://formsubmit.co/ajax/nexoravc@gmail.com", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: fd
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (result) {
+          if (!res.ok || result.success === "false" || result.success === false) {
+            throw new Error(result.message || "Could not send application right now.");
+          }
+          return result;
+        });
+      })
+      .then(function () {
+        showMsg(
+          "Application and CV sent successfully to nexoravc@gmail.com! Thank you, " + details.name + " — our HR team will review your profile soon.",
+          "ok"
+        );
+        form.reset();
+        setFile(null);
+      })
+      .catch(function (err) {
+        showMsg(
+          (err && err.message ? err.message + " " : "") +
+          "If this is the first submission, check nexoravc@gmail.com to confirm FormSubmit activation, or contact HR on WhatsApp below.",
+          "error"
+        );
+        showWhatsappFallback();
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Application & CV →";
+      });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    fallbackActions.style.display = "none";
+
+    var name = document.getElementById("appName").value.trim();
+    var email = document.getElementById("appEmail").value.trim();
+    var phone = document.getElementById("appPhone").value.trim();
+    var roleRaw = (roleSelect.value || "|General Application").split("|");
+    var jobId = roleRaw[0] || "";
+    var roleLabel = roleRaw[1] || "General Application";
+    var college = document.getElementById("appCollege").value.trim();
+    var location = document.getElementById("appLocation").value.trim();
+    var linkedin = document.getElementById("appLinkedin").value.trim();
+    var note = document.getElementById("appNote").value.trim();
+
+    if (!name) return showMsg("Please enter your full name.", "error");
+    if (!email || email.indexOf("@") === -1) return showMsg("Please enter a valid email address.", "error");
+    if (!phone) return showMsg("Please enter your phone number.", "error");
+    if (!chosenFile) return showMsg("Please upload your CV file before submitting.", "error");
+
+    var details = { name: name, email: email, phone: phone, roleLabel: roleLabel, college: college, location: location, linkedin: linkedin, note: note };
+
+    // If ATSNexoraVC is connected, send straight into ATS; otherwise send directly via FormSubmit with CV attachment (no email tab popup).
+    if (!baseUrl || !atsOnline) {
+      sendViaFormSubmit(details);
+      return;
+    }
+
+    var fd = new FormData();
+    fd.append("job_id", jobId);
+    fd.append("role_label", roleLabel);
+    fd.append("name", name);
+    fd.append("email", email);
+    fd.append("phone", phone);
+    fd.append("college", college);
+    fd.append("location", location);
+    fd.append("linkedin_url", linkedin);
+    fd.append("cover_note", note);
+    fd.append("resume", chosenFile);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Uploading CV to ATS...";
+    var fellBack = false;
+
+    fetch(baseUrl + "/api/public/apply", { method: "POST", body: fd })
+      .then(function (r) {
+        return r.json().then(function (data) {
+          if (!r.ok) throw new Error(data.error || "Upload failed.");
+          return data;
+        });
+      })
+      .then(function (data) {
+        showMsg(
+          "Application received! Thank you, " + data.name + ". Your CV has been sent to the NexoraVC HR Admin ATS (Ref ID: " + data.refId + ").",
+          "ok"
+        );
+        form.reset();
+        setFile(null);
+      })
+      .catch(function () {
+        // Fallback smoothly to silent FormSubmit email with CV attached
+        fellBack = true;
+        sendViaFormSubmit(details);
+      })
+      .finally(function () {
+        if (!fellBack) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Application & CV →";
+        }
+      });
+  });
+});
+</script>
 </body>
 </html>
