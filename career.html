@@ -475,7 +475,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (details.note) fd.append("Notes", details.note);
     fd.append("attachment", chosenFile);
     fd.append("_replyto", details.email);
-    fd.append("_subject", "New Career Application - " + details.roleLabel + " - " + details.name);
+    fd.append("_subject", "[CAREER / CV] " + details.roleLabel + " - " + details.name);
     fd.append("_template", "table");
     fd.append("_captcha", "false");
 

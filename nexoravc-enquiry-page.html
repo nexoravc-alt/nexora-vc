@@ -598,7 +598,7 @@
         "Enquiry Subject": String(data.get("Enquiry Subject") || "").trim(),
         "Message": String(data.get("Message") || "").trim(),
         _replyto: String(data.get("Email") || "").trim(),
-        _subject: "New Website Enquiry - " + String(data.get("Enquiry Subject") || "General").trim(),
+        _subject: "[SERVICE ENQUIRY] " + String(data.get("Enquiry Subject") || "General").trim() + " - " + String(data.get("Company") || data.get("First Name") || "").trim(),
         _template: "table",
         _captcha: "false"
       };
