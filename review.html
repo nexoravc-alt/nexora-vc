@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Share your feedback or project review with NexoraVC Private Limited.">
+<title>Reviews | NexoraVC</title>
+<style>
+:root{
+  --navy:#081524;
+  --navy-deep:#071422;
+  --teal:#10b7a5;
+  --teal-deep:#078e85;
+  --teal-hover:#55d9ca;
+  --blue:#1685bd;
+  --cyan:#64e1df;
+  --ink:#142338;
+  --muted:#627287;
+  --bg:#f5f8fb;
+  --white:#fff;
+  --line:#e2e9ef;
+  --radius:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,92%);margin:0 auto}
+
+.nav{position:sticky;top:0;z-index:20;background:#081524;color:#fff;border-bottom:1px solid #ffffff1a}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.7px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--teal);color:#06202b;padding:12px 20px;border-radius:12px;
+  font-weight:750;font-size:14px;border:1px solid transparent;transition:.2s var(--ease);
+}
+.btn:hover{transform:translateY(-2px);background:var(--teal-hover)}
+.btn.outline{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.outline:hover{background:#eef6fa;border-color:#b8d0dc}
+
+.hero{
+  background:radial-gradient(ellipse at 78% 32%,#173c56 0%,transparent 50%),linear-gradient(130deg,#071422,#102b43 75%,#083c4c);
+  color:#fff;
+  padding:74px 0 62px;
+}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.1;letter-spacing:-1.4px;margin:14px 0 12px}
+.hero p{color:#c4d5e4;font-size:16.5px;max-width:680px;margin:0}
+
+.section{flex:1;padding:64px 0 80px}
+.review-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:26px;
+  align-items:start;
+}
+.card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:30px;
+  box-shadow:0 12px 32px rgba(8,21,36,.05);
+}
+.pill{
+  display:inline-flex;align-items:center;font-size:11px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;color:var(--teal-deep);
+  background:#e7f8f5;border:1px solid rgba(16,183,165,.22);border-radius:999px;padding:5px 11px;
+}
+.card h2{margin:12px 0 6px;font-size:26px;letter-spacing:-.6px;color:var(--ink)}
+.card p.lead{margin:0 0 22px;color:var(--muted);font-size:14.5px}
+
+.field{margin-bottom:16px}
+.field label{
+  display:block;margin-bottom:6px;font-size:12px;font-weight:750;
+  letter-spacing:.4px;text-transform:uppercase;color:#415568;
+}
+.input,.select,.textarea{
+  width:100%;padding:11px 14px;border-radius:12px;border:1px solid #cfdce6;
+  background:#fff;color:var(--ink);font-size:14.5px;outline:none;transition:.16s ease;
+}
+.input:focus,.select:focus,.textarea:focus{
+  border-color:var(--teal);box-shadow:0 0 0 3px rgba(16,183,165,.14);
+}
+.textarea{min-height:130px;resize:vertical}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.stars{display:inline-flex;gap:6px;align-items:center}
+.star-btn{
+  border:1px solid var(--line);background:#f6fafc;color:#94a3b8;
+  width:42px;height:42px;border-radius:11px;font-size:21px;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;transition:.16s ease;
+}
+.star-btn.is-active{
+  background:#fff7e0;border-color:#f5c542;color:#e09f00;
+}
+.star-label{margin-left:10px;font-size:13.5px;font-weight:650;color:var(--muted)}
+
+.info-panel{
+  background:radial-gradient(circle at 90% 15%,rgba(100,225,223,.16),transparent 48%),linear-gradient(135deg,#071422,#0f2942 75%,#0b3b4c);
+  border:1px solid rgba(100,225,223,.22);
+  border-radius:var(--radius);
+  padding:30px;
+  color:#eaf3fa;
+}
+.info-panel h3{margin:0 0 10px;font-size:21px;color:#fff}
+.info-panel p{margin:0 0 18px;color:#c4d5e4;font-size:14.5px;line-height:1.6}
+.info-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:12px}
+.info-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#dce8f2}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-top:8px;flex-shrink:0}
+.info-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.msg{
+  display:none;margin-top:14px;padding:12px 14px;border-radius:11px;
+  font-size:13.5px;font-weight:600;background:#e7f8f5;color:#065f5b;border:1px solid rgba(16,183,165,.3);
+}
+.msg.is-open{display:block}
+
+@media(max-width:900px){
+  .review-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .hero{padding:56px 0 48px}
+  .section{padding:44px 0 64px}
+  .card,.info-panel{padding:22px}
+  .two-col{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-mark.svg">
+</head>
+<body>
+<header class="nav"><div class="container navin"><a class="brand" href="index.html"><span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span><span>NEXORAVC MES<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a></div></header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Client Feedback</div>
+    <h1>Reviews &amp; Testimonials</h1>
+    <p>Worked with NexoraVC on industrial automation, MES, enterprise software, talent acquisition, or training? Share your experience directly with our team.</p>
+  </div>
+</section>
+
+<main class="section">
+  <div class="container review-grid">
+    <section class="card">
+      <span class="pill">Submit a Review</span>
+      <h2>Share Your Experience</h2>
+      <p class="lead">Submitting prepares your review email to <strong>nexoravc@gmail.com</strong> so our team can verify and respond directly.</p>
+
+      <form id="reviewForm">
+        <div class="two-col">
+          <div class="field">
+            <label for="revName">Your Name</label>
+            <input type="text" id="revName" class="input" required placeholder="Full name">
+          </div>
+          <div class="field">
+            <label for="revCompany">Company / Role</label>
+            <input type="text" id="revCompany" class="input" placeholder="e.g. Plant Manager, ABC Ltd.">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="revService">Service / Solution</label>
+          <select id="revService" class="select">
+            <option value="Industrial Automation & MES">Industrial Automation &amp; MES</option>
+            <option value="Enterprise Software Development">Enterprise Software Development</option>
+            <option value="Talent Acquisition & HR Solutions">Talent Acquisition &amp; HR Solutions</option>
+            <option value="Training & Development">Training &amp; Development</option>
+            <option value="General Feedback">General Feedback</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Rating</label>
+          <div style="display:flex;align-items:center;flex-wrap:wrap">
+            <div class="stars" role="group" aria-label="Star rating">
+              <button type="button" class="star-btn is-active" data-val="1" aria-label="1 star">&#9733;</button>
+              <button type="button" class="star-btn is-active" data-val="2" aria-label="2 stars">&#9733;</button>
+              <button type="button" class="star-btn is-active" data-val="3" aria-label="3 stars">&#9733;</button>
+              <button type="button" class="star-btn is-active" data-val="4" aria-label="4 stars">&#9733;</button>
+              <button type="button" class="star-btn is-active" data-val="5" aria-label="5 stars">&#9733;</button>
+            </div>
+            <span class="star-label" id="starLabel">5 / 5 Stars</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="revMessage">Your Review</label>
+          <textarea id="revMessage" class="textarea" required placeholder="Tell us about your project, experience, and results..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Send Review via Email &rarr;</button>
+        <div class="msg" id="reviewMsg" role="status"></div>
+      </form>
+    </section>
+
+    <aside class="info-panel">
+      <h3>Why Your Feedback Matters</h3>
+      <p>Every project review helps us sharpen our engineering delivery, training programs, and client support across India and beyond.</p>
+      <ul class="info-list">
+        <li><span class="dot" aria-hidden="true"></span>Verified client feedback is featured in our case studies and updates.</li>
+        <li><span class="dot" aria-hidden="true"></span>Need urgent project support instead? Reach out directly via WhatsApp or email.</li>
+        <li><span class="dot" aria-hidden="true"></span>Explore how we work on real shop-floor and business challenges.</li>
+      </ul>
+      <div class="info-actions">
+        <a class="btn" href="about-us.html#success-stories">Success Stories</a>
+        <a class="btn outline" href="https://wa.me/918920119581" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var rating = 5;
+  var starBtns = document.querySelectorAll(".star-btn");
+  var starLabel = document.getElementById("starLabel");
+  var form = document.getElementById("reviewForm");
+  var msg = document.getElementById("reviewMsg");
+
+  function setRating(val) {
+    rating = val;
+    starBtns.forEach(function (b) {
+      b.classList.toggle("is-active", Number(b.getAttribute("data-val")) <= val);
+    });
+    starLabel.textContent = val + " / 5 Star" + (val === 1 ? "" : "s");
+  }
+
+  starBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setRating(Number(btn.getAttribute("data-val")));
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("revName").value.trim();
+    var company = document.getElementById("revCompany").value.trim();
+    var service = document.getElementById("revService").value;
+    var text = document.getElementById("revMessage").value.trim();
+    if (!name || !text) return;
+
+    var subject = "Client Review (" + rating + "/5) - " + name;
+    var body =
+      "Name: " + name + "\n" +
+      (company ? "Company / Role: " + company + "\n" : "") +
+      "Service: " + service + "\n" +
+      "Rating: " + rating + " / 5\n\n" +
+      "Review:\n" + text;
+
+    var href = "mailto:nexoravc@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    msg.textContent = "Opening your email app with your review ready to send to nexoravc@gmail.com.";
+    msg.classList.add("is-open");
+    window.location.href = href;
+  });
+});
+</script>
+</body>
+</html>

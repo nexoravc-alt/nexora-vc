@@ -148,6 +148,28 @@ a{color:inherit;text-decoration:none}
 }
 .leader-edu > span:first-child{color:var(--teal-deep);font-weight:800;white-space:nowrap}
 .leader-edu .leader-edu-value{color:var(--ink);font-weight:700}
+.leader-edu.is-stacked{
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  padding:10px 10px;
+  text-align:center;
+}
+.leader-edu.is-stacked .edu-row{
+  color:var(--ink);
+  font-weight:700;
+  white-space:nowrap;
+}
+.leader-edu.is-stacked .edu-row span{
+  color:var(--teal-deep);
+  font-weight:800;
+}
+.leader-edu.is-stacked .edu-sub{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+}
 
 .leader-top{
   display:flex;
@@ -355,6 +377,7 @@ a{color:inherit;text-decoration:none}
         <a class="btn outline" href="#our-expertise">Our Expertise</a>
         <a class="btn outline" href="#success-stories">Success Stories</a>
         <a class="btn outline" href="#our-leadership">Our Leadership</a>
+        <a class="btn outline" href="#certifications-recognitions">Certifications &amp; Recognitions</a>
       </div>
     </div>
   </section>
@@ -553,6 +576,10 @@ a{color:inherit;text-decoration:none}
           <div class="leader-photo-wrap">
             <img src="assets/vivek-singh.jpg" alt="Vivek Singh, Business Advisor at NexoraVC">
           </div>
+          <div class="leader-edu is-stacked">
+            <div class="edu-row"><span>Education:</span> B.Tech (EEE)</div>
+            <div class="edu-sub">Ex Bosch Global Software Technology</div>
+          </div>
         </div>
 
         <div class="leader-content">
@@ -583,6 +610,30 @@ a{color:inherit;text-decoration:none}
           </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- 5. Certifications & Recognitions -->
+  <section class="section" id="certifications-recognitions">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Certifications &amp; Recognitions</span>
+        <h2>Certifications &amp; Recognitions</h2>
+      </div>
+      <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <article class="card">
+          <div class="icon">✓</div>
+          <h3>Startup India</h3>
+          <p>Recognized under the Startup India initiative.</p>
+          <span class="tag">Recognition</span>
+        </article>
+        <article class="card">
+          <div class="icon">✓</div>
+          <h3>MSME Certificate</h3>
+          <p>Registered under Micro, Small &amp; Medium Enterprises (MSME).</p>
+          <span class="tag">Certification</span>
+        </article>
+      </div>
     </div>
   </section>
 

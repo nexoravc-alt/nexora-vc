@@ -289,6 +289,37 @@ header.nav:not(.nx-nav-ready) > * {
   box-shadow: 0 8px 26px rgba(16, 183, 165, 0.38);
 }
 
+.nx-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(100, 225, 223, 0.1);
+  color: var(--nx-cyan) !important;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none !important;
+  border: 1px solid rgba(100, 225, 223, 0.42);
+  white-space: nowrap;
+  transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease, color 0.2s ease;
+}
+
+.nx-demo-btn:hover,
+.nx-demo-btn.is-active {
+  background: rgba(100, 225, 223, 0.2);
+  border-color: var(--nx-cyan);
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(100, 225, 223, 0.24);
+}
+
+.nx-mob-demo {
+  margin-top: 10px;
+  width: 100%;
+}
+
 .nx-live-dot {
   width: 7px;
   height: 7px;
@@ -622,19 +653,26 @@ header.nav:not(.nx-nav-ready) > * {
 }
 
 .nx-nav-ready.nx-nav-compact .nx-nav-inner {
-  width: min(1280px, 96%);
-  height: 76px;
+  width: min(1280px, 96%) !important;
+  height: 76px !important;
   gap: 10px;
 }
 
 .nx-nav-ready.nx-nav-compact .nx-nav-track {
-  gap: 1px;
+  gap: 0;
+  padding: 4px;
 }
 
 .nx-nav-ready.nx-nav-compact .nx-nav-item {
-  padding: 8px 8.5px;
+  padding: 8px 9px;
   font-size: 12.5px;
+  gap: 5px;
   line-height: 1;
+}
+
+.nx-nav-ready.nx-nav-compact .nx-chevron {
+  width: 10px;
+  height: 10px;
 }
 
 .nx-nav-ready.nx-nav-compact .nx-cta-btn {
@@ -643,9 +681,16 @@ header.nav:not(.nx-nav-ready) > * {
   line-height: 1;
 }
 
-@media (max-width: 1240px) {
+.nx-nav-ready.nx-nav-compact .nx-demo-btn {
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1;
+}
+
+@media (max-width: 1260px) {
   .nx-nav-ready.nx-nav-compact .nx-nav-track,
-  .nx-nav-ready.nx-nav-compact .nx-nav-actions .nx-cta-btn {
+  .nx-nav-ready.nx-nav-compact .nx-nav-actions .nx-cta-btn,
+  .nx-nav-ready.nx-nav-compact .nx-nav-actions .nx-demo-btn {
     display: none;
   }
   .nx-nav-ready.nx-nav-compact .nx-burger {

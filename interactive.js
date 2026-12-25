@@ -138,8 +138,28 @@
         },
       ],
     },
-    { id: "demo", label: "Demo", href: "iot-platform.html" },
-    { id: "blogs", label: "Blogs", href: "blogs.html" },
+    {
+      id: "more",
+      label: "More",
+      hint: "Insights, client feedback and career opportunities",
+      items: [
+        {
+          title: "Blogs",
+          desc: "Practical guides on MES, connectivity, AI and OpEx",
+          href: "blogs.html",
+        },
+        {
+          title: "Review",
+          desc: "Share your project feedback and testimonial with us",
+          href: "review.html",
+        },
+        {
+          title: "Career",
+          desc: "Join our automation, software, engineering and talent teams",
+          href: "career.html",
+        },
+      ],
+    },
     {
       id: "about-us",
       label: "About Us",
@@ -165,6 +185,11 @@
           desc: "Meet the team guiding NexoraVC's vision and delivery",
           href: "about-us.html#our-leadership",
         },
+        {
+          title: "Certifications & Recognitions",
+          desc: "Company credentials and recognitions",
+          href: "about-us.html#certifications-recognitions",
+        },
       ],
     },
   ];
@@ -173,6 +198,7 @@
     '<svg class="nx-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.25 4.25 6 8l3.75-3.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function getActiveGroupId() {
+    if (currentFile === "iot-platform.html") return "demo";
     if (
       currentFile === "manufacturing-engineering.html" ||
       currentFile === "index.html" ||
@@ -319,6 +345,9 @@
         </nav>
         <div class="nx-nav-actions">
           <a class="nx-cta-btn nx-magnetic" href="${ctaHref}">${ctaText}</a>
+          <a class="nx-demo-btn${
+            currentFile === "iot-platform.html" ? " is-active" : ""
+          }" href="iot-platform.html">Demo IOT Projects</a>
           <button type="button" class="nx-burger" aria-label="Toggle navigation menu" aria-expanded="false">
             <span class="nx-burger-lines" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
@@ -331,6 +360,9 @@
       <div class="nx-mobile-drawer" aria-hidden="true">
         ${mobileGroupsHtml}
         <a class="nx-cta-btn nx-mob-cta" href="${ctaHref}">${ctaText}</a>
+        <a class="nx-demo-btn nx-mob-demo${
+          currentFile === "iot-platform.html" ? " is-active" : ""
+        }" href="iot-platform.html">Demo IOT Projects</a>
       </div>
     `;
 
