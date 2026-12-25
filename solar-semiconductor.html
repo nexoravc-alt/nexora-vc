@@ -164,6 +164,26 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
   .fc-row,.fc-row.row-3{grid-template-columns:1fr}
 }
 
+/* Direct-Access Login Gate */
+body.locked{overflow:hidden}
+body.locked main,body.locked footer{visibility:hidden}
+.gate-overlay{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 70% 25%,#18445f 0%,transparent 52%),linear-gradient(140deg,#071422,#0f2940 75%,#083c4c)}
+.gate-overlay.open{display:flex}
+.gate-card{width:min(420px,100%);background:#0b1f33;color:#f1f5f9;border:1px solid rgba(100,225,223,.32);border-radius:18px;padding:30px 26px;box-shadow:0 26px 70px rgba(0,0,0,.55)}
+.gate-badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--cyan);background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.28);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.gate-card h2{margin:0 0 6px;font-size:22px;color:#fff;letter-spacing:-.3px}
+.gate-card p{margin:0 0 18px;font-size:13px;color:#b8cfe0;line-height:1.5}
+.gate-field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.gate-field label{font-size:12px;font-weight:650;color:#dbeafe}
+.gate-wrap{position:relative}
+.gate-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(6,16,28,.75);color:#fff;font-size:14px;outline:none}
+.gate-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(100,225,223,.18)}
+.gate-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;font-size:11.5px;font-weight:700;cursor:pointer;padding:4px}
+.gate-toggle:hover{color:var(--cyan)}
+.gate-err{min-height:18px;font-size:12.5px;font-weight:600;color:#fca5a5;margin-bottom:10px}
+@keyframes gateShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.gate-card.shake{animation:gateShake .32s ease}
+
 /* CTA & Footer */
 .cta{padding:64px 0;background:linear-gradient(120deg,#e8f8f5,#edf5fc)}
 .cta-box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -190,6 +210,29 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
 <link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
 </head>
 <body>
+<div class="gate-overlay" id="gate-overlay" aria-hidden="true">
+  <div class="gate-card" id="gate-card" role="dialog" aria-modal="true">
+    <div class="gate-badge">🔒 Authorized Access</div>
+    <h2>TOPCon Curriculum Login</h2>
+    <p>Enter your NexoraVC ID and password to access the Solar &amp; Semiconductor Manufacturing page.</p>
+    <form id="gate-form" autocomplete="off">
+      <div class="gate-field">
+        <label for="gate-id">Login ID</label>
+        <input class="gate-input" id="gate-id" type="text" placeholder="Enter your ID" required />
+      </div>
+      <div class="gate-field">
+        <label for="gate-pw">Password</label>
+        <div class="gate-wrap">
+          <input class="gate-input" id="gate-pw" type="password" placeholder="Enter password" required style="padding-right:56px;" />
+          <button type="button" class="gate-toggle" id="gate-toggle">Show</button>
+        </div>
+      </div>
+      <div class="gate-err" id="gate-err"></div>
+      <button type="submit" class="btn" style="width:100%;padding:11px;margin-bottom:10px;">Unlock &amp; Enter →</button>
+      <a class="btn outline sm" href="training.html#solar-semiconductor" style="width:100%;">← Back to Training Programs</a>
+    </form>
+  </div>
+</div>
 <header class="nav">
   <div class="container navin">
     <a class="brand" href="index.html">
@@ -198,6 +241,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
     </a>
     <div class="nav-right">
       <a class="btn outline sm" href="training.html#solar-semiconductor">← All Training Tracks</a>
+      <button type="button" class="btn outline sm" id="lock-page-btn" title="Lock this page">🔒 Lock</button>
       <a class="btn sm" href="mailto:nexoravc@gmail.com?subject=Solar%20%26%20Semiconductor%20TOPCon%20Training%20Inquiry">Request Training</a>
     </div>
   </div>
@@ -987,6 +1031,120 @@ document.getElementById('fc-next').onclick = () => { stopFc(); selectFc(fcIdx + 
 document.getElementById('fc-reset').onclick = () => { stopFc(); selectFc(0); };
 
 selectFc(0);
+
+// Direct-URL Access Gate (protects solar-semiconductor.html even if opened directly)
+(function(){
+  const AUTH_KEY = 'nexoravc_topcon_auth';
+  const EXPECTED_HASH = 'f9e0c4d27fcb60fedc982f2f413fa323627d1fca7ba7b0217df457d4482bd69d';
+  const overlay = document.getElementById('gate-overlay');
+  const card = document.getElementById('gate-card');
+  const form = document.getElementById('gate-form');
+  const idInp = document.getElementById('gate-id');
+  const pwInp = document.getElementById('gate-pw');
+  const errEl = document.getElementById('gate-err');
+  const toggleBtn = document.getElementById('gate-toggle');
+  const lockBtn = document.getElementById('lock-page-btn');
+
+  function sha256Fallback(ascii){
+    function rightRotate(value, amount){ return (value>>>amount) | (value<<(32 - amount)); }
+    const mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
+    let i, j, result = '', words = [], asciiBitLength = ascii[lengthProperty]*8;
+    let hash = [], k = [], primeCounter = 0, isComposite = {};
+    for(let candidate = 2; primeCounter < 64; candidate++){
+      if(!isComposite[candidate]){
+        for(i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, .5)*maxWord)|0;
+        k[primeCounter++] = (mathPow(candidate, 1/3)*maxWord)|0;
+      }
+    }
+    ascii += '\x80';
+    while(ascii[lengthProperty]%64 - 56) ascii += '\x00';
+    for(i = 0; i < ascii[lengthProperty]; i++){
+      j = ascii.charCodeAt(i);
+      if(j>>8) return '';
+      words[i>>2] |= j << ((3 - i)%4)*8;
+    }
+    words[words[lengthProperty]] = ((asciiBitLength/maxWord)|0);
+    words[words[lengthProperty]] = (asciiBitLength);
+    for(j = 0; j < words[lengthProperty];){
+      const w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for(i = 0; i < 64; i++){
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 = hash[7]
+          + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+          + ((e&hash[5])^((~e)&hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15>>>3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2>>>10))
+            )|0);
+        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+          + ((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+        hash = [(temp1 + temp2)|0].concat(hash);
+        hash[4] = (hash[4] + temp1)|0;
+      }
+      for(i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i])|0;
+    }
+    for(i = 0; i < 8; i++){
+      for(j = 3; j + 1; j--){
+        const b = (hash[i]>>(j*8))&255;
+        result += ((b < 16) ? 0 : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  async function hashPair(id, pw){
+    const text = id + '::' + pw;
+    if(window.crypto && window.crypto.subtle){
+      try{
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+      }catch(e){}
+    }
+    return sha256Fallback(text);
+  }
+
+  function showLock(){
+    document.body.classList.add('locked');
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden','false');
+    errEl.textContent = '';
+    pwInp.value = '';
+    setTimeout(()=>idInp.focus(), 50);
+  }
+  function unlock(){
+    document.body.classList.remove('locked');
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden','true');
+  }
+
+  if(sessionStorage.getItem(AUTH_KEY) !== '1') showLock();
+  lockBtn.onclick = ()=>{ sessionStorage.removeItem(AUTH_KEY); showLock(); };
+  toggleBtn.onclick = ()=>{
+    const show = pwInp.type === 'password';
+    pwInp.type = show ? 'text' : 'password';
+    toggleBtn.textContent = show ? 'Hide' : 'Show';
+  };
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const digest = await hashPair(idInp.value.trim(), pwInp.value);
+    if(digest === EXPECTED_HASH){
+      sessionStorage.setItem(AUTH_KEY, '1');
+      unlock();
+    }else{
+      errEl.textContent = 'Invalid ID or password. Please try again.';
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      pwInp.select();
+    }
+  });
+})();
 </script>
 </body>
 </html>

@@ -138,6 +138,27 @@ a{color:inherit;text-decoration:none}
 .fs-preview img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
 @media(max-width:920px){.featured-solar{grid-template-columns:1fr}}
 
+/* Protected Access Login Modal */
+.auth-backdrop{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,18,32,.78);backdrop-filter:blur(6px)}
+.auth-backdrop.open{display:flex}
+.auth-card{width:min(420px,100%);background:#0b1f33;color:#f1f5f9;border:1px solid rgba(100,225,223,.3);border-radius:18px;padding:28px 26px;box-shadow:0 24px 64px rgba(0,0,0,.5);position:relative}
+.auth-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.08);color:#cbd5e1;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+.auth-close:hover{background:rgba(255,255,255,.16);color:#fff}
+.auth-badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--cyan);background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.28);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.auth-card h3{margin:0 0 6px;font-size:21px;color:#fff;letter-spacing:-.3px}
+.auth-card p{margin:0 0 18px;font-size:13px;color:#b8cfe0;line-height:1.5}
+.auth-field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.auth-field label{font-size:12px;font-weight:650;color:#dbeafe}
+.auth-input-wrap{position:relative}
+.auth-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(6,16,28,.75);color:#fff;font-size:14px;outline:none;transition:.16s}
+.auth-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(100,225,223,.18)}
+.auth-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;font-size:11.5px;font-weight:700;cursor:pointer;padding:4px}
+.auth-toggle:hover{color:var(--cyan)}
+.auth-err{min-height:18px;font-size:12.5px;font-weight:600;color:#fca5a5;margin-bottom:10px}
+.auth-submit{width:100%;padding:11px;font-size:14px;cursor:pointer}
+@keyframes authShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.auth-card.shake{animation:authShake .32s ease}
+
 .cta{padding:64px 0;background:linear-gradient(120deg,#e8f8f5,#edf5fc)}
 .cta-box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .cta h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:8px 0 6px}
@@ -474,5 +495,156 @@ a{color:inherit;text-decoration:none}
 </section>
 </main>
 <footer class="footer"><div class="container"><div class="footergrid"><div><a class="brand" href="index.html"><span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span><span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><p>Connecting manufacturing operations, equipment, enterprise systems and industrial intelligence.</p></div><div><h4>Platform</h4><div class="footerlinks"><a href="platform-architecture.html">Architecture</a><a href="mes-product.html">MES</a><a href="mom.html">MOM</a><a href="qms.html">QMS</a><a href="wms.html">WMS</a><a href="equipment-management.html">Equipment Management</a><a href="equipment-automation.html">Equipment Automation</a><a href="industrial-ai.html">Industrial AI</a><a href="connectivity.html">Connectivity</a></div></div><div><h4>Industries &amp; Contact</h4><div class="footerlinks"><a href="discrete-manufacturing.html">Discrete Manufacturing</a><a href="process-manufacturing.html">Process Manufacturing</a><a href="photovoltaics.html">Photovoltaics &amp; New Energy</a><a href="training.html">Training &amp; Support</a><a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a></div></div></div><div class="copyright">© 2026 Nexoravc. All rights reserved.</div></div></footer>
+
+<div class="auth-backdrop" id="auth-modal" aria-hidden="true">
+  <div class="auth-card" id="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <button type="button" class="auth-close" id="auth-close" aria-label="Close">×</button>
+    <div class="auth-badge">🔒 Authorized Access</div>
+    <h3 id="auth-title">TOPCon Curriculum Login</h3>
+    <p>Enter your NexoraVC ID and password to open the Solar &amp; Semiconductor TOPCon training module.</p>
+    <form id="auth-form" autocomplete="off">
+      <div class="auth-field">
+        <label for="auth-id">Login ID</label>
+        <input class="auth-input" id="auth-id" type="text" placeholder="Enter your ID" required />
+      </div>
+      <div class="auth-field">
+        <label for="auth-pw">Password</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" id="auth-pw" type="password" placeholder="Enter password" required style="padding-right:56px;" />
+          <button type="button" class="auth-toggle" id="auth-toggle">Show</button>
+        </div>
+      </div>
+      <div class="auth-err" id="auth-err"></div>
+      <button type="submit" class="btn auth-submit">Unlock &amp; Open →</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  const AUTH_KEY = 'nexoravc_topcon_auth';
+  const EXPECTED_HASH = 'f9e0c4d27fcb60fedc982f2f413fa323627d1fca7ba7b0217df457d4482bd69d';
+  const modal = document.getElementById('auth-modal');
+  const card = document.getElementById('auth-card');
+  const form = document.getElementById('auth-form');
+  const idInp = document.getElementById('auth-id');
+  const pwInp = document.getElementById('auth-pw');
+  const errEl = document.getElementById('auth-err');
+  const toggleBtn = document.getElementById('auth-toggle');
+  let targetHref = 'solar-semiconductor.html';
+
+  // Pure JS SHA-256 fallback so login also works when opened via file://
+  function sha256Fallback(ascii){
+    function rightRotate(value, amount){ return (value>>>amount) | (value<<(32 - amount)); }
+    const mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
+    let i, j, result = '', words = [], asciiBitLength = ascii[lengthProperty]*8;
+    let hash = [], k = [], primeCounter = 0, isComposite = {};
+    for(let candidate = 2; primeCounter < 64; candidate++){
+      if(!isComposite[candidate]){
+        for(i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, .5)*maxWord)|0;
+        k[primeCounter++] = (mathPow(candidate, 1/3)*maxWord)|0;
+      }
+    }
+    ascii += '\x80';
+    while(ascii[lengthProperty]%64 - 56) ascii += '\x00';
+    for(i = 0; i < ascii[lengthProperty]; i++){
+      j = ascii.charCodeAt(i);
+      if(j>>8) return '';
+      words[i>>2] |= j << ((3 - i)%4)*8;
+    }
+    words[words[lengthProperty]] = ((asciiBitLength/maxWord)|0);
+    words[words[lengthProperty]] = (asciiBitLength);
+    for(j = 0; j < words[lengthProperty];){
+      const w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for(i = 0; i < 64; i++){
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 = hash[7]
+          + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+          + ((e&hash[5])^((~e)&hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15>>>3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2>>>10))
+            )|0);
+        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+          + ((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+        hash = [(temp1 + temp2)|0].concat(hash);
+        hash[4] = (hash[4] + temp1)|0;
+      }
+      for(i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i])|0;
+    }
+    for(i = 0; i < 8; i++){
+      for(j = 3; j + 1; j--){
+        const b = (hash[i]>>(j*8))&255;
+        result += ((b < 16) ? 0 : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  async function hashPair(id, pw){
+    const text = id + '::' + pw;
+    if(window.crypto && window.crypto.subtle){
+      try{
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+      }catch(e){}
+    }
+    return sha256Fallback(text);
+  }
+
+  function openGate(href){
+    targetHref = href || 'solar-semiconductor.html';
+    errEl.textContent = '';
+    pwInp.value = '';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    setTimeout(()=>idInp.focus(), 60);
+  }
+  function closeGate(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+  }
+
+  document.querySelectorAll('a[href^="solar-semiconductor.html"]').forEach(link=>{
+    link.addEventListener('click', e=>{
+      if(sessionStorage.getItem(AUTH_KEY) === '1') return;
+      e.preventDefault();
+      openGate(link.getAttribute('href'));
+    });
+  });
+
+  document.getElementById('auth-close').onclick = closeGate;
+  modal.addEventListener('click', e=>{ if(e.target === modal) closeGate(); });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeGate(); });
+  toggleBtn.onclick = ()=>{
+    const show = pwInp.type === 'password';
+    pwInp.type = show ? 'text' : 'password';
+    toggleBtn.textContent = show ? 'Hide' : 'Show';
+  };
+
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const id = idInp.value.trim();
+    const pw = pwInp.value;
+    const digest = await hashPair(id, pw);
+    if(digest === EXPECTED_HASH){
+      sessionStorage.setItem(AUTH_KEY, '1');
+      window.location.href = targetHref;
+    }else{
+      errEl.textContent = 'Invalid ID or password. Please try again.';
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      pwInp.select();
+    }
+  });
+})();
+</script>
 </body>
 </html>
