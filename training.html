@@ -114,6 +114,29 @@ a{color:inherit;text-decoration:none}
   background:#f4f8fb;border:1px solid #e4edf3;padding:5px 7px;border-radius:7px;
 }
 .prog-points li::before{content:'✓';color:#078e85;font-weight:900;flex-shrink:0}
+.prog-cta{
+  margin-top:9px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  font-size:11.5px;font-weight:750;color:#06202b;background:#e7f8f5;border:1px solid #99e2d8;
+  padding:7px 10px;border-radius:8px;transition:.18s;
+}
+.prog-cta:hover{background:var(--teal);border-color:var(--teal);color:#06202b}
+
+.featured-solar{
+  margin-top:26px;background:linear-gradient(135deg,#081524 0%,#102b43 72%,#0a4350 100%);
+  color:#fff;border-radius:20px;padding:28px;border:1px solid rgba(100,225,223,.25);
+  display:grid;grid-template-columns:1.25fr .85fr;gap:26px;align-items:center;
+  box-shadow:0 18px 40px rgba(8,21,36,.16);scroll-margin-top:96px;
+}
+.featured-solar h3{font-size:clamp(20px,2.3vw,26px);line-height:1.2;margin:10px 0 8px;letter-spacing:-.4px}
+.featured-solar p{color:#c9dae8;font-size:13.5px;line-height:1.6;margin:0 0 14px}
+.fs-stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.fs-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 12px;font-size:12px}
+.fs-stat strong{color:var(--cyan);font-size:15px;display:block;line-height:1.15}
+.fs-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.fs-chips span{font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.26);color:#d7f5f3}
+.fs-preview{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 34px rgba(0,0,0,.35);display:block}
+.fs-preview img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+@media(max-width:920px){.featured-solar{grid-template-columns:1fr}}
 
 .cta{padding:64px 0;background:linear-gradient(120deg,#e8f8f5,#edf5fc)}
 .cta-box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -243,6 +266,7 @@ a{color:inherit;text-decoration:none}
             <li>Cleanroom process &amp; recipe control</li>
             <li>Automated optical inspection &amp; yield</li>
           </ul>
+          <a class="prog-cta" href="solar-semiconductor.html">Open Full TOPCon Curriculum →</a>
         </div>
       </article>
 
@@ -403,6 +427,37 @@ a{color:inherit;text-decoration:none}
           </ul>
         </div>
       </article>
+    </div>
+
+    <div class="featured-solar" id="solar-semiconductor-curriculum">
+      <div>
+        <span class="eyebrow" style="font-size:11px;">Featured Curriculum · Program 04</span>
+        <h3>Solar &amp; Semiconductor Manufacturing — TOPCon Cell Technology</h3>
+        <p>Explore the complete NexoraVC TOPCon technical training curriculum covering N-type architecture, Mono PERC vs. TOPCon vs. HJT comparisons, LCOE impact, and all 10 wafer-to-cell manufacturing stages with chemical reactions and key control parameters.</p>
+        <div class="fs-stats">
+          <div class="fs-stat"><strong>28.75%</strong>Theoretical Limit</div>
+          <div class="fs-stat"><strong>85%</strong>Bifacial Factor</div>
+          <div class="fs-stat"><strong>−0.30%/°C</strong>Temp. Coefficient</div>
+          <div class="fs-stat"><strong>10 Stages</strong>Wafer-to-Cell Flow</div>
+        </div>
+        <div class="fs-chips">
+          <span>Alkaline Texturing</span>
+          <span>Boron Diffusion</span>
+          <span>BSG &amp; Polishing</span>
+          <span>PE-Poly Silicon</span>
+          <span>Annealing</span>
+          <span>Wrap-Around Removal</span>
+          <span>AlOx &amp; SiNx</span>
+          <span>Metallization</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="solar-semiconductor.html">Explore Full Curriculum →</a>
+          <a class="btn outline" href="solar-semiconductor.html#process-flow">10-Step Process Flow</a>
+        </div>
+      </div>
+      <a class="fs-preview" href="solar-semiconductor.html" aria-label="Open Solar and Semiconductor TOPCon Curriculum">
+        <img src="assets/training-solar-semiconductor.jpg" alt="Cleanroom engineer inspecting silicon wafer alongside solar cell equipment">
+      </a>
     </div>
   </div>
 </section>
