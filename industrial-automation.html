@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nexoravc Industrial Automation Training: Hands-on 6-module curriculum covering PLC ladder/SCL programming, I/O wiring, HMI/SCADA dashboards, sensors, VFDs, motion control, industrial networking, and cell safety.">
+<title>Industrial Automation Training | Nexoravc</title>
+<link rel="stylesheet" href="training-module.css">
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+</head>
+<body>
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="index.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
+      <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <div class="nav-right">
+      <a class="btn outline sm" href="training.html#industrial-automation">← All Training Tracks</a>
+      <a class="btn sm" href="mailto:nexoravc@gmail.com?subject=Industrial%20Automation%20Training%20Inquiry">Request Training</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <a class="back-link" href="training.html#industrial-automation">← Back to Services · Training &amp; Ongoing Support</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Program 01 · Control Systems &amp; Shop-Floor Automation</div>
+          <h1>Industrial Automation, PLC, HMI &amp; SCADA Training</h1>
+          <p>Build practical control-engineering competence from panel wiring and sensor diagnostics to PLC ladder &amp; structured-text programming, HMI/SCADA screens, VFD motion control, industrial fieldbuses, and safe machine commissioning.</p>
+          <div class="actions">
+            <a class="btn" href="#curriculum">Explore 6 Modules</a>
+            <a class="btn outline" href="#process-flow">Control Loop Architecture</a>
+            <a class="btn outline" href="#projects">Capstone Labs</a>
+          </div>
+        </div>
+        <div class="hero-img-card">
+          <img src="assets/training-industrial-automation.jpg" alt="Engineers working on PLC control cabinet, HMI panel, and articulated robotic arm">
+          <div class="hero-img-cap"><span><strong>PLC · HMI · SCADA · VFDs</strong></span><span>Hands-On Panel Lab</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-strip">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-val">6<span> Modules</span></div><div class="kpi-label">Structured Track</div><div class="kpi-sub">Wiring to SCADA &amp; commissioning</div></div>
+        <div class="kpi-card"><div class="kpi-val">24<span>V DC</span></div><div class="kpi-label">Control Panel Labs</div><div class="kpi-sub">Sinking/sourcing I/O &amp; safety relays</div></div>
+        <div class="kpi-card"><div class="kpi-val">6<span> Capstones</span></div><div class="kpi-label">Real Machine Sequences</div><div class="kpi-sub">Conveyors, tanks, interlocks &amp; alarms</div></div>
+        <div class="kpi-card"><div class="kpi-val">IEC<span> 61131-3</span></div><div class="kpi-label">Standardized Logic</div><div class="kpi-sub">LAD, FBD &amp; Structured Text (ST/SCL)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Who Should Join</span>
+        <h2>Designed for Control, Maintenance &amp; Fresh Engineers</h2>
+        <p>Move beyond textbook block diagrams to confidently read electrical drawings, diagnose live PLC faults, and commission automated cells.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="num-badge">01</span>
+          <h3>Maintenance &amp; Shift Engineers</h3>
+          <p>Cut mean time to repair (MTTR) by diagnosing sensor failures, I/O forcing, VFD trips, and PLC interlock stalls systematically.</p>
+          <ul><li>Reading 24V DC panel schematics</li><li>Online PLC monitoring &amp; cross-referencing</li><li>VFD fault codes &amp; reset workflows</li></ul>
+        </div>
+        <div class="card">
+          <span class="num-badge">02</span>
+          <h3>Automation &amp; Controls Designers</h3>
+          <p>Architect clean, modular PLC state machines, structured alarm libraries, and responsive operator HMI/SCADA facesheets.</p>
+          <ul><li>Modular FB/FC block design</li><li>PROFINET / EtherNet/IP diagnostics</li><li>HMI faceplates, trends &amp; audit logs</li></ul>
+        </div>
+        <div class="card">
+          <span class="num-badge">03</span>
+          <h3>Graduate &amp; Diploma Engineers</h3>
+          <p>Gain industry-ready hands-on confidence across Siemens/Allen-Bradley/Delta-style workflows used in modern manufacturing plants.</p>
+          <ul><li>Timer, counter &amp; analog scaling labs</li><li>Safety relay &amp; E-stop wiring basics</li><li>Interview-ready commissioning portfolio</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Control Comparison</span>
+        <h2>Relay Logic vs. Basic PLC vs. Connected Automation Cell</h2>
+        <p>Understand why modern plants standardize on networked PLCs, HMI/SCADA visualization, and structured fault diagnostics.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr><th>Capability</th><th>Hardwired Relay Panel</th><th>Standalone PLC</th><th class="hl">PLC + HMI/SCADA + Fieldbus</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sequence Changes</td><td>Rewire relays &amp; timers manually</td><td>Edit logic in minutes</td><td class="hl">Recipe-driven &amp; modular FB updates</td></tr>
+            <tr><td>Fault Troubleshooting</td><td>Multimeter across every terminal</td><td>LED status &amp; laptop online view</td><td class="hl">Timestamped HMI alarm banner &amp; history</td></tr>
+            <tr><td>Analog Process Control</td><td>Discrete controllers per loop</td><td>Built-in PID &amp; 4–20 mA scaling</td><td class="hl">Live trend charts, SPC &amp; remote tuning</td></tr>
+            <tr><td>Line Visibility</td><td>Local indicator lamps only</td><td>Basic counter / stack light</td><td class="hl">SCADA OEE, downtime &amp; historian logs</td></tr>
+            <tr><td>Wiring Complexity</td><td>Very heavy multi-core bundles</td><td>Point-to-point I/O to central rack</td><td class="hl">Distributed I/O over PROFINET / EtherNet/IP</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="curriculum">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Complete Syllabus</span>
+        <h2>Interactive 6-Module Curriculum Explorer</h2>
+        <p>Click each module to review topics, hands-on lab tasks, and a practical control-logic or scaling reference snippet.</p>
+      </div>
+      <div class="step-tabs" id="mod-tabs" role="tablist"></div>
+      <div class="step-panel" id="mod-panel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section class="fc-section" id="process-flow">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Signal-to-Action Architecture</span>
+        <h2>End-to-End Automated Control Loop Flow</h2>
+        <p>Trace how a real shop-floor signal travels from field sensor through PLC logic to actuator motion, operator alarms, and supervisory history.</p>
+      </div>
+      <div class="fc-toolbar">
+        <div class="fc-ctrl-group">
+          <button type="button" class="btn sm" id="fc-play">▶ Play Flow Trace</button>
+          <button type="button" class="btn outline sm" id="fc-prev">← Prev</button>
+          <button type="button" class="btn outline sm" id="fc-next">Next →</button>
+          <button type="button" class="btn outline sm" id="fc-reset">↺ Reset</button>
+        </div>
+        <div class="fc-status" id="fc-status">Stage 1 of 8 · Field Layer</div>
+      </div>
+      <div class="fc-board">
+        <div class="fc-zone-lbl">Phase A · Field Sensing, Wiring &amp; PLC Scan</div>
+        <div class="fc-row" id="fc-row-1"></div>
+        <div class="fc-drop"><span>⬇ Validated control outputs drive field actuators &amp; supervisory layers</span><span class="fc-drop-line"></span><span>Phase B continues below</span></div>
+        <div class="fc-zone-lbl">Phase B · Actuation, HMI/SCADA &amp; Maintenance Feedback</div>
+        <div class="fc-row" id="fc-row-2"></div>
+      </div>
+      <div class="fc-detail" id="fc-detail"></div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Applied Engineering</span>
+        <h2>6 Hands-On Automation Capstone Labs</h2>
+        <p>Practice realistic machine sequences and troubleshooting scenarios directly mapped to factory production lines.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">L1</span><h3>Star-Delta Motor Control &amp; Interlock</h3><p>Design interlocking logic, thermal overload handling, safe restart delay, and run-hour tracking with HMI indicators.</p><div class="proj-tags"><span>PLC</span><span>Timers</span><span>Interlocks</span></div></div>
+        <div class="card"><span class="num-badge">L2</span><h3>3-Conveyor Indexing &amp; Diverter Line</h3><p>Coordinate photoeyes, jam-detection timers, reject diverter gates, and live good/reject part counters.</p><div class="proj-tags"><span>Sensors</span><span>Counters</span><span>Sequence</span></div></div>
+        <div class="card"><span class="num-badge">L3</span><h3>PID Tank Level &amp; Temperature Control</h3><p>Scale 4–20 mA transmitters, handle wire-break faults, tune proportional-integral loops, and log trend curves.</p><div class="proj-tags"><span>4–20 mA</span><span>PID</span><span>HMI Trends</span></div></div>
+        <div class="card"><span class="num-badge">L4</span><h3>VFD Variable-Speed Conveyor Drive</h3><p>Configure acceleration/deceleration ramps, preset speeds, Modbus/PROFINET frequency commands, and trip diagnostics.</p><div class="proj-tags"><span>VFD</span><span>Modbus</span><span>Ramp Control</span></div></div>
+        <div class="card"><span class="num-badge">L5</span><h3>ISA-18.2 Alarm &amp; Downtime Screen</h3><p>Build prioritized alarm banners (Critical/Warning/Info), acknowledgement workflows, and top-downtime Pareto tags.</p><div class="proj-tags"><span>SCADA</span><span>Alarms</span><span>OEE Tags</span></div></div>
+        <div class="card"><span class="num-badge">L6</span><h3>Safety Cell E-Stop &amp; Door Interlock</h3><p>Map dual-channel E-stop, light curtain, and guard-door switches into safe-torque-off (STO) reset logic.</p><div class="proj-tags"><span>Safety Relay</span><span>STO</span><span>Reset Logic</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Quick Reference</span>
+        <h2>Essential Industrial Automation Cheat Sheet</h2>
+        <p>Core electrical signals, scan concepts, and commissioning checks every control engineer keeps on hand.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card"><h3>Sensor Signals</h3><ul class="cs-list"><li><code>PNP (Sourcing)</code> — Switches +24V DC to PLC input</li><li><code>NPN (Sinking)</code> — Switches 0V to PLC input</li><li><code>4–20 mA</code> — Noise-immune; 0 mA = wire break</li><li><code>0–10 V</code> — Short cable analog runs only</li></ul></div>
+        <div class="card"><h3>PLC Scan Cycle</h3><ul class="cs-list"><li><code>1. Read Inputs</code> — Snapshot into input image table</li><li><code>2. Execute Logic</code> — Top-to-bottom deterministic scan</li><li><code>3. Write Outputs</code> — Update field output modules</li><li><code>4. Comms / Housekeep</code> — HMI &amp; diagnostics</li></ul></div>
+        <div class="card"><h3>Industrial Networks</h3><ul class="cs-list"><li><code>PROFINET / EIP</code> — Real-time Ethernet I/O &amp; drives</li><li><code>Modbus RTU/TCP</code> — Meters, VFDs &amp; legacy gear</li><li><code>IO-Link</code> — Smart sensor diagnostics &amp; params</li><li><code>OPC UA</code> — Secure PLC-to-MES/SCADA data</li></ul></div>
+        <div class="card"><h3>Commissioning Checks</h3><ul class="cs-list"><li><code>I/O Check</code> — Verify every tag before auto mode</li><li><code>24V Polarity</code> — Confirm earth &amp; fuse ratings</li><li><code>Fail-Safe</code> — Test power loss &amp; E-stop drop</li><li><code>Backup</code> — Archive PLC + HMI + VFD params</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="heading"><span class="pill">Training Formats</span><h2>Flexible Delivery for Plants &amp; Institutions</h2><p>Run on-site at your plant, in your engineering lab, or live online using simulator-backed exercises.</p></div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">A</span><h3>Plant Maintenance Workshop (2–3 Days)</h3><p>Rapid fault-finding, online PLC monitoring, VFD alarms, and sensor replacement procedures for shift teams.</p><ul><li>Hands-on troubleshooting checklists</li><li>Real electrical drawing walkthrough</li><li>Certificate of completion</li></ul></div>
+        <div class="card"><span class="num-badge">B</span><h3>Full Controls Track (4 Weeks)</h3><p>Complete 6-module program covering PLC logic, HMI/SCADA dashboards, analog PID, networking, and safety basics.</p><ul><li>Guided lab sequences &amp; reviews</li><li>Reusable template blocks (FB/FC)</li><li>Capstone commissioning evaluation</li></ul></div>
+        <div class="card"><span class="num-badge">C</span><h3>Custom Machine / Line Cohort</h3><p>Tailored around your exact OEM controller platform (Siemens, Rockwell, Mitsubishi, Delta) and line SOPs.</p><ul><li>Custom tag &amp; alarm standards</li><li>Live commissioning shadowing</li><li>Post-training Q&amp;A support</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-box">
+      <div>
+        <span class="pill">Plan a Cohort</span>
+        <h2>Ready to Upskill Your Automation &amp; Maintenance Team?</h2>
+        <p>Share your PLC brand, team size, and line type. We will tailor the practical labs and troubleshooting scenarios to your plant floor.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="mailto:nexoravc@gmail.com?subject=Industrial%20Automation%20Training%20Inquiry">Request a Session →</a>
+        <a class="btn secondary" href="training.html">← All Training Tracks</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footergrid"><div><a class="brand" href="index.html"><span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span><span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><p>Connecting manufacturing operations, equipment, enterprise systems and industrial intelligence.</p></div><div><h4>Platform</h4><div class="footerlinks"><a href="platform-architecture.html">Architecture</a><a href="mes-product.html">MES</a><a href="mom.html">MOM</a><a href="qms.html">QMS</a><a href="wms.html">WMS</a><a href="equipment-management.html">Equipment Management</a><a href="equipment-automation.html">Equipment Automation</a><a href="industrial-ai.html">Industrial AI</a><a href="connectivity.html">Connectivity</a></div></div><div><h4>Industries &amp; Contact</h4><div class="footerlinks"><a href="discrete-manufacturing.html">Discrete Manufacturing</a><a href="process-manufacturing.html">Process Manufacturing</a><a href="photovoltaics.html">Photovoltaics &amp; New Energy</a><a href="training.html">Training &amp; Support</a><a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a></div></div></div><div class="copyright">© 2026 Nexoravc. All rights reserved.</div></div></footer>
+
+<script>
+window.NEXORAVC_MODULE_DATA = {
+  modules: [
+    {
+      num: '01', short: 'Sensors & Panels', level: 'Foundational', duration: '4 Hours',
+      title: 'Control Panels, Sensors & I/O Wiring',
+      desc: 'Master 24V DC control-panel architecture, PNP/NPN sensor wiring, relay isolation, grounding practices, and systematic electrical schematic reading.',
+      points: [
+        'Inductive, capacitive, photoelectric & ultrasonic sensor selection',
+        'Sinking (NPN) vs. sourcing (PNP) wiring and common-terminal checks',
+        'DIN-rail layout, SMPS sizing, MCB/fuse coordination & ferrule labeling',
+        'Reading loop diagrams and isolating faults with a digital multimeter'
+      ],
+      codeLabel: 'Commissioning Check · 24V DC Analog Scaling Formula',
+      code: `// Scale 4–20 mA (raw counts 0..27648) to Engineering Units
+Pct := (RawCounts / 27648.0);
+EngVal := EngMin + Pct * (EngMax - EngMin);
+
+// Wire-break check (< 3.6 mA ≈ -691 counts or < 2.0 mA)
+WireFault := (RawCounts < -690);`,
+      lab: 'Wire a push-button station, PNP proximity sensor, and relay-driven lamp onto a PLC rack.',
+      outcome: 'Confident, safe control-panel wiring and sensor fault isolation.'
+    },
+    {
+      num: '02', short: 'PLC Logic', level: 'Core', duration: '5 Hours',
+      title: 'PLC Programming (LAD, FBD & Structured Text)',
+      desc: 'Build clean, deterministic PLC programs using IEC 61131-3 standards: latching, timers, counters, edge triggers, and structured state machines.',
+      points: [
+        'Start/Stop seal-in circuits, SR/RS flip-flops & one-shot edge detection',
+        'TON, TOF, TP timers and CTU/CTD counters for cycle & batch timing',
+        'State-machine sequence design (Idle → Ready → Run → Fault → Reset)',
+        'Modular Function Blocks (FB/FC), tag naming conventions & documentation'
+      ],
+      codeLabel: 'Structured Text (ST) · Conveyor Start/Stop Interlock',
+      code: `IF bEStopOK AND bGuardClosed AND NOT bOverload THEN
+  IF bStartPB THEN
+    bMotorRun := TRUE;
+  ELSIF bStopPB THEN
+    bMotorRun := FALSE;
+  END_IF;
+ELSE
+  bMotorRun := FALSE;
+END_IF;`,
+      lab: 'Write and simulate a 2-station indexing sequence with jam timeout and safe reset.',
+      outcome: 'Structured, readable PLC logic that any shift engineer can troubleshoot.'
+    },
+    {
+      num: '03', short: 'Analog & PID', level: 'Intermediate', duration: '4 Hours',
+      title: 'Analog I/O, Scaling & PID Process Control',
+      desc: 'Handle continuous process signals (4–20 mA, 0–10 V, RTD/Thermocouple) and stabilize flow, level, pressure, and temperature with tuned PID loops.',
+      points: [
+        'Signal resolution (12-bit / 16-bit), filtering & spike suppression',
+        'Two-point linear scaling, clamping & sensor wire-break diagnostics',
+        'P, I, D action intuition: overshoot, steady-state error & windup',
+        'Auto/Manual bumpless transfer and safe fallback output values'
+      ],
+      codeLabel: 'Pseudocode · PID Output Calculation Basics',
+      code: `Error := SetPoint - ProcessValue;
+Integral := Integral + Error * dt;
+Derivative := (Error - PrevError) / dt;
+OutPct := LIMIT(0.0, Kp*Error + Ki*Integral + Kd*Derivative, 100.0);
+PrevError := Error;`,
+      lab: 'Tune a simulated tank-level PID loop to settle within ±2% with minimal overshoot.',
+      outcome: 'Practical grasp of analog diagnostics and closed-loop control tuning.'
+    },
+    {
+      num: '04', short: 'HMI & SCADA', level: 'Core–Intermediate', duration: '4 Hours',
+      title: 'HMI / SCADA Visualization, Alarms & Trends',
+      desc: 'Design operator-friendly, high-performance HMI screens following situational-awareness standards so faults stand out immediately.',
+      points: [
+        'High-performance gray-canvas HMI design (reserve bright colors for alarms)',
+        'Symbol libraries, pop-up faceplates & dynamic animation bindings',
+        'Alarm priorities, deadbands, acknowledgement & historical logging',
+        'User roles (Operator / Maintenance / Engineer) & parameter audit trails'
+      ],
+      codeLabel: 'Tag Naming Convention · Line-Device-Signal',
+      code: `L01_CNV01_RunCmd      // BOOL  Command output
+L01_CNV01_RunFb       // BOOL  Contactor auxiliary feedback
+L01_CNV01_JamAlm      // BOOL  Latching jam alarm
+L01_CNV01_SpeedHz     // REAL  Actual VFD output frequency
+L01_CNV01_PartCnt     // DINT  Shift cumulative piece count`,
+      lab: 'Build a 3-screen HMI (Overview, Auto/Manual Faceplate, Alarm History & Trends).',
+      outcome: 'Clean operator screens that reduce confusion and speed up response.'
+    },
+    {
+      num: '05', short: 'VFDs & Motion', level: 'Intermediate', duration: '4 Hours',
+      title: 'VFDs, Servo Drives & Industrial Networking',
+      desc: 'Control motor speed, torque, and positioning accurately using Variable Frequency Drives, stepper/servo systems, and industrial Ethernet fieldbuses.',
+      points: [
+        'VFD motor nameplate parameters, V/f vs. vector control & accel/decel ramps',
+        'Servo homing, jogging, absolute/relative positioning & encoder feedback',
+        'PROFINET, EtherNet/IP, Modbus RTU/TCP cabling, IP addressing & GSD/EDS',
+        'Reading drive fault histories (overcurrent, DC-bus overvoltage, comm loss)'
+      ],
+      codeLabel: 'VFD Parameter Checklist · Before First Run',
+      code: `P01  Rated Motor Voltage / Frequency / Current
+P02  Rated Motor RPM & Power Factor (cos φ)
+P03  Acceleration / Deceleration Time (e.g., 3.0 s)
+P04  Min / Max Output Frequency (e.g., 10 Hz – 50 Hz)
+P05  Command Source: Terminal / Fieldbus (PROFINET/Modbus)
+P06  Braking Resistor / Overload Protection Class`,
+      lab: 'Commission a simulated VFD over Modbus TCP with live speed reference and fault reset.',
+      outcome: 'Hands-on drive commissioning and industrial network troubleshooting.'
+    },
+    {
+      num: '06', short: 'Safety & Debug', level: 'Applied', duration: '4 Hours',
+      title: 'Machine Safety, Diagnostics & Commissioning',
+      desc: 'Validate interlocks safely, execute structured Factory Acceptance Tests (FAT/SAT), and hand over clean backup packages to plant maintenance.',
+      points: [
+        'Dual-channel E-stop, light curtains, safety relays & Safe Torque Off (STO)',
+        'Systematic troubleshooting: power → input → logic → output → actuator',
+        'FAT/SAT checklist execution, I/O force cleanup & cycle-time sign-off',
+        'Versioned PLC/HMI backups, red-lined schematics & operator SOP handover'
+      ],
+      codeLabel: '5-Step Rapid Breakdown Isolation Checklist',
+      code: `1. Verify E-Stop, guard doors & 24V DC control supply LEDs
+2. Check PLC CPU status (RUN / SF / BF / Diag Buffer)
+3. Inspect sensor input LED vs. HMI interlock screen
+4. Confirm PLC output command LED -> relay -> contactor coil
+5. Check pneumatic pressure / VFD ready / motor thermal trip`,
+      lab: 'Run a timed fault-injection exercise and restore a stalled cell to safe auto mode.',
+      outcome: 'Repeatable, safety-first commissioning and fast breakdown recovery.'
+    }
+  ],
+  stages: [
+    { id: 0, num: '01', zone: 'Field Layer', title: 'Sensors & Switches', sub: 'PNP/NPN & 4–20 mA', full: 'Step 01 · Field Sensing & Feedback', desc: 'Proximity, photoelectric, pressure, and temperature devices translate physical machine state into electrical signals routed cleanly to panel terminal blocks.', tags: ['PNP / NPN', '4–20 mA', 'RTD / TC', 'IO-Link'], qc: 'Check cable shielding, 24V supply drop, and sensor LED switching point.' },
+    { id: 1, num: '02', zone: 'Panel I/O', title: 'I/O Modules', sub: 'DI / DO / AI / AO cards', full: 'Step 02 · Signal Conditioning & Input Image', desc: 'PLC digital and analog input modules optically isolate field voltages and sample raw counts into the CPU input image table every scan cycle.', tags: ['Optical Isolation', '27648 Counts', 'Fuse Protection', 'Wire-Break'], qc: 'Verify LED channel state matches schematic tag before logic execution.' },
+    { id: 2, num: '03', zone: 'Network', title: 'Fieldbus Layer', sub: 'PROFINET / EIP / Modbus', full: 'Step 03 · Deterministic Industrial Network', desc: 'Remote I/O racks, VFDs, servo drives, and vision sensors exchange cyclic process data with the controller over shielded industrial Ethernet.', tags: ['PROFINET', 'EtherNet/IP', 'Modbus TCP', 'Managed Switch'], qc: 'Confirm zero packet errors, unique IP/station names, and green link LEDs.' },
+    { id: 3, num: '04', zone: 'Controller', title: 'PLC Logic Scan', sub: 'Interlocks & PID', full: 'Step 04 · Deterministic Control Execution', desc: 'The PLC runs state machines, safety interlocks, timers, counters, and PID loops within predictable millisecond scan times to decide safe commands.', tags: ['IEC 61131-3', 'LAD / SCL', 'State Machine', 'PID Loop'], qc: 'Monitor scan time watchdog and ensure zero leftover forced I/O tags.' },
+    { id: 4, num: '05', zone: 'Actuation', title: 'Drives & Actuators', sub: 'VFDs, servos & valves', full: 'Step 05 · Physical Actuation & Motion', desc: 'Output cards and fieldbus telegrams command solenoid valves, contactors, VFDs, and servo axes to execute precise mechanical movements.', tags: ['VFD', 'Servo Axis', 'Solenoid Valve', 'Contactor'], qc: 'Verify rotation direction, soft-limit stops, and pneumatic pressure (5–6 bar).' },
+    { id: 5, num: '06', zone: 'Safety', title: 'Safety Interlocks', sub: 'E-Stop, curtains & STO', full: 'Step 06 · Independent Safety Supervision', desc: 'Dual-channel E-stops, guard switches, and light curtains drop energy safely via safety relays or fail-safe PLCs without relying on standard logic.', tags: ['Dual-Channel', 'Safety Relay', 'STO', 'Manual Reset'], qc: 'Test every E-stop and door switch individually during FAT/SAT sign-off.' },
+    { id: 6, num: '07', zone: 'Operator', title: 'HMI & SCADA', sub: 'Faceplates & alarms', full: 'Step 07 · Operator Visualization & Alarming', desc: 'HMI panels and SCADA workstations display real-time equipment states, prioritized alarms, setpoint entries, and shift trend curves.', tags: ['Faceplates', 'ISA-18.2 Alarms', 'Trends', 'RBAC'], qc: 'Confirm alarm descriptions point operators directly to the faulty device tag.' },
+    { id: 7, num: '08', zone: 'Enterprise', title: 'MES / Historian', sub: 'OPC UA & OEE logs', full: 'Step 08 · Supervisory Integration & Diagnostics', desc: 'Key cycle counts, run states, recipes, and downtime codes stream securely over OPC UA / MQTT to historians and MES dashboards for OEE tracking.', tags: ['OPC UA', 'MQTT', 'Historian', 'OEE Telemetry'], qc: 'Verify store-and-forward buffering prevents data loss on IT network blips.' }
+  ]
+};
+</script>
+<script src="training-module.js"></script>
+</body>
+</html>

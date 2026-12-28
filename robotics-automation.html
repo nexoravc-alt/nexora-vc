@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nexoravc Robotics & Automation Training: Hands-on 6-module curriculum covering industrial robot basics, kinematics, coordinate frames, EOAT grippers, PLC-to-robot handshake, safety zones (ISO 10218), and commissioning.">
+<title>Robotics &amp; Automation Training | Nexoravc</title>
+<link rel="stylesheet" href="training-module.css">
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+</head>
+<body>
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="index.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
+      <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <div class="nav-right">
+      <a class="btn outline sm" href="training.html#robotics-automation">← All Training Tracks</a>
+      <a class="btn sm" href="mailto:nexoravc@gmail.com?subject=Robotics%20%26%20Automation%20Training%20Inquiry">Request Training</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <a class="back-link" href="training.html#robotics-automation">← Back to Services · Training &amp; Ongoing Support</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Program 06 · Industrial Workcells &amp; Smart Robotics</div>
+          <h1>Industrial Robotics &amp; Workcell Automation Training</h1>
+          <p>Learn industrial robot fundamentals, 6-axis kinematics, TCP &amp; work-object calibration, gripper integration, conveyor tracking, PLC-to-robot interlocks, and ISO 10218 / cobot safety commissioning for real production cells.</p>
+          <div class="actions">
+            <a class="btn" href="#curriculum">Explore 6 Modules</a>
+            <a class="btn outline" href="#process-flow">Workcell Cycle Flow</a>
+            <a class="btn outline" href="#projects">Capstone Labs</a>
+          </div>
+        </div>
+        <div class="hero-img-card">
+          <img src="assets/hero-slide-5.jpg" alt="Industrial robotic arms aligned along an automated conveyor production line">
+          <div class="hero-img-cap"><span><strong>6-Axis · TCP · PLC Handshake · Safety</strong></span><span>Robotics Track</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-strip">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-val">6<span> Modules</span></div><div class="kpi-label">Cell-to-Line Track</div><div class="kpi-sub">Kinematics to safe commissioning</div></div>
+        <div class="kpi-card"><div class="kpi-val">6-DOF</div><div class="kpi-label">Robot Geometries</div><div class="kpi-sub">Articulated, SCARA, Delta &amp; Cobots</div></div>
+        <div class="kpi-card"><div class="kpi-val">ISO<span> 10218</span></div><div class="kpi-label">Safety Standards</div><div class="kpi-sub">DCS/SafeMove zones &amp; ISO/TS 15066</div></div>
+        <div class="kpi-card"><div class="kpi-val">6<span> Labs</span></div><div class="kpi-label">Workcell Capstones</div><div class="kpi-sub">Pick-place, palletizing &amp; vision pick</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="heading"><span class="pill">Who Should Join</span><h2>Designed for Robotics, Controls &amp; Cell Engineers</h2><p>Go beyond jogging a teach pendant to engineer reliable, cycle-optimized, and properly interlocked robotic cells.</p></div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">01</span><h3>Robotics &amp; Integration Engineers</h3><p>Size payloads &amp; reach properly, teach accurate TCP/user frames, optimize blend radii, and integrate vision guidance.</p><ul><li>Cycle-time &amp; reach envelope checks</li><li>Tool Center Point (TCP) 4-point teach</li><li>Collision-free home &amp; recovery paths</li></ul></div>
+        <div class="card"><span class="num-badge">02</span><h3>PLC &amp; Maintenance Engineers</h3><p>Build clean PLC-to-robot handshake maps, diagnose servo/mastering alarms, and recover stalled cells without crashes.</p><ul><li>Fieldbus I/O &amp; group-signal mapping</li><li>Safe restart &amp; mastering checks</li><li>Grease, belt &amp; battery PM schedules</li></ul></div>
+        <div class="card"><span class="num-badge">03</span><h3>Manufacturing Students &amp; Freshers</h3><p>Understand the exact industrial workflow used across FANUC, ABB, KUKA, Yaskawa, and collaborative robot deployments.</p><ul><li>Joint vs. World vs. Tool motion</li><li>EOAT pneumatic &amp; vacuum design</li><li>Cell risk-assessment fundamentals</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="heading"><span class="pill">Robot Selection</span><h2>SCARA vs. Delta vs. 6-Axis Articulated vs. Cobot</h2><p>Choose the right manipulator architecture based on speed, payload, degrees of freedom, and human collaboration.</p></div>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th>Robot Type</th><th>Axes &amp; Reach</th><th>Strength &amp; Speed</th><th class="hl">Best Factory Use Case</th></tr></thead>
+          <tbody>
+            <tr><td>SCARA</td><td>4-DOF · Compact rigid Z</td><td>Very fast horizontal cycles</td><td class="hl">Electronics assembly, screwing &amp; small pick-place</td></tr>
+            <tr><td>Delta (Parallel)</td><td>3–4-DOF · Overhead mount</td><td>Ultra-high pick rate (100+ ppm)</td><td class="hl">Packaging, pharma, solar &amp; food sorting</td></tr>
+            <tr><td>6-Axis Articulated</td><td>6-DOF · Full orientation</td><td>Heavy payload &amp; wide reach</td><td class="hl">Welding, machine tending, palletizing &amp; painting</td></tr>
+            <tr><td>Collaborative (Cobot)</td><td>6-DOF · Force-limited</td><td>Low-speed fenceless option*</td><td class="hl">Shared bench assembly, light tending &amp; QC</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="curriculum">
+    <div class="container">
+      <div class="heading"><span class="pill">Complete Syllabus</span><h2>Interactive 6-Module Curriculum Explorer</h2><p>Review each hands-on robotics module covering kinematics, frames, grippers, PLC signals, and safe commissioning.</p></div>
+      <div class="step-tabs" id="mod-tabs" role="tablist"></div>
+      <div class="step-panel" id="mod-panel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section class="fc-section" id="process-flow">
+    <div class="container">
+      <div class="heading"><span class="pill">Workcell Sequence</span><h2>End-to-End Robotic Pick-and-Place Cell Flow</h2><p>Trace one complete robot cycle coordinated with conveyors, sensors, PLC interlocks, and safety zones.</p></div>
+      <div class="fc-toolbar">
+        <div class="fc-ctrl-group">
+          <button type="button" class="btn sm" id="fc-play">▶ Play Flow Trace</button>
+          <button type="button" class="btn outline sm" id="fc-prev">← Prev</button>
+          <button type="button" class="btn outline sm" id="fc-next">Next →</button>
+          <button type="button" class="btn outline sm" id="fc-reset">↺ Reset</button>
+        </div>
+        <div class="fc-status" id="fc-status">Stage 1 of 8 · Startup</div>
+      </div>
+      <div class="fc-board">
+        <div class="fc-zone-lbl">Phase A · Safety Check, Handshake &amp; Part Pick</div>
+        <div class="fc-row" id="fc-row-1"></div>
+        <div class="fc-drop"><span>⬇ Verified gripped part transfers smoothly to target fixture or pallet</span><span class="fc-drop-line"></span><span>Phase B continues below</span></div>
+        <div class="fc-zone-lbl">Phase B · Transfer, Place, Release &amp; Cycle Close</div>
+        <div class="fc-row" id="fc-row-2"></div>
+      </div>
+      <div class="fc-detail" id="fc-detail"></div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="heading"><span class="pill">Applied Learning</span><h2>6 Hands-On Robotics Cell Capstones</h2><p>Practice realistic motion logic, I/O mapping, and cell safety layouts used across automated lines.</p></div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">R1</span><h3>Pick-and-Place Frame &amp; TCP Setup</h3><p>Teach 4-point TCP, calibrate pick/place user frames, and verify smooth Linear vs. Joint approach paths.</p><div class="proj-tags"><span>TCP</span><span>User Frame</span><span>MoveJ / MoveL</span></div></div>
+        <div class="card"><span class="num-badge">R2</span><h3>PLC ↔ Robot Handshake Signal Map</h3><p>Design collision-free Start, Home, Zone Clear, Part Ready, Grip OK, and Fault Reset digital I/O tables.</p><div class="proj-tags"><span>PROFINET</span><span>Zone Lock</span><span>Handshake</span></div></div>
+        <div class="card"><span class="num-badge">R3</span><h3>Vacuum / Pneumatic Gripper Sizing</h3><p>Calculate payload + EOAT mass, suction cup safety factor (≥ 2×), vacuum switch feedback, and drop recovery.</p><div class="proj-tags"><span>EOAT</span><span>Payload</span><span>Vacuum</span></div></div>
+        <div class="card"><span class="num-badge">R4</span><h3>3×4 Layer Palletizing Routine</h3><p>Generate parametric X/Y/Z offset loops instead of teaching 48 separate points, with interlayer slip-sheet logic.</p><div class="proj-tags"><span>Offsets</span><span>Loops</span><span>Palletizing</span></div></div>
+        <div class="card"><span class="num-badge">R5</span><h3>2D Vision-Guided Conveyor Pick</h3><p>Map camera-to-robot calibration, reject skewed parts, and hand off part coordinates + angle (X, Y, Rz).</p><div class="proj-tags"><span>Vision</span><span>Calibration</span><span>Tracking</span></div></div>
+        <div class="card"><span class="num-badge">R6</span><h3>ISO 10218 Cell Safety &amp; Risk Audit</h3><p>Define light curtains, area scanners, safe speed limits, LOTO points, and safe recovery procedures after E-stop.</p><div class="proj-tags"><span>ISO 10218</span><span>Risk Eval</span><span>LOTO</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="heading"><span class="pill">Quick Reference</span><h2>Robotics Engineering Cheat Sheet</h2><p>Essential coordinate frames, motion commands, and safety checks for daily cell work.</p></div>
+      <div class="grid-4">
+        <div class="card"><h3>Coordinate Frames</h3><ul class="cs-list"><li><code>Joint</code> — Move each axis angle (J1–J6)</li><li><code>World / Base</code> — Fixed origin at robot base</li><li><code>Tool (TCP)</code> — Tip of gripper/torch</li><li><code>User / WorkObj</code> — Angled table or fixture</li></ul></div>
+        <div class="card"><h3>Motion Types</h3><ul class="cs-list"><li><code>MoveJ / PTP</code> — Fastest point-to-point path</li><li><code>MoveL / LIN</code> — Straight-line TCP path</li><li><code>MoveC / CIRC</code> — Smooth arc / dispense path</li><li><code>Zone / CNT</code> — Blend radius cuts cycle time</li></ul></div>
+        <div class="card"><h3>Critical Checks</h3><ul class="cs-list"><li><code>Payload &amp; CoG</code> — Prevents servo overload</li><li><code>Singularity</code> — Watch J5 ≈ 0° wrist flips</li><li><code>Mastering</code> — Verify zero marks after crash</li><li><code>Cycle Bottleneck</code> — Trim wait &amp; dwell times</li></ul></div>
+        <div class="card"><h3>Safety Basics</h3><ul class="cs-list"><li><code>Deadman Switch</code> — 3-pos enable in teach</li><li><code>T1 ≤ 250 mm/s</code> — Safe manual jog speed</li><li><code>Risk Assessment</code> — Required even for cobots</li><li><code>Zone Interlock</code> — Never crash shared space</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="heading"><span class="pill">Training Formats</span><h2>Flexible Delivery for Plants &amp; Labs</h2><p>Run on-site beside your robotic cell, inside your college robotics lab, or live online with offline-programming sims.</p></div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">A</span><h3>Cell Operator Workshop (2 Days)</h3><p>Safe teach-pendant jogging, fault recovery, home return, gripper checks, and daily PM discipline.</p><ul><li>Hands-on recovery drills</li><li>Cell safety sign-off sheet</li><li>Certificate of completion</li></ul></div>
+        <div class="card"><span class="num-badge">B</span><h3>Full Robotics Track (4 Weeks)</h3><p>All 6 modules covering frames, PLC handshakes, palletizing loops, vision integration, and risk auditing.</p><ul><li>Offline simulation exercises</li><li>I/O handshake templates</li><li>Capstone evaluation</li></ul></div>
+        <div class="card"><span class="num-badge">C</span><h3>Custom Integrator / OEM Cohort</h3><p>Tailored to your robot brand, gripper tooling, cycle-time target, and existing PLC communication architecture.</p><ul><li>Custom cell blueprint review</li><li>Cycle-time optimization tips</li><li>Post-training Q&amp;A support</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-box">
+      <div><span class="pill">Plan a Session</span><h2>Ready to Build Safe, High-Speed Robotic Cells?</h2><p>Share your robot brand, application (pick-place, weld, palletize, tending), and team background to customize the agenda.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn" href="mailto:nexoravc@gmail.com?subject=Robotics%20%26%20Automation%20Training%20Inquiry">Request a Session →</a><a class="btn secondary" href="training.html">← All Training Tracks</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footergrid"><div><a class="brand" href="index.html"><span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span><span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><p>Connecting manufacturing operations, equipment, enterprise systems and industrial intelligence.</p></div><div><h4>Platform</h4><div class="footerlinks"><a href="platform-architecture.html">Architecture</a><a href="mes-product.html">MES</a><a href="mom.html">MOM</a><a href="qms.html">QMS</a><a href="wms.html">WMS</a><a href="equipment-management.html">Equipment Management</a><a href="equipment-automation.html">Equipment Automation</a><a href="industrial-ai.html">Industrial AI</a><a href="connectivity.html">Connectivity</a></div></div><div><h4>Industries &amp; Contact</h4><div class="footerlinks"><a href="discrete-manufacturing.html">Discrete Manufacturing</a><a href="process-manufacturing.html">Process Manufacturing</a><a href="photovoltaics.html">Photovoltaics &amp; New Energy</a><a href="training.html">Training &amp; Support</a><a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a></div></div></div><div class="copyright">© 2026 Nexoravc. All rights reserved.</div></div></footer>
+
+<script>
+window.NEXORAVC_MODULE_DATA = {
+  modules: [
+    {
+      num: '01', short: 'Kinematics', level: 'Foundational', duration: '3.5 Hours',
+      title: 'Industrial Robot Basics, Kinematics & Architecture',
+      desc: 'Understand robot geometries, degrees of freedom, reach envelopes, payload/inertia limits, and repeatability vs. accuracy.',
+      points: [
+        '6-axis articulated, SCARA, Delta, Cartesian & cobot trade-offs',
+        'Payload, wrist torque, moment of inertia & reach envelope charts',
+        'Repeatability (±0.02 mm) vs. absolute positioning accuracy',
+        'Forward vs. inverse kinematics and wrist singularity (J5 ≈ 0°)'
+      ],
+      codeLabel: 'Sizing Check · Payload & Safety Factor',
+      code: `TotalPayload = PartMass + EOAT_GripperMass + DressPackLoad
+// Verify: TotalPayload <= 0.85 * RatedPayload (dynamic margin)
+// Vacuum Cup SafeHold >= 2.0 * PartWeight * (1 + Accel_G / 9.81)`,
+      lab: 'Select the best robot type, reach, and payload class for 3 real factory tasks.',
+      outcome: 'Confident hardware sizing that avoids under-powered or overpriced cells.'
+    },
+    {
+      num: '02', short: 'Frames & Motion', level: 'Core', duration: '4 Hours',
+      title: 'Coordinate Frames, TCP Calibration & Motion Paths',
+      desc: 'Teach accurate Tool Center Points and fixture work-objects so robot programs remain reusable, easy to shift, and free of awkward joint flips.',
+      points: [
+        'Joint, World, Tool (TCP) & User/WorkObject frame fundamentals',
+        '4-point TCP teaching and 3-point plane teaching best practices',
+        'MoveJ (rapid air moves) vs. MoveL (linear entry) vs. MoveC (arcs)',
+        'Approximation zones / blend radii to cut wasted stop-start cycle time'
+      ],
+      codeLabel: 'Motion Logic · Safe Pick Sequence Pseudocode',
+      code: `MoveJ pAbovePick, vHigh, z50, tGripper   // Fast clearance move
+MoveL pPick,      vSlow, fine, tGripper  // Straight entry, exact stop
+Call CloseGripperAndWait(PartGripped_DI)
+MoveL pAbovePick, vMed,  z20, tGripper   // Clear fixture before fast turn
+MoveJ pAboveDrop, vHigh, z50, tGripper`,
+      lab: 'Program a pick-and-place routine referencing a shifted User Frame offset.',
+      outcome: 'Clean, maintainable motion code easy to recalibrate after fixture swaps.'
+    },
+    {
+      num: '03', short: 'EOAT & Pick', level: 'Core', duration: '3.5 Hours',
+      title: 'End-of-Arm Tooling, Grippers & Conveyor Integration',
+      desc: 'Match pneumatic fingers, vacuum ejectors, magnetic grippers, and servo tools to part surfaces while synchronizing smoothly with conveyors.',
+      points: [
+        'Pneumatic parallel/angular jaws, Venturi vacuum & servo electric grippers',
+        'Hall-effect reed switches & vacuum-pressure confirmation feedback',
+        'Conveyor indexing stoppers vs. encoder-based line tracking basics',
+        'Cable dress-pack routing to prevent fatigue breaks on J4–J6'
+      ],
+      codeLabel: 'Gripper Check · Safe Close & Verify Routine',
+      code: `SET DO_GripClose = TRUE
+WAIT UNTIL DI_PartGripped == TRUE TIMEOUT 1.5s
+IF TIMEOUT:
+  SET DO_GripClose = FALSE
+  RAISE Alarm "GRIP_FAIL_RETRY_OR_STOP"
+  RETURN FALSE`,
+      lab: 'Design a complete pneumatic/vacuum gripper feedback & drop-detection sequence.',
+      outcome: 'Reliable part handling with zero blind picks or crashed fixtures.'
+    },
+    {
+      num: '04', short: 'PLC Handshake', level: 'Intermediate', duration: '4 Hours',
+      title: 'PLC-to-Robot Integration & Zone Interlocks',
+      desc: 'Coordinate robots cleanly with upstream conveyors, CNC doors, presses, and vision cameras using rock-solid fieldbus handshakes and interference zones.',
+      points: [
+        'Standard background signals: Hold, Start, Fault Reset, At Home, Program No.',
+        'Strict mutual-exclusion zone locking preventing robot-vs-fixture crashes',
+        'Mapping bit/byte/group signals over PROFINET or EtherNet/IP',
+        'Vision-guided (X, Y, Rz) pick offsets and out-of-range part rejection'
+      ],
+      codeLabel: 'I/O Table · Essential PLC ↔ Robot Handshake',
+      code: `PLC -> Robot:  SysReady, CycleStart, PartPresent, ZoneClear, FaultReset
+Robot -> PLC:  InAuto, Running, AtHome, CycleDone, InZone1, FaultActive
+Group (GI/GO): RecipeID (1..15), PickOffsetX/Y/Rz, ErrorCode`,
+      lab: 'Write a mutual-exclusion handshake connecting a press door, PLC, and loader robot.',
+      outcome: 'Crash-free multi-device coordination across the entire automated cell.'
+    },
+    {
+      num: '05', short: 'Palletizing', level: 'Intermediate', duration: '3.5 Hours',
+      title: 'Parametric Loops, Palletizing & Cycle Optimization',
+      desc: 'Replace dozens of hard-taught positions with clean mathematical offset loops and shave seconds off every cycle without sacrificing accuracy.',
+      points: [
+        'Row/Column/Layer FOR loops computing dynamic X, Y, Z & Rz offsets',
+        'Alternating interlock pallet patterns & slip-sheet pick logic',
+        'Cycle-time audit: motion speed, gripper wait, debounce & blend tuning',
+        'Tracking shift takt, part count, and micro-stop alerts from robot registers'
+      ],
+      codeLabel: 'Offset Formula · 3D Pallet Layer Position',
+      code: `idx   = PartCount - 1
+layer = idx DIV (Rows * Cols)
+rem   = idx MOD (Rows * Cols)
+col   = rem MOD Cols
+row   = rem DIV Cols
+TargetPos = Origin + [col*PitchX, row*PitchY, layer*BoxH]`,
+      lab: 'Convert a 24-box pallet pattern into a single parametric loop with counter reset.',
+      outcome: 'Fast program changes for new box sizes in minutes instead of hours.'
+    },
+    {
+      num: '06', short: 'Safety & PM', level: 'Applied', duration: '3.5 Hours',
+      title: 'ISO 10218 Safety, Recovery & Commissioning',
+      desc: 'Engineer compliant guarding, safe-speed zones, and predictable recovery paths alongside preventive maintenance schedules that prevent costly crashes.',
+      points: [
+        'ISO 10218 cell guarding, light curtains, area scanners & ISO/TS 15066 cobots',
+        'Software-defined safety zones (DCS / SafeMove) limiting reach & speed',
+        'Safe auto-recovery home routine after E-stop without crashing into fixtures',
+        'Backup images, joint grease intervals, controller batteries & mastering logs'
+      ],
+      codeLabel: 'Commissioning & PM Checklist',
+      code: `• Verify TCP, User Frames, Payload mass & CoG settings saved
+• Test EVERY E-stop, gate switch & light curtain stop distance
+• Capture full controller backup image + I/O comment list
+• Record zero-position witness marks for rapid post-repair recovery`,
+      lab: 'Draft a cell safety zone layout and safe crash-recovery SOP.',
+      outcome: 'Compliant, maintainable robotic workcell ready for 24/7 production.'
+    }
+  ],
+  stages: [
+    { id: 0, num: '01', zone: 'Startup', title: 'Safety & Home', sub: 'Guards OK & ready', full: 'Step 01 · Safety Interlock & Home Verification', desc: 'Cell doors, light curtains, and E-stops prove closed, air pressure stabilizes, and the robot confirms safe home position before Auto starts.', tags: ['ISO 10218', 'E-Stop OK', 'At Home', 'Air 6 bar'], qc: 'Block cycle start if any safety channel or air-pressure switch faults.' },
+    { id: 1, num: '02', zone: 'Handshake', title: 'PLC Part Ready', sub: 'Recipe & zone clear', full: 'Step 02 · Upstream Ready & Zone Handshake', desc: 'The master PLC validates part presence, recipe number, and fixture-clamp status before issuing the clear-to-enter handshake to the robot.', tags: ['Part Ready', 'Recipe ID', 'Zone Clear', 'PROFINET'], qc: 'Confirm mutual-exclusion zone bit prevents simultaneous entry.' },
+    { id: 2, num: '03', zone: 'Vision', title: 'Locate / Offset', sub: 'Optional 2D camera', full: 'Step 03 · Sensor Check or Vision Guidance', desc: 'Fixed fixtures confirm orientation via sensors, or a 2D camera sends calibrated (X, Y, Rz) pick offsets and flags skewed/defective parts.', tags: ['Camera', 'X/Y/Rz', 'Skew Check', 'Calib'], qc: 'Reject coordinates outside safe workspace limit before moving.' },
+    { id: 3, num: '04', zone: 'Pick', title: 'Approach & Grip', sub: 'MoveL & grip confirm', full: 'Step 04 · Linear Approach & Verified Pick', desc: 'The robot enters smoothly along the Tool/User Z-axis, actuates vacuum/jaws, and confirms sensor grip feedback before retracting.', tags: ['MoveL', 'Gripper', 'Vacuum OK', 'Retract'], qc: 'Abort or retry cleanly if grip switch times out.' },
+    { id: 4, num: '05', zone: 'Transfer', title: 'Fast Transit', sub: 'Blended MoveJ path', full: 'Step 05 · Collision-Free Blended Transfer', desc: 'With the part verified in hand, the arm clears fixtures using high-speed MoveJ with blend radii to minimize air-move cycle time.', tags: ['MoveJ', 'Zone Blend', 'Speed %', 'Dress Pack'], qc: 'Keep TCP clear of interference zones and watch J5 singularities.' },
+    { id: 5, num: '06', zone: 'Place', title: 'Fixture / Pallet', sub: 'Offset & precision seat', full: 'Step 06 · Precision Placement & Release', desc: 'Using parametric pallet offsets or fixture frames, the arm seats the part cleanly, opens the gripper, confirms release, and retracts.', tags: ['Offsets', 'MoveL Fine', 'Part Release', 'Count++'], qc: 'Verify part-drop/release sensor confirms clean separation.' },
+    { id: 6, num: '07', zone: 'Complete', title: 'Done Signal', sub: 'Zone release to PLC', full: 'Step 07 · Cycle-Done Handshake & Zone Release', desc: 'Once outside the shared station envelope, the robot clears InZone, pulses CycleDone, and increments shift part & cycle-time registers.', tags: ['CycleDone', 'Zone Free', 'Takt Log', 'OEE Tag'], qc: 'Ensure ZoneClear never asserts while EOAT still occupies fixture.' },
+    { id: 7, num: '08', zone: 'Monitor', title: 'SCADA & PM Log', sub: 'Torque, faults & wear', full: 'Step 08 · Health Telemetry & PM Governance', desc: 'Axis temperatures, servo loads, cycle variance, and alarm counts feed dashboards to catch worn belts, seals, or slow grippers early.', tags: ['Cycle Drift', 'Axis Load', 'PM Counter', 'Backup'], qc: 'Review weekly fault trends and keep current controller image backups.' }
+  ]
+};
+</script>
+<script src="training-module.js"></script>
+</body>
+</html>

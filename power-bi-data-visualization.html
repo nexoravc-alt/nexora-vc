@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nexoravc Power BI & Data Visualization Training: Hands-on 6-module curriculum covering Power Query ETL, star-schema data modeling, DAX measures, interactive KPI dashboards, OEE/sales visuals, publishing, and scheduled refresh.">
+<title>Power BI &amp; Data Visualization Training | Nexoravc</title>
+<link rel="stylesheet" href="training-module.css">
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+</head>
+<body>
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="index.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
+      <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <div class="nav-right">
+      <a class="btn outline sm" href="training.html#power-bi-data-visualization">← All Training Tracks</a>
+      <a class="btn sm" href="mailto:nexoravc@gmail.com?subject=Power%20BI%20%26%20Data%20Visualization%20Training%20Inquiry">Request Training</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <a class="back-link" href="training.html#power-bi-data-visualization">← Back to Services · Training &amp; Ongoing Support</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Program 11 · Business Intelligence &amp; Visual Analytics</div>
+          <h1>Power BI, Power Query &amp; DAX Dashboard Training</h1>
+          <p>Turn scattered Excel sheets, ERP exports, and database tables into automated, interactive executive and shop-floor dashboards. Master Power Query ETL, clean star-schema modeling, core DAX measures, visual storytelling, Row-Level Security, and scheduled Power BI Service refresh.</p>
+          <div class="actions">
+            <a class="btn" href="#curriculum">Explore 6 Modules</a>
+            <a class="btn outline" href="#process-flow">BI Data Pipeline</a>
+            <a class="btn outline" href="#projects">Capstone Dashboards</a>
+          </div>
+        </div>
+        <div class="tm-mock" aria-label="Preview of DAX measure and Power BI KPI cards">
+          <div class="mock-top">
+            <div class="mock-dots"><span></span><span></span><span></span><strong style="margin-left:6px;color:#e2e8f0;">OEE_Executive_Model.pbix</strong></div>
+            <span class="mock-tag">Live Model</span>
+          </div>
+          <pre class="mock-code"><span class="cm">// Core DAX Time-Intelligence Measure</span>
+<span class="kw">OEE %</span> =
+  <span class="kw">VAR</span> Avail = DIVIDE([Run Min], [Planned Min])
+  <span class="kw">VAR</span> Perf  = DIVIDE([Ideal Run Min], [Run Min])
+  <span class="kw">VAR</span> Qual  = DIVIDE([Good Units], [Total Units])
+  <span class="kw">RETURN</span> Avail * Perf * Qual</pre>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><strong>88.6%</strong><small>Plant OEE (MTD)</small></div>
+            <div class="mock-kpi"><strong>99.1%</strong><small>First-Pass Yield</small></div>
+            <div class="mock-kpi"><strong>+4.2%</strong><small>vs. Prior Month</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-strip">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-val">6<span> Modules</span></div><div class="kpi-label">Complete BI Track</div><div class="kpi-sub">Raw CSV to published workspace</div></div>
+        <div class="kpi-card"><div class="kpi-val">Star</div><div class="kpi-label">Schema Modeling</div><div class="kpi-sub">Fact/Dimension &amp; clean Date table</div></div>
+        <div class="kpi-card"><div class="kpi-val">DAX</div><div class="kpi-label">Smart Measures</div><div class="kpi-sub">CALCULATE, YTD, YoY &amp; DIVIDE</div></div>
+        <div class="kpi-card"><div class="kpi-val">Auto</div><div class="kpi-label">Scheduled Refresh</div><div class="kpi-sub">Gateway, RLS &amp; mobile layout</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="heading"><span class="pill">Who Should Join</span><h2>Built for MIS Analysts, Engineers &amp; Decision-Makers</h2><p>Replace manual weekly PowerPoint decks and giant slow workbooks with fast, self-refreshing visual analytics.</p></div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">01</span><h3>Operations &amp; Plant Analysts</h3><p>Unify shift production, downtime, scrap, and inventory logs into live OEE and bottleneck drill-down reports.</p><ul><li>Automated folder CSV combining</li><li>Downtime &amp; defect Pareto visuals</li><li>Line/shift/SKU cross-filtering</li></ul></div>
+        <div class="card"><span class="num-badge">02</span><h3>Sales, Finance &amp; HR MIS Teams</h3><p>Track revenue vs. target, gross margin, aging receivables, and attrition trends with dynamic YTD/MoM comparisons.</p><ul><li>Star-schema multi-table models</li><li>Reusable DAX KPI libraries</li><li>Row-Level Security by manager</li></ul></div>
+        <div class="card"><span class="num-badge">03</span><h3>Managers &amp; Aspiring BI Pros</h3><p>Learn chart-selection discipline and executive storytelling so leadership spots the exact insight in 5 seconds.</p><ul><li>Clean 5-second visual hierarchy</li><li>Interactive tooltips &amp; drill-through</li><li>Shareable Power BI Service packs</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="heading"><span class="pill">Analytics Shift</span><h2>Static Spreadsheet Decks vs. Excel Pivots vs. Power BI Service</h2><p>See why growing teams move repeatable multi-source reporting into governed Power BI semantic models.</p></div>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th>Reporting Need</th><th>Manual Excel / PPT Decks</th><th>Excel Pivot Workbooks</th><th class="hl">Power BI Semantic Model</th></tr></thead>
+          <tbody>
+            <tr><td>Data Volume</td><td>Slows down past ~100k rows</td><td>Heavy file size per email</td><td class="hl">VertiPaq handles millions of rows fast</td></tr>
+            <tr><td>Combining Sources</td><td>Copy-paste every week</td><td>Manual refresh per tab</td><td class="hl">Automated Power Query ETL pipelines</td></tr>
+            <tr><td>KPI Consistency</td><td>Different formula per team</td><td>Duplicated across copies</td><td class="hl">One certified DAX measure library</td></tr>
+            <tr><td>Interactivity</td><td>Static screenshots</td><td>Local slicers only</td><td class="hl">Web drill-through, tooltips &amp; mobile app</td></tr>
+            <tr><td>Access Control</td><td>Manual separate files</td><td>Password-only workbook</td><td class="hl">Row-Level Security (RLS) per user role</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="curriculum">
+    <div class="container">
+      <div class="heading"><span class="pill">Complete Syllabus</span><h2>Interactive 6-Module Curriculum Explorer</h2><p>Select each module to inspect key skills, Power Query / DAX code examples, and guided dashboard labs.</p></div>
+      <div class="step-tabs" id="mod-tabs" role="tablist"></div>
+      <div class="step-panel" id="mod-panel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section class="fc-section" id="process-flow">
+    <div class="container">
+      <div class="heading"><span class="pill">BI Architecture</span><h2>End-to-End Power BI Analytics Pipeline</h2><p>Trace how raw operational files flow through ETL cleaning, star-schema modeling, DAX logic, and secure sharing.</p></div>
+      <div class="fc-toolbar">
+        <div class="fc-ctrl-group">
+          <button type="button" class="btn sm" id="fc-play">▶ Play Flow Trace</button>
+          <button type="button" class="btn outline sm" id="fc-prev">← Prev</button>
+          <button type="button" class="btn outline sm" id="fc-next">Next →</button>
+          <button type="button" class="btn outline sm" id="fc-reset">↺ Reset</button>
+        </div>
+        <div class="fc-status" id="fc-status">Stage 1 of 8 · Connect</div>
+      </div>
+      <div class="fc-board">
+        <div class="fc-zone-lbl">Phase A · Connect, Clean (Power Query) &amp; Data Modeling</div>
+        <div class="fc-row" id="fc-row-1"></div>
+        <div class="fc-drop"><span>⬇ Clean star schema powers fast DAX measures &amp; interactive visuals</span><span class="fc-drop-line"></span><span>Phase B continues below</span></div>
+        <div class="fc-zone-lbl">Phase B · DAX Metrics, Visual Design &amp; Governed Sharing</div>
+        <div class="fc-row" id="fc-row-2"></div>
+      </div>
+      <div class="fc-detail" id="fc-detail"></div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="heading"><span class="pill">Applied Learning</span><h2>6 Hands-On Power BI Capstone Dashboards</h2><p>Create portfolio-ready executive and operational <code>.pbix</code> dashboards built on clean star schemas.</p></div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">B1</span><h3>Plant OEE &amp; Downtime Command View</h3><p>Track Availability, Performance, Quality, shift trends, micro-stop Pareto, and line-level drill-through pages.</p><div class="proj-tags"><span>OEE</span><span>Pareto</span><span>Drill-Through</span></div></div>
+        <div class="card"><span class="num-badge">B2</span><h3>Sales Revenue &amp; Margin Tracker</h3><p>Compare Actual vs. Target, YTD vs. Prior Year, regional heatmaps, top SKUs, and dynamic variance arrows.</p><div class="proj-tags"><span>Time Intel</span><span>Variance</span><span>Slicers</span></div></div>
+        <div class="card"><span class="num-badge">B3</span><h3>Quality PPM &amp; Defect Analysis</h3><p>Combine inspection CSVs, isolate top defect causes by shift/supplier, and track Cpk / FPY control trends.</p><div class="proj-tags"><span>Power Query</span><span>FPY</span><span>Tooltip Page</span></div></div>
+        <div class="card"><span class="num-badge">B4</span><h3>Inventory Coverage &amp; Aging Report</h3><p>Classify ABC stock, highlight slow-moving buckets, calculate Days of Supply, and flag reorder risks dynamically.</p><div class="proj-tags"><span>DAX</span><span>Aging</span><span>Cond. Format</span></div></div>
+        <div class="card"><span class="num-badge">B5</span><h3>HR Attendance &amp; Attrition Insights</h3><p>Analyze headcount, shift absenteeism, department turnover, and hiring funnel metrics with role-based RLS views.</p><div class="proj-tags"><span>RLS</span><span>HR KPIs</span><span>Bookmarks</span></div></div>
+        <div class="card"><span class="num-badge">B6</span><h3>Mobile Executive Flash Report</h3><p>Design a clean single-scroll phone layout in Power BI Desktop synced to scheduled refresh &amp; email alerts.</p><div class="proj-tags"><span>Mobile UI</span><span>Service</span><span>Alerts</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="heading"><span class="pill">Quick Reference</span><h2>Power BI &amp; DAX Cheat Sheet</h2><p>High-value rules, formulas, and visual design habits that keep dashboards fast and accurate.</p></div>
+      <div class="grid-4">
+        <div class="card"><h3>Power Query ETL</h3><ul class="cs-list"><li><code>Unpivot</code> — Turn wide month cols into rows</li><li><code>Promote Header</code> — Clean raw CSV top rows</li><li><code>Set Types Last</code> — Prevent broken step refs</li><li><code>Merge / Append</code> — Lookup vs. stack tables</li></ul></div>
+        <div class="card"><h3>Data Modeling</h3><ul class="cs-list"><li><code>Fact Table</code> — Transactions, counts, dates</li><li><code>Dim Table</code> — Unique Line, SKU, Date, Site</li><li><code>1 → Many</code> — Single-direction filter flow</li><li><code>Date Table</code> — Contiguous calendar for YTD</li></ul></div>
+        <div class="card"><h3>Core DAX</h3><ul class="cs-list"><li><code>DIVIDE(a, b, 0)</code> — Safe zero-division</li><li><code>CALCULATE()</code> — Modify filter context</li><li><code>ALL / REMOVEFILTERS</code> — % of total denom</li><li><code>SAMEPERIODLASTYEAR</code> — YoY compare</li></ul></div>
+        <div class="card"><h3>Visual Rules</h3><ul class="cs-list"><li><code>5–6 Visuals</code> — Keep pages calm &amp; readable</li><li><code>Bars &gt; Pies</code> — Easier precise comparison</li><li><code>Top-Left KPIs</code> — Put headline numbers first</li><li><code>Consistent Color</code> — Reserve red for alerts</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="heading"><span class="pill">Training Formats</span><h2>Flexible Delivery for Teams &amp; Institutions</h2><p>Hands-on workshops using real manufacturing, sales, and MIS datasets — adaptable to your company's live files.</p></div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">A</span><h3>Dashboard Sprint (2 Days)</h3><p>Rapidly connect Excel/CSV data, clean it with Power Query, write essential DAX, and publish one executive view.</p><ul><li>Step-by-step <code>.pbix</code> build</li><li>Visual design template pack</li><li>Certificate of completion</li></ul></div>
+        <div class="card"><span class="num-badge">B</span><h3>Full Power BI Track (4 Weeks)</h3><p>Complete 6-module mastery covering ETL pipelines, star schemas, intermediate DAX, RLS, and Power BI Service ops.</p><ul><li>6 capstone dashboards</li><li>DAX pattern cheat sheets</li><li>Live feedback &amp; review</li></ul></div>
+        <div class="card"><span class="num-badge">C</span><h3>Custom Corporate BI Cohort</h3><p>Build your department's actual KPI dashboard live during training using confidential sample exports.</p><ul><li>Data model architecture review</li><li>Workspace &amp; refresh SOP</li><li>Post-training Q&amp;A support</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-box">
+      <div><span class="pill">Plan a Session</span><h2>Ready to Transform Raw Data into Executive Dashboards?</h2><p>Share your data sources (Excel, SQL, ERP, SharePoint), team size, and KPI goals to customize the Power BI workshop.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn" href="mailto:nexoravc@gmail.com?subject=Power%20BI%20%26%20Data%20Visualization%20Training%20Inquiry">Request a Session →</a><a class="btn secondary" href="training.html">← All Training Tracks</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footergrid"><div><a class="brand" href="index.html"><span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span><span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><p>Connecting manufacturing operations, equipment, enterprise systems and industrial intelligence.</p></div><div><h4>Platform</h4><div class="footerlinks"><a href="platform-architecture.html">Architecture</a><a href="mes-product.html">MES</a><a href="mom.html">MOM</a><a href="qms.html">QMS</a><a href="wms.html">WMS</a><a href="equipment-management.html">Equipment Management</a><a href="equipment-automation.html">Equipment Automation</a><a href="industrial-ai.html">Industrial AI</a><a href="connectivity.html">Connectivity</a></div></div><div><h4>Industries &amp; Contact</h4><div class="footerlinks"><a href="discrete-manufacturing.html">Discrete Manufacturing</a><a href="process-manufacturing.html">Process Manufacturing</a><a href="photovoltaics.html">Photovoltaics &amp; New Energy</a><a href="training.html">Training &amp; Support</a><a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a></div></div></div><div class="copyright">© 2026 Nexoravc. All rights reserved.</div></div></footer>
+
+<script>
+window.NEXORAVC_MODULE_DATA = {
+  modules: [
+    {
+      num: '01', short: 'Power Query', level: 'Foundational', duration: '3.5 Hours',
+      title: 'Connecting Data & Power Query ETL Cleaning',
+      desc: 'Build repeatable, click-recorded cleaning pipelines that pull Excel, CSV folders, web tables, and databases into tidy, analysis-ready tables.',
+      points: [
+        'Connecting to Excel, CSV folders, SQL & SharePoint/Web sources',
+        'Removing junk rows, fixing dates/locales, Trim/Clean & splitting text',
+        'Unpivoting wide monthly columns into proper vertical fact tables',
+        'Merging vs. appending queries and disabling load for staging tables'
+      ],
+      codeLabel: 'Power Query (M) · Clean & Filter Step Preview',
+      code: `let
+  Src     = Folder.Files("C:\\PlantData\\DailyCSV"),
+  Data    = Table.SelectRows(Src, each [Extension] = ".csv"),
+  Typed   = Table.TransformColumnTypes(Combined, {
+              {"ShiftDate", type date}, {"GoodQty", Int64.Type}
+            }),
+  NoBlank = Table.SelectRows(Typed, each [LineID] <> null)
+in NoBlank`,
+      lab: 'Combine 12 messy monthly CSV exports into one clean automated query.',
+      outcome: 'Zero manual copy-paste prep before monthly or daily reporting.'
+    },
+    {
+      num: '02', short: 'Data Modeling', level: 'Core', duration: '3.5 Hours',
+      title: 'Star-Schema Modeling & Calendar Tables',
+      desc: 'Separate Fact transactions from Dimension lookups so your DAX stays simple, fast, and immune to double-counting bugs.',
+      points: [
+        'Fact vs. Dimension tables and why flat mega-tables break analytics',
+        'One-to-many relationships, single-direction filters & hiding FK columns',
+        'Creating and marking a contiguous Date Dimension table for Time Intel',
+        'Avoiding ambiguous paths & bi-directional filter traps'
+      ],
+      codeLabel: 'DAX · Quick Contiguous Date Dimension Table',
+      code: `DimDate =
+ADDCOLUMNS(
+  CALENDAR(DATE(2024,1,1), DATE(2027,12,31)),
+  "Year",    YEAR([Date]),
+  "Month",   FORMAT([Date], "MMM"),
+  "MonthNo", MONTH([Date]),
+  "YearMo",  FORMAT([Date], "YYYY-MM")
+)`,
+      lab: 'Refactor a messy flat workbook into a clean 1-fact / 4-dimension star schema.',
+      outcome: 'Lightning-fast models where every chart filters accurately.'
+    },
+    {
+      num: '03', short: 'DAX Basics', level: 'Core', duration: '4 Hours',
+      title: 'Core DAX Measures & Filter Context',
+      desc: 'Master the mindset behind row context vs. filter context and build a clean, centralized Measures table using VARs and safe division.',
+      points: [
+        'Calculated columns vs. dynamic measures (when to use each)',
+        'SUM, COUNTROWS, DISTINCTCOUNT, DIVIDE() & conditional IF/SWITCH',
+        'Using CALCULATE() and REMOVEFILTERS() for % of total & target metrics',
+        'Clean, readable formulas with VAR / RETURN blocks'
+      ],
+      codeLabel: 'DAX · Share of Total & Safe Scrap %',
+      code: `Scrap % =
+  DIVIDE([Total Scrap Qty], [Total Produced Qty], 0)
+
+Line Share % =
+  DIVIDE(
+    [Total Output],
+    CALCULATE([Total Output], REMOVEFILTERS(DimLine))
+  )`,
+      lab: 'Build a reusable KPI Measures table covering output, yield, scrap & % share.',
+      outcome: 'Trustworthy metrics that respond dynamically to any slicer combination.'
+    },
+    {
+      num: '04', short: 'Time Intel', level: 'Intermediate', duration: '3.5 Hours',
+      title: 'Time Intelligence, Ranking & Variance KPIs',
+      desc: 'Deliver instant executive comparisons — MTD, YTD, MoM, YoY growth, rolling averages, and dynamic Top-N Pareto charts.',
+      points: [
+        'TOTALYTD, TOTALMTD, SAMEPERIODLASTYEAR & DATEADD comparisons',
+        'Rolling 7-day / 30-day moving averages for noisy shift metrics',
+        'RANKX & Top-N filtering for top defects, SKUs, or customers',
+        'Dynamic KPI labels & conditional color formatting rules'
+      ],
+      codeLabel: 'DAX · YoY Variance % & Status Indicator',
+      code: `Output PY =
+  CALCULATE([Total Output], SAMEPERIODLASTYEAR(DimDate[Date]))
+
+YoY Growth % =
+  DIVIDE([Total Output] - [Output PY], [Output PY])`,
+      lab: 'Add YTD, Prior-Year, MoM delta, and Top-5 defect Pareto visuals to your model.',
+      outcome: 'Executive answers comparing performance across any selected timeframe.'
+    },
+    {
+      num: '05', short: 'Dashboard UX', level: 'Intermediate', duration: '3.5 Hours',
+      title: 'Visual Storytelling, Drill-Through & Interactivity',
+      desc: 'Turn crowded charts into calm, uncluttered decision screens with smart layout grids, bookmarks, dynamic tooltips, and drill-through details.',
+      points: [
+        'Choosing the right chart (bar, line, combo, waterfall, matrix — avoid clutter)',
+        'Grid alignment, generous whitespace, WCAG contrast & consistent accents',
+        'Hover report-page tooltips, drill-through pages & bookmark view toggles',
+        'Custom mobile layout view for plant heads checking KPIs on phones'
+      ],
+      codeLabel: '5-Second Dashboard Layout Blueprint',
+      code: `Top Bar:    Page Title + Key Slicers (Date, Site, Line, Shift)
+Row 1:      4–5 Headline KPI Cards (Value + % vs. Target/PY)
+Row 2:      Primary Trend (Line/Combo) + Breakdown (Sorted Bar)
+Row 3:      Pareto / Matrix Table with Conditional Formatting`,
+      lab: 'Redesign a cluttered 14-chart sheet into a crisp 1-page interactive KPI report.',
+      outcome: 'Executive dashboards stakeholders immediately understand and trust.'
+    },
+    {
+      num: '06', short: 'Publish & RLS', level: 'Applied', duration: '3 Hours',
+      title: 'Power BI Service, Security (RLS) & Scheduled Refresh',
+      desc: 'Move reports off laptops into governed cloud workspaces with role-based data security, automatic refreshes, alerts, and usage tracking.',
+      points: [
+        'Workspaces, Apps & separating semantic models from thin reports',
+        'Row-Level Security (RLS): each line/branch manager sees only their data',
+        'On-premises Data Gateway setup & scheduled refresh failure alerts',
+        'Data alerts, subscriptions, PDF/PPT export & endorsement governance'
+      ],
+      codeLabel: 'DAX · Dynamic Row-Level Security (RLS) Rule',
+      code: `// Filter DimRegion so each manager sees only their assigned region
+[ManagerEmail] = USERPRINCIPALNAME()
+// Assign AD/M365 users to the Role inside Power BI Service Security`,
+      lab: 'Configure and test RLS roles, workspace sharing, and refresh notifications.',
+      outcome: 'Secure, self-updating BI platform scaled cleanly across your org.'
+    }
+  ],
+  stages: [
+    { id: 0, num: '01', zone: 'Connect', title: 'Data Sources', sub: 'Excel, CSV, SQL & ERP', full: 'Step 01 · Source Ingestion & Discovery', desc: 'Connect Power BI Desktop to Excel workbooks, daily CSV folders, SharePoint lists, SQL databases, or API feeds reliably.', tags: ['Excel / CSV', 'SQL DB', 'SharePoint', 'REST API'], qc: 'Prefer folder/DB connections over fragile local Desktop paths.' },
+    { id: 1, num: '02', zone: 'ETL', title: 'Power Query', sub: 'Clean, type & unpivot', full: 'Step 02 · Automated ETL Cleaning Pipeline', desc: 'Filter blank/junk rows, standardize casing and dates, unpivot wide columns, and merge lookups with full repeatable step history.', tags: ['Unpivot', 'Data Types', 'Merge/Append', 'Zero Dupes'], qc: 'Confirm zero error rows remain across key ID and date columns.' },
+    { id: 2, num: '03', zone: 'Model', title: 'Star Schema', sub: 'Facts, dims & Date', full: 'Step 03 · Dimensional Star-Schema Modeling', desc: 'Organize clean Fact tables surrounded by unique Dimension tables and a contiguous Date calendar with single-direction 1:* links.', tags: ['Fact Table', 'Dim Tables', '1 → Many', 'DimDate'], qc: 'Check model view for orphan keys and avoid bi-directional traps.' },
+    { id: 3, num: '04', zone: 'Logic', title: 'DAX Measures', sub: 'KPIs & time intel', full: 'Step 04 · Certified DAX Business Logic', desc: 'Write safe, reusable measures inside a dedicated Measures folder covering OEE, margin, FPY, YTD, YoY variance, and Top-N ranks.', tags: ['DIVIDE', 'CALCULATE', 'VAR/RETURN', 'YTD / YoY'], qc: 'Cross-check headline DAX totals against source SQL/Excel sums.' },
+    { id: 4, num: '05', zone: 'Visuals', title: 'Report Design', sub: 'Charts, KPIs & UX', full: 'Step 05 · Interactive Visual Storytelling', desc: 'Place 4–5 headline KPI cards above clean trend, variance, and Pareto visuals with synchronized slicers, tooltips, and drill-throughs.', tags: ['KPI Cards', 'Pareto', 'Tooltips', 'Bookmarks'], qc: 'Remove cluttered borders/legends and verify readable mobile layout.' },
+    { id: 5, num: '06', zone: 'Security', title: 'RLS & Roles', sub: 'User-scoped access', full: 'Step 06 · Row-Level Security Validation', desc: 'Define static or dynamic RLS filter rules so every manager, plant, or sales rep only sees authorized rows in the same shared app.', tags: ['RLS Roles', 'View As', 'RBAC', 'Privacy'], qc: 'Test "View as Role" for every manager tier before publishing.' },
+    { id: 6, num: '07', zone: 'Publish', title: 'BI Workspace', sub: 'App & scheduled refresh', full: 'Step 07 · Cloud Workspace & Scheduled Refresh', desc: 'Publish to Power BI Service, bundle clean navigation inside a Power BI App, and configure Gateway + scheduled daily/hourly refresh.', tags: ['Workspace', 'BI App', 'Gateway', 'Auto Refresh'], qc: 'Trigger one manual refresh test and enable failure email alerts.' },
+    { id: 7, num: '08', zone: 'Adopt', title: 'KPI Governance', sub: 'Alerts & decisions', full: 'Step 08 · Executive Alerts & Continuous Tuning', desc: 'Set threshold email alerts, track viewer adoption metrics, gather user feedback, and prune unused columns to keep models fast.', tags: ['Data Alerts', 'Adoption', 'Perf Analyzer', 'Iterate'], qc: 'Audit model refresh time and KPI definitions every quarter.' }
+  ]
+};
+</script>
+<script src="training-module.js"></script>
+</body>
+</html>

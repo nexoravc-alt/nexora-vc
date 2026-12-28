@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nexoravc Gen AI & Agentic AI Training: Practical 6-module curriculum covering LLM fundamentals, prompt engineering, RAG knowledge assistants, tool-calling AI agents, multi-step workflows, evaluation, guardrails, and deployment.">
+<title>Gen AI &amp; Agentic AI Training | Nexoravc</title>
+<link rel="stylesheet" href="training-module.css">
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+</head>
+<body>
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="index.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
+      <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <div class="nav-right">
+      <a class="btn outline sm" href="training.html#gen-ai-agentic-ai">← All Training Tracks</a>
+      <a class="btn sm" href="mailto:nexoravc@gmail.com?subject=Gen%20AI%20%26%20Agentic%20AI%20Training%20Inquiry">Request Training</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <a class="back-link" href="training.html#gen-ai-agentic-ai">← Back to Services · Training &amp; Ongoing Support</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Program 07 · Applied Generative AI &amp; Autonomous Workflows</div>
+          <h1>Gen AI, RAG &amp; Agentic AI Engineering Training</h1>
+          <p>Move beyond casual chat prompts to build reliable, grounded AI systems for real industrial and business operations. Master structured prompting, Retrieval-Augmented Generation (RAG), tool-calling AI agents, evaluation harnesses, guardrails, and safe deployment.</p>
+          <div class="actions">
+            <a class="btn" href="#curriculum">Explore 6 Modules</a>
+            <a class="btn outline" href="#process-flow">RAG &amp; Agent Pipeline</a>
+            <a class="btn outline" href="#projects">Capstone Labs</a>
+          </div>
+        </div>
+        <div class="tm-mock" aria-label="Preview of an Agentic AI tool-calling workflow">
+          <div class="mock-top">
+            <div class="mock-dots"><span></span><span></span><span></span><strong style="margin-left:6px;color:#e2e8f0;">sop_rag_agent.py</strong></div>
+            <span class="mock-tag">Agent Live</span>
+          </div>
+          <pre class="mock-code"><span class="cm"># Grounded SOP Assistant + Tool Calling</span>
+<span class="kw">def</span> answer_shift_issue(query):
+  docs = vector_db.<span class="kw">search</span>(query, top_k=4)
+  plan = llm.<span class="kw">reason</span>(context=docs, tools=[log_ticket])
+  <span class="kw">if</span> plan.needs_approval:
+    <span class="kw">return</span> <span class="str">"Awaiting Supervisor Sign-Off"</span>
+  <span class="kw">return</span> plan.cited_response</pre>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><strong>RAG</strong><small>Cited SOP Answers</small></div>
+            <div class="mock-kpi"><strong>Tools</strong><small>API &amp; DB Actions</small></div>
+            <div class="mock-kpi"><strong>Evals</strong><small>Zero-Guess Checks</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-strip">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-val">6<span> Modules</span></div><div class="kpi-label">Applied AI Track</div><div class="kpi-sub">Prompting to evaluated agents</div></div>
+        <div class="kpi-card"><div class="kpi-val">RAG</div><div class="kpi-label">Grounded Knowledge</div><div class="kpi-sub">Chunking, embeddings &amp; citations</div></div>
+        <div class="kpi-card"><div class="kpi-val">6<span> Projects</span></div><div class="kpi-label">Real-World Builds</div><div class="kpi-sub">SOP bots, triage &amp; report agents</div></div>
+        <div class="kpi-card"><div class="kpi-val">Safe<span> AI</span></div><div class="kpi-label">Guardrails &amp; Evals</div><div class="kpi-sub">Human-in-the-loop &amp; hallucination tests</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="heading"><span class="pill">Who Should Join</span><h2>Built for Developers, Analysts &amp; Operations Innovators</h2><p>Learn practical patterns that turn company SOPs, maintenance logs, and business data into accurate, auditable AI assistants.</p></div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">01</span><h3>Engineers &amp; Operations Leads</h3><p>Deploy practical AI helpers for SOP lookup, breakdown triage, shift-handover summaries, and quality 8D drafting.</p><ul><li>Structured prompt playbooks</li><li>Grounded manual &amp; SOP Q&amp;A</li><li>Time-saving workflow automation</li></ul></div>
+        <div class="card"><span class="num-badge">02</span><h3>Software &amp; Data Developers</h3><p>Build production-minded RAG pipelines, JSON tool-calling agents, observability traces, and regression eval suites.</p><ul><li>Embeddings &amp; hybrid retrieval</li><li>Function calling &amp; MCP basics</li><li>Cost, latency &amp; accuracy tuning</li></ul></div>
+        <div class="card"><span class="num-badge">03</span><h3>Managers &amp; Business Builders</h3><p>Evaluate AI use cases rigorously, protect confidential data, and govern human-in-the-loop approval gates.</p><ul><li>Build vs. buy decision rubric</li><li>Data privacy &amp; PII redaction</li><li>ROI measurement &amp; rollout plan</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="heading"><span class="pill">Architecture Shift</span><h2>Basic Chat vs. RAG Assistant vs. Agentic AI Workflow</h2><p>Understand which level solves your problem cleanly without over-engineering or risking hallucinations.</p></div>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th>Capability</th><th>Plain LLM Chat</th><th>RAG Knowledge Assistant</th><th class="hl">Agentic AI + Guardrails</th></tr></thead>
+          <tbody>
+            <tr><td>Company / Plant Docs</td><td>No access (guesses from training)</td><td>Searches SOPs, PDFs &amp; wikis live</td><td class="hl">Retrieves docs + queries live APIs/SQL</td></tr>
+            <tr><td>Answer Accuracy</td><td>Prone to confident guesses</td><td>Grounded with page citations</td><td class="hl">Grounded + self-checked via eval rules</td></tr>
+            <tr><td>Taking Actions</td><td>Text output only</td><td>Read-only Q&amp;A</td><td class="hl">Drafts tickets, emails &amp; structured updates</td></tr>
+            <tr><td>Safety Control</td><td>Prompt-only reminder</td><td>Strict source-only refusal</td><td class="hl">Human approval gate + audit logging</td></tr>
+            <tr><td>Best Fit</td><td>Brainstorming &amp; drafting</td><td>SOP, HR &amp; manual lookup bots</td><td class="hl">Multi-step triage, reporting &amp; ops workflows</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="curriculum">
+    <div class="container">
+      <div class="heading"><span class="pill">Complete Syllabus</span><h2>Interactive 6-Module Curriculum Explorer</h2><p>Click each module to inspect key skills, lab deliverables, and a reusable prompt or code pattern.</p></div>
+      <div class="step-tabs" id="mod-tabs" role="tablist"></div>
+      <div class="step-panel" id="mod-panel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section class="fc-section" id="process-flow">
+    <div class="container">
+      <div class="heading"><span class="pill">Agent Execution Flow</span><h2>End-to-End RAG &amp; Tool-Calling Agent Pipeline</h2><p>Trace how a user question flows through guardrails, retrieval, reasoning, tool execution, and cited delivery.</p></div>
+      <div class="fc-toolbar">
+        <div class="fc-ctrl-group">
+          <button type="button" class="btn sm" id="fc-play">▶ Play Flow Trace</button>
+          <button type="button" class="btn outline sm" id="fc-prev">← Prev</button>
+          <button type="button" class="btn outline sm" id="fc-next">Next →</button>
+          <button type="button" class="btn outline sm" id="fc-reset">↺ Reset</button>
+        </div>
+        <div class="fc-status" id="fc-status">Stage 1 of 8 · Input</div>
+      </div>
+      <div class="fc-board">
+        <div class="fc-zone-lbl">Phase A · Input Safety, Retrieval &amp; Context Assembly</div>
+        <div class="fc-row" id="fc-row-1"></div>
+        <div class="fc-drop"><span>⬇ Grounded context + tool schemas drive controlled agent reasoning</span><span class="fc-drop-line"></span><span>Phase B continues below</span></div>
+        <div class="fc-zone-lbl">Phase B · Reasoning, Human Gate, Evaluation &amp; Logging</div>
+        <div class="fc-row" id="fc-row-2"></div>
+      </div>
+      <div class="fc-detail" id="fc-detail"></div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="heading"><span class="pill">Applied Learning</span><h2>6 Hands-On Gen AI &amp; Agentic Capstones</h2><p>Build practical prototypes you can adapt immediately for internal teams, plants, or client demos.</p></div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">A1</span><h3>Structured Prompt &amp; JSON Extractor</h3><p>Extract clean defect codes, dates, SKUs, and actions from messy emails or shift logs into validated JSON schemas.</p><div class="proj-tags"><span>Prompting</span><span>JSON Schema</span><span>Parsing</span></div></div>
+        <div class="card"><span class="num-badge">A2</span><h3>Plant SOP &amp; Manual RAG Bot</h3><p>Index maintenance PDFs and safety SOPs with chunk overlap, return answers with exact source citations, and refuse unknowns.</p><div class="proj-tags"><span>RAG</span><span>Embeddings</span><span>Citations</span></div></div>
+        <div class="card"><span class="num-badge">A3</span><h3>Shift Handover &amp; 8D Report Drafter</h3><p>Summarize downtime logs and operator notes into structured Tier-1 handover briefs and draft 8D problem statements.</p><div class="proj-tags"><span>Summarization</span><span>8D</span><span>Ops</span></div></div>
+        <div class="card"><span class="num-badge">A4</span><h3>Tool-Calling Ticket &amp; Alert Agent</h3><p>Combine doc lookup with safe API tools to categorize faults, check spare parts, and draft maintenance tickets for approval.</p><div class="proj-tags"><span>Tool Calling</span><span>Agent</span><span>Human Gate</span></div></div>
+        <div class="card"><span class="num-badge">A5</span><h3>Automated LLM Eval Test Suite</h3><p>Score 30 golden Q&amp;A cases for faithfulness, citation accuracy, refusal behavior, latency, and token cost per run.</p><div class="proj-tags"><span>Evals</span><span>Golden Set</span><span>Regression</span></div></div>
+        <div class="card"><span class="num-badge">A6</span><h3>Multi-Step Research &amp; Briefing Flow</h3><p>Chain planner → retriever → synthesizer → reviewer steps to produce consistent, fact-checked executive briefs.</p><div class="proj-tags"><span>Orchestration</span><span>Multi-Agent</span><span>Review</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="heading"><span class="pill">Quick Reference</span><h2>Gen AI &amp; Agentic Engineering Cheat Sheet</h2><p>Practical design principles that keep AI applications accurate, affordable, and safe in production.</p></div>
+      <div class="grid-4">
+        <div class="card"><h3>Prompt Anatomy</h3><ul class="cs-list"><li><code>Role</code> — Clear persona &amp; domain scope</li><li><code>Context</code> — Grounded docs / verified facts</li><li><code>Task + Rules</code> — Explicit constraints &amp; refusal</li><li><code>Output Format</code> — Strict JSON or bullet spec</li></ul></div>
+        <div class="card"><h3>RAG Quality Levers</h3><ul class="cs-list"><li><code>Chunking</code> — 400–800 tokens + overlap</li><li><code>Hybrid Search</code> — Keyword BM25 + vector</li><li><code>Reranking</code> — Boost top exact matches</li><li><code>Citations</code> — Always show doc + page ref</li></ul></div>
+        <div class="card"><h3>Agent Reliability</h3><ul class="cs-list"><li><code>Typed Tools</code> — Strict parameter schemas</li><li><code>Max Steps</code> — Cap loops to prevent runaway</li><li><code>Idempotency</code> — Safe retries on API blips</li><li><code>Approval Gate</code> — Confirm writes/emails</li></ul></div>
+        <div class="card"><h3>Safety &amp; Evals</h3><ul class="cs-list"><li><code>No Secrets</code> — Keys stay server-side only</li><li><code>PII Filter</code> — Redact sensitive fields first</li><li><code>Golden Tests</code> — Re-run on every prompt edit</li><li><code>Fallback</code> — Escalate cleanly to human</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="heading"><span class="pill">Training Formats</span><h2>Flexible Delivery for Teams &amp; Institutions</h2><p>Available live online, on-site workshops, or customized around your internal SOPs and workflow bottlenecks.</p></div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">A</span><h3>Productivity &amp; Prompting Sprint (2 Days)</h3><p>Hands-on AI workflows for non-coders: structured prompting, document analysis, meeting/shift summaries, and safe data habits.</p><ul><li>Ready-to-use prompt library</li><li>Department use-case clinics</li><li>Certificate of completion</li></ul></div>
+        <div class="card"><span class="num-badge">B</span><h3>RAG &amp; Agentic Builder Track (4 Weeks)</h3><p>Complete 6-module program covering APIs, embeddings, RAG architecture, tool calling, evaluations, and deployment.</p><ul><li>Live coding &amp; architecture reviews</li><li>Reusable starter repos</li><li>Capstone demo day</li></ul></div>
+        <div class="card"><span class="num-badge">C</span><h3>Private Enterprise AI Workshop</h3><p>Identify high-ROI internal automation pilots, map data security boundaries, and prototype one team workflow live.</p><ul><li>Security &amp; governance review</li><li>Scoped PoC architecture doc</li><li>Post-workshop advisory</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-box">
+      <div><span class="pill">Plan a Session</span><h2>Ready to Build Reliable Gen AI &amp; Agentic Workflows?</h2><p>Share your team's technical level and target use cases (SOP bots, analytics, automation, or software teams) to shape the cohort.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn" href="mailto:nexoravc@gmail.com?subject=Gen%20AI%20%26%20Agentic%20AI%20Training%20Inquiry">Request a Session →</a><a class="btn secondary" href="training.html">← All Training Tracks</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footergrid"><div><a class="brand" href="index.html"><span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span><span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><p>Connecting manufacturing operations, equipment, enterprise systems and industrial intelligence.</p></div><div><h4>Platform</h4><div class="footerlinks"><a href="platform-architecture.html">Architecture</a><a href="mes-product.html">MES</a><a href="mom.html">MOM</a><a href="qms.html">QMS</a><a href="wms.html">WMS</a><a href="equipment-management.html">Equipment Management</a><a href="equipment-automation.html">Equipment Automation</a><a href="industrial-ai.html">Industrial AI</a><a href="connectivity.html">Connectivity</a></div></div><div><h4>Industries &amp; Contact</h4><div class="footerlinks"><a href="discrete-manufacturing.html">Discrete Manufacturing</a><a href="process-manufacturing.html">Process Manufacturing</a><a href="photovoltaics.html">Photovoltaics &amp; New Energy</a><a href="training.html">Training &amp; Support</a><a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a></div></div></div><div class="copyright">© 2026 Nexoravc. All rights reserved.</div></div></footer>
+
+<script>
+window.NEXORAVC_MODULE_DATA = {
+  modules: [
+    {
+      num: '01', short: 'LLMs & Prompts', level: 'Foundational', duration: '3 Hours',
+      title: 'LLM Fundamentals & Prompt Engineering',
+      desc: 'Understand how tokens, context windows, temperature, and reasoning models behave — then write repeatable, structured prompts that produce reliable outputs.',
+      points: [
+        'Tokens, context limits, latency vs. capability model selection',
+        'System vs. user instructions, few-shot examples & chain-of-thought cues',
+        'Structured JSON outputs for downstream apps & Excel/BI pipelines',
+        'Minimizing hallucinations with explicit "I don’t know" rules'
+      ],
+      codeLabel: 'Prompt Pattern · Strict Shift-Log Extractor',
+      code: `SYSTEM: Extract downtime events ONLY from the provided log.
+If a field is missing, return null. Never invent values.
+OUTPUT JSON:
+[{"machine": "str", "minutes": "num", "cause": "str|null"}]`,
+      lab: 'Build a reusable prompt pack extracting structured KPIs from messy shift notes.',
+      outcome: 'Consistent, machine-readable outputs instead of ad-hoc chat paragraphs.'
+    },
+    {
+      num: '02', short: 'Embeddings & RAG', level: 'Core', duration: '4 Hours',
+      title: 'RAG & Knowledge-Base Assistants',
+      desc: 'Connect LLMs securely to your own PDFs, SOPs, manuals, and FAQs using chunking, embeddings, hybrid search, and inline source citations.',
+      points: [
+        'Document parsing, table handling, chunk size & overlap strategy',
+        'Vector embeddings, cosine similarity & hybrid keyword+semantic retrieval',
+        'Metadata filtering (plant, line, revision date) preventing stale answers',
+        'Ground-truth citation formatting & explicit out-of-scope refusals'
+      ],
+      codeLabel: 'RAG Pipeline · Retrieval + Grounded Prompt',
+      code: `chunks = hybrid_search(query, filters={"status": "active"}, k=5)
+if max(c.score for c in chunks) < 0.35:
+    return "Not found in approved SOP documents."
+prompt = f"Answer using ONLY these sources:\\n{format_with_ids(chunks)}"
+return llm.generate(prompt, temperature=0.1)`,
+      lab: 'Build a working SOP Q&A assistant that cites exact document titles and refuses guesses.',
+      outcome: 'Trustworthy internal knowledge bot backed by approved documents.'
+    },
+    {
+      num: '03', short: 'Tool Calling', level: 'Intermediate', duration: '3.5 Hours',
+      title: 'Tool Calling, APIs & Structured Actions',
+      desc: 'Give AI models controlled, strongly typed access to databases, calculators, ticket systems, and REST APIs without exposing raw credentials.',
+      points: [
+        'Defining clean JSON tool schemas with strict parameter descriptions',
+        'Separating LLM tool selection from deterministic backend execution',
+        'Read-only tools vs. write tools (always confirm destructive actions)',
+        'MCP (Model Context Protocol) concepts for reusable tool connectors'
+      ],
+      codeLabel: 'Tool Schema · Create Maintenance Ticket',
+      code: `{
+  "name": "draft_maintenance_ticket",
+  "description": "Draft a ticket for supervisor approval.",
+  "parameters": {
+    "type": "object",
+    "required": ["machine_id", "severity", "summary"],
+    "properties": {
+      "machine_id": { "type": "string" },
+      "severity":   { "enum": ["LOW", "MEDIUM", "HIGH"] },
+      "summary":    { "type": "string" }
+    }
+  }
+}`,
+      lab: 'Connect a read-only SQL/JSON lookup tool and a draft-ticket tool to an assistant.',
+      outcome: 'Safe, auditable AI actions powered by real system data.'
+    },
+    {
+      num: '04', short: 'Agentic Flows', level: 'Intermediate–Adv', duration: '4 Hours',
+      title: 'Multi-Step Agentic AI Workflows',
+      desc: 'Design predictable workflows combining routing, planning, memory, retries, and human-in-the-loop checkpoints — using agents only where dynamic reasoning helps.',
+      points: [
+        'Workflows (deterministic steps) vs. autonomous agents (dynamic loops)',
+        'Planner → Worker → Reviewer patterns and state persistence',
+        'Step caps, timeouts, loop detection & graceful fallback branches',
+        'Short-term session memory vs. long-term structured user/org memory'
+      ],
+      codeLabel: 'Control Loop · Bounded Agent Execution',
+      code: `for step in range(MAX_STEPS):
+    action = llm.next_action(state, tools)
+    if action.type == "FINAL":
+        return action.answer
+    if action.requires_human:
+        return pause_for_approval(state, action)
+    state.append(run_tool_safely(action))
+return fallback_escalate("Max steps reached")`,
+      lab: 'Orchestrate a 3-step triage flow: classify issue → check SOP → draft ticket for approval.',
+      outcome: 'Reliable multi-step automation with clear stopping conditions.'
+    },
+    {
+      num: '05', short: 'Evals & Guardrails', level: 'Advanced', duration: '3.5 Hours',
+      title: 'Evaluating Accuracy, Cost & AI Safety',
+      desc: 'Stop guessing whether a prompt change made your assistant better — measure faithfulness, retrieval recall, prompt-injection resistance, and unit cost.',
+      points: [
+        'Building a 30–50 case golden dataset covering easy, edge & refusal queries',
+        'Automated metrics: Retrieval Recall@K, Faithfulness & Citation Match',
+        'Defending against prompt injection, data exfiltration & PII leaks',
+        'Token-cost budgeting, caching, and small-model routing for routine steps'
+      ],
+      codeLabel: 'Eval Scorecard · Release Gate Thresholds',
+      code: `Faithfulness (grounded in docs):   >= 95%
+Retrieval Hit Rate (top-5):        >= 90%
+Out-of-Scope Refusal Accuracy:     >= 95%
+Median Response Latency:           <= 3.0 s
+Prompt-Injection Red-Team Pass:    100%`,
+      lab: 'Run an automated golden eval comparing two chunking/prompt configurations.',
+      outcome: 'Objective quality gates before putting any AI tool in front of users.'
+    },
+    {
+      num: '06', short: 'Deploy & Ops', level: 'Applied', duration: '3 Hours',
+      title: 'Deployment, Observability & Governance',
+      desc: 'Ship AI assistants cleanly with server-side secret handling, trace logging, user feedback thumbs, rate limits, and ongoing knowledge refresh.',
+      points: [
+        'Keeping API keys strictly on backend/Workers (never in frontend JS)',
+        'Tracing prompts, retrieved chunks, tool calls, tokens & user ratings',
+        'Incremental SOP re-indexing when document revisions change',
+        'Acceptable-use policy, role-based access & human accountability'
+      ],
+      codeLabel: 'Production Checklist · Pre-Launch Gate',
+      code: `1. Keys stored in env secrets (zero client-side leakage)
+2. Rate limiting & max token caps enabled per session
+3. Feedback capture + failed-query review queue live
+4. Access control filters docs to user's permitted role
+5. Scheduled SOP re-index keeps citations current`,
+      lab: 'Package a RAG/agent assistant behind an API endpoint with logging and rate limits.',
+      outcome: 'Production-ready, governed AI deployment your team can trust.'
+    }
+  ],
+  stages: [
+    { id: 0, num: '01', zone: 'Input', title: 'User Query', sub: 'Chat, form or event', full: 'Step 01 · Query Capture & Context Metadata', desc: 'A user asks a question or an automated event triggers the workflow along with user role, plant/line scope, and session ID.', tags: ['User Role', 'Session ID', 'Scope', 'Rate Limit'], qc: 'Authenticate caller and apply per-user rate limits before LLM calls.' },
+    { id: 1, num: '02', zone: 'Guardrail', title: 'Input Safety', sub: 'PII & injection check', full: 'Step 02 · Input Screening & Redaction', desc: 'Check for prompt-injection patterns, redact sensitive credentials/PII, and route simple queries to cheaper deterministic handlers.', tags: ['PII Mask', 'Injection Guard', 'Router', 'Policy'], qc: 'Block prohibited requests and log masked telemetry safely.' },
+    { id: 2, num: '03', zone: 'Retrieve', title: 'Hybrid Search', sub: 'Vector + keyword SOPs', full: 'Step 03 · Permission-Aware Knowledge Retrieval', desc: 'Search approved vector + BM25 indexes filtered strictly by document status (active revision) and the user’s access scope.', tags: ['Embeddings', 'BM25', 'Active Rev', 'RBAC'], qc: 'Discard stale revisions and enforce minimum similarity threshold.' },
+    { id: 3, num: '04', zone: 'Context', title: 'Prompt Assembly', sub: 'System + cited chunks', full: 'Step 04 · Grounded Context Assembly', desc: 'Combine system instructions, tool schemas, conversation memory, and top-ranked source snippets tagged with document IDs.', tags: ['System Rule', 'Citations', 'Token Budget', 'Memory'], qc: 'Stay inside context budget so key rules never get truncated.' },
+    { id: 4, num: '05', zone: 'Reason', title: 'LLM Reasoning', sub: 'Plan or direct answer', full: 'Step 05 · Controlled Reasoning & Tool Selection', desc: 'The model evaluates retrieved evidence and either synthesizes a cited answer or selects a typed tool call for live data/actions.', tags: ['Low Temp', 'JSON Schema', 'Tool Call', 'Refusal Rule'], qc: 'Refuse gracefully if sources lack enough evidence to answer.' },
+    { id: 5, num: '06', zone: 'Action', title: 'Tool / Human Gate', sub: 'Read API or approve', full: 'Step 06 · Safe Tool Execution & Approval', desc: 'Read-only API lookups execute immediately; state-changing actions (sending emails, creating orders) pause for human confirmation.', tags: ['REST / SQL', 'Human Gate', 'Timeout', 'Idempotent'], qc: 'Validate every tool argument server-side before execution.' },
+    { id: 6, num: '07', zone: 'Verify', title: 'Output Check', sub: 'Citations & schema', full: 'Step 07 · Faithfulness & Format Verification', desc: 'Validate JSON schema, confirm cited document IDs actually existed in Step 03, and strip any accidental hallucinated links.', tags: ['Citation Check', 'Schema Valid', 'PII Scan', 'Confidence'], qc: 'Trigger fallback escalation if verification detects unsupported claims.' },
+    { id: 7, num: '08', zone: 'Observe', title: 'Deliver & Trace', sub: 'UI + evals & feedback', full: 'Step 08 · Cited Delivery, Telemetry & Feedback', desc: 'Return the concise answer with clickable source references, store trace cost/latency, and capture thumbs up/down for eval tuning.', tags: ['Trace Log', 'Cost Track', 'Feedback', 'Golden Set'], qc: 'Review downvoted traces weekly to improve chunking and prompts.' }
+  ]
+};
+</script>
+<script src="training-module.js"></script>
+</body>
+</html>
