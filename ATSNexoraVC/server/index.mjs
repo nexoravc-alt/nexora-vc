@@ -10,7 +10,8 @@ import {
 } from './db.mjs';
 import { seedIfEmpty, BD_JOB_ID } from './seed.mjs';
 import { parseMultipart } from './multipart.mjs';
-import { extractTextFromResume, scoreCandidate, parseRawCandidateText, DEFAULT_BD_RUBRIC } from './ats-engine.mjs';
+import { extractTextFromResume, scoreCandidate, parseRawCandidateText, extractCandidateExportRow, DEFAULT_BD_RUBRIC } from './ats-engine.mjs';
+import { buildXlsxBuffer } from './xlsx.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
@@ -925,6 +926,68 @@ async function handleApi(req, res, url) {
     if (pathname === '/api/candidates' && method === 'GET') {
       const candidates = db.prepare('SELECT * FROM candidates ORDER BY ats_score DESC, applied_at DESC').all().map(hydrateCandidate);
       return sendJson(res, 200, candidates);
+    }
+
+    // Export candidates Excel (.xlsx) with the 9 requested columns (rule-based offline extraction)
+    if (pathname === '/api/candidates/export-xlsx' && (method === 'GET' || method === 'POST')) {
+      const opts = method === 'POST' ? await readJsonBody(req).catch(() => ({})) : {
+        job_id: url.searchParams.get('job_id') || 'all',
+        stage: url.searchParams.get('stage') || 'all',
+        source: url.searchParams.get('source') || 'all',
+        search: url.searchParams.get('search') || '',
+        ids: (url.searchParams.get('ids') || '').split(',').map(s => s.trim()).filter(Boolean)
+      };
+
+      const jobMap = new Map(
+        db.prepare('SELECT id, title FROM jobs').all().map(j => [j.id, j.title])
+      );
+      let rows = db.prepare('SELECT * FROM candidates ORDER BY ats_score DESC, applied_at DESC').all().map(hydrateCandidate);
+
+      const idSet = Array.isArray(opts.ids) && opts.ids.length ? new Set(opts.ids) : null;
+      const jobFilter = opts.job_id && opts.job_id !== 'all' ? String(opts.job_id) : '';
+      const stageFilter = opts.stage && opts.stage !== 'all' ? String(opts.stage) : '';
+      const sourceFilter = opts.source && opts.source !== 'all' ? String(opts.source) : '';
+      const searchQ = String(opts.search || '').trim().toLowerCase();
+
+      rows = rows.filter(c => {
+        if (idSet && !idSet.has(c.id)) return false;
+        if (jobFilter && c.job_id !== jobFilter) return false;
+        if (stageFilter && c.stage !== stageFilter) return false;
+        if (sourceFilter && c.source !== sourceFilter) return false;
+        if (searchQ) {
+          const hay = `${c.name} ${c.email} ${c.college} ${c.degree} ${c.location} ${(c.tags || []).join(' ')} ${c.resume_text || ''}`.toLowerCase();
+          if (!hay.includes(searchQ)) return false;
+        }
+        return true;
+      });
+
+      const headers = [
+        'Name',
+        'Education',
+        'College Name',
+        'Passing Year',
+        'Gmail ID',
+        'Total Year of Experience',
+        'Contact No',
+        'LinkedIn ID',
+        'Role'
+      ];
+      const excelRows = rows.map(c => extractCandidateExportRow(c, jobMap.get(c.job_id) || ''));
+      const buffer = buildXlsxBuffer({
+        sheetName: 'Candidates',
+        headers,
+        rows: excelRows,
+        widths: [24, 24, 34, 14, 30, 24, 18, 36, 28],
+        numericCols: new Set([3, 5]) // Passing Year & Total Year of Experience
+      });
+      const filename = `nexoravc-candidates-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      res.writeHead(200, {
+        'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'Content-Disposition': `attachment; filename="${filename}"`,
+        'Content-Length': buffer.length,
+        'Cache-Control': 'no-store'
+      });
+      return res.end(buffer);
     }
 
     // Bulk candidate actions

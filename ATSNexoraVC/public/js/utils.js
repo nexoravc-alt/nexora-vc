@@ -132,6 +132,39 @@ export async function copyText(text, label = 'Copied to clipboard') {
   }
 }
 
+export async function exportCandidatesExcel({
+  ids = [],
+  jobId = 'all',
+  stage = 'all',
+  source = 'all',
+  search = '',
+  filename = ''
+} = {}) {
+  try {
+    const res = await fetch('/api/candidates/export-xlsx', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids, job_id: jobId, stage, source, search })
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(errText || `Export failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const outName = filename || `nexoravc-candidates-${new Date().toISOString().slice(0, 10)}.xlsx`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = outName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+    toast(`Exported Excel file: ${outName}`, 'success');
+  } catch (err) {
+    toast(err.message || 'Excel export failed', 'error');
+  }
+}
+
 export function exportCandidatesCsv(candidates, filename = 'nexoravc-candidates.csv') {
   const headers = ['Name', 'Email', 'Phone', 'Stage', 'ATS Score', 'Grade', 'College', 'Degree', 'Grad Year', 'Status', 'Source', 'Location', 'LinkedIn', 'Tags', 'Starred', 'Rating', 'Recommendation', 'Applied At'];
   const csvEsc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;

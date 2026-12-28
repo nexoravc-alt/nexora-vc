@@ -171,6 +171,13 @@ export function initSchema() {
     CREATE INDEX IF NOT EXISTS idx_interviews_date ON interviews(scheduled_at);
     CREATE INDEX IF NOT EXISTS idx_synced_gmail_candidate ON synced_gmail_messages(candidate_id);
   `);
+
+  // Safe additive migration for existing SQLite DBs
+  try {
+    db.exec(`ALTER TABLE candidates ADD COLUMN experience_years REAL DEFAULT 0;`);
+  } catch {
+    // Column already exists
+  }
 }
 
 function getTokenEncryptionKey() {
@@ -355,6 +362,7 @@ export function hydrateCandidate(row) {
   if (!row) return null;
   return {
     ...row,
+    experience_years: Number(row.experience_years) || 0,
     starred: Boolean(row.starred),
     is_demo: Boolean(row.is_demo),
     score_breakdown: safeJsonParse(row.score_breakdown, { breakdown: [] }),

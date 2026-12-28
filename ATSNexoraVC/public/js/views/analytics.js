@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { esc, exportCandidatesCsv } from '../utils.js';
+import { esc, exportCandidatesExcel } from '../utils.js';
 import { renderFunnelBars, renderScoreDistribution, renderTrendChart } from '../charts.js';
 
 export function renderAnalytics(container, ctx) {
@@ -13,7 +13,7 @@ export function renderAnalytics(container, ctx) {
       </div>
       <div class="header-actions">
         <a class="btn btn-secondary" href="/api/admin/export">${icon('download', 15)} JSON Backup</a>
-        <button class="btn btn-primary" id="an-export-csv">${icon('download', 15)} Export Candidates CSV</button>
+        <button class="btn btn-primary" id="an-export-excel">${icon('download', 15)} Export Excel</button>
       </div>
     </div>
 
@@ -92,5 +92,9 @@ export function renderAnalytics(container, ctx) {
     </div>
   `;
 
-  container.querySelector('#an-export-csv').onclick = () => exportCandidatesCsv(candidates, 'nexoravc-analytics-candidates.csv');
+  container.querySelector('#an-export-excel').onclick = () =>
+    exportCandidatesExcel({
+      jobId: ctx.state?.jobFilter || 'all',
+      filename: `nexoravc-analytics-candidates-${new Date().toISOString().slice(0, 10)}.xlsx`
+    });
 }

@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { STAGES, esc, avatarStyle, initials, scoreClass, daysInStage, toast } from '../utils.js';
+import { STAGES, esc, avatarStyle, initials, scoreClass, daysInStage, toast, exportCandidatesExcel } from '../utils.js';
 import { api } from '../api.js';
 
 export function renderPipeline(container, ctx) {
@@ -35,6 +35,7 @@ export function renderPipeline(container, ctx) {
           ${icon('refresh', 15)} ${gmailSyncing ? 'Syncing…' : 'Sync Gmail'}
           <span class="badge ${gmailConnected ? 'badge-success' : 'badge-neutral'}" style="margin-left:4px;font-size:10px;padding:2px 6px;">${gmailConnected ? 'Connected' : 'Off'}</span>
         </button>
+        <button class="btn btn-secondary" data-act="export-excel" title="Export Excel (.xlsx) with Name, Education, College, Passing Year, Gmail ID, Experience, Contact No, LinkedIn ID & Role">${icon('download', 15)} Export Excel</button>
         <button class="btn btn-secondary" data-act="import">${icon('inbox', 15)} Paste Email/CV</button>
         <button class="btn btn-primary" data-act="add">${icon('plus', 15)} Add Candidate</button>
       </div>
@@ -121,6 +122,11 @@ export function renderPipeline(container, ctx) {
   container.querySelector('#pl-score').onchange = e => { state.pipelineMinScore = Number(e.target.value); renderPipeline(container, ctx); };
   container.querySelector('#pl-star').onclick = () => { state.pipelineStarred = !state.pipelineStarred; renderPipeline(container, ctx); };
   container.querySelector('[data-act="add"]').onclick = () => openModal('add-candidate');
+  container.querySelector('[data-act="export-excel"]').onclick = () =>
+    exportCandidatesExcel({
+      jobId: jobFilter,
+      search: state.search || ''
+    });
   container.querySelector('[data-act="import"]').onclick = () => openModal('parse-email');
   const syncGmailBtn = container.querySelector('[data-act="sync-gmail"]');
   if (syncGmailBtn) {

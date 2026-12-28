@@ -1,7 +1,7 @@
 import { icon } from '../icons.js';
 import {
   ALL_STAGES, esc, avatarStyle, initials, scoreClass, stageInfo,
-  relDate, exportCandidatesCsv, confirmDialog, toast
+  relDate, exportCandidatesExcel, confirmDialog, toast
 } from '../utils.js';
 import { api } from '../api.js';
 
@@ -52,7 +52,7 @@ export function renderCandidates(container, ctx) {
         <p>Filter, score-rank, bulk-action, and export your NexoraVC talent pool.</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-secondary" data-act="export">${icon('download', 15)} Export CSV</button>
+        <button class="btn btn-secondary" data-act="export" title="Export Excel (.xlsx)">${icon('download', 15)} Export Excel</button>
         <button class="btn btn-secondary" data-act="csv">${icon('upload', 15)} Import CSV</button>
         <button class="btn btn-primary" data-act="add">${icon('plus', 15)} Add Candidate</button>
       </div>
@@ -149,7 +149,13 @@ export function renderCandidates(container, ctx) {
   container.querySelector('#tb-source').onchange = e => { state.tblSource = e.target.value; renderCandidates(container, ctx); };
   container.querySelector('[data-act="add"]').onclick = () => openModal('add-candidate');
   container.querySelector('[data-act="csv"]').onclick = () => openModal('csv-import');
-  container.querySelector('[data-act="export"]').onclick = () => exportCandidatesCsv(filtered);
+  container.querySelector('[data-act="export"]').onclick = () =>
+    exportCandidatesExcel({
+      jobId: jobFilter,
+      stage: stageFilter,
+      source: sourceFilter,
+      search: state.search || ''
+    });
 
   container.querySelectorAll('th.sortable').forEach(th => {
     th.onclick = () => {
@@ -193,7 +199,10 @@ export function renderCandidates(container, ctx) {
       await refreshData(false);
     };
     container.querySelector('#bulk-export').onclick = () => {
-      exportCandidatesCsv(candidates.filter(c => state.selectedIds.has(c.id)), 'nexoravc-selected.csv');
+      exportCandidatesExcel({
+        ids: [...state.selectedIds],
+        filename: `nexoravc-selected-${new Date().toISOString().slice(0, 10)}.xlsx`
+      });
     };
     container.querySelector('#bulk-clear').onclick = () => { state.selectedIds.clear(); renderCandidates(container, ctx); };
     container.querySelector('#bulk-del').onclick = async () => {

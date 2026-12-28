@@ -350,8 +350,9 @@ export function scoreCandidate(candidate, job) {
  */
 export function parseRawCandidateText(rawText) {
   const text = String(rawText || '').trim();
-  const emailMatch = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.exec(text);
-  const phoneMatch = /(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{4,5}/.exec(text);
+  const gmailMatch = /[a-zA-Z0-9._%+-]+@gmail\.com/i.exec(text);
+  const emailMatch = gmailMatch || /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.exec(text);
+  const phoneMatches = text.match(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{4,5}/g) || [];
   const linkedinMatch = /(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[a-zA-Z0-9\-_%]+\/?/i.exec(text);
   const portfolioMatch = /(?:https?:\/\/)?(?:github\.com|behance\.net|notion\.site|linktr\.ee|[\w-]+\.(?:vercel\.app|netlify\.app|io|me|dev))\/[^\s,)]*/i.exec(text);
 
@@ -362,9 +363,9 @@ export function parseRawCandidateText(rawText) {
     name = nameLabel[1].trim();
   } else {
     const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
-    for (const line of lines.slice(0, 5)) {
+    for (const line of lines.slice(0, 6)) {
       if (line.length >= 3 && line.length <= 42 && /^[A-Za-z][A-Za-z .'-]+$/.test(line) &&
-          !/subject|resume|curriculum|business development|intern|nexora|email|phone|hello|dear/i.test(line)) {
+          !/subject|resume|curriculum|vitae|business development|intern|nexora|email|phone|hello|dear|profile|summary|objective|education/i.test(line)) {
         name = line;
         break;
       }
@@ -374,14 +375,17 @@ export function parseRawCandidateText(rawText) {
     name = emailMatch[0].split('@')[0].replace(/[._\-0-9]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).trim();
   }
 
-  // College guess
-  let college = '';
-  const collegeMatch = /([A-Z][A-Za-z0-9 &.,'-]{2,60}(?:University|College|Institute|IIT|NIT|IIIT|BITS|School of [A-Za-z]+))/m.exec(text);
-  if (collegeMatch) college = collegeMatch[1].trim();
+  // Education / Degree detection
+  const degree = extractDegree(text);
 
-  // Grad year guess
-  const yearMatch = /\b(202[0-9]|2030)\b/.exec(text);
-  const grad_year = yearMatch ? yearMatch[1] : '';
+  // College guess
+  const college = extractCollege(text);
+
+  // Passing / graduation year guess
+  const grad_year = extractPassingYear(text);
+
+  // Total years of experience (0 if fresher / student / none found)
+  const experience_years = extractExperienceYears(text);
 
   // Detect skills/tags
   const skillDict = [
@@ -400,16 +404,17 @@ export function parseRawCandidateText(rawText) {
   ];
   const tags = skillDict.filter(([, rx]) => rx.test(text)).map(([label]) => label);
 
-  // Clean phone number check (avoid grabbing years or zip codes)
+  // Clean phone number check (prefer 10–13 digit numbers, avoid years or zip codes)
   let phone = '';
-  if (phoneMatch) {
-    const digits = phoneMatch[0].replace(/\D/g, '');
+  for (const cand of phoneMatches) {
+    const digits = cand.replace(/\D/g, '');
     if (digits.length >= 10 && digits.length <= 13) {
-      phone = phoneMatch[0].trim();
+      phone = cand.replace(/\s+/g, ' ').trim();
+      break;
     }
   }
 
-  let linkedin_url = linkedinMatch ? linkedinMatch[0] : '';
+  let linkedin_url = linkedinMatch ? linkedinMatch[0].trim() : '';
   if (linkedin_url && !/^https?:\/\//i.test(linkedin_url)) {
     linkedin_url = 'https://' + linkedin_url;
   }
@@ -426,8 +431,187 @@ export function parseRawCandidateText(rawText) {
     linkedin_url,
     portfolio_url,
     college,
+    degree,
     grad_year,
+    experience_years,
     tags,
     resume_text: text
   };
+}
+
+function extractDegree(text) {
+  const rx = /\b((?:B\.?\s*Tech|B\.?\s*E\.?|M\.?\s*Tech|M\.?\s*E\.?|Bachelor(?:\s+of\s+[A-Za-z][A-Za-z& ]{2,42})?|Master(?:\s+of\s+[A-Za-z][A-Za-z& ]{2,42})?|MBA|PGDM|MCA|BCA|B\.?\s*Sc\.?|M\.?\s*Sc\.?|B\.?\s*Com\.?|M\.?\s*Com\.?|BBA|BBM|BMS|B\.?\s*Pharm|M\.?\s*Pharm|Ph\.?\s*D\.?|Polytechnic\s+Diploma|Diploma)(?:\s*(?:in|\(|-)\s*[A-Za-z][A-Za-z &/.-]{1,55}\)?)?)/i;
+  const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+
+  // Prefer Education section lines first
+  const eduIdx = lines.findIndex(l => /^(education|academic|qualification)/i.test(l));
+  const searchPool = eduIdx >= 0 ? lines.slice(eduIdx, eduIdx + 12) : [];
+  const normalize = s => cleanField(
+    String(s || '')
+      .replace(/\s*[-–—]\s*(?:19|20)\d{2}.*$/, '')
+      .replace(/\s*\(([^)]*)$/, ' ($1)'),
+    90
+  );
+  for (const line of searchPool) {
+    const m = rx.exec(line);
+    if (m) return normalize(m[1]);
+  }
+  const fallback = rx.exec(text);
+  return fallback ? normalize(fallback[1]) : '';
+}
+
+function extractCollege(text) {
+  const prefixRx = /\b((?:IIT|NIT|IIIT|BITS|IIM|IISc|AIIMS|VIT|SRM|DTU|NSUT|NSIT)\s+[A-Z][A-Za-z0-9 &.,'-]{2,45}|(?:Indian|National)\s+Institute\s+of\s+[A-Za-z &.,'-]{3,50}|School\s+of\s+[A-Za-z &.,'-]{3,50})/i;
+  const suffixRx = /([A-Z][A-Za-z0-9 &.,'-]{2,65}\s+(?:University|College|Institute\s+of\s+[A-Za-z &]+|Institute|Polytechnic))/;
+  const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const eduIdx = lines.findIndex(l => /^(education|academic|qualification)/i.test(l));
+  const pool = eduIdx >= 0 ? [...lines.slice(eduIdx, eduIdx + 14), ...lines] : lines;
+
+  for (const line of pool) {
+    if (/@|http|linkedin|github/i.test(line)) continue;
+    const m = prefixRx.exec(line) || suffixRx.exec(line);
+    if (m) {
+      let val = m[1].replace(/^.*?[|•·]\s*/, '').replace(/\s*[-–—]\s*(?:19|20)\d{2}.*$/, '').replace(/\s*[|•·,;:-]+$/, '').trim();
+      if (val.length >= 4 && !/^(of|the|at|from)$/i.test(val)) {
+        return cleanField(val, 95);
+      }
+    }
+  }
+  return '';
+}
+
+function extractPassingYear(text) {
+  const explicit = /(?:passing\s*year|year\s*of\s*passing|grad(?:uation|uating)?\s*(?:year)?|pass\s*out|class\s*of|batch(?:\s*of)?)\s*[:\-]?\s*(?:20\d{2}\s*[-–to]+\s*)?(20(?:0\d|1\d|2\d|3[0-2]))/i.exec(text);
+  if (explicit) return explicit[1];
+
+  // Check Education section lines for a year range like 2021-2025 or single year
+  const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const eduIdx = lines.findIndex(l => /^(education|academic|qualification)/i.test(l));
+  if (eduIdx >= 0) {
+    const eduBlock = lines.slice(eduIdx, eduIdx + 14).join(' ');
+    const rangeMatch = /\b20(?:0\d|1\d|2\d)\s*[-–to]+\s*(20(?:0\d|1\d|2\d|3[0-2]))\b/i.exec(eduBlock);
+    if (rangeMatch) return rangeMatch[1];
+    const single = /\b(20(?:1\d|2\d|3[0-2]))\b/.exec(eduBlock);
+    if (single) return single[1];
+  }
+
+  const anyYear = /\b(20(?:2\d|30))\b/.exec(text);
+  return anyYear ? anyYear[1] : '';
+}
+
+function extractExperienceYears(text) {
+  // 1. Explicit numeric total experience statements (highest confidence)
+  const explicitPatterns = [
+    /(?:total\s*(?:work\s*)?(?:experience|exp\.?)|work\s*experience|overall\s*experience|years?\s*of\s*experience)\s*[:\-]?\s*(\d{1,2}(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)/i,
+    /(\d{1,2}(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)\s*(?:of\s*)?(?:work\s*|industry\s*|relevant\s*|professional\s*)?(?:experience|exp\.?)/i
+  ];
+  for (const rx of explicitPatterns) {
+    const m = rx.exec(text);
+    if (m) {
+      const yrs = Number(m[1]);
+      if (Number.isFinite(yrs) && yrs >= 0 && yrs <= 40) return round1(yrs);
+    }
+  }
+
+  // 2. Explicit months-only experience (e.g. "6 months experience")
+  const monthsRx = /(?:total\s*experience|experience|exp\.?)?\s*[:\-]?\s*(\d{1,2})\s*\+?\s*months?\s*(?:of\s*)?(?:work\s*|internship\s*|relevant\s*)?(?:experience|exp\.?)/i.exec(text);
+  if (monthsRx) {
+    const mo = Number(monthsRx[1]);
+    if (Number.isFinite(mo) && mo > 0 && mo <= 48) return round1(mo / 12);
+  }
+
+  // 3. Explicit fresher indicator
+  if (/\b(fresher|0\s*(?:years?|yrs?)|zero\s*experience|no\s*(?:prior\s*)?experience|entry[\s-]*level)\b/i.test(text)) {
+    return 0;
+  }
+
+  // 4. Estimate from Experience section date ranges (skip Education dates)
+  const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const expIdx = lines.findIndex(l => /^(work\s*experience|professional\s*experience|employment|experience|career\s*history)\b/i.test(l));
+  if (expIdx >= 0) {
+    const stopIdx = lines.findIndex((l, i) => i > expIdx && /^(education|academic|skills|technical\s*skills|projects|certifications|achievements|hobbies|languages|declaration)\b/i.test(l));
+    const expBlock = lines.slice(expIdx + 1, stopIdx > expIdx ? stopIdx : expIdx + 24).join('\n');
+    const nowYear = new Date().getFullYear();
+    const nowMonth = new Date().getMonth() + 1;
+    const months = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+    const rangeRx = /(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s*)?(19\d{2}|20\d{2})\s*(?:[-–—]|to)\s*(?:(present|current|till\s*date|now)|(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s*)?(19\d{2}|20\d{2}))/gi;
+    let totalMonths = 0;
+    let match;
+    let count = 0;
+    while ((match = rangeRx.exec(expBlock)) !== null && count < 8) {
+      count++;
+      const sMo = match[1] ? (months[match[1].toLowerCase()] || 1) : 1;
+      const sYr = Number(match[2]);
+      const isPresent = Boolean(match[3]);
+      const eMo = isPresent ? nowMonth : (match[4] ? (months[match[4].toLowerCase()] || 12) : 12);
+      const eYr = isPresent ? nowYear : Number(match[5]);
+      if (sYr >= 1985 && eYr >= sYr && eYr <= nowYear + 1) {
+        const diff = (eYr - sYr) * 12 + (eMo - sMo);
+        if (diff > 0 && diff <= 240) totalMonths += diff;
+      }
+    }
+    if (totalMonths > 0) return round1(Math.min(40, totalMonths / 12));
+  }
+
+  return 0;
+}
+
+function round1(n) {
+  return Math.round(n * 10) / 10;
+}
+
+function cleanField(str, maxLen = 80) {
+  return String(str || '')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s:;,.\-–—|•]+|[\s:;,.\-–—|•]+$/g, '')
+    .slice(0, maxLen)
+    .trim();
+}
+
+/**
+ * Extract the 9 requested Excel export fields for a candidate,
+ * combining saved DB fields with live rule-based parsing from resume_text / cover_note.
+ * Columns: Name, Education, College Name, Passing Year, Gmail ID,
+ *          Total Year of Experience (0 if fresher), Contact No, LinkedIn ID, Role.
+ */
+export function extractCandidateExportRow(candidate, jobTitle = '') {
+  const combinedText = [candidate.resume_text || '', candidate.cover_note || ''].filter(Boolean).join('\n');
+  const parsed = combinedText ? parseRawCandidateText(combinedText) : {};
+
+  const name = (candidate.name || parsed.name || '').trim();
+  const education = (candidate.degree || parsed.degree || '').trim();
+  const college = (candidate.college || parsed.college || '').trim();
+  const passingYear = (candidate.grad_year || parsed.grad_year || '').trim();
+
+  // Prefer explicit candidate email; fallback to parsed Gmail / email
+  const email = (candidate.email || parsed.email || '').trim();
+
+  // Experience years: use saved numeric value if > 0, else parsed value, else 0 for freshers
+  const savedExp = Number(candidate.experience_years);
+  const expTextNum = /fresher|student/i.test(String(candidate.experience_level || '')) ? 0 : NaN;
+  const parsedExp = Number(parsed.experience_years) || 0;
+  let totalExp = 0;
+  if (Number.isFinite(savedExp) && savedExp > 0) {
+    totalExp = round1(savedExp);
+  } else if (parsedExp > 0) {
+    totalExp = round1(parsedExp);
+  } else if (Number.isFinite(expTextNum)) {
+    totalExp = expTextNum;
+  }
+
+  const contactNo = (candidate.phone || parsed.phone || '').trim();
+  const linkedinId = (candidate.linkedin_url || parsed.linkedin_url || '').trim();
+  const role = (jobTitle || candidate.role || '').trim();
+
+  return [
+    name,
+    education,
+    college,
+    passingYear ? Number(passingYear) || passingYear : '',
+    email,
+    totalExp,
+    contactNo,
+    linkedinId,
+    role
+  ];
 }
