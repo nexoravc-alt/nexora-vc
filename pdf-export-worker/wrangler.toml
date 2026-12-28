@@ -1,0 +1,8 @@
+name = "nexoravc-pdf-notify"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ADMIN_EMAIL = "nexoravc@gmail.com"
+# Optional: set after verifying your sender domain in Resend
+# FROM_EMAIL = "NexoraVC <noreply@yourdomain.com>"

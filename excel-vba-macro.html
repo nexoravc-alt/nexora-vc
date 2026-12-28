@@ -188,6 +188,134 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
 @media(max-width:620px){
   .kpi-grid,.grid-4,.grid-3,.footergrid,.fc-row{grid-template-columns:1fr}
 }
+
+/* Video Lessons Bar & Player Modal */
+.mod-videos{grid-column:1/-1;margin-top:4px;padding-top:18px;border-top:1px solid var(--line)}
+.mv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+.mv-head strong{font-size:13.5px;color:var(--navy);display:inline-flex;align-items:center;gap:7px}
+.mv-head span{font-size:11.5px;color:var(--muted)}
+.mv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mv-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#f6fafc;text-align:left;width:100%;font-family:inherit;transition:.18s}
+.mv-card.live{cursor:pointer;border-color:#b6e4df;background:#eefaf8}
+.mv-card.live:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 8px 20px rgba(16,183,165,.16)}
+.mv-card.soon{opacity:.82;cursor:default}
+.mv-play{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0b1f33,#134e6f);color:var(--cyan);display:grid;place-items:center;font-size:14px;flex-shrink:0}
+.mv-card.live .mv-play{background:linear-gradient(135deg,var(--teal),#0e7490);color:#fff}
+.mv-info{flex:1;min-width:0}
+.mv-title{display:block;font-size:13px;font-weight:750;color:var(--navy);line-height:1.25}
+.mv-meta{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.mv-pill{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.mv-card.live .mv-pill{background:#0b1f33;color:var(--cyan)}
+.mv-card.soon .mv-pill{background:#e7edf3;color:#52657a}
+@media(max-width:760px){.mv-grid{grid-template-columns:1fr}}
+
+.vid-backdrop{position:fixed;inset:0;z-index:240;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,12,22,.86);backdrop-filter:blur(7px)}
+.vid-backdrop.open{display:flex}
+.vid-card{width:min(900px,100%);background:#0b1f33;color:#f1f5f9;border:1px solid rgba(100,225,223,.32);border-radius:18px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.65)}
+.vid-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;background:#081626;border-bottom:1px solid rgba(255,255,255,.1)}
+.vid-top small{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--cyan)}
+.vid-top h3{margin:2px 0 0;font-size:16px;color:#fff;line-height:1.25}
+.vid-close{background:rgba(255,255,255,.08);color:#cbd5e1;border:none;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;flex-shrink:0;line-height:1}
+.vid-close:hover{background:rgba(255,255,255,.18);color:#fff}
+.vid-stage{position:relative;aspect-ratio:16/9;background:#000}
+.vid-stage iframe,.vid-stage video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vid-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:#081626;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap;font-size:12px;color:#b8cfe0}
+
+/* Google Sign-In Gate Modal & Signed-In User Chip */
+.gauth-backdrop{position:fixed;inset:0;z-index:230;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,18,32,.82);backdrop-filter:blur(7px)}
+.gauth-backdrop.open{display:flex}
+.gauth-card{width:min(440px,100%);background:#0b1f33;color:#f1f5f9;border:1px solid rgba(100,225,223,.34);border-radius:18px;padding:28px 26px;box-shadow:0 26px 70px rgba(0,0,0,.58);position:relative;text-align:center}
+.gauth-card h3{margin:0 0 8px;font-size:21px;color:#fff;letter-spacing:-.3px}
+.gauth-card p.gauth-sub{margin:0 0 18px;font-size:13px;color:#b8cfe0;line-height:1.55}
+.gauth-btn-wrap{display:flex;justify-content:center;min-height:44px;margin:10px 0 12px}
+.gauth-status{min-height:18px;font-size:12.5px;font-weight:600;color:#7dd3c9;margin:6px 0 10px;line-height:1.4}
+.gauth-status.err{color:#fca5a5}
+.gauth-note{font-size:11.5px;color:#93afc4;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;line-height:1.45;text-align:left;margin-top:12px}
+.gauth-note strong{color:#dbeafe}
+.gauth-setup{font-size:12px;color:#fde68a;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:11px 12px;line-height:1.45;text-align:left;margin-top:10px}
+.gauth-setup code{font-family:Consolas,monospace;color:#fff;background:rgba(0,0,0,.28);padding:1px 5px;border-radius:4px}
+.pdf-user-bar{display:none;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;margin-bottom:14px;border-radius:11px;background:rgba(16,183,165,.14);border:1px solid rgba(100,225,223,.3)}
+.pdf-user-bar.show{display:flex}
+.pdf-user-info{display:flex;align-items:center;gap:9px;min-width:0;text-align:left}
+.pdf-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--teal);color:#06202b;display:grid;place-items:center;font-weight:850;font-size:12.5px;flex-shrink:0}
+.pdf-user-info strong{display:block;font-size:12.5px;color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdf-user-info small{display:block;font-size:11px;color:#93e5df;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdf-signout{background:rgba(255,255,255,.08);color:#dbeafe;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.pdf-signout:hover{background:rgba(248,113,113,.22);border-color:rgba(248,113,113,.45);color:#fecaca}
+
+/* Export PDF Options Modal */
+.pdf-backdrop{position:fixed;inset:0;z-index:220;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,18,32,.78);backdrop-filter:blur(6px)}
+.pdf-backdrop.open{display:flex}
+.pdf-card{width:min(540px,100%);max-height:90vh;overflow-y:auto;background:#0b1f33;color:#f1f5f9;border:1px solid rgba(100,225,223,.32);border-radius:18px;padding:26px;box-shadow:0 24px 64px rgba(0,0,0,.55);position:relative}
+.pdf-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.08);color:#cbd5e1;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+.pdf-close:hover{background:rgba(255,255,255,.16);color:#fff}
+.pdf-badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--cyan);background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.28);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.pdf-card h3{margin:0 0 6px;font-size:21px;color:#fff;letter-spacing:-.3px}
+.pdf-card p.pdf-sub{margin:0 0 16px;font-size:13px;color:#b8cfe0;line-height:1.5}
+.pdf-opts{display:grid;gap:8px;margin-bottom:16px}
+.pdf-opt{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer;transition:.16s}
+.pdf-opt:hover{border-color:rgba(100,225,223,.45);background:rgba(100,225,223,.07)}
+.pdf-opt.selected{border-color:var(--cyan);background:rgba(16,183,165,.18);box-shadow:0 0 0 2px rgba(100,225,223,.18)}
+.pdf-opt input{margin:3px 0 0;accent-color:var(--teal);flex-shrink:0}
+.pdf-opt strong{display:block;font-size:13.5px;color:#fff;line-height:1.25}
+.pdf-opt small{display:block;font-size:11.5px;color:#b8cfe0;margin-top:2px;line-height:1.35}
+.pdf-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border-radius:12px;background:rgba(6,16,28,.65);border:1px solid rgba(255,255,255,.1);margin-bottom:16px;align-items:center}
+.pdf-set-lbl{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.8px;color:#93c5d8;display:block;margin-bottom:6px}
+.pdf-seg{display:flex;gap:6px}
+.pdf-seg button{flex:1;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#cbd5e1;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.pdf-seg button.active{background:var(--teal);color:#06202b;border-color:var(--teal)}
+.pdf-check{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:#e2edf7;cursor:pointer;user-select:none}
+.pdf-check input{accent-color:var(--teal);width:15px;height:15px}
+.pdf-check.disabled{opacity:.42;pointer-events:none}
+.pdf-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.pdf-hint{font-size:11.5px;color:#8fa8bd;margin:12px 0 0;text-align:center}
+@media(max-width:520px){.pdf-settings{grid-template-columns:1fr}}
+
+/* Print / Export PDF View */
+#print-root{display:none;color:#142338;font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.45}
+.pr-header{background:#081524;color:#fff;padding:18px 22px;border-radius:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-eyebrow{color:#64e1df;font-size:9.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:4px}
+.pr-header h1{margin:0;font-size:20px;line-height:1.2}
+.pr-header p{margin:4px 0 0;font-size:11px;color:#c4d5e4}
+.pr-meta{text-align:right;font-size:10px;color:#cbd5e1;white-space:nowrap}
+.pr-meta strong{color:#64e1df;display:block;font-size:11px;margin-bottom:2px}
+.pr-section{margin-bottom:18px}
+.pr-sec-title{font-size:14px;font-weight:800;color:#081524;margin:0 0 10px;padding-bottom:5px;border-bottom:2px solid #10b7a5;letter-spacing:-.2px}
+.pr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.pr-kpi{border:1px solid #d5e0ea;border-radius:9px;padding:10px 12px;background:#f5f9fc;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-kpi strong{display:block;font-size:16px;color:#081524}
+.pr-kpi span{font-size:10px;color:#475569;font-weight:600}
+.pr-table{width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:6px}
+.pr-table th{background:#0b1f33;color:#fff;padding:7px 9px;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-table th.hl{background:#0d9488;color:#fff}
+.pr-table td{padding:6px 9px;border:1px solid #dbe4ee;vertical-align:top}
+.pr-table td:first-child{font-weight:700;color:#081524}
+.pr-table td.hl{background:#f0fdfa;font-weight:600;color:#064e3b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-mod{border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px;margin-bottom:11px;break-inside:avoid;page-break-inside:avoid;background:#fff}
+.pr-mod-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.pr-mod-head h3{margin:0;font-size:13px;color:#081524}
+.pr-mod-meta{font-size:9.5px;font-weight:700;color:#078e85;background:#e7f8f5;padding:2px 8px;border-radius:999px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-mod p{margin:3px 0 7px;font-size:10.5px;color:#334155}
+.pr-mod ul{margin:0;padding-left:16px;display:grid;gap:2px;font-size:10.2px;color:#1e293b}
+.pr-code{margin-top:8px;background:#0b1f33;color:#f1f5f9;border-radius:8px;padding:8px 10px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-code-lbl{font-size:8.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#64e1df;margin-bottom:4px}
+.pr-code pre{margin:0;font-family:Consolas,ui-monospace,monospace;font-size:9px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.pr-lab{font-size:9.8px;color:#334155;margin-top:6px;padding-top:5px;border-top:1px solid #e2e9ef}
+.pr-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pr-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pr-card{border:1px solid #d5e0ea;border-radius:9px;padding:10px 12px;break-inside:avoid;page-break-inside:avoid;background:#f8fbfd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-card h4{margin:0 0 4px;font-size:11.5px;color:#081524}
+.pr-card p{margin:0;font-size:10px;color:#334155;line-height:1.45}
+.pr-card ul{margin:5px 0 0;padding-left:14px;font-size:9.8px;color:#1e293b;display:grid;gap:3px}
+.pr-card code{font-family:Consolas,monospace;font-size:9.2px;color:#0b4f6c;font-weight:700}
+.pr-tags{font-size:9px;color:#078e85;font-weight:700;margin-top:6px}
+.pr-footer{margin-top:16px;padding-top:8px;border-top:1px solid #cbd5e1;font-size:9.5px;color:#64748b;display:flex;justify-content:space-between}
+
+@media print{
+  body.pdf-exporting{background:#fff !important;margin:0 !important;padding:0 !important}
+  body.pdf-exporting > *:not(#print-root){display:none !important}
+  body.pdf-exporting #print-root{display:block !important}
+}
 </style>
 <link rel="stylesheet" href="interactive.css">
 <script src="interactive.js" defer></script>
@@ -203,6 +331,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
     </a>
     <div class="nav-right">
       <a class="btn outline sm" href="training.html#excel-vba-macro">← All Training Tracks</a>
+      <button type="button" class="btn outline sm" id="export-pdf-btn">⬇ Export PDF</button>
       <a class="btn sm" href="mailto:nexoravc@gmail.com?subject=Advanced%20MS%20Excel%20%26%20VBA%20Macro%20Training%20Inquiry">Request Training</a>
     </div>
   </div>
@@ -222,6 +351,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
             <a class="btn" href="#curriculum">Explore 8 Modules</a>
             <a class="btn outline" href="#automation-flow">Interactive Macro Pipeline</a>
             <a class="btn outline" href="#projects">Capstone Projects</a>
+            <button type="button" class="btn outline" id="export-pdf-hero">⬇ Export PDF</button>
           </div>
         </div>
         <div class="sheet-mock" aria-label="Preview of Excel formula and VBA shift report automation">
@@ -484,7 +614,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
   </section>
 
   <!-- QUICK REFERENCE CHEAT SHEET -->
-  <section class="section alt">
+  <section class="section alt" id="cheatsheet">
     <div class="container">
       <div class="heading">
         <span class="pill">Quick Reference</span>
@@ -533,7 +663,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
   </section>
 
   <!-- DELIVERY FORMATS -->
-  <section class="section">
+  <section class="section" id="delivery">
     <div class="container">
       <div class="heading">
         <span class="pill">Training Formats</span>
@@ -630,6 +760,129 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
   </div>
 </footer>
 
+<div class="gauth-backdrop" id="gauth-modal" aria-hidden="true">
+  <div class="gauth-card" role="dialog" aria-modal="true" aria-labelledby="gauth-title">
+    <button type="button" class="pdf-close" id="gauth-close" aria-label="Close">×</button>
+    <div class="pdf-badge">🔐 Google Sign-In Required</div>
+    <h3 id="gauth-title">Sign in with Google to Export PDF</h3>
+    <p class="gauth-sub">Continue with your Google / Gmail account to unlock the Advanced MS Excel &amp; VBA Macro PDF export options.</p>
+    <div class="gauth-btn-wrap" id="g-signin-btn"></div>
+    <div class="gauth-status" id="gauth-status"></div>
+    <div class="gauth-setup" id="gauth-setup" style="display:none;">
+      <strong>Setup pending:</strong> Paste your Google OAuth 2.0 Web Client ID into <code>pdf-export-config.js</code> to activate Sign in with Google (no Gmail API required). See <code>pdf-export-worker/DEPLOY.md</code>.
+    </div>
+    <div class="gauth-note">
+      <strong>Privacy notice:</strong> We only request your basic Google identity (<code>name</code> and <code>email</code> — no Gmail inbox access). Your email is shared with NexoraVC (<code>nexoravc@gmail.com</code>) to log this download notification and send optional course updates.
+    </div>
+  </div>
+</div>
+
+<div class="pdf-backdrop" id="pdf-modal" aria-hidden="true">
+  <div class="pdf-card" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <button type="button" class="pdf-close" id="pdf-close" aria-label="Close">×</button>
+    <div class="pdf-badge">⬇ Export PDF</div>
+    <h3 id="pdf-modal-title">Choose What to Export</h3>
+    <p class="pdf-sub">Generate a clean, print-ready PDF brochure or handout for Advanced MS Excel &amp; VBA Macro.</p>
+
+    <div class="pdf-user-bar" id="pdf-user-bar">
+      <div class="pdf-user-info">
+        <span class="pdf-avatar" id="pdf-user-avatar">U</span>
+        <div style="min-width:0;">
+          <strong id="pdf-user-name">User</strong>
+          <small id="pdf-user-email">user@gmail.com</small>
+        </div>
+      </div>
+      <button type="button" class="pdf-signout" id="pdf-signout">Sign out</button>
+    </div>
+
+    <div class="pdf-opts" id="pdf-opts">
+      <label class="pdf-opt selected">
+        <input type="radio" name="pdfScope" value="full" checked>
+        <div>
+          <strong>Full Curriculum Pack</strong>
+          <small>Overview, comparison table, all 8 modules, 6 capstones, cheat sheet &amp; delivery formats</small>
+        </div>
+      </label>
+      <label class="pdf-opt">
+        <input type="radio" name="pdfScope" value="modules">
+        <div>
+          <strong>All 8 Modules + Code Labs</strong>
+          <small>Every module expanded sequentially (not just the currently active tab)</small>
+        </div>
+      </label>
+      <label class="pdf-opt">
+        <input type="radio" name="pdfScope" value="current">
+        <div>
+          <strong id="pdf-current-label">Current Module Only</strong>
+          <small>Export only the module currently open in the syllabus explorer</small>
+        </div>
+      </label>
+      <label class="pdf-opt">
+        <input type="radio" name="pdfScope" value="cheatsheet">
+        <div>
+          <strong>Quick-Reference Cheat Sheet</strong>
+          <small>Compact 4-card formula &amp; VBA desk reference for trainees</small>
+        </div>
+      </label>
+      <label class="pdf-opt">
+        <input type="radio" name="pdfScope" value="projects">
+        <div>
+          <strong>6 Capstone Projects</strong>
+          <small>Applied industrial &amp; operations automation project pack</small>
+        </div>
+      </label>
+    </div>
+
+    <div class="pdf-settings">
+      <div>
+        <span class="pdf-set-lbl">Orientation</span>
+        <div class="pdf-seg" id="pdf-orient">
+          <button type="button" data-orient="portrait" class="active">Portrait</button>
+          <button type="button" data-orient="landscape">Landscape</button>
+        </div>
+      </div>
+      <div>
+        <span class="pdf-set-lbl">Options</span>
+        <label class="pdf-check" id="pdf-code-wrap">
+          <input type="checkbox" id="pdf-include-code" checked>
+          <span>Include Code Snippets</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="pdf-actions">
+      <button type="button" class="btn outline sm" id="pdf-cancel">Cancel</button>
+      <button type="button" class="btn sm" id="pdf-confirm">Export / Save as PDF →</button>
+    </div>
+    <p class="pdf-hint">Opens your browser print dialog — choose <strong>Save as PDF</strong> as the destination.</p>
+  </div>
+</div>
+
+<div id="print-root" aria-hidden="true"></div>
+
+<div class="vid-backdrop" id="vid-modal" aria-hidden="true">
+  <div class="vid-card" role="dialog" aria-modal="true" aria-labelledby="vid-title">
+    <div class="vid-top">
+      <div>
+        <small id="vid-eyebrow">Module Video Lesson</small>
+        <h3 id="vid-title">Video Lesson</h3>
+      </div>
+      <button type="button" class="vid-close" id="vid-close" aria-label="Close video">×</button>
+    </div>
+    <div class="vid-stage" id="vid-stage"></div>
+    <div class="vid-foot">
+      <span id="vid-foot-meta"></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <a class="btn outline sm" id="vid-ext" href="#" target="_blank" rel="noopener noreferrer">Open on Source ↗</a>
+        <button type="button" class="btn outline sm" id="vid-prev">← Prev Lesson</button>
+        <button type="button" class="btn sm" id="vid-next">Next Lesson →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="pdf-export-config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 const MODULES = [
   {
@@ -654,7 +907,11 @@ const MODULES = [
   0
 )`,
     lab: 'Build a dynamic Shift & Line KPI lookup sheet from a 5,000-row production log.',
-    outcome: 'Zero broken column-index errors when teams add new metrics.'
+    outcome: 'Zero broken column-index errors when teams add new metrics.',
+    videos: [
+      { title: 'How an Excel Pro Uses XLOOKUP (vs. VLOOKUP & INDEX MATCH)', length: 'Leila Gharani', url: 'https://www.youtube.com/watch?v=xnLvEhXWSas' },
+      { title: 'INDEX MATCH Excel Tutorial', length: 'Kevin Stratvert', url: 'https://www.youtube.com/watch?v=6JhbY8Mku1A' }
+    ]
   },
   {
     num: '02',
@@ -676,7 +933,11 @@ const MODULES = [
   TAKE(ranked, 5)
 )`,
     lab: 'Create an auto-updating Defect Pareto table with zero helper columns.',
-    outcome: 'Dashboards update instantaneously when raw rows are pasted.'
+    outcome: 'Dashboards update instantaneously when raw rows are pasted.',
+    videos: [
+      { title: 'Excel Dynamic Arrays (How They Change Everything)', length: 'Leila Gharani', url: 'https://www.youtube.com/watch?v=2USJsIyIzvo' },
+      { title: 'FILTER Function Tutorial — Multiple Criteria & Dynamic Lists', length: 'Learn Google Sheets & Excel', url: 'https://www.youtube.com/watch?v=GmB9FeTzt20' }
+    ]
   },
   {
     num: '03',
@@ -696,7 +957,11 @@ const MODULES = [
 
 =TRIM(CLEAN(SUBSTITUTE(A2, CHAR(160), " ")))`,
     lab: 'Clean a messy machine CSV export and combine 12 monthly files with Power Query.',
-    outcome: 'Consistent, structured input tables ready for Pivot and VBA steps.'
+    outcome: 'Consistent, structured input tables ready for Pivot and VBA steps.',
+    videos: [
+      { title: 'Power Query for Beginners: Automate Excel Work', length: 'Leila Gharani', url: 'https://www.youtube.com/watch?v=x7mzOYEn0XA' },
+      { title: 'How to Use Microsoft Power Query', length: 'Kevin Stratvert', url: 'https://www.youtube.com/watch?v=0aeZX1l4JT4' }
+    ]
   },
   {
     num: '04',
@@ -716,7 +981,11 @@ const MODULES = [
 "  |  Target: " & TEXT(E2, "0.0%") &
 IF(D2 >= E2, "  ▲ ON TARGET", "  ▼ ACTION")`,
     lab: 'Design a 1-page Shift & Monthly MIS Dashboard with slicers and print-ready PDF view.',
-    outcome: 'Executive-ready reporting that refreshes in one click.'
+    outcome: 'Executive-ready reporting that refreshes in one click.',
+    videos: [
+      { title: 'Excel Pivot Table Explained in 10 Minutes', length: 'Leila Gharani', url: 'https://www.youtube.com/watch?v=UsdedFoTA68' },
+      { title: 'How to Build Excel Interactive Dashboards', length: 'Kevin Stratvert', url: 'https://www.youtube.com/watch?v=MTlQvyNQ3PM' }
+    ]
   },
   {
     num: '05',
@@ -744,7 +1013,11 @@ Sub FormatShiftHeader()
   End With
 End Sub`,
     lab: 'Record a formatting macro and refactor it to work dynamically on any row count.',
-    outcome: 'Confidence reading, editing, and debugging real VBA modules.'
+    outcome: 'Confidence reading, editing, and debugging real VBA modules.',
+    videos: [
+      { title: 'Excel Macros & VBA — Tutorial for Beginners', length: 'Kevin Stratvert', url: 'https://www.youtube.com/watch?v=IJQHMFLXk_c' },
+      { title: 'Excel VBA: The Visual Basic Editor (VBE)', length: 'Leila Gharani', url: 'https://www.youtube.com/watch?v=NpvvwrdDcQk' }
+    ]
   },
   {
     num: '06',
@@ -779,7 +1052,11 @@ ErrHandler:
   Resume CleanExit
 End Sub`,
     lab: 'Process 20,000 production rows and flag exceptions with runtime under 1 second.',
-    outcome: 'Fast, crash-safe macros ready for daily team use.'
+    outcome: 'Fast, crash-safe macros ready for daily team use.',
+    videos: [
+      { title: 'How to Loop Through Items Using FOR EACH (Excel VBA)', length: 'Pivotalstats', url: 'https://www.youtube.com/watch?v=rpTB8KfgykA' },
+      { title: 'Excel VBA Error Handling (On Error, Resume, GoTo)', length: 'WiseOwlTutorials', url: 'https://www.youtube.com/watch?v=xiqjiI_Pff4' }
+    ]
   },
   {
     num: '07',
@@ -810,7 +1087,11 @@ End Sub`,
   Me.txtQty.Value = ""
 End Sub`,
     lab: 'Build a shift production/downtime entry popup saving straight to a protected sheet.',
-    outcome: 'Clean, operator-proof data capture with zero broken formulas.'
+    outcome: 'Clean, operator-proof data capture with zero broken formulas.',
+    videos: [
+      { title: 'Excel UserForm Course 1 — Your First UserForm', length: 'TeachExcel', url: 'https://www.youtube.com/watch?v=QQNQObpAjL8' },
+      { title: 'How to Create a UserForm Like a Pro', length: 'Excel Macro Mastery', url: 'https://www.youtube.com/watch?v=qcQ5EivyrXs' }
+    ]
   },
   {
     num: '08',
@@ -841,7 +1122,13 @@ End Sub`,
   End With
 End Sub`,
     lab: 'Build the complete One-Click Shift MIS Bot with timestamped execution audit log.',
-    outcome: 'End-to-end automated reporting workflow deployed on your system.'
+    outcome: 'End-to-end automated reporting workflow deployed on your system.',
+    videos: [
+      { title: 'Consolidate & Clean Multiple Excel Sheets', length: 'Leila Gharani', url: 'https://www.youtube.com/watch?v=FI4HkCzMaIk' },
+      { title: 'Save Excel File as PDF Using VBA', length: 'TrumpExcel', url: 'https://www.youtube.com/watch?v=YkFrZWvRRKg' },
+      { title: 'Export Multiple PDF Files When Looping Over Cells', length: 'WiseOwlTutorials', url: 'https://www.youtube.com/watch?v=cv8SEd06X8Q' },
+      { title: 'Excel VBA: Creating Outlook Emails', length: 'WiseOwlTutorials', url: 'https://www.youtube.com/watch?v=f8s-jY9y220' }
+    ]
   }
 ];
 
@@ -853,9 +1140,110 @@ function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+// Converts YouTube, Vimeo, Google Drive, or direct MP4 URLs into embed config
+function parseVideoSource(rawUrl) {
+  const url = (rawUrl || '').trim();
+  if (!url) return null;
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (yt) return { type: 'iframe', src: `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0&autoplay=1`, label: 'YouTube' };
+  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm) return { type: 'iframe', src: `https://player.vimeo.com/video/${vm[1]}?autoplay=1`, label: 'Vimeo' };
+  const gd = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+  if (gd) return { type: 'iframe', src: `https://drive.google.com/file/d/${gd[1]}/preview`, label: 'Google Drive' };
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) return { type: 'video', src: url, label: 'Video' };
+  return { type: 'iframe', src: url, label: 'Embed' };
+}
+
+function renderVideosBlock(m) {
+  const vids = Array.isArray(m.videos) ? m.videos : [];
+  if (!vids.length) return '';
+  const liveCount = vids.filter(v => v.url && v.url.trim()).length;
+  const statusText = liveCount > 0 ? `${liveCount} of ${vids.length} ready to watch` : 'Video slots ready · recordings coming soon';
+  return `
+    <div class="mod-videos">
+      <div class="mv-head">
+        <strong>🎬 Module Video Lessons (${vids.length})</strong>
+        <span>${statusText}</span>
+      </div>
+      <div class="mv-grid">
+        ${vids.map((v, i) => {
+          const isLive = Boolean(v.url && v.url.trim());
+          return `
+            <button type="button" class="mv-card ${isLive ? 'live' : 'soon'}" ${isLive ? `data-vidx="${i}"` : 'disabled title="Video lesson coming soon"'}>
+              <span class="mv-play" aria-hidden="true">${isLive ? '▶' : '◔'}</span>
+              <span class="mv-info">
+                <span class="mv-title">${escapeHtml(v.title)}</span>
+                <span class="mv-meta">Lesson ${m.num}.${i + 1}${v.length ? ` · ${escapeHtml(v.length)}` : ''}</span>
+              </span>
+              <span class="mv-pill">${isLive ? 'Watch' : 'Soon'}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// Video Player Modal Controller
+const vidModal = document.getElementById('vid-modal');
+const vidStage = document.getElementById('vid-stage');
+const vidTitle = document.getElementById('vid-title');
+const vidEyebrow = document.getElementById('vid-eyebrow');
+const vidMeta = document.getElementById('vid-foot-meta');
+const vidExt = document.getElementById('vid-ext');
+const vidPrev = document.getElementById('vid-prev');
+const vidNext = document.getElementById('vid-next');
+let vidCur = { mod: 0, idx: 0 };
+
+function openVideoLesson(modIdx, vIdx) {
+  const m = MODULES[modIdx];
+  const vids = (m && Array.isArray(m.videos)) ? m.videos : [];
+  const v = vids[vIdx];
+  const parsed = v ? parseVideoSource(v.url) : null;
+  if (!parsed) return;
+  vidCur = { mod: modIdx, idx: vIdx };
+  vidEyebrow.textContent = `Module ${m.num} · ${m.short} · Lesson ${m.num}.${vIdx + 1}`;
+  vidTitle.textContent = v.title;
+  vidMeta.textContent = `${v.length ? v.length + ' · ' : ''}Source: ${parsed.label}`;
+  vidExt.href = v.url;
+  vidExt.textContent = parsed.label === 'YouTube' ? 'Watch on YouTube ↗' : `Open on ${parsed.label} ↗`;
+  vidStage.innerHTML = parsed.type === 'video'
+    ? `<video src="${escapeHtml(parsed.src)}" controls autoplay playsinline></video>`
+    : `<iframe src="${escapeHtml(parsed.src)}" title="${escapeHtml(v.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  const liveIndices = vids.map((item, idx) => (item.url && item.url.trim()) ? idx : -1).filter(idx => idx >= 0);
+  const pos = liveIndices.indexOf(vIdx);
+  vidPrev.disabled = pos <= 0;
+  vidNext.disabled = pos < 0 || pos >= liveIndices.length - 1;
+  vidModal.classList.add('open');
+  vidModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeVideoModal() {
+  vidStage.innerHTML = '';
+  vidModal.classList.remove('open');
+  vidModal.setAttribute('aria-hidden', 'true');
+}
+
+document.getElementById('vid-close').onclick = closeVideoModal;
+vidModal.addEventListener('click', e => { if (e.target === vidModal) closeVideoModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && vidModal.classList.contains('open')) closeVideoModal(); });
+vidPrev.onclick = () => {
+  const vids = MODULES[vidCur.mod].videos || [];
+  const live = vids.map((x, i) => (x.url && x.url.trim()) ? i : -1).filter(i => i >= 0);
+  const p = live.indexOf(vidCur.idx);
+  if (p > 0) openVideoLesson(vidCur.mod, live[p - 1]);
+};
+vidNext.onclick = () => {
+  const vids = MODULES[vidCur.mod].videos || [];
+  const live = vids.map((x, i) => (x.url && x.url.trim()) ? i : -1).filter(i => i >= 0);
+  const p = live.indexOf(vidCur.idx);
+  if (p >= 0 && p < live.length - 1) openVideoLesson(vidCur.mod, live[p + 1]);
+};
+
 function renderMod(idx) {
   activeMod = (idx + MODULES.length) % MODULES.length;
   const m = MODULES[activeMod];
+  const vCount = Array.isArray(m.videos) ? m.videos.length : 0;
   document.querySelectorAll('#mod-tabs .step-tab').forEach((b, i) => {
     b.classList.toggle('active', i === activeMod);
     b.setAttribute('aria-selected', i === activeMod ? 'true' : 'false');
@@ -868,6 +1256,7 @@ function renderMod(idx) {
         <span>Level: ${m.level}</span>
         <span>Duration: ${m.duration}</span>
         <span>Format: Live Lab</span>
+        ${vCount ? `<span>🎥 ${vCount} Video Lessons</span>` : ''}
       </div>
       <p>${m.desc}</p>
       <ul class="step-points">${m.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
@@ -887,9 +1276,13 @@ function renderMod(idx) {
         <div><strong>Key Outcome:</strong> ${m.outcome}</div>
       </div>
     </div>
+    ${renderVideosBlock(m)}
   `;
   document.getElementById('mod-prev').onclick = () => renderMod(activeMod - 1);
   document.getElementById('mod-next').onclick = () => renderMod(activeMod + 1);
+  modPanel.querySelectorAll('.mv-card.live').forEach(btn => {
+    btn.onclick = () => openVideoLesson(activeMod, Number(btn.dataset.vidx));
+  });
   document.getElementById('cb-copy-btn').onclick = () => {
     const btn = document.getElementById('cb-copy-btn');
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1046,6 +1439,463 @@ document.getElementById('fc-next').onclick = () => { stopFc(); selectFc(fcIdx + 
 document.getElementById('fc-reset').onclick = () => { stopFc(); selectFc(0); };
 
 selectFc(0);
+
+// Google Sign-In Gate + Admin Email Notification + Export PDF Options Modal
+(function(){
+  const CFG = window.NEXORAVC_PDF_EXPORT_CONFIG || {
+    googleClientId: '',
+    notifyApiUrl: '',
+    adminEmail: 'nexoravc@gmail.com'
+  };
+  const SESSION_KEY = 'nexoravc_pdf_guser';
+  const gModal = document.getElementById('gauth-modal');
+  const gBtnWrap = document.getElementById('g-signin-btn');
+  const gStatus = document.getElementById('gauth-status');
+  const gSetup = document.getElementById('gauth-setup');
+
+  const modal = document.getElementById('pdf-modal');
+  const userBar = document.getElementById('pdf-user-bar');
+  const userAvatar = document.getElementById('pdf-user-avatar');
+  const userName = document.getElementById('pdf-user-name');
+  const userEmail = document.getElementById('pdf-user-email');
+  const printRoot = document.getElementById('print-root');
+  const currentLbl = document.getElementById('pdf-current-label');
+  const includeCodeEl = document.getElementById('pdf-include-code');
+  const codeWrap = document.getElementById('pdf-code-wrap');
+  let orientation = 'portrait';
+  let pageStyleEl = null;
+  let savedTitle = document.title;
+  let gsiInitialized = false;
+
+  function loadSessionUser() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return (parsed && parsed.email) ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveSessionUser(userObj) {
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(userObj)); } catch (e) {}
+  }
+
+  function clearSessionUser() {
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+    if (window.google && google.accounts && google.accounts.id) {
+      try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+    }
+  }
+
+  function decodeJwtPayload(jwt) {
+    const parts = String(jwt || '').split('.');
+    if (parts.length !== 3) throw new Error('Invalid token format');
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+    const json = decodeURIComponent(
+      atob(padded).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')
+    );
+    return JSON.parse(json);
+  }
+
+  async function notifyAdmin(eventType, user, details) {
+    const apiBase = (CFG.notifyApiUrl || '').trim().replace(/\/+$/, '');
+    const payloadDetails = {
+      page: 'Advanced MS Excel & VBA Macro (excel-vba-macro.html)',
+      url: window.location.href,
+      ...(details || {})
+    };
+
+    if (apiBase) {
+      const res = await fetch(`${apiBase}/notify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event: eventType,
+          credential: user.credential || '',
+          details: payloadDetails
+        })
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || `Notification server error (${res.status})`);
+      }
+      return res.json();
+    }
+
+    // Zero-backend fallback via FormSubmit AJAX (no Gmail API required)
+    const adminEmail = (CFG.adminEmail || 'nexoravc@gmail.com').trim();
+    const isExport = eventType === 'export';
+    const formPayload = {
+      _subject: isExport
+        ? `[NexoraVC PDF Export] ${user.name} exported ${payloadDetails.scopeLabel || 'PDF'}`
+        : `[NexoraVC Lead] ${user.name} signed in to Export PDF`,
+      _template: 'table',
+      _captcha: 'false',
+      Event: isExport ? 'PDF Exported' : 'Google Sign-In (Lead Captured)',
+      Name: user.name,
+      Email: user.email,
+      Page: payloadDetails.page,
+      Timestamp: new Date().toISOString()
+    };
+    if (isExport) {
+      formPayload['Selected Scope'] = payloadDetails.scopeLabel || payloadDetails.scope || '-';
+      formPayload.Orientation = payloadDetails.orientation || 'portrait';
+      formPayload['Code Snippets'] = payloadDetails.includeCode ? 'Included' : 'Hidden';
+    }
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(adminEmail)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(formPayload)
+    });
+    if (!res.ok) throw new Error(`Email notification failed (${res.status})`);
+    return res.json().catch(() => ({ ok: true }));
+  }
+
+  function renderUserBar(user) {
+    if (!user) {
+      userBar.classList.remove('show');
+      return;
+    }
+    userName.textContent = user.name || user.email;
+    userEmail.textContent = user.email;
+    if (user.picture) {
+      userAvatar.innerHTML = `<img src="${escapeHtml(user.picture)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;">`;
+    } else {
+      userAvatar.textContent = (user.name || user.email || 'U').charAt(0).toUpperCase();
+    }
+    userBar.classList.add('show');
+  }
+
+  function setGStatus(msg, isErr) {
+    gStatus.textContent = msg || '';
+    gStatus.classList.toggle('err', Boolean(isErr));
+  }
+
+  function closeGAuthModal() {
+    gModal.classList.remove('open');
+    gModal.setAttribute('aria-hidden', 'true');
+  }
+
+  async function handleGoogleCredential(response) {
+    if (!response || !response.credential) {
+      setGStatus('Google sign-in did not return a valid token. Please try again.', true);
+      return;
+    }
+    setGStatus('Verifying account & notifying NexoraVC...', false);
+    try {
+      const claims = decodeJwtPayload(response.credential);
+      if (!claims.email) throw new Error('Email missing from Google profile');
+      const user = {
+        sub: claims.sub || '',
+        email: claims.email,
+        name: claims.name || claims.email,
+        picture: claims.picture || '',
+        credential: response.credential
+      };
+      // Send admin notification on login (captures lead). If worker verification rejects, block login.
+      const usingWorker = Boolean((CFG.notifyApiUrl || '').trim());
+      if (usingWorker) {
+        await notifyAdmin('login', user, {});
+      } else {
+        notifyAdmin('login', user, {}).catch(() => {});
+      }
+      saveSessionUser(user);
+      setGStatus('', false);
+      closeGAuthModal();
+      openPdfOptionsModal(user);
+    } catch (err) {
+      setGStatus(err.message || 'Sign-in verification failed. Please try again.', true);
+    }
+  }
+
+  function mountGoogleButton() {
+    const clientId = (CFG.googleClientId || '').trim();
+    if (!clientId) {
+      gBtnWrap.innerHTML = '';
+      gSetup.style.display = 'block';
+      setGStatus('', false);
+      return;
+    }
+    gSetup.style.display = 'none';
+    if (window.location.protocol === 'file:') {
+      gBtnWrap.innerHTML = '';
+      setGStatus('Open this page via http://localhost or https:// (Google Sign-In does not run from file://).', true);
+      return;
+    }
+    const tryRender = (attemptsLeft) => {
+      if (window.google && google.accounts && google.accounts.id) {
+        if (!gsiInitialized) {
+          google.accounts.id.initialize({
+            client_id: clientId,
+            callback: handleGoogleCredential,
+            auto_select: false
+          });
+          gsiInitialized = true;
+        }
+        gBtnWrap.innerHTML = '';
+        google.accounts.id.renderButton(gBtnWrap, {
+          theme: 'filled_blue',
+          size: 'large',
+          shape: 'pill',
+          text: 'continue_with',
+          width: 280
+        });
+        setGStatus('', false);
+      } else if (attemptsLeft > 0) {
+        setGStatus('Loading Google Sign-In...', false);
+        setTimeout(() => tryRender(attemptsLeft - 1), 250);
+      } else {
+        setGStatus('Unable to load Google Sign-In. Please check your connection and try again.', true);
+      }
+    };
+    tryRender(16);
+  }
+
+  function openExportFlow() {
+    const existing = loadSessionUser();
+    if (existing) {
+      openPdfOptionsModal(existing);
+      return;
+    }
+    setGStatus('', false);
+    gModal.classList.add('open');
+    gModal.setAttribute('aria-hidden', 'false');
+    mountGoogleButton();
+  }
+
+  function selectedScope() {
+    const el = document.querySelector('input[name="pdfScope"]:checked');
+    return el ? el.value : 'full';
+  }
+
+  function syncOptionsUI() {
+    const scope = selectedScope();
+    document.querySelectorAll('#pdf-opts .pdf-opt').forEach(lbl => {
+      lbl.classList.toggle('selected', lbl.querySelector('input').checked);
+    });
+    const codeRelevant = scope === 'full' || scope === 'modules' || scope === 'current';
+    codeWrap.classList.toggle('disabled', !codeRelevant);
+  }
+
+  function openPdfOptionsModal(user) {
+    renderUserBar(user || loadSessionUser());
+    const m = MODULES[activeMod];
+    currentLbl.textContent = `Current Module Only (Module ${m.num} · ${m.short})`;
+    syncOptionsUI();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closePdfModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  function renderModCard(m, includeCode) {
+    const liveVids = (m.videos || []).filter(v => v.url && v.url.trim());
+    return `
+      <div class="pr-mod">
+        <div class="pr-mod-head">
+          <h3>Module ${m.num} — ${escapeHtml(m.title)}</h3>
+          <span class="pr-mod-meta">${escapeHtml(m.level)} · ${escapeHtml(m.duration)}</span>
+        </div>
+        <p>${escapeHtml(m.desc)}</p>
+        <ul>${m.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+        ${includeCode ? `
+          <div class="pr-code">
+            <div class="pr-code-lbl">${escapeHtml(m.codeLabel)}</div>
+            <pre>${escapeHtml(m.code)}</pre>
+          </div>
+        ` : ''}
+        <div class="pr-lab"><strong>Hands-On Lab:</strong> ${escapeHtml(m.lab)} &nbsp;|&nbsp; <strong>Outcome:</strong> ${escapeHtml(m.outcome)}${liveVids.length ? ` &nbsp;|&nbsp; <strong>Videos:</strong> ${liveVids.map(v => escapeHtml(v.title)).join(', ')}` : ''}</div>
+      </div>
+    `;
+  }
+
+  function buildProjectsHtml() {
+    const cards = Array.from(document.querySelectorAll('#projects .card')).map(c => {
+      const badge = c.querySelector('.num-badge')?.textContent || '';
+      const title = c.querySelector('h3')?.textContent || '';
+      const desc = c.querySelector('p')?.innerHTML || '';
+      const tags = Array.from(c.querySelectorAll('.proj-tags span')).map(s => s.textContent).join(' · ');
+      return `<div class="pr-card"><h4>${escapeHtml(badge)} — ${escapeHtml(title)}</h4><p>${desc}</p><div class="pr-tags">${escapeHtml(tags)}</div></div>`;
+    }).join('');
+    return `<div class="pr-section"><h2 class="pr-sec-title">6 Real-World Capstone Projects</h2><div class="pr-grid-3">${cards}</div></div>`;
+  }
+
+  function buildCheatSheetHtml() {
+    const cards = Array.from(document.querySelectorAll('#cheatsheet .card')).map(c => {
+      const title = c.querySelector('h3')?.textContent || '';
+      const items = Array.from(c.querySelectorAll('li')).map(li => `<li>${li.innerHTML}</li>`).join('');
+      return `<div class="pr-card"><h4>${escapeHtml(title)}</h4><ul>${items}</ul></div>`;
+    }).join('');
+    return `<div class="pr-section"><h2 class="pr-sec-title">Essential Excel &amp; VBA Quick-Reference Cheat Sheet</h2><div class="pr-grid-2">${cards}</div></div>`;
+  }
+
+  function buildDeliveryHtml() {
+    const cards = Array.from(document.querySelectorAll('#delivery .card')).map(c => {
+      const title = c.querySelector('h3')?.textContent || '';
+      const desc = c.querySelector('p')?.textContent || '';
+      const items = Array.from(c.querySelectorAll('li')).map(li => `<li>${li.innerHTML}</li>`).join('');
+      return `<div class="pr-card"><h4>${escapeHtml(title)}</h4><p>${escapeHtml(desc)}</p><ul>${items}</ul></div>`;
+    }).join('');
+    return `<div class="pr-section"><h2 class="pr-sec-title">Training Delivery Formats</h2><div class="pr-grid-3">${cards}</div></div>`;
+  }
+
+  function buildComparisonHtml() {
+    const table = document.querySelector('table.cmp');
+    if (!table) return '';
+    return `<div class="pr-section"><h2 class="pr-sec-title">Manual Spreadsheets vs. Advanced Excel vs. VBA Macros</h2><table class="pr-table">${table.innerHTML}</table></div>`;
+  }
+
+  function buildPrintHtml(scope, includeCode, user) {
+    const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const subtitleMap = {
+      full: 'Complete Curriculum Brochure · 8 Modules, Capstones & Reference',
+      modules: 'Syllabus & Lab Guide · All 8 Modules',
+      current: `Module Handout · Module ${MODULES[activeMod].num} — ${MODULES[activeMod].title}`,
+      cheatsheet: 'Trainee Desk Reference · Essential Formulas & VBA',
+      projects: 'Applied Learning Pack · 6 Capstone Projects'
+    };
+
+    let body = '';
+    if (scope === 'full') {
+      body += `
+        <div class="pr-kpis">
+          <div class="pr-kpi"><strong>8 Modules</strong><span>Formulas to full VBA</span></div>
+          <div class="pr-kpi"><strong>40+ Labs</strong><span>Guided practice files</span></div>
+          <div class="pr-kpi"><strong>6 Projects</strong><span>Real-world capstones</span></div>
+          <div class="pr-kpi"><strong>10× Faster</strong><span>Automated MIS reports</span></div>
+        </div>
+      `;
+      body += buildComparisonHtml();
+      body += `<div class="pr-section"><h2 class="pr-sec-title">Complete 8-Module Syllabus</h2>${MODULES.map(m => renderModCard(m, includeCode)).join('')}</div>`;
+      body += buildProjectsHtml();
+      body += buildCheatSheetHtml();
+      body += buildDeliveryHtml();
+    } else if (scope === 'modules') {
+      body += `<div class="pr-section"><h2 class="pr-sec-title">All 8 Modules${includeCode ? ' & Code Labs' : ''}</h2>${MODULES.map(m => renderModCard(m, includeCode)).join('')}</div>`;
+    } else if (scope === 'current') {
+      body += `<div class="pr-section"><h2 class="pr-sec-title">Module Details</h2>${renderModCard(MODULES[activeMod], includeCode)}</div>`;
+    } else if (scope === 'cheatsheet') {
+      body += buildCheatSheetHtml();
+    } else if (scope === 'projects') {
+      body += buildProjectsHtml();
+    }
+
+    return `
+      <div class="pr-header">
+        <div>
+          <div class="pr-eyebrow">NexoraVC · Program 10 Training Pack</div>
+          <h1>Advanced MS Excel &amp; VBA Macro</h1>
+          <p>${escapeHtml(subtitleMap[scope])}</p>
+        </div>
+        <div class="pr-meta">
+          <strong>nexoravc@gmail.com</strong>
+          Exported: ${escapeHtml(today)}
+          ${user && user.email ? `<br>For: ${escapeHtml(user.email)}` : ''}
+        </div>
+      </div>
+      ${body}
+      <div class="pr-footer">
+        <span>© 2026 NexoraVC · Open Industrial Digital Platform</span>
+        <span>${user && user.email ? `Prepared for ${escapeHtml(user.email)}` : 'Advanced MS Excel &amp; VBA Macro Training'}</span>
+      </div>
+    `;
+  }
+
+  function cleanupPrint() {
+    document.body.classList.remove('pdf-exporting');
+    if (pageStyleEl) { pageStyleEl.remove(); pageStyleEl = null; }
+    document.title = savedTitle;
+  }
+
+  function runPdfExport() {
+    const user = loadSessionUser();
+    if (!user) {
+      closePdfModal();
+      openExportFlow();
+      return;
+    }
+
+    const scope = selectedScope();
+    const includeCode = includeCodeEl.checked;
+    const scopeLabelMap = {
+      full: 'Full Curriculum Pack',
+      modules: 'All 8 Modules + Code Labs',
+      current: `Module ${MODULES[activeMod].num} — ${MODULES[activeMod].short}`,
+      cheatsheet: 'Quick-Reference Cheat Sheet',
+      projects: '6 Capstone Projects'
+    };
+    const titleSuffix = {
+      full: 'Full_Curriculum',
+      modules: 'All_8_Modules',
+      current: `Module_${MODULES[activeMod].num}_${MODULES[activeMod].short.replace(/[^a-z0-9]+/gi, '_')}`,
+      cheatsheet: 'Cheat_Sheet',
+      projects: 'Capstone_Projects'
+    }[scope];
+
+    // Non-blocking admin alert with selected PDF export details
+    notifyAdmin('export', user, {
+      scope,
+      scopeLabel: scopeLabelMap[scope],
+      orientation,
+      includeCode
+    }).catch(() => {});
+
+    printRoot.innerHTML = buildPrintHtml(scope, includeCode, user);
+    savedTitle = document.title;
+    document.title = `NexoraVC_Excel_VBA_${titleSuffix}`;
+
+    if (pageStyleEl) pageStyleEl.remove();
+    pageStyleEl = document.createElement('style');
+    pageStyleEl.textContent = `@page { size: A4 ${orientation}; margin: 12mm; }`;
+    document.head.appendChild(pageStyleEl);
+
+    closePdfModal();
+    document.body.classList.add('pdf-exporting');
+
+    const onAfter = () => {
+      window.removeEventListener('afterprint', onAfter);
+      cleanupPrint();
+    };
+    window.addEventListener('afterprint', onAfter);
+
+    setTimeout(() => {
+      window.print();
+    }, 60);
+  }
+
+  document.getElementById('export-pdf-btn').onclick = openExportFlow;
+  document.getElementById('export-pdf-hero').onclick = openExportFlow;
+  document.getElementById('gauth-close').onclick = closeGAuthModal;
+  gModal.addEventListener('click', e => { if (e.target === gModal) closeGAuthModal(); });
+  document.getElementById('pdf-signout').onclick = () => {
+    clearSessionUser();
+    closePdfModal();
+    openExportFlow();
+  };
+  document.getElementById('pdf-close').onclick = closePdfModal;
+  document.getElementById('pdf-cancel').onclick = closePdfModal;
+  document.getElementById('pdf-confirm').onclick = runPdfExport;
+  modal.addEventListener('click', e => { if (e.target === modal) closePdfModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (gModal.classList.contains('open')) closeGAuthModal();
+      if (modal.classList.contains('open')) closePdfModal();
+    }
+  });
+  document.querySelectorAll('input[name="pdfScope"]').forEach(r => r.addEventListener('change', syncOptionsUI));
+  document.querySelectorAll('#pdf-orient button').forEach(btn => {
+    btn.onclick = () => {
+      orientation = btn.dataset.orient;
+      document.querySelectorAll('#pdf-orient button').forEach(b => b.classList.toggle('active', b === btn));
+    };
+  });
+})();
 </script>
 </body>
 </html>
