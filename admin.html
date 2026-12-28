@@ -70,7 +70,6 @@ a{color:inherit;text-decoration:none}
 }
 </style>
 <script src="ats-config.js"></script>
-<script src="admin-config.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -133,11 +132,21 @@ a{color:inherit;text-decoration:none}
 (function () {
   const SESSION_KEY = "nexoravc_topcon_auth";
   const USER_KEY = "nexoravc_admin_user";
-  const TOKEN_KEY = "nexoravc_admin_token";
-  const isFileOrigin = location.protocol === "file:";
-  const credMode = isFileOrigin ? "omit" : "include";
+  const FAIL_KEY = "nexoravc_admin_fails";
+  const LOCK_KEY = "nexoravc_admin_lock_until";
+  const MAX_ATTEMPTS = 5;
+  const LOCK_MS = 2 * 60 * 1000;
 
-  const authBase = ((window.NEXORAVC_ADMIN_CONFIG && window.NEXORAVC_ADMIN_CONFIG.authApiUrl) || "").trim().replace(/\/+$/, "");
+  // Client-side authorized users (salted PBKDF2-SHA256, 100,000 iterations)
+  // Note: static browser-side checks are a light UI gate only, not server-side security.
+  const USERS = [
+    {
+      id: "Priya",
+      salt: "cf6c24e7552fc4b0debd01f721192c63",
+      hash: "71f1912d2ae55c343cf7b4a9ce52656d81c177731db2253e78b6c40e1d7b617e"
+    }
+  ];
+
   const atsBase = ((window.NEXORAVC_ATS_CONFIG && window.NEXORAVC_ATS_CONFIG.apiBaseUrl) || "").trim().replace(/\/+$/, "");
   document.getElementById("ats-link").href = atsBase ? atsBase + "/" : "http://127.0.0.1:3456/";
 
@@ -151,13 +160,41 @@ a{color:inherit;text-decoration:none}
   const submitBtn = document.getElementById("submit-btn");
   const welcomeLine = document.getElementById("welcome-line");
 
-  if (authBase) {
-    modeNote.className = "mode-note cf";
-    modeNote.innerHTML = "<span>🛡️</span><span>Secured by <strong>Cloudflare Worker</strong> backend authentication.</span>";
-  } else {
-    modeNote.className = "mode-note local";
-    modeNote.innerHTML = "<span>⚠️</span><span>Auth backend URL is missing in <code>admin-config.js</code>.</span>";
-    submitBtn.disabled = true;
+  modeNote.className = "mode-note local";
+  modeNote.innerHTML = "<span>🔐</span><span>Direct browser authentication (PBKDF2-SHA256). No external auth server required.</span>";
+
+  function hexToBytes(hex) {
+    const clean = (hex || "").trim();
+    const out = new Uint8Array(clean.length / 2);
+    for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.substr(i * 2, 2), 16);
+    return out;
+  }
+
+  function bytesToHex(buf) {
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function timingSafeEqual(a, b) {
+    if (a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
+  }
+
+  async function derivePbkdf2(password, saltHex) {
+    const key = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(password),
+      "PBKDF2",
+      false,
+      ["deriveBits"]
+    );
+    const bits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", hash: "SHA-256", salt: hexToBytes(saltHex), iterations: 100000 },
+      key,
+      256
+    );
+    return bytesToHex(bits);
   }
 
   function showPanel(user) {
@@ -190,20 +227,21 @@ a{color:inherit;text-decoration:none}
     this.textContent = show ? "Hide" : "Show";
   };
 
-  document.getElementById("logout-btn").onclick = async function () {
-    if (authBase) {
-      try {
-        await fetch(authBase + "/api/logout", { method: "POST", credentials: credMode });
-      } catch (e) {}
-    }
+  document.getElementById("logout-btn").onclick = function () {
     sessionStorage.removeItem(SESSION_KEY);
     sessionStorage.removeItem(USER_KEY);
-    sessionStorage.removeItem(TOKEN_KEY);
     showLogin();
   };
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
+    const lockUntil = Number(sessionStorage.getItem(LOCK_KEY) || 0);
+    if (lockUntil && Date.now() < lockUntil) {
+      const secs = Math.ceil((lockUntil - Date.now()) / 1000);
+      showError(`Too many failed attempts. Try again in ${secs}s.`);
+      return;
+    }
+
     const id = idInp.value.trim();
     const pw = pwInp.value;
     errEl.textContent = "";
@@ -211,59 +249,47 @@ a{color:inherit;text-decoration:none}
     submitBtn.textContent = "Verifying…";
 
     try {
-      if (!authBase) {
-        showError("Authentication backend is not configured.");
+      if (!window.crypto || !crypto.subtle) {
+        showError("Web Crypto API is unavailable in this browser.");
         return;
       }
-      const res = await fetch(authBase + "/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: credMode,
-        body: JSON.stringify({ id, password: pw })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        showError(data.error || "Invalid ID or password.");
+      let matchedUser = null;
+      for (const user of USERS) {
+        const idOk = timingSafeEqual(id, user.id);
+        const derived = await derivePbkdf2(pw, user.salt);
+        const pwOk = timingSafeEqual(derived, user.hash.toLowerCase());
+        if (idOk && pwOk) matchedUser = user.id;
+      }
+      if (!matchedUser) {
+        const fails = Number(sessionStorage.getItem(FAIL_KEY) || 0) + 1;
+        sessionStorage.setItem(FAIL_KEY, String(fails));
+        if (fails >= MAX_ATTEMPTS) {
+          sessionStorage.setItem(LOCK_KEY, String(Date.now() + LOCK_MS));
+          sessionStorage.removeItem(FAIL_KEY);
+          showError("Too many failed attempts. Please wait 2 minutes.");
+        } else {
+          showError("Invalid ID or password.");
+        }
         return;
       }
+      sessionStorage.removeItem(FAIL_KEY);
+      sessionStorage.removeItem(LOCK_KEY);
       sessionStorage.setItem(SESSION_KEY, "1");
-      sessionStorage.setItem(USER_KEY, data.user || id);
-      if (data.token) sessionStorage.setItem(TOKEN_KEY, data.token);
-      showPanel(data.user || id);
+      sessionStorage.setItem(USER_KEY, matchedUser);
+      showPanel(matchedUser);
     } catch (err) {
-      showError("Could not reach authentication server. Please try again.");
+      showError("Authentication check failed. Please try again.");
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "Sign In to Admin →";
     }
   });
 
-  // Check existing session on page load
-  (async function checkSession() {
-    if (authBase) {
-      try {
-        const savedToken = sessionStorage.getItem(TOKEN_KEY) || "";
-        const headers = savedToken ? { Authorization: "Bearer " + savedToken } : {};
-        const res = await fetch(authBase + "/api/session", { credentials: credMode, headers });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.authenticated) {
-            sessionStorage.setItem(SESSION_KEY, "1");
-            sessionStorage.setItem(USER_KEY, data.user || "");
-            return showPanel(data.user || "");
-          }
-        }
-      } catch (e) {}
-      sessionStorage.removeItem(SESSION_KEY);
-      sessionStorage.removeItem(USER_KEY);
-      sessionStorage.removeItem(TOKEN_KEY);
-      showLogin();
-    } else if (sessionStorage.getItem(SESSION_KEY) === "1") {
-      showPanel(sessionStorage.getItem(USER_KEY) || "");
-    } else {
-      showLogin();
-    }
-  })();
+  if (sessionStorage.getItem(SESSION_KEY) === "1") {
+    showPanel(sessionStorage.getItem(USER_KEY) || "");
+  } else {
+    showLogin();
+  }
 })();
 </script>
 </body>

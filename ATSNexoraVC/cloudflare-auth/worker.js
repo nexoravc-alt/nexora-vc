@@ -9,6 +9,9 @@
 //   ADMIN_SALT            random hex string
 //   ADMIN_PASSWORD_HASH   PBKDF2-SHA256 (100000 iters) hex derived from password + salt
 //   SESSION_SECRET        random 32+ byte hex secret for signing cookies
+//
+// Optional Secret for additional users:
+//   EXTRA_USERS_JSON      JSON array of [{"id":"...","salt":"<hex>","hash":"<pbkdf2-hex>"}]
 
 const COOKIE_NAME = "nxv_admin_session";
 const MAX_ATTEMPTS = 5;
@@ -182,19 +185,50 @@ export default {
 
       const id = String(body.id || "").trim();
       const pw = String(body.password || "");
-      const idOk = timingSafeEqual(id, String(env.ADMIN_ID).trim());
-      const derived = await derivePbkdf2(pw, env.ADMIN_SALT);
-      const pwOk = timingSafeEqual(derived, String(env.ADMIN_PASSWORD_HASH).trim().toLowerCase());
 
-      if (!idOk || !pwOk) {
+      const candidates = [
+        {
+          id: String(env.ADMIN_ID).trim(),
+          salt: String(env.ADMIN_SALT),
+          hash: String(env.ADMIN_PASSWORD_HASH).trim().toLowerCase()
+        }
+      ];
+      if (env.EXTRA_USERS_JSON) {
+        try {
+          const extra = JSON.parse(env.EXTRA_USERS_JSON);
+          if (Array.isArray(extra)) {
+            for (const u of extra) {
+              if (u && u.id && u.salt && u.hash) {
+                candidates.push({
+                  id: String(u.id).trim(),
+                  salt: String(u.salt),
+                  hash: String(u.hash).trim().toLowerCase()
+                });
+              }
+            }
+          }
+        } catch {
+          return json({ error: "Additional users configuration is invalid." }, 500, cors);
+        }
+      }
+
+      let matchedUser = null;
+      for (const user of candidates) {
+        const idOk = timingSafeEqual(id, user.id);
+        const derived = await derivePbkdf2(pw, user.salt);
+        const pwOk = timingSafeEqual(derived, user.hash);
+        if (idOk && pwOk) matchedUser = user.id;
+      }
+
+      if (!matchedUser) {
         recordFailure(ip);
         return json({ error: "Invalid ID or password." }, 401, cors);
       }
 
       attempts.delete(ip);
-      const token = await createSessionToken(id, env.SESSION_SECRET, ttlSec);
+      const token = await createSessionToken(matchedUser, env.SESSION_SECRET, ttlSec);
       const cookie = `${COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; Max-Age=${ttlSec}; HttpOnly; Secure; SameSite=None`;
-      return json({ ok: true, user: id, token }, 200, { ...cors, "Set-Cookie": cookie });
+      return json({ ok: true, user: matchedUser, token }, 200, { ...cors, "Set-Cookie": cookie });
     }
 
     // POST /api/logout
