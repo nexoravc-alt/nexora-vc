@@ -461,7 +461,33 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 .nx-footer-soc-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#eaf3fa;font-size:13px;font-weight:650;line-height:1;transition:.2s}
 .nx-footer-soc-btn svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
 .nx-footer-soc-btn:hover{transform:translateY(-2px);color:#fff}
+.nx-footer-soc-btn.nx-admin{background:linear-gradient(135deg,#0d9488,#0f766e);border-color:rgba(100,225,223,.55);color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(13,148,136,.32)}
+.nx-footer-soc-btn.nx-admin svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nx-footer-soc-btn.nx-admin:hover{background:linear-gradient(135deg,#10b7a5,#0e7490);border-color:#64e1df;box-shadow:0 6px 18px rgba(16,183,165,.45)}
 .nx-footer-soc-btn.nx-linkedin{background:#0a66c2;border-color:#0a66c2;color:#fff;box-shadow:0 4px 14px rgba(10,102,194,.3)}
+.nx-admin-backdrop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,18,32,.78);backdrop-filter:blur(6px)}
+.nx-admin-backdrop.open{display:flex}
+.nx-admin-card{width:min(440px,100%);background:#0b1f33;color:#f1f5f9;border:1px solid rgba(100,225,223,.32);border-radius:18px;padding:26px 24px;box-shadow:0 24px 64px rgba(0,0,0,.55);position:relative;font-family:Inter,Segoe UI,Arial,sans-serif}
+.nx-admin-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.08);color:#cbd5e1;border:none;width:32px;height:32px;border-radius:50%;font-size:19px;cursor:pointer}
+.nx-admin-badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#64e1df;background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.28);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.nx-admin-card h3{margin:0 0 6px;font-size:21px;color:#fff}
+.nx-admin-card p{margin:0 0 18px;font-size:13px;color:#b8cfe0;line-height:1.5}
+.nx-admin-field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.nx-admin-field label{font-size:12px;font-weight:650;color:#dbeafe}
+.nx-admin-input-wrap{position:relative}
+.nx-admin-input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(6,16,28,.78);color:#fff;font-size:14px;outline:none}
+.nx-admin-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;font-size:11.5px;font-weight:700;cursor:pointer}
+.nx-admin-err{min-height:18px;font-size:12.5px;font-weight:600;color:#fca5a5;margin-bottom:10px}
+.nx-admin-submit{width:100%;padding:11px;border-radius:11px;border:none;background:linear-gradient(135deg,#10b7a5,#0e7490);color:#06202b;font-size:14px;font-weight:800;cursor:pointer}
+.nx-admin-links{display:grid;gap:10px;margin-bottom:16px}
+.nx-admin-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(100,225,223,.24);color:#f8fafc;text-decoration:none}
+.nx-admin-link strong{display:block;font-size:14px;color:#fff}
+.nx-admin-link small{display:block;font-size:11.5px;color:#9db6ca;margin-top:2px}
+.nx-admin-link-arr{font-size:16px;font-weight:800;color:#64e1df}
+.nx-admin-foot{display:flex;justify-content:flex-end}
+.nx-admin-lock-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#cbd5e1;font-size:12px;font-weight:700;padding:7px 12px;border-radius:9px;cursor:pointer}
+@keyframes nxAdminShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.nx-admin-card.shake{animation:nxAdminShake .32s ease}
 .nx-footer-soc-btn.nx-whatsapp{background:#1fa855;border-color:#1fa855;color:#fff;box-shadow:0 4px 14px rgba(37,211,102,.28)}
 .nx-footer-soc-btn.nx-mail{background:#fff;border-color:rgba(255,255,255,.9);color:#202124;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .nx-footer-soc-btn.nx-mail svg{fill:none}
@@ -661,6 +687,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
     <div class="nx-footer-bottom">
       <div class="nx-footer-copy">© 2026 NEXORAVC PRIVATE LIMITED. All rights reserved.</div>
       <div class="nx-footer-socials">
+        <a class="nx-footer-soc-btn nx-admin" href="admin.html" aria-label="Open NexoraVC Admin Login Page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9a2 2 0 1 1 4 0v2"/></svg><span>Admin</span>
+        </a>
         <a class="nx-footer-soc-btn nx-linkedin" href="https://www.linkedin.com/company/nexora-vc/posts/" target="_blank" rel="noopener noreferrer" aria-label="NexoraVC on LinkedIn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span>
         </a>

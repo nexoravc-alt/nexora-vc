@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Login | NexoraVC</title>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+:root{
+  --navy:#081524;--navy2:#0e243b;--teal:#10b7a5;--cyan:#64e1df;
+  --text:#f1f5f9;--muted:#9db6ca;--line:rgba(100,225,223,.24);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 78% 18%,rgba(16,183,165,.22),transparent 48%),radial-gradient(ellipse at 18% 85%,rgba(14,116,144,.22),transparent 48%),linear-gradient(145deg,#06101c 0%,#0b2036 60%,#083440 100%)}
+a{color:inherit;text-decoration:none}
+
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,44px);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(6,16,28,.55);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;color:#fff}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center}
+.brand small{display:block;color:var(--cyan);font-size:9.5px;letter-spacing:1.6px;font-weight:600}
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#dbeafe;font-size:13px;font-weight:600;transition:.18s}
+.back-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(100,225,223,.08)}
+
+.wrap{min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;padding:32px 18px}
+
+/* Login Card */
+.auth-card{width:min(440px,100%);background:rgba(11,31,51,.9);border:1px solid rgba(100,225,223,.3);border-radius:20px;padding:34px 30px;box-shadow:0 26px 70px rgba(0,0,0,.5);backdrop-filter:blur(12px)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--cyan);background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.28);padding:4px 11px;border-radius:999px;margin-bottom:14px}
+.auth-card h1{margin:0 0 6px;font-size:25px;letter-spacing:-.5px;color:#fff}
+.auth-card .sub{margin:0 0 22px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.mode-note{font-size:11.5px;padding:8px 11px;border-radius:9px;margin-bottom:18px;display:flex;align-items:center;gap:8px;line-height:1.4}
+.mode-note.cf{background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.35);color:#a7f3d0}
+.mode-note.local{background:rgba(245,158,11,.12);border:1px solid rgba(251,191,36,.32);color:#fde68a}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:15px}
+.field label{font-size:12.5px;font-weight:650;color:#dbeafe}
+.input-wrap{position:relative}
+.input{width:100%;padding:12px 13px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(6,16,28,.82);color:#fff;font-size:14.5px;outline:none;transition:.16s}
+.input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(100,225,223,.2)}
+.toggle-pw{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;font-size:12px;font-weight:700;cursor:pointer;padding:4px 6px}
+.toggle-pw:hover{color:var(--cyan)}
+.err{min-height:20px;font-size:12.5px;font-weight:600;color:#fca5a5;margin-bottom:10px}
+.submit{width:100%;padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,#10b7a5,#0e7490);color:#06202b;font-size:14.5px;font-weight:800;cursor:pointer;transition:.18s}
+.submit:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.submit:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.foot-note{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);font-size:11.5px;color:#7f9bb2;text-align:center}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.shake{animation:shake .32s ease}
+
+/* Authenticated Dashboard Panel */
+.panel-card{width:min(500px,100%);background:rgba(11,31,51,.9);border:1px solid rgba(100,225,223,.28);border-radius:22px;padding:34px 32px;box-shadow:0 26px 70px rgba(0,0,0,.5);backdrop-filter:blur(12px)}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.panel-head h1{margin:6px 0 4px;font-size:26px;letter-spacing:-.5px;color:#fff}
+.panel-head p{margin:0;font-size:13.5px;color:var(--muted)}
+.logout-btn{padding:9px 15px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e2e8f0;font-size:12.5px;font-weight:700;cursor:pointer;transition:.18s}
+.logout-btn:hover{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.45);color:#fecaca}
+
+.tool-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.tool-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid var(--line);transition:.2s}
+.tool-card:hover{background:rgba(16,183,165,.14);border-color:var(--cyan);transform:translateY(-3px)}
+.tool-ico{width:40px;height:40px;border-radius:11px;background:rgba(100,225,223,.14);border:1px solid rgba(100,225,223,.28);color:var(--cyan);display:grid;place-items:center;font-size:18px;font-weight:800}
+.tool-card h3{margin:2px 0 0;font-size:16px;color:#fff}
+.tool-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45;flex:1}
+.tool-go{font-size:12.5px;font-weight:750;color:var(--cyan);margin-top:4px}
+
+@media(max-width:600px){
+  .tool-grid{grid-template-columns:1fr}
+  .auth-card,.panel-card{padding:24px 20px}
+}
+</style>
+<script src="ats-config.js"></script>
+<script src="admin-config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="26" height="22"></span>
+    <span>NEXORAVC<small>ADMIN PORTAL</small></span>
+  </a>
+  <a class="back-btn" href="index.html">← Back to Website</a>
+</header>
+
+<main class="wrap">
+  <!-- Login View -->
+  <section class="auth-card" id="login-view" aria-labelledby="login-title">
+    <div class="badge">🔒 Restricted Access</div>
+    <h1 id="login-title">Admin Sign In</h1>
+    <p class="sub">Enter your NexoraVC administrator ID and password to unlock internal dashboards and training modules.</p>
+    <div class="mode-note local" id="mode-note"></div>
+
+    <form id="login-form" autocomplete="off">
+      <div class="field">
+        <label for="admin-id">Login ID</label>
+        <input class="input" id="admin-id" type="text" placeholder="Enter your admin ID" required autofocus />
+      </div>
+      <div class="field">
+        <label for="admin-pw">Password</label>
+        <div class="input-wrap">
+          <input class="input" id="admin-pw" type="password" placeholder="Enter your password" required style="padding-right:60px;" />
+          <button type="button" class="toggle-pw" id="toggle-pw">Show</button>
+        </div>
+      </div>
+      <div class="err" id="login-err" role="alert"></div>
+      <button type="submit" class="submit" id="submit-btn">Sign In to Admin →</button>
+    </form>
+    <div class="foot-note">Protected by NexoraVC Admin Gateway · Authorized personnel only</div>
+  </section>
+
+  <!-- Authenticated Panel View -->
+  <section class="panel-card" id="panel-view" style="display:none;">
+    <div class="panel-head">
+      <div>
+        <div class="badge">✓ Authenticated Session</div>
+        <h1>NexoraVC Admin Control Panel</h1>
+        <p id="welcome-line">Signed in as Administrator. Choose an internal workspace below.</p>
+      </div>
+      <button type="button" class="logout-btn" id="logout-btn">🔒 Lock / Sign Out</button>
+    </div>
+
+    <div class="tool-grid">
+      <a class="tool-card" id="ats-link" href="http://127.0.0.1:3456/" target="_blank" rel="noopener noreferrer">
+        <div class="tool-ico">📋</div>
+        <h3>ATSNexoraVC</h3>
+        <p>Applicant tracking pipeline, CV screening, interview scheduling &amp; candidate analytics.</p>
+        <span class="tool-go">Open ATS Workspace ↗</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const SESSION_KEY = "nexoravc_topcon_auth";
+  const USER_KEY = "nexoravc_admin_user";
+  const TOKEN_KEY = "nexoravc_admin_token";
+  const isFileOrigin = location.protocol === "file:";
+  const credMode = isFileOrigin ? "omit" : "include";
+
+  const authBase = ((window.NEXORAVC_ADMIN_CONFIG && window.NEXORAVC_ADMIN_CONFIG.authApiUrl) || "").trim().replace(/\/+$/, "");
+  const atsBase = ((window.NEXORAVC_ATS_CONFIG && window.NEXORAVC_ATS_CONFIG.apiBaseUrl) || "").trim().replace(/\/+$/, "");
+  document.getElementById("ats-link").href = atsBase ? atsBase + "/" : "http://127.0.0.1:3456/";
+
+  const loginView = document.getElementById("login-view");
+  const panelView = document.getElementById("panel-view");
+  const modeNote = document.getElementById("mode-note");
+  const form = document.getElementById("login-form");
+  const idInp = document.getElementById("admin-id");
+  const pwInp = document.getElementById("admin-pw");
+  const errEl = document.getElementById("login-err");
+  const submitBtn = document.getElementById("submit-btn");
+  const welcomeLine = document.getElementById("welcome-line");
+
+  if (authBase) {
+    modeNote.className = "mode-note cf";
+    modeNote.innerHTML = "<span>🛡️</span><span>Secured by <strong>Cloudflare Worker</strong> backend authentication.</span>";
+  } else {
+    modeNote.className = "mode-note local";
+    modeNote.innerHTML = "<span>⚠️</span><span>Auth backend URL is missing in <code>admin-config.js</code>.</span>";
+    submitBtn.disabled = true;
+  }
+
+  function showPanel(user) {
+    loginView.style.display = "none";
+    panelView.style.display = "block";
+    welcomeLine.textContent = user
+      ? `Signed in as ${user}. Choose an internal workspace below.`
+      : "Signed in as Administrator. Choose an internal workspace below.";
+  }
+
+  function showLogin() {
+    panelView.style.display = "none";
+    loginView.style.display = "block";
+    errEl.textContent = "";
+    pwInp.value = "";
+    setTimeout(() => idInp.focus(), 50);
+  }
+
+  function showError(msg) {
+    errEl.textContent = msg;
+    loginView.classList.remove("shake");
+    void loginView.offsetWidth;
+    loginView.classList.add("shake");
+    pwInp.select();
+  }
+
+  document.getElementById("toggle-pw").onclick = function () {
+    const show = pwInp.type === "password";
+    pwInp.type = show ? "text" : "password";
+    this.textContent = show ? "Hide" : "Show";
+  };
+
+  document.getElementById("logout-btn").onclick = async function () {
+    if (authBase) {
+      try {
+        await fetch(authBase + "/api/logout", { method: "POST", credentials: credMode });
+      } catch (e) {}
+    }
+    sessionStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(USER_KEY);
+    sessionStorage.removeItem(TOKEN_KEY);
+    showLogin();
+  };
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const id = idInp.value.trim();
+    const pw = pwInp.value;
+    errEl.textContent = "";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Verifying…";
+
+    try {
+      if (!authBase) {
+        showError("Authentication backend is not configured.");
+        return;
+      }
+      const res = await fetch(authBase + "/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: credMode,
+        body: JSON.stringify({ id, password: pw })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showError(data.error || "Invalid ID or password.");
+        return;
+      }
+      sessionStorage.setItem(SESSION_KEY, "1");
+      sessionStorage.setItem(USER_KEY, data.user || id);
+      if (data.token) sessionStorage.setItem(TOKEN_KEY, data.token);
+      showPanel(data.user || id);
+    } catch (err) {
+      showError("Could not reach authentication server. Please try again.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Sign In to Admin →";
+    }
+  });
+
+  // Check existing session on page load
+  (async function checkSession() {
+    if (authBase) {
+      try {
+        const savedToken = sessionStorage.getItem(TOKEN_KEY) || "";
+        const headers = savedToken ? { Authorization: "Bearer " + savedToken } : {};
+        const res = await fetch(authBase + "/api/session", { credentials: credMode, headers });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.authenticated) {
+            sessionStorage.setItem(SESSION_KEY, "1");
+            sessionStorage.setItem(USER_KEY, data.user || "");
+            return showPanel(data.user || "");
+          }
+        }
+      } catch (e) {}
+      sessionStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(USER_KEY);
+      sessionStorage.removeItem(TOKEN_KEY);
+      showLogin();
+    } else if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      showPanel(sessionStorage.getItem(USER_KEY) || "");
+    } else {
+      showLogin();
+    }
+  })();
+})();
+</script>
+</body>
+</html>
