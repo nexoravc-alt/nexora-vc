@@ -136,6 +136,17 @@ a{color:inherit;text-decoration:none}
 .fs-chips span{font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.26);color:#d7f5f3}
 .fs-preview{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 34px rgba(0,0,0,.35);display:block}
 .fs-preview img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+.fs-excel-mock{border-radius:14px;overflow:hidden;border:1px solid rgba(100,225,223,.32);box-shadow:0 14px 34px rgba(0,0,0,.35);background:#081829;display:block;color:#e2edf7;transition:transform .2s ease}
+.fs-excel-mock:hover{transform:translateY(-2px)}
+.fs-excel-top{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#0d243b;border-bottom:1px solid rgba(255,255,255,.1);font-size:11px;font-weight:700}
+.fs-excel-top span{font-size:9.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#06202b;background:var(--cyan);padding:2px 7px;border-radius:999px}
+.fs-excel-fx{padding:8px 12px;background:#06121f;border-bottom:1px solid rgba(255,255,255,.08);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;color:#8be9e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-excel-grid{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+.fs-excel-grid th{background:#0f2b44;color:#8cc8d6;padding:6px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+.fs-excel-grid td{padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.fs-excel-grid .ok{color:#5eead4;font-weight:700}
+.fs-excel-vba{padding:10px 12px;background:#050f1a;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;line-height:1.5;color:#cbd5e1}
+.fs-excel-vba b{color:#67e8f9}
 @media(max-width:920px){.featured-solar{grid-template-columns:1fr}}
 
 /* Protected Access Login Modal */
@@ -420,6 +431,7 @@ a{color:inherit;text-decoration:none}
             <li>VBA scripting, loops &amp; user forms</li>
             <li>One-click report &amp; shift automation</li>
           </ul>
+          <a class="prog-cta" href="excel-vba-macro.html">Open Full Curriculum →</a>
         </div>
       </article>
 
@@ -478,6 +490,47 @@ a{color:inherit;text-decoration:none}
       </div>
       <a class="fs-preview" href="solar-semiconductor.html" aria-label="Open Solar and Semiconductor TOPCon Curriculum">
         <img src="assets/training-solar-semiconductor.jpg" alt="Cleanroom engineer inspecting silicon wafer alongside solar cell equipment">
+      </a>
+    </div>
+
+    <div class="featured-solar" id="excel-vba-macro-curriculum">
+      <div>
+        <span class="eyebrow" style="font-size:11px;">Featured Curriculum · Program 10</span>
+        <h3>Advanced MS Excel &amp; VBA Macro — Spreadsheet &amp; Report Automation</h3>
+        <p>Explore the complete 8-module NexoraVC Excel &amp; VBA training track covering XLOOKUP, dynamic arrays, Power Query, executive Pivot dashboards, clean VBA scripting, UserForms, automated PDF/email dispatch, and 6 hands-on industrial capstone projects.</p>
+        <div class="fs-stats">
+          <div class="fs-stat"><strong>8 Modules</strong>Formulas to VBA</div>
+          <div class="fs-stat"><strong>40+ Labs</strong>Guided Workbooks</div>
+          <div class="fs-stat"><strong>6 Projects</strong>Real-World Templates</div>
+          <div class="fs-stat"><strong>10× Faster</strong>Automated MIS</div>
+        </div>
+        <div class="fs-chips">
+          <span>XLOOKUP</span>
+          <span>Dynamic Arrays</span>
+          <span>Power Query</span>
+          <span>Pivot Dashboards</span>
+          <span>VBA Loops</span>
+          <span>UserForms</span>
+          <span>PDF &amp; Email Bots</span>
+          <span>Audit Logs</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="excel-vba-macro.html">Explore Full Curriculum →</a>
+          <a class="btn outline" href="excel-vba-macro.html#automation-flow">Interactive Macro Pipeline</a>
+        </div>
+      </div>
+      <a class="fs-excel-mock" href="excel-vba-macro.html" aria-label="Open Advanced MS Excel and VBA Macro Curriculum">
+        <div class="fs-excel-top">Shift_MIS_Auto.xlsm <span>Macro Ready</span></div>
+        <div class="fs-excel-fx">fx  =XLOOKUP(A2, LineMaster!A:A, LineMaster!D:D)</div>
+        <table class="fs-excel-grid">
+          <thead><tr><th>Line</th><th>Output</th><th>OEE %</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>L-01</td><td>1,420</td><td>89.4%</td><td class="ok">ON TARGET</td></tr>
+            <tr><td>L-02</td><td>1,505</td><td>92.1%</td><td class="ok">ON TARGET</td></tr>
+            <tr><td>L-03</td><td>1,390</td><td>88.7%</td><td class="ok">ON TARGET</td></tr>
+          </tbody>
+        </table>
+        <div class="fs-excel-vba"><b>Sub</b> ExportShiftReport()<br>&nbsp;&nbsp;ws.ExportAsFixedFormat xlTypePDF, "Shift.pdf"<br><b>End Sub</b></div>
       </a>
     </div>
   </div>

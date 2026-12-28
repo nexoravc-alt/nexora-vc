@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nexoravc Advanced MS Excel & VBA Macro Training: Complete 8-module curriculum covering XLOOKUP, dynamic arrays, Power Query, Pivot dashboards, VBA scripting, UserForms, automated reporting, and 6 hands-on capstone projects.">
+<title>Advanced MS Excel &amp; VBA Macro Training | Nexoravc</title>
+<style>
+:root{--navy:#081524;--navy2:#10243a;--teal:#10b7a5;--cyan:#64e1df;--ink:#142338;--muted:#627287;--bg:#f5f8fb;--white:#fff;--line:#e2e9ef;--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:white;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.container{width:min(1240px,94%);margin:auto}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:30;background:#081524;color:white;border-bottom:1px solid #ffffff1a}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.7px;font-weight:600}
+.nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#06202b;padding:11px 18px;border-radius:12px;font-weight:750;font-size:14px;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
+.btn:hover{transform:translateY(-2px);background:#55d9ca}
+.btn.outline{background:transparent;border-color:#ffffff55;color:white}
+.btn.outline:hover{background:#ffffff14;border-color:var(--cyan);color:var(--cyan)}
+.btn.secondary{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--teal);color:#078e85;background:#f4fbfa}
+.btn.sm{padding:8px 14px;font-size:12.5px;border-radius:10px}
+
+/* Hero */
+.hero{background:radial-gradient(ellipse at 78% 28%,#18445f 0%,transparent 52%),linear-gradient(130deg,#071422,#102b43 72%,#083c4c);color:white;padding:64px 0 58px;overflow:hidden}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--cyan);font-size:13px;font-weight:600;margin-bottom:14px;opacity:.92}
+.back-link:hover{opacity:1;text-decoration:underline}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero-grid{display:grid;grid-template-columns:1.22fr .88fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-1.1px;margin:12px 0 14px}
+.hero p{color:#c4d5e4;font-size:15px;max-width:650px;margin:0;line-height:1.65}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+/* Hero Mock Spreadsheet + VBA Window */
+.sheet-mock{border-radius:18px;overflow:hidden;border:1px solid rgba(100,225,223,.3);box-shadow:0 24px 60px rgba(0,0,0,.4);background:#0a1c2e}
+.mock-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#0d243b;border-bottom:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#cfe4f2}
+.mock-dots{display:flex;gap:6px;align-items:center}
+.mock-dots span{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mock-dots span:nth-child(1){background:#f87171}
+.mock-dots span:nth-child(2){background:#fbbf24}
+.mock-dots span:nth-child(3){background:#34d399}
+.mock-tag{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#06202b;background:var(--cyan);padding:2px 8px;border-radius:999px}
+.mock-formula{padding:9px 14px;background:#071524;border-bottom:1px solid rgba(255,255,255,.08);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:#93e5df;display:flex;gap:10px;align-items:center;overflow-x:auto;white-space:nowrap}
+.mock-formula b{color:#64e1df;border-right:1px solid rgba(255,255,255,.16);padding-right:8px}
+.mock-table{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+.mock-table th{background:#0f2b44;color:#8cc8d6;padding:7px 10px;text-align:left;border-right:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.1);font-weight:700}
+.mock-table td{padding:7px 10px;border-right:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);color:#e2edf7}
+.mock-table tr:last-child td{border-bottom:none}
+.mock-table .ok{color:#5eead4;font-weight:750}
+.mock-table .warn{color:#fde68a;font-weight:750}
+.mock-vba{padding:12px 14px;background:#06121e;border-top:1px solid rgba(100,225,223,.22);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.55;color:#cbd5e1}
+.mock-vba .kw{color:#67e8f9;font-weight:700}
+.mock-vba .str{color:#86efac}
+.mock-vba .cm{color:#64748b}
+
+/* KPI strip */
+.kpi-strip{margin-top:-26px;position:relative;z-index:5}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 12px 30px rgba(8,21,36,.07)}
+.kpi-val{font-size:28px;font-weight:850;letter-spacing:-.8px;color:var(--navy);line-height:1.1}
+.kpi-val span{color:var(--teal)}
+.kpi-label{font-size:12.5px;font-weight:700;color:var(--ink);margin-top:6px}
+.kpi-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* Sections */
+.section{padding:58px 0}
+.section.alt{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.heading{max-width:780px;margin-bottom:28px}
+.heading h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:8px 0 8px;letter-spacing:-.6px}
+.heading p{color:var(--muted);font-size:14.5px;margin:0}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.9px;color:#078e85;background:#e7f8f5;border-radius:100px;padding:4px 10px;text-transform:uppercase}
+
+/* Cards & Grids */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 22px rgba(8,21,36,.04);display:flex;flex-direction:column}
+.card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.2px;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.card ul{margin:12px 0 0;padding-left:18px;display:grid;gap:6px;font-size:13px;color:#273b53}
+.card .num-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:#e7f8f5;color:#078e85;font-weight:850;font-size:13px;margin-bottom:10px}
+.card .proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
+.card .proj-tags span{font-size:11px;font-weight:650;padding:3px 9px;border-radius:999px;background:#f1f5f9;border:1px solid #dbe4ee;color:#1e293b}
+
+/* Comparison Table */
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 22px rgba(8,21,36,.04)}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
+.cmp th{background:#0b1f33;color:#fff;padding:14px 16px;text-align:left;font-weight:750;font-size:12.5px;letter-spacing:.3px}
+.cmp th.hl{background:linear-gradient(135deg,#0d9488,#0a7c92)}
+.cmp td{padding:13px 16px;border-top:1px solid var(--line);color:#273b53;vertical-align:top}
+.cmp td:first-child{font-weight:700;color:var(--navy);width:210px}
+.cmp td.hl{background:#f0fdfa;font-weight:600;color:#064e3b}
+.cmp tbody tr:hover td{background:#f8fbfd}
+.cmp tbody tr:hover td.hl{background:#e6faf5}
+
+/* Interactive Module Explorer */
+.step-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.step-tab{background:#fff;border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:11px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:7px;font-family:inherit}
+.step-tab span.st-n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#edf2f7;color:var(--navy);font-size:11px;font-weight:800}
+.step-tab:hover{border-color:var(--teal);color:#078e85}
+.step-tab.active{background:#0b1f33;color:#fff;border-color:#0b1f33;box-shadow:0 8px 20px rgba(8,21,36,.16)}
+.step-tab.active span.st-n{background:var(--teal);color:#06202b}
+
+.step-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 30px rgba(8,21,36,.06);display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:start}
+.step-panel h3{font-size:22px;margin:8px 0 8px;color:var(--navy)}
+.step-panel p{color:#334155;font-size:14px;margin:0 0 12px;line-height:1.65}
+.mod-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mod-meta span{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f1f5f9;border:1px solid #dbe4ee;color:#1e293b}
+.step-points{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.step-points li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#1e293b;background:#f5f9fc;border:1px solid #e4edf3;padding:9px 12px;border-radius:10px}
+.step-points li::before{content:'✓';color:#078e85;font-weight:900;flex-shrink:0}
+
+.code-box{background:linear-gradient(145deg,#081524,#102a43);color:#e2e8f0;border-radius:14px;padding:20px;border:1px solid #1e3a5f}
+.cb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cb-lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;color:var(--cyan);font-weight:800}
+.cb-copy{background:rgba(100,225,223,.14);color:var(--cyan);border:1px solid rgba(100,225,223,.32);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:.16s}
+.cb-copy:hover{background:var(--teal);color:#06202b;border-color:var(--teal)}
+.code-eq{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;color:#f8fafc;background:rgba(0,0,0,.32);padding:12px 14px;border-radius:10px;margin:0;line-height:1.6;border:1px solid rgba(100,225,223,.2);overflow-x:auto;white-space:pre}
+.code-meta{display:grid;gap:8px;margin-top:14px;font-size:12.5px}
+.code-meta div{padding-top:8px;border-top:1px solid rgba(255,255,255,.12);color:#cbd5e1}
+.code-meta strong{color:#fff}
+
+/* Interactive Automation Flow Chart */
+.fc-section{background:radial-gradient(ellipse at 18% 12%,rgba(16,183,165,.18),transparent 48%),radial-gradient(ellipse at 85% 88%,rgba(14,116,144,.2),transparent 46%),linear-gradient(150deg,#071422 0%,#0c2238 60%,#08323e 100%);color:#f1f5f9;padding:64px 0;border-top:1px solid #1e3a5f;border-bottom:1px solid #1e3a5f;scroll-margin-top:76px}
+.fc-section .heading h2{color:#fff}
+.fc-section .heading p{color:#b8cfe0}
+.fc-section .pill{background:rgba(100,225,223,.14);color:var(--cyan);border:1px solid rgba(100,225,223,.3)}
+.fc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 16px}
+.fc-ctrl-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fc-status{font-size:12.5px;font-weight:700;color:var(--cyan);background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.28);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+.fc-board{background:rgba(6,16,28,.55);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.fc-zone-lbl{font-size:10.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#7dd3c9;margin:0 0 10px 4px;display:flex;align-items:center;gap:8px}
+.fc-zone-lbl::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(100,225,223,.35),transparent)}
+.fc-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;align-items:stretch;position:relative}
+.fc-node{position:relative;background:linear-gradient(155deg,rgba(16,183,165,.22),rgba(13,148,136,.12));border:1.5px solid rgba(100,225,223,.38);color:#fff;border-radius:13px;padding:13px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:86px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;font-family:inherit}
+.fc-node:hover{transform:translateY(-3px);border-color:var(--cyan);background:linear-gradient(155deg,rgba(16,183,165,.34),rgba(14,116,144,.28));box-shadow:0 12px 26px rgba(16,183,165,.22)}
+.fc-node.active{border-color:#64e1df;background:linear-gradient(145deg,#10b7a5,#0e7490);box-shadow:0 0 0 3px rgba(100,225,223,.28),0 14px 32px rgba(16,183,165,.38);transform:translateY(-3px)}
+.fc-node.passed{border-color:rgba(52,211,153,.65);background:linear-gradient(155deg,rgba(16,185,129,.22),rgba(13,148,136,.14))}
+.fc-node.final-node{border-color:rgba(52,211,153,.7);background:linear-gradient(145deg,rgba(5,150,105,.35),rgba(16,183,165,.22))}
+.fc-node.final-node.active{background:linear-gradient(145deg,#10b981,#0d9488)}
+.fc-node-num{font-size:10px;font-weight:800;letter-spacing:.9px;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;justify-content:space-between}
+.fc-node.active .fc-node-num{color:#e6fffa}
+.fc-node-title{font-size:13.5px;font-weight:800;line-height:1.22;letter-spacing:-.1px;color:#fff}
+.fc-node-sub{font-size:11px;color:#cbd5e1;line-height:1.3}
+.fc-node.active .fc-node-sub{color:#ecfeff}
+.fc-row > *:not(:last-child)::after{content:'➜';position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:900;color:rgba(100,225,223,.75);pointer-events:none}
+.fc-drop{display:flex;align-items:center;justify-content:space-between;padding:10px 8%;color:rgba(100,225,223,.72);font-size:11px;font-weight:700;letter-spacing:.4px}
+.fc-drop-line{flex:1;height:1px;border-top:2px dashed rgba(100,225,223,.32);margin:0 12px}
+.fc-detail{margin-top:20px;background:#fff;color:var(--ink);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:1.4fr 1fr;gap:22px;box-shadow:0 16px 38px rgba(0,0,0,.32)}
+.fc-detail h3{margin:6px 0 6px;font-size:20px;color:var(--navy)}
+.fc-detail p{margin:0;color:#334155;font-size:13.5px;line-height:1.6}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fc-chips span{font-size:11.5px;font-weight:650;padding:4px 10px;border-radius:999px;background:#e7f8f5;color:#065f46;border:1px solid #99e2d8}
+.fc-qc{background:#f4f8fb;border:1px solid #dce6ef;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.fc-qc-lbl{font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#078e85}
+.fc-qc p{font-size:13px;color:#1e293b;margin:4px 0 0}
+
+/* Cheat-sheet code snippets */
+.cs-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.cs-list li{font-size:12.5px;color:#273b53;background:#f4f8fb;border:1px solid #e4edf3;padding:7px 10px;border-radius:9px;line-height:1.45}
+.cs-list code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:#0b4f6c;font-weight:700;background:#e6f4f7;padding:1px 5px;border-radius:5px}
+
+/* CTA & Footer */
+.cta{padding:64px 0;background:linear-gradient(120deg,#e8f8f5,#edf5fc)}
+.cta-box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(22px,2.5vw,28px);line-height:1.2;margin:8px 0 6px}
+.cta p{color:var(--muted);font-size:14px;max-width:640px;margin:0}
+.footer{background:#071422;color:#c3d3df;padding:50px 0 24px}
+.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.footer h4{color:white}
+.footer p,.footer a{color:#b7c7d5;font-size:14px}
+.footerlinks{display:grid;gap:9px}
+.copyright{border-top:1px solid #ffffff1a;margin-top:32px;padding-top:20px;font-size:12px;color:#8da2b4}
+
+@media(max-width:1024px){
+  .hero-grid,.step-panel,.grid-2,.fc-detail{grid-template-columns:1fr}
+  .kpi-grid,.grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .fc-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .fc-row > *:not(:last-child)::after,.fc-drop{display:none}
+}
+@media(max-width:620px){
+  .kpi-grid,.grid-4,.grid-3,.footergrid,.fc-row{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="index.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
+      <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <div class="nav-right">
+      <a class="btn outline sm" href="training.html#excel-vba-macro">← All Training Tracks</a>
+      <a class="btn sm" href="mailto:nexoravc@gmail.com?subject=Advanced%20MS%20Excel%20%26%20VBA%20Macro%20Training%20Inquiry">Request Training</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <a class="back-link" href="training.html#excel-vba-macro">← Back to Services · Training &amp; Ongoing Support</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Program 10 · Spreadsheet &amp; Operations Automation</div>
+          <h1>Advanced MS Excel &amp; VBA Macro Automation Training</h1>
+          <p>Turn repetitive daily spreadsheets, shift logs, and manual MIS reports into fast, error-free, one-click automated systems. Master modern Excel formulas, dynamic arrays, Power Query, Pivot dashboards, VBA scripting, and custom UserForms on real plant and business datasets.</p>
+          <div class="actions">
+            <a class="btn" href="#curriculum">Explore 8 Modules</a>
+            <a class="btn outline" href="#automation-flow">Interactive Macro Pipeline</a>
+            <a class="btn outline" href="#projects">Capstone Projects</a>
+          </div>
+        </div>
+        <div class="sheet-mock" aria-label="Preview of Excel formula and VBA shift report automation">
+          <div class="mock-top">
+            <div class="mock-dots"><span></span><span></span><span></span><strong style="margin-left:6px;color:#e2e8f0;">Shift_MIS_Auto.xlsm</strong></div>
+            <span class="mock-tag">Macro Ready</span>
+          </div>
+          <div class="mock-formula"><b>fx</b><span>=XLOOKUP(A2, LineMaster!A:A, LineMaster!D:D, "Check ID")</span></div>
+          <table class="mock-table">
+            <thead>
+              <tr><th>Line</th><th>Output</th><th>Reject</th><th>OEE %</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>L-01</td><td>1,420</td><td>14</td><td>89.4%</td><td class="ok">ON TARGET</td></tr>
+              <tr><td>L-02</td><td>1,180</td><td>31</td><td>76.2%</td><td class="warn">REVIEW</td></tr>
+              <tr><td>L-03</td><td>1,505</td><td>9</td><td>92.1%</td><td class="ok">ON TARGET</td></tr>
+              <tr><td>L-04</td><td>1,390</td><td>12</td><td>88.7%</td><td class="ok">ON TARGET</td></tr>
+            </tbody>
+          </table>
+          <div class="mock-vba">
+            <span class="cm">' One-click daily shift report export</span><br>
+            <span class="kw">Sub</span> ExportShiftReport()<br>
+            &nbsp;&nbsp;Application.ScreenUpdating = <span class="kw">False</span><br>
+            &nbsp;&nbsp;ws.ExportAsFixedFormat xlTypePDF, <span class="str">"C:\Reports\Shift.pdf"</span><br>
+            &nbsp;&nbsp;Application.ScreenUpdating = <span class="kw">True</span><br>
+            <span class="kw">End Sub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI STRIP -->
+  <section class="kpi-strip">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">8<span> Modules</span></div>
+          <div class="kpi-label">Structured Syllabus</div>
+          <div class="kpi-sub">Formulas to full VBA automation</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">40<span>+</span></div>
+          <div class="kpi-label">Hands-On Labs</div>
+          <div class="kpi-sub">Guided practice workbooks &amp; macros</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">6<span> Projects</span></div>
+          <div class="kpi-label">Real-World Capstones</div>
+          <div class="kpi-sub">OEE, MIS, QC logs &amp; report bots</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">10<span>×</span></div>
+          <div class="kpi-label">Faster Reporting</div>
+          <div class="kpi-sub">Cut hours of copy-paste to seconds</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="section">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Who Should Join</span>
+        <h2>Built for Engineers, Analysts &amp; Operations Teams</h2>
+        <p>No prior coding background required — start with clean Excel modeling and progress step-by-step into reliable VBA macro automation.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="num-badge">01</span>
+          <h3>Production &amp; Quality Engineers</h3>
+          <p>Automate shift production logs, rejection Pareto sheets, OEE trackers, calibration reminders, and SPC checks without waiting for IT changes.</p>
+          <ul>
+            <li>Shift-wise output &amp; downtime trackers</li>
+            <li>Inline defect &amp; rework log automation</li>
+            <li>One-click PDF handover reports</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="num-badge">02</span>
+          <h3>MIS, Supply Chain &amp; Finance Teams</h3>
+          <p>Consolidate multi-branch Excel files in seconds, eliminate manual copy-paste errors, and build executive-ready Pivot &amp; KPI dashboards.</p>
+          <ul>
+            <li>Multi-workbook monthly MIS rollups</li>
+            <li>Inventory aging &amp; reorder alerts</li>
+            <li>Reconciliation &amp; variance automation</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="num-badge">03</span>
+          <h3>Graduates, Managers &amp; Team Leads</h3>
+          <p>Build job-ready spreadsheet engineering skills and reusable internal tools that save hours every week across HR, sales, and project operations.</p>
+          <ul>
+            <li>Custom UserForm data-entry tools</li>
+            <li>Automated Outlook mail &amp; reminders</li>
+            <li>Portfolio-ready <code>.xlsm</code> capstone pack</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section class="section alt">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Why Automate</span>
+        <h2>Manual Spreadsheets vs. Advanced Excel vs. VBA Macros</h2>
+        <p>See how each level removes bottlenecks, lowers human error, and frees engineering time for decision-making.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>Workflow Dimension</th>
+              <th>Basic / Manual Excel</th>
+              <th>Advanced Formulas &amp; Pivots</th>
+              <th class="hl">Excel + VBA Macro Automation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Daily Shift / MIS Prep Time</td>
+              <td>60–120 minutes of copy-paste</td>
+              <td>10–20 minutes refresh &amp; check</td>
+              <td class="hl">Under 30 seconds (one click)</td>
+            </tr>
+            <tr>
+              <td>Lookup &amp; Data Linking</td>
+              <td>Static VLOOKUP / manual paste</td>
+              <td>XLOOKUP, INDEX-MATCH, FILTER</td>
+              <td class="hl">Automated multi-file lookup &amp; sync</td>
+            </tr>
+            <tr>
+              <td>Error Risk</td>
+              <td>High (broken links &amp; typos)</td>
+              <td>Low (validated dynamic ranges)</td>
+              <td class="hl">Minimal (validation + audit logging)</td>
+            </tr>
+            <tr>
+              <td>Consolidating 20+ Files</td>
+              <td>Open and copy every file manually</td>
+              <td>Power Query folder combine</td>
+              <td class="hl">Dynamic loop + exception handling</td>
+            </tr>
+            <tr>
+              <td>PDF Export &amp; Email Dispatch</td>
+              <td>Manual Save As &amp; attach each sheet</td>
+              <td>Manual refresh before export</td>
+              <td class="hl">Auto-generate PDFs &amp; Outlook drafts</td>
+            </tr>
+            <tr>
+              <td>Data Entry Control</td>
+              <td>Free-text cells anyone can overwrite</td>
+              <td>Dropdowns &amp; sheet protection</td>
+              <td class="hl">Guided UserForms with validation rules</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 8-MODULE CURRICULUM -->
+  <section class="section" id="curriculum">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Complete Syllabus</span>
+        <h2>Interactive 8-Module Curriculum Explorer</h2>
+        <p>Select any module below to inspect its learning outcomes, lab exercises, and a practical formula or VBA code snippet you will build in class.</p>
+      </div>
+      <div class="step-tabs" id="mod-tabs" role="tablist" aria-label="Course Modules"></div>
+      <div class="step-panel" id="mod-panel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MACRO AUTOMATION PIPELINE -->
+  <section class="fc-section" id="automation-flow">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">End-to-End Architecture</span>
+        <h2>Automated Shift &amp; MIS Reporting Pipeline</h2>
+        <p>Click any stage or press <strong>Play Pipeline Trace</strong> to see how raw shop-floor or business exports flow through Excel formulas and VBA macros into a finished report pack.</p>
+      </div>
+
+      <div class="fc-toolbar">
+        <div class="fc-ctrl-group">
+          <button type="button" class="btn sm" id="fc-play">▶ Play Pipeline Trace</button>
+          <button type="button" class="btn outline sm" id="fc-prev">← Prev</button>
+          <button type="button" class="btn outline sm" id="fc-next">Next →</button>
+          <button type="button" class="btn outline sm" id="fc-reset">↺ Reset</button>
+        </div>
+        <div class="fc-status" id="fc-status">Stage 1 of 8 · Ingestion</div>
+      </div>
+
+      <div class="fc-board">
+        <div class="fc-zone-lbl">Phase A · Data Intake, Cleaning &amp; Calculation</div>
+        <div class="fc-row" id="fc-row-1"></div>
+        <div class="fc-drop">
+          <span>⬇ Clean structured Excel table feeds automated VBA engine</span>
+          <span class="fc-drop-line"></span>
+          <span>Phase B continues below</span>
+        </div>
+        <div class="fc-zone-lbl">Phase B · VBA Execution, Distribution &amp; Audit</div>
+        <div class="fc-row" id="fc-row-2"></div>
+      </div>
+
+      <div class="fc-detail" id="fc-detail"></div>
+    </div>
+  </section>
+
+  <!-- CAPSTONE PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Applied Learning</span>
+        <h2>6 Hands-On Real-World Capstone Projects</h2>
+        <p>Every trainee leaves with working, reusable <code>.xlsx</code> / <code>.xlsm</code> templates tailored to industrial manufacturing, quality, and business operations.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="num-badge">P1</span>
+          <h3>Live OEE &amp; Production Shift Dashboard</h3>
+          <p>Calculate Availability, Performance, and Quality automatically by line and shift, with interactive slicers, target lines, and color-coded status alerts.</p>
+          <div class="proj-tags"><span>XLOOKUP</span><span>Pivot</span><span>Slicers</span><span>KPI</span></div>
+        </div>
+        <div class="card">
+          <span class="num-badge">P2</span>
+          <h3>Defect &amp; Rejection Pareto Tracker</h3>
+          <p>Dynamic Top-5 defect ranking using <code>FILTER</code> &amp; <code>SORTBY</code>, cumulative Pareto chart, scrap cost rollup, and automatic escalation flags.</p>
+          <div class="proj-tags"><span>Dynamic Arrays</span><span>Pareto</span><span>SPC</span></div>
+        </div>
+        <div class="card">
+          <span class="num-badge">P3</span>
+          <h3>Multi-Workbook MIS Consolidator</h3>
+          <p>Browse to a folder of daily or branch Excel files, loop through every workbook safely, append validated records, and log skipped or bad files.</p>
+          <div class="proj-tags"><span>VBA Loops</span><span>FileDialog</span><span>Error Log</span></div>
+        </div>
+        <div class="card">
+          <span class="num-badge">P4</span>
+          <h3>Inventory Reorder &amp; ABC Alert Sheet</h3>
+          <p>Classify SKUs by consumption value (A/B/C), compute days-of-stock cover, flag low-stock items, and auto-build a purchase requisition sheet.</p>
+          <div class="proj-tags"><span>LET</span><span>SUMIFS</span><span>Cond. Format</span></div>
+        </div>
+        <div class="card">
+          <span class="num-badge">P5</span>
+          <h3>Custom UserForm Entry Application</h3>
+          <p>Create a sleek popup form for operators or coordinators with dropdowns, duplicate checks, auto-timestamps, and protected backend storage.</p>
+          <div class="proj-tags"><span>UserForm</span><span>Events</span><span>Validation</span></div>
+        </div>
+        <div class="card">
+          <span class="num-badge">P6</span>
+          <h3>One-Click PDF &amp; Email Report Bot</h3>
+          <p>Refresh all Pivots, export print-ready PDFs per department/manager, attach each file to an Outlook email draft, and record timestamped audit status.</p>
+          <div class="proj-tags"><span>ExportPDF</span><span>Outlook</span><span>Audit Log</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK REFERENCE CHEAT SHEET -->
+  <section class="section alt">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Quick Reference</span>
+        <h2>Essential Excel &amp; VBA Cheat Sheet</h2>
+        <p>Core patterns and best practices every trainee masters during labs and takes back to the shop floor or office.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Lookup &amp; Logic</h3>
+          <ul class="cs-list">
+            <li><code>XLOOKUP()</code> — Modern left/right lookup with fallback</li>
+            <li><code>INDEX / MATCH</code> — Classic 2-way matrix lookup</li>
+            <li><code>SUMIFS / COUNTIFS</code> — Multi-criteria KPI totals</li>
+            <li><code>IFNA / IFERROR</code> — Clean exception handling</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Dynamic Arrays</h3>
+          <ul class="cs-list">
+            <li><code>FILTER()</code> — Live subset tables by condition</li>
+            <li><code>UNIQUE()</code> — Instant distinct lists for slicers</li>
+            <li><code>SORTBY()</code> — Dynamic Top-N &amp; Pareto order</li>
+            <li><code>LET()</code> — Cleaner, faster named variables</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Core VBA Objects</h3>
+          <ul class="cs-list">
+            <li><code>ThisWorkbook</code> — Safe ref to macro workbook</li>
+            <li><code>Worksheets("Data")</code> — Explicit sheet targeting</li>
+            <li><code>Cells(Rows.Count,1).End(xlUp)</code> — Last row</li>
+            <li><code>ws.ListObjects(1)</code> — Structured Table access</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Speed &amp; Safety</h3>
+          <ul class="cs-list">
+            <li><code>Option Explicit</code> — Catch typos before runtime</li>
+            <li><code>ScreenUpdating = False</code> — Faster execution</li>
+            <li><code>On Error GoTo ErrH</code> — Always restore state</li>
+            <li>Backup + <code>.xlsm</code> — Protect source data</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY FORMATS -->
+  <section class="section">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Training Formats</span>
+        <h2>Flexible Delivery for Teams &amp; Institutions</h2>
+        <p>Available on-site at your plant/campus, live online, or blended with your own sample Excel files for maximum workplace impact.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="num-badge">A</span>
+          <h3>Intensive Bootcamp (2–3 Days)</h3>
+          <p>Focused hands-on workshop covering core lookups, Pivot dashboards, macro recording, essential VBA loops, and PDF report automation.</p>
+          <ul>
+            <li>16–24 live instructor hours</li>
+            <li>Ready-to-use practice <code>.xlsm</code> pack</li>
+            <li>Certificate of completion</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="num-badge">B</span>
+          <h3>Complete Mastery Track (4 Weeks)</h3>
+          <p>All 8 modules plus guided office hours and review of all 6 capstone projects for engineers, MIS teams, and serious career builders.</p>
+          <ul>
+            <li>Live demos + weekly lab challenges</li>
+            <li>Code review &amp; optimization tips</li>
+            <li>Includes cheat sheets &amp; add-in templates</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="num-badge">C</span>
+          <h3>Custom Plant / Corporate Cohort</h3>
+          <p>We customize exercises directly around your real shift reports, QC sheets, or MIS files so your team automates active work during training.</p>
+          <ul>
+            <li>Confidential template review</li>
+            <li>Department-specific SOPs &amp; macros</li>
+            <li>Post-training Q&amp;A support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container cta-box">
+      <div>
+        <span class="pill">Enroll or Book a Cohort</span>
+        <h2>Ready to Automate Your Excel Workflows with VBA?</h2>
+        <p>Share your team size, Excel version (365 / 2021 / 2019), and current reporting pain points. We will tailor the Advanced MS Excel &amp; VBA Macro agenda to your exact needs.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="mailto:nexoravc@gmail.com?subject=Advanced%20MS%20Excel%20%26%20VBA%20Macro%20Training%20Inquiry">Request a Session →</a>
+        <a class="btn secondary" href="training.html">← All Training Tracks</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footergrid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
+          <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+        </a>
+        <p>Connecting manufacturing operations, equipment, enterprise systems and industrial intelligence.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <div class="footerlinks">
+          <a href="platform-architecture.html">Architecture</a>
+          <a href="mes-product.html">MES</a>
+          <a href="mom.html">MOM</a>
+          <a href="qms.html">QMS</a>
+          <a href="wms.html">WMS</a>
+          <a href="equipment-management.html">Equipment Management</a>
+          <a href="equipment-automation.html">Equipment Automation</a>
+          <a href="industrial-ai.html">Industrial AI</a>
+          <a href="connectivity.html">Connectivity</a>
+        </div>
+      </div>
+      <div>
+        <h4>Industries &amp; Contact</h4>
+        <div class="footerlinks">
+          <a href="discrete-manufacturing.html">Discrete Manufacturing</a>
+          <a href="process-manufacturing.html">Process Manufacturing</a>
+          <a href="photovoltaics.html">Photovoltaics &amp; New Energy</a>
+          <a href="training.html">Training &amp; Support</a>
+          <a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Nexoravc. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+const MODULES = [
+  {
+    num: '01',
+    short: 'Lookups',
+    level: 'Intermediate',
+    duration: '3 Hours',
+    title: 'Lookup & Reference Mastery',
+    desc: 'Replace fragile VLOOKUP formulas with fast, bi-directional, error-proof lookups that survive inserted columns and changing layouts across multi-sheet workbooks.',
+    points: [
+      'XLOOKUP exact, approximate, wildcard, and reverse-order lookups',
+      'Classic INDEX + MATCH and two-way matrix lookups for Excel 2016/2019 compatibility',
+      'Multi-criteria lookups using helper keys or boolean array expressions',
+      'Structured Excel Tables (Ctrl+T), named ranges, and clean IFNA / IFERROR handling'
+    ],
+    codeLabel: 'Formula Lab · Safe Two-Way Lookup',
+    code: `=XLOOKUP(
+  A2,
+  tblLine[LineID],
+  XLOOKUP(B$1, tblLine[#Headers], tblLine),
+  "Missing Line",
+  0
+)`,
+    lab: 'Build a dynamic Shift & Line KPI lookup sheet from a 5,000-row production log.',
+    outcome: 'Zero broken column-index errors when teams add new metrics.'
+  },
+  {
+    num: '02',
+    short: 'Dynamic Arrays',
+    level: 'Intermediate–Advanced',
+    duration: '3 Hours',
+    title: 'Dynamic Arrays & Modern Functions',
+    desc: 'Write a single formula that automatically expands, filters, sorts, and ranks datasets in real time as new shift or sales entries arrive.',
+    points: [
+      'FILTER with AND (*) and OR (+) conditions for live exception lists',
+      'SORT, SORTBY, and UNIQUE to build Top-5 defects and distinct slicer lists',
+      'LET to simplify complex KPI formulas and eliminate duplicate calculations',
+      'TEXTSPLIT, TEXTBEFORE/AFTER, SEQUENCE, and spill-range (#) references'
+    ],
+    codeLabel: 'Formula Lab · Live Top-5 Reject Table',
+    code: `=LET(
+  data, FILTER(tblQC, tblQC[Shift]="A"),
+  ranked, SORTBY(data, INDEX(data,,4), -1),
+  TAKE(ranked, 5)
+)`,
+    lab: 'Create an auto-updating Defect Pareto table with zero helper columns.',
+    outcome: 'Dashboards update instantaneously when raw rows are pasted.'
+  },
+  {
+    num: '03',
+    short: 'Clean & Query',
+    level: 'Intermediate',
+    duration: '3 Hours',
+    title: 'Data Cleaning, Validation & Power Query',
+    desc: 'Tame messy ERP/CSV exports containing trailing spaces, mixed date formats, and duplicates using formulas, strict input rules, and no-code Power Query pipelines.',
+    points: [
+      'TRIM, CLEAN, SUBSTITUTE, Flash Fill, and Text-to-Columns cleanup patterns',
+      'Date/time math for shift durations, night-shift wraparound, and aging buckets',
+      'Dependent dropdowns, custom Data Validation, and formula-based Conditional Formatting',
+      'Power Query (Get & Transform) basics: unpivot, merge tables, and refresh folder CSVs'
+    ],
+    codeLabel: 'Formula Lab · Clean Text & Night-Shift Hours',
+    code: `=MOD(EndTime - StartTime, 1) * 24
+
+=TRIM(CLEAN(SUBSTITUTE(A2, CHAR(160), " ")))`,
+    lab: 'Clean a messy machine CSV export and combine 12 monthly files with Power Query.',
+    outcome: 'Consistent, structured input tables ready for Pivot and VBA steps.'
+  },
+  {
+    num: '04',
+    short: 'Pivot & MIS',
+    level: 'Intermediate–Advanced',
+    duration: '3.5 Hours',
+    title: 'Pivot Tables, Slicers & Executive Dashboards',
+    desc: 'Transform raw operational records into clean, interactive single-page management dashboards with drill-down filters, dynamic charts, and clear visual hierarchy.',
+    points: [
+      'Multi-table Relationships (Data Model) and Pivot Calculated Fields / Show Values As',
+      'Connected Slicers & Timelines controlling multiple charts from one click',
+      'KPI cards, Variance/Combo charts, Sparklines, and dynamic chart titles',
+      'Page setup, print areas, header/footer tokens, and executive color discipline'
+    ],
+    codeLabel: 'Formula Lab · Dynamic Chart Title & KPI Text',
+    code: `="Line " & C2 & " OEE: " & TEXT(D2, "0.0%") &
+"  |  Target: " & TEXT(E2, "0.0%") &
+IF(D2 >= E2, "  ▲ ON TARGET", "  ▼ ACTION")`,
+    lab: 'Design a 1-page Shift & Monthly MIS Dashboard with slicers and print-ready PDF view.',
+    outcome: 'Executive-ready reporting that refreshes in one click.'
+  },
+  {
+    num: '05',
+    short: 'VBA Basics',
+    level: 'Beginner-Friendly VBA',
+    duration: '3.5 Hours',
+    title: 'VBA Fundamentals & Macro Recorder',
+    desc: 'Unlock the Developer tab, understand the Excel Object Model, record smart macros, and refactor brittle recorded code into clean, reusable procedures.',
+    points: [
+      'Enable Developer tab, Trust Center macro security, and save as .xlsm / .xlsb',
+      'Navigate VBE (Alt+F11): Modules, Project Explorer, Properties & Immediate Window',
+      'Excel Object Model: Application → Workbook → Worksheet → Range / ListObject',
+      'Variables, data types, Option Explicit, constants, and cleaning recorded macros'
+    ],
+    codeLabel: 'VBA Lab · Clean Dynamic Range Starter',
+    code: `Option Explicit
+
+Sub FormatShiftHeader()
+  Dim ws As Worksheet
+  Set ws = ThisWorkbook.Worksheets("ShiftData")
+  With ws.Range("A1").CurrentRegion.Rows(1)
+    .Font.Bold = True
+    .Interior.Color = RGB(8, 21, 36)
+    .Font.Color = vbWhite
+  End With
+End Sub`,
+    lab: 'Record a formatting macro and refactor it to work dynamically on any row count.',
+    outcome: 'Confidence reading, editing, and debugging real VBA modules.'
+  },
+  {
+    num: '06',
+    short: 'Loops & Logic',
+    level: 'Advanced VBA',
+    duration: '4 Hours',
+    title: 'Control Flow, Loops & Error Handling',
+    desc: 'Write rock-solid automation logic that adapts to growing datasets, processes hundreds of rows or files quickly, and fails gracefully with clear messages.',
+    points: [
+      'If...Then...ElseIf, Select Case, logical operators, and reusable Sub / Function blocks',
+      'For...Next, For Each, and Do While/Until loops with dynamic last-row detection',
+      'Array-based bulk read/write for 50× faster processing on large datasets',
+      'Structured On Error GoTo handlers + restoring ScreenUpdating & Calculation mode'
+    ],
+    codeLabel: 'VBA Lab · Safe Loop + Error Handler',
+    code: `Sub FlagLowOEE()
+  Dim ws As Worksheet, lastRow As Long, r As Long
+  On Error GoTo ErrHandler
+  Application.ScreenUpdating = False
+  Set ws = ThisWorkbook.Worksheets("Summary")
+  lastRow = ws.Cells(ws.Rows.Count, "A").End(xlUp).Row
+  For r = 2 To lastRow
+    If ws.Cells(r, "D").Value < 0.8 Then
+      ws.Cells(r, "E").Value = "REVIEW"
+    End If
+  Next r
+CleanExit:
+  Application.ScreenUpdating = True
+  Exit Sub
+ErrHandler:
+  MsgBox "Error " & Err.Number & ": " & Err.Description
+  Resume CleanExit
+End Sub`,
+    lab: 'Process 20,000 production rows and flag exceptions with runtime under 1 second.',
+    outcome: 'Fast, crash-safe macros ready for daily team use.'
+  },
+  {
+    num: '07',
+    short: 'UserForms',
+    level: 'Advanced VBA',
+    duration: '4 Hours',
+    title: 'UserForms, Events & Interactive Apps',
+    desc: 'Turn raw spreadsheets into guided desktop-style entry tools so operators and staff enter accurate data without accidentally breaking formulas.',
+    points: [
+      'Design clean UserForms with TextBox, ComboBox, OptionButton, CheckBox & ListBox',
+      'Input validation (numeric, date, mandatory fields) & duplicate-ID checking',
+      'Auto-timestamped entries written to protected backend Excel Tables',
+      'Event triggers: Workbook_Open, Worksheet_Change, and BeforeClose audit checks'
+    ],
+    codeLabel: 'VBA Lab · Save UserForm Record to Table',
+    code: `Private Sub btnSave_Click()
+  If Trim(Me.txtLine.Value) = "" Then
+    MsgBox "Please select a Line ID.", vbExclamation
+    Exit Sub
+  End If
+  Dim lo As ListObject
+  Set lo = ThisWorkbook.Worksheets("Log").ListObjects(1)
+  With lo.ListRows.Add.Range
+    .Cells(1, 1).Value = Now
+    .Cells(1, 2).Value = Me.txtLine.Value
+    .Cells(1, 3).Value = Val(Me.txtQty.Value)
+  End With
+  Me.txtQty.Value = ""
+End Sub`,
+    lab: 'Build a shift production/downtime entry popup saving straight to a protected sheet.',
+    outcome: 'Clean, operator-proof data capture with zero broken formulas.'
+  },
+  {
+    num: '08',
+    short: 'Auto Reports',
+    level: 'Mastery',
+    duration: '4 Hours',
+    title: 'Multi-File Automation, PDF & Email Dispatch',
+    desc: 'Chain everything together: pull data from multiple Excel files, refresh Pivots, export branded PDFs, draft/send Outlook emails, and write an audit log.',
+    points: [
+      'Folder Picker (FileDialog) & Dir loop to consolidate dozens of workbooks automatically',
+      'RefreshAll() + ExportAsFixedFormat for crisp, single-page PDF shift reports',
+      'Late-bound Outlook integration to create/attach personalized manager email packs',
+      'Packaging reusable macros as Excel Add-Ins (.xlam), ribbon buttons & documentation'
+    ],
+    codeLabel: 'VBA Lab · Export PDF + Draft Outlook Email',
+    code: `Sub ExportAndDraft(ws As Worksheet, pdfPath As String)
+  ws.ExportAsFixedFormat Type:=xlTypePDF, _
+    Filename:=pdfPath, OpenAfterPublish:=False
+  Dim olApp As Object, olMail As Object
+  Set olApp = CreateObject("Outlook.Application")
+  Set olMail = olApp.CreateItem(0)
+  With olMail
+    .To = "ops-team@company.com"
+    .Subject = "Daily Shift Report - " & Format(Date, "dd-mmm-yyyy")
+    .Body = "Please find today's automated shift report attached."
+    .Attachments.Add pdfPath
+    .Display   ' Use .Send when approved
+  End With
+End Sub`,
+    lab: 'Build the complete One-Click Shift MIS Bot with timestamped execution audit log.',
+    outcome: 'End-to-end automated reporting workflow deployed on your system.'
+  }
+];
+
+const modTabs = document.getElementById('mod-tabs');
+const modPanel = document.getElementById('mod-panel');
+let activeMod = 0;
+
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderMod(idx) {
+  activeMod = (idx + MODULES.length) % MODULES.length;
+  const m = MODULES[activeMod];
+  document.querySelectorAll('#mod-tabs .step-tab').forEach((b, i) => {
+    b.classList.toggle('active', i === activeMod);
+    b.setAttribute('aria-selected', i === activeMod ? 'true' : 'false');
+  });
+  modPanel.innerHTML = `
+    <div>
+      <span class="pill">Module ${m.num} · ${m.short}</span>
+      <h3>${m.title}</h3>
+      <div class="mod-meta">
+        <span>Level: ${m.level}</span>
+        <span>Duration: ${m.duration}</span>
+        <span>Format: Live Lab</span>
+      </div>
+      <p>${m.desc}</p>
+      <ul class="step-points">${m.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+        <button type="button" class="btn secondary sm" id="mod-prev">← Prev Module</button>
+        <button type="button" class="btn sm" id="mod-next">Next Module →</button>
+      </div>
+    </div>
+    <div class="code-box">
+      <div class="cb-head">
+        <span class="cb-lbl">${m.codeLabel}</span>
+        <button type="button" class="cb-copy" id="cb-copy-btn">Copy Snippet</button>
+      </div>
+      <pre class="code-eq" id="cb-code">${escapeHtml(m.code)}</pre>
+      <div class="code-meta">
+        <div><strong>Hands-On Lab:</strong> ${m.lab}</div>
+        <div><strong>Key Outcome:</strong> ${m.outcome}</div>
+      </div>
+    </div>
+  `;
+  document.getElementById('mod-prev').onclick = () => renderMod(activeMod - 1);
+  document.getElementById('mod-next').onclick = () => renderMod(activeMod + 1);
+  document.getElementById('cb-copy-btn').onclick = () => {
+    const btn = document.getElementById('cb-copy-btn');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(m.code).then(() => {
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => btn.textContent = 'Copy Snippet', 1400);
+      }).catch(() => {});
+    }
+  };
+}
+
+MODULES.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'step-tab';
+  b.setAttribute('role', 'tab');
+  b.innerHTML = `<span class="st-n">${m.num}</span> ${m.short}`;
+  b.onclick = () => renderMod(i);
+  modTabs.appendChild(b);
+});
+renderMod(0);
+
+// Interactive Automated Reporting Pipeline Flow Chart
+const FC_STAGES = [
+  {
+    id: 0, num: '01', zone: 'Ingestion', title: 'Raw Exports', sub: 'CSV / XLSX / ERP files',
+    full: 'Step 01 · Raw File Ingestion',
+    desc: 'Operators, ERP exports, or machine HMIs drop daily CSV/XLSX logs into a watched folder. VBA FileDialog or Power Query automatically detects new files without manual opening.',
+    tags: ['Folder Picker', 'Dir() Loop', 'Power Query', 'CSV / XLSX'],
+    qc: 'Verify file naming pattern, required header row, and non-empty sheet before appending.'
+  },
+  {
+    id: 1, num: '02', zone: 'Prep', title: 'Clean & Validate', sub: 'TRIM, types & duplicates',
+    full: 'Step 02 · Data Cleaning & Validation',
+    desc: 'Standardize trailing spaces, dates, shift codes, and numeric fields. Flag blank Line IDs, negative quantities, or duplicate timestamps in an Exceptions tab instead of silently corrupting totals.',
+    tags: ['TRIM / CLEAN', 'Data Types', 'Duplicate Check', 'Exception Sheet'],
+    qc: 'Log row count in vs. rows accepted vs. rows quarantined for review.'
+  },
+  {
+    id: 2, num: '03', zone: 'Model', title: 'Dynamic Formulas', sub: 'XLOOKUP, FILTER, LET',
+    full: 'Step 03 · Formula & KPI Calculation Layer',
+    desc: 'Enrich raw rows with master attributes using XLOOKUP and compute Availability, Performance, Quality, OEE, and scrap cost via structured Table columns and dynamic arrays.',
+    tags: ['XLOOKUP', 'SUMIFS', 'FILTER / SORTBY', 'LET'],
+    qc: 'Scan calculation columns for #N/A, #REF!, or #DIV/0! errors before report generation.'
+  },
+  {
+    id: 3, num: '04', zone: 'Analytics', title: 'Pivot & Dashboard', sub: 'RefreshAll & slicers',
+    full: 'Step 04 · Pivot Model & Visual KPI Refresh',
+    desc: 'Trigger Workbook.RefreshAll (or individual PivotCache refreshes) so every Pivot Table, Pareto chart, slicer view, and KPI summary card reflects the latest verified numbers.',
+    tags: ['PivotCache', 'Slicers', 'Dynamic Charts', 'KPI Cards'],
+    qc: 'Confirm Pivot grand total reconciles 100% with the cleaned source Table total.'
+  },
+  {
+    id: 4, num: '05', zone: 'VBA Engine', title: 'VBA Batch Loop', sub: 'Segment by line / dept',
+    full: 'Step 05 · VBA Batch Processing Loop',
+    desc: 'With ScreenUpdating and Alerts disabled for speed, VBA loops through each production line, shift, or department to slice tailored views and apply conditional formatting rules.',
+    tags: ['For Each Loop', 'ScreenUpdating=False', 'Arrays', 'On Error GoTo'],
+    qc: 'Measure execution duration and ensure error handler always restores Excel settings.'
+  },
+  {
+    id: 5, num: '06', zone: 'Output', title: 'PDF Export', sub: 'Print-ready reports',
+    full: 'Step 06 · Branded PDF Generation',
+    desc: 'Configure page orientation, fit-to-1-page width, and dated filenames automatically, then export crisp PDFs via ExportAsFixedFormat into the structured archive folder.',
+    tags: ['PageSetup', 'ExportAsFixedFormat', 'Date Naming', 'Archive Folder'],
+    qc: 'Check output file exists and file size > 0 KB before attempting email attachment.'
+  },
+  {
+    id: 6, num: '07', zone: 'Dispatch', title: 'Email / Archive', sub: 'Outlook draft or send',
+    full: 'Step 07 · Automated Outlook Distribution',
+    desc: 'Build personalized emails from a recipient lookup table, attach each stakeholder’s PDF, and open drafts for sign-off (or send automatically once approved by operations).',
+    tags: ['Late Binding', 'Recipient Matrix', 'Attachments', 'Display / Send'],
+    qc: 'Confirm recipient list is non-empty and default to .Display during pilot runs.'
+  },
+  {
+    id: 7, num: '08', zone: 'Governance', title: 'Audit Log', sub: 'Timestamp & status',
+    full: 'Step 08 · Execution Audit & Backup Log',
+    desc: 'Append a timestamped record containing user name, files processed, exceptions found, PDFs generated, emails drafted, and completion status — giving full traceability.',
+    tags: ['Run Timestamp', 'Environ("USERNAME")', 'Status OK/Warn', 'Backup Copy'],
+    qc: 'Review Warning rows daily and retain rolling backups of source .xlsm workbooks.'
+  }
+];
+
+const fcRow1 = document.getElementById('fc-row-1');
+const fcRow2 = document.getElementById('fc-row-2');
+const fcDetail = document.getElementById('fc-detail');
+const fcStatus = document.getElementById('fc-status');
+const fcPlayBtn = document.getElementById('fc-play');
+let fcIdx = 0;
+let fcTimer = null;
+
+function makeNode(st, isFinal = false) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'fc-node' + (isFinal ? ' final-node' : '');
+  b.dataset.fc = st.id;
+  b.innerHTML = `
+    <span class="fc-node-num"><span>Step ${st.num}</span><span>${st.zone}</span></span>
+    <span class="fc-node-title">${st.title}</span>
+    <span class="fc-node-sub">${st.sub}</span>
+  `;
+  b.onclick = () => { stopFc(); selectFc(st.id); };
+  return b;
+}
+
+FC_STAGES.slice(0, 4).forEach(st => fcRow1.appendChild(makeNode(st)));
+FC_STAGES.slice(4, 8).forEach((st, i) => fcRow2.appendChild(makeNode(st, i === 3)));
+
+function selectFc(idx) {
+  fcIdx = (idx + FC_STAGES.length) % FC_STAGES.length;
+  const st = FC_STAGES[fcIdx];
+  fcStatus.textContent = `Stage ${fcIdx + 1} of ${FC_STAGES.length} · ${st.zone}`;
+  document.querySelectorAll('.fc-node').forEach(el => {
+    const id = Number(el.dataset.fc);
+    el.classList.toggle('active', id === fcIdx);
+    el.classList.toggle('passed', id < fcIdx);
+  });
+  fcDetail.innerHTML = `
+    <div>
+      <span class="pill">Stage ${st.num} · ${st.zone}</span>
+      <h3>${st.full}</h3>
+      <p>${st.desc}</p>
+      <div class="fc-chips">${st.tags.map(t => `<span>${t}</span>`).join('')}</div>
+    </div>
+    <div class="fc-qc">
+      <div>
+        <div class="fc-qc-lbl">Control &amp; Quality Gate</div>
+        <p>${st.qc}</p>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" class="btn secondary sm" id="fc-d-prev">← Prev Stage</button>
+        <button type="button" class="btn sm" id="fc-d-next">Next Stage →</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('fc-d-prev').onclick = () => { stopFc(); selectFc(fcIdx - 1); };
+  document.getElementById('fc-d-next').onclick = () => { stopFc(); selectFc(fcIdx + 1); };
+}
+
+function stopFc() {
+  if (fcTimer) { clearInterval(fcTimer); fcTimer = null; }
+  fcPlayBtn.textContent = '▶ Play Pipeline Trace';
+}
+
+fcPlayBtn.onclick = () => {
+  if (fcTimer) { stopFc(); return; }
+  fcPlayBtn.textContent = '⏸ Pause Trace';
+  fcTimer = setInterval(() => {
+    if (fcIdx >= FC_STAGES.length - 1) selectFc(0);
+    else selectFc(fcIdx + 1);
+  }, 1600);
+};
+document.getElementById('fc-prev').onclick = () => { stopFc(); selectFc(fcIdx - 1); };
+document.getElementById('fc-next').onclick = () => { stopFc(); selectFc(fcIdx + 1); };
+document.getElementById('fc-reset').onclick = () => { stopFc(); selectFc(0); };
+
+selectFc(0);
+</script>
+</body>
+</html>
