@@ -8,6 +8,61 @@
 <link rel="stylesheet" href="interactive.css">
 <script src="interactive.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+/* Interactive 2h / 4h / 8h Learning Tracks */
+.track-switch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.track-btn{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 18px;cursor:pointer;text-align:left;font-family:inherit;transition:.18s;min-width:190px;flex:1}
+.track-btn:hover{border-color:var(--teal);transform:translateY(-2px)}
+.track-btn.active{background:linear-gradient(135deg,#081524,#102b43);color:#fff;border-color:#0b1f33;box-shadow:0 12px 26px rgba(8,21,36,.18)}
+.track-btn strong{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;color:var(--navy);line-height:1.2}
+.track-btn.active strong{color:#fff}
+.track-btn .tb-pill{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;padding:3px 8px;border-radius:999px;background:#e7f8f5;color:#078e85}
+.track-btn.active .tb-pill{background:var(--teal);color:#06202b}
+.track-btn small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+.track-btn.active small{color:#c4d5e4}
+
+.track-summary{background:linear-gradient(135deg,#081524,#0e334a);color:#f1f5f9;border-radius:16px;padding:20px 22px;margin-bottom:18px;border:1px solid rgba(100,225,223,.24)}
+.ts-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.ts-top h3{margin:0 0 4px;font-size:19px;color:#fff}
+.ts-top p{margin:0;font-size:13px;color:#c4d5e4;max-width:680px}
+.ts-total{background:rgba(100,225,223,.14);border:1px solid rgba(100,225,223,.34);color:var(--cyan);padding:7px 13px;border-radius:10px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.pace-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.1);gap:2px}
+.pace-seg{height:100%;transition:width .35s ease}
+.pace-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;font-size:11.5px;color:#dbeafe}
+.pace-legend span{display:inline-flex;align-items:center;gap:6px}
+.pace-dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.ts-deliverable{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#e2edf7}
+.ts-deliverable strong{color:var(--cyan)}
+
+.plan-grid{display:grid;gap:14px}
+.plan-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 8px 22px rgba(8,21,36,.04);border-left:5px solid var(--mcol,#10b7a5)}
+.pc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.pc-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pc-num{font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#0b1f33;color:#64e1df}
+.pc-head h4{margin:0;font-size:17.5px;color:var(--navy);letter-spacing:-.2px}
+.pc-time{font-size:12px;font-weight:800;color:#065f46;background:#e7f8f5;border:1px solid #99e2d8;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.pc-tag{margin:0 0 12px;font-size:13px;color:var(--muted);font-style:italic}
+.pc-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px}
+.pc-topic{background:#f5f9fc;border:1px solid #e2eaf2;border-radius:11px;padding:11px 13px}
+.pc-topic-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.pc-topic strong{font-size:13px;color:var(--navy);line-height:1.25}
+.pc-depth{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#075985;white-space:nowrap}
+.pc-depth.lab{background:#dcfce7;color:#166534}
+.pc-depth.fast{background:#fef3c7;color:#92400e}
+.pc-topic p{margin:0;font-size:12px;color:#334155;line-height:1.45}
+.pc-outcome{font-size:12.5px;color:#064e3b;background:#f0fdfa;border:1px solid #b6e4df;border-radius:9px;padding:8px 12px}
+.pc-outcome strong{color:#047857}
+
+/* Capstone 5-Step Blueprint */
+.cap-steps{display:grid;gap:10px}
+.cap-step{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;box-shadow:0 6px 18px rgba(8,21,36,.04)}
+.cap-step-n{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#081524,#134e6f);color:var(--cyan);display:grid;place-items:center;font-weight:850;font-size:15px}
+.cap-step h4{margin:0 0 3px;font-size:15.5px;color:var(--navy)}
+.cap-step p{margin:0;font-size:13px;color:#334155;line-height:1.5}
+.portfolio-banner{background:linear-gradient(135deg,#081524,#102b43);color:#e2edf7;border-radius:14px;padding:16px 20px;margin-top:18px;border:1px solid rgba(100,225,223,.25);font-size:13.5px;text-align:center}
+.portfolio-banner strong{color:#64e1df}
+@media(max-width:620px){.cap-step{grid-template-columns:1fr}.cap-step-n{width:38px;height:38px}}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -33,9 +88,10 @@
           <h1>Gen AI, RAG &amp; Agentic AI Engineering Training</h1>
           <p>Move beyond casual chat prompts to build reliable, grounded AI systems for real industrial and business operations. Master structured prompting, Retrieval-Augmented Generation (RAG), tool-calling AI agents, evaluation harnesses, guardrails, and safe deployment.</p>
           <div class="actions">
-            <a class="btn" href="#curriculum">Explore 6 Modules</a>
+            <a class="btn" href="#study-tracks">2 / 4 / 8 Hr Plans</a>
+            <a class="btn outline" href="#curriculum">Explore 6 Modules</a>
             <a class="btn outline" href="#process-flow">RAG &amp; Agent Pipeline</a>
-            <a class="btn outline" href="#projects">Capstone Labs</a>
+            <a class="btn outline" href="#portfolio-systems">What You Will Build</a>
           </div>
         </div>
         <div class="tm-mock" aria-label="Preview of an Agentic AI tool-calling workflow">
@@ -100,7 +156,75 @@
     </div>
   </section>
 
-  <section class="section" id="curriculum">
+  <!-- FLEXIBLE 2 / 4 / 8 HOUR LEARNING PLANS -->
+  <section class="section" id="study-tracks">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Complete 5-Module Roadmap · Pick Your Time</span>
+        <h2>Learn the Whole GenAI &amp; Agentic AI Curriculum in 2, 4, or 8 Hours</h2>
+        <p>Choose how much time you have today. Every track covers all 5 core modules — from LLM foundations and RAG to fine-tuning (LoRA/QLoRA), multimodal &amp; agentic AI, and production deployment — paced automatically to fit your schedule.</p>
+      </div>
+
+      <div class="track-switch" id="track-switch" role="tablist" aria-label="Learning Duration Tracks">
+        <button type="button" class="track-btn active" data-track="2h" role="tab" aria-selected="true">
+          <strong>⚡ 2 Hours <span class="tb-pill">Express</span></strong>
+          <small>Complete big-picture overview across all 5 modules (120 mins)</small>
+        </button>
+        <button type="button" class="track-btn" data-track="4h" role="tab" aria-selected="false">
+          <strong>🛠 4 Hours <span class="tb-pill">Applied</span></strong>
+          <small>Core architecture, RAG evals, PEFT &amp; multi-agent design (240 mins)</small>
+        </button>
+        <button type="button" class="track-btn" data-track="8h" role="tab" aria-selected="false">
+          <strong>🚀 8 Hours <span class="tb-pill">Deep Dive</span></strong>
+          <small>Full syllabus, lab sprint, API serving &amp; capstone build (480 mins)</small>
+        </button>
+      </div>
+
+      <div class="track-summary" id="track-summary"></div>
+      <div class="plan-grid" id="plan-grid"></div>
+      <div class="portfolio-banner">
+        Graduate as the engineer who can take a real business problem, design the right <strong>LLM / RAG / Agent</strong> approach, and deploy it safely from end to end — <strong>the person your team turns to when AI needs to actually work.</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU WILL BUILD: 5 PRODUCTION SYSTEMS -->
+  <section class="section alt" id="portfolio-systems">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">What You Will Build</span>
+        <h2>5 Production-Ready AI Portfolio Systems</h2>
+        <p>Not simple tutorials — five practical systems designed so you can demonstrate, defend, and extend them in real engineering and business environments.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">01</span><h3>Enterprise RAG System</h3><p>RAG system with hybrid search and reranking. Handles large document collections and includes an evaluation pipeline to measure and improve accuracy.</p><div class="proj-tags"><span>Hybrid Search</span><span>Reranking</span><span>RAGAS-Style Evals</span></div></div>
+        <div class="card"><span class="num-badge">02</span><h3>Fine-Tuned LLM</h3><p>Open-source LLM fine-tuned on domain-specific data using LoRA / QLoRA and deployed as an API endpoint you can call and benchmark against baseline.</p><div class="proj-tags"><span>LoRA</span><span>QLoRA</span><span>PEFT</span></div></div>
+        <div class="card"><span class="num-badge">03</span><h3>Multi-Agent System</h3><p>Agents that plan tasks, use tools, share memory, and work together for coordinated multi-step workflows — deployed and runnable end-to-end.</p><div class="proj-tags"><span>Planning</span><span>Tool Use</span><span>LangGraph-Style</span></div></div>
+        <div class="card"><span class="num-badge">04</span><h3>Deployed GenAI API</h3><p>Production API serving your model or agent pipeline using FastAPI / vLLM-style serving concepts — containerized, monitored, and ready for real traffic.</p><div class="proj-tags"><span>FastAPI</span><span>vLLM Concepts</span><span>Containers</span></div></div>
+        <div class="card"><span class="num-badge">05</span><h3>Industry Capstone</h3><p>Your signature end-to-end build — from domain problem selection and architecture through evaluation, safety guardrails, and live deployment.</p><div class="proj-tags"><span>End-to-End</span><span>Evaluated</span><span>Deployed</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPSTONE BLUEPRINT -->
+  <section class="section" id="capstone-blueprint">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Capstone Blueprint</span>
+        <h2>Build Agentic AI Systems in Your Chosen Domain</h2>
+        <p>Follow this structured 5-step execution framework to turn any real industry challenge into a working prototype and technical report.</p>
+      </div>
+      <div class="cap-steps">
+        <div class="cap-step"><div class="cap-step-n">01</div><div><h4>Domain-Driven Problem Selection</h4><p>Choose a real-world challenge across Healthcare, BFSI, Manufacturing, or related domains with clear operational pain points and measurable goals.</p></div></div>
+        <div class="cap-step"><div class="cap-step-n">02</div><div><h4>Multi-Agent System Design</h4><p>Architect autonomous agents capable of planning, reasoning, tool usage, and task execution, coordinated through robust, bounded agent workflows.</p></div></div>
+        <div class="cap-step"><div class="cap-step-n">03</div><div><h4>End-to-End System Implementation</h4><p>Build a complete agentic pipeline integrating data retrieval, decision logic, monitoring, guardrails, and ethical safeguards.</p></div></div>
+        <div class="cap-step"><div class="cap-step-n">04</div><div><h4>Evaluation &amp; Performance Metrics</h4><p>Measure system effectiveness using clear performance indicators, accuracy/faithfulness benchmarks, reliability checks, cost tracking, and operational considerations.</p></div></div>
+        <div class="cap-step"><div class="cap-step-n">05</div><div><h4>Working Prototype &amp; Technical Report</h4><p>Deliver a fully functional prototype paired with a structured report covering architecture, implementation insights, results, and deployment considerations.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="curriculum">
     <div class="container">
       <div class="heading"><span class="pill">Complete Syllabus</span><h2>Interactive 6-Module Curriculum Explorer</h2><p>Click each module to inspect key skills, lab deliverables, and a reusable prompt or code pattern.</p></div>
       <div class="step-tabs" id="mod-tabs" role="tablist"></div>
@@ -319,5 +443,313 @@ Prompt-Injection Red-Team Pass:    100%`,
 };
 </script>
 <script src="training-module.js"></script>
+<script>
+// Interactive 2-Hour / 4-Hour / 8-Hour Learning Track Switcher (5 Core Curriculum Modules)
+(function () {
+  const TRACK_MODULES = [
+    {
+      num: 'Module 1',
+      title: 'Foundations of GenAI & LLMs',
+      tagline: 'Build first-principles understanding',
+      color: '#0d9488',
+      outcome: 'You understand how transformers work and can justify your model choices to peers, leaders, and clients.',
+      topics: [
+        {
+          id: '1.1',
+          name: 'AI & Deep Learning Essentials',
+          base: 'Neural network foundations: the minimum you need to reason about modern LLM behaviour.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Concept', desc: 'High-level intuition of weights, training vs. inference, and why scale unlocks reasoning.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Forward pass, loss, backpropagation intuition, and core limitations affecting LLM reliability.' },
+            '8h': { depth: 'Lab', tag: 'Deep Dive', desc: 'Hands-on walkthrough of neural layers, embeddings geometry, and failure modes in modern LLMs.' }
+          }
+        },
+        {
+          id: '1.2',
+          name: 'The Transformer Architecture',
+          base: 'Attention, tokenisation, embeddings, positional encoding: how LLMs actually process language.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Concept', desc: 'Tokens, context windows, and why self-attention powers coherent long-range answers.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Tokenisation, embeddings, positional encoding, and self-attention impact on latency & cost.' },
+            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Inspect real token counts, context-budget trade-offs, and embedding similarity examples.' }
+          }
+        },
+        {
+          id: '1.3',
+          name: 'Working with Foundation Models',
+          base: 'GPT, Gemini, LLaMA, Mistral: how to select the right model for cost, capability, and constraints.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Checklist', desc: 'Quick matrix comparing closed vs. open models (GPT, Gemini, LLaMA, Mistral) by task.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Model selection framework across cost, context size, speed, privacy, and licensing.' },
+            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Benchmark two models side-by-side on the same domain prompts and justify your choice.' }
+          }
+        }
+      ]
+    },
+    {
+      num: 'Module 2',
+      title: 'Advanced Prompting & RAG Systems',
+      tagline: 'RAG is easy to demo. Hard to deploy.',
+      color: '#0284c7',
+      outcome: 'You can design RAG systems with measurable, improvable quality — not guesswork.',
+      topics: [
+        {
+          id: '2.1',
+          name: 'Advanced Prompt Engineering',
+          base: 'Systematic prompting patterns: tool-calling, retrieval-aware prompts, safety prompts, and failure handling.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Templates', desc: 'Reusable prompt skeleton for grounded answers, strict JSON, and safe refusal rules.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Tool-calling cues, retrieval-aware system prompts, and edge-case failure handling.' },
+            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Build and stress-test a structured prompt suite with safety checks and fallback handling.' }
+          }
+        },
+        {
+          id: '2.2',
+          name: 'RAG Fundamentals',
+          base: 'Chunking, retrieval architectures, vector databases: building retrieval that finds the right information.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Flow', desc: 'Core ingest → chunk → embed → store → retrieve → cite architecture overview.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Chunk size/overlap trade-offs, metadata filters, and choosing vector databases cleanly.' },
+            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Index real PDFs/SOPs into a vector store with page-level metadata and inline citations.' }
+          }
+        },
+        {
+          id: '2.3',
+          name: 'Advanced RAG Techniques',
+          base: 'Hybrid search, re-ranking, evaluation (e.g., RAGAS-style thinking), debugging retrieval failures.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Snapshot', desc: 'Why naive vector search fails and how hybrid search + reranking immediately lift recall.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Combining BM25 + vector search, cross-encoder reranking, and RAGAS-style evaluation metrics.' },
+            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Debug failed retrieval cases and score faithfulness, relevance, and recall before/after rerank.' }
+          }
+        }
+      ]
+    },
+    {
+      num: 'Module 3',
+      title: 'LLM Fine-Tuning & Alignment',
+      tagline: 'Where proprietary data delivers real leverage.',
+      color: '#4f46e5',
+      outcome: 'You can fine-tune models on domain data and know when it is worth the effort.',
+      topics: [
+        {
+          id: '3.1',
+          name: 'Fine-Tuning Fundamentals',
+          base: 'When to fine-tune versus prompt versus RAG: a decision framework so you choose what works, not what’s trendy.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Framework', desc: 'Fast decision matrix: Prompting vs. RAG vs. Fine-Tuning for cost, freshness & style.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Data quality requirements, instruction formats, and calculating ROI before training.' },
+            '8h': { depth: 'Lab', tag: 'Deep Dive', desc: 'Audit a real use case and design the exact Prompt/RAG/Fine-Tune mix with baseline metrics.' }
+          }
+        },
+        {
+          id: '3.2',
+          name: 'Parameter-Efficient Fine-Tuning (PEFT)',
+          base: 'LoRA, QLoRA and related methods: fine-tune open models on focused datasets and evaluate gains versus baseline.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Overview', desc: 'How LoRA & QLoRA adapt only tiny weight matrices instead of retraining entire models.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Adapter ranks, 4-bit quantization trade-offs, and evaluating fine-tuned vs. base outputs.' },
+            '8h': { depth: 'Lab', tag: 'Lab Sprint', desc: 'Configure a LoRA/QLoRA training recipe on domain examples and measure baseline uplift.' }
+          }
+        },
+        {
+          id: '3.3',
+          name: 'Lab Sprint & Review',
+          base: 'Hands-on consolidation: dataset prep, training runs, evaluation, and iteration.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Checklist', desc: '5-point dataset cleaning checklist (dedupe, balance, hold-out set) before any run.' },
+            '4h': { depth: 'Core', tag: 'Walkthrough', desc: 'End-to-end sample workflow from JSONL dataset prep to loss curve & evaluation review.' },
+            '8h': { depth: 'Lab', tag: 'Lab Sprint', desc: 'Full consolidation sprint: clean dataset, execute run, inspect errors, and iterate.' }
+          }
+        }
+      ]
+    },
+    {
+      num: 'Module 4',
+      title: 'Multimodal & Agentic AI',
+      tagline: 'AI that sees. AI that reasons. AI that acts.',
+      color: '#0891b2',
+      outcome: 'You can build multimodal applications and agentic workflows for real business use cases.',
+      topics: [
+        {
+          id: '4.1',
+          name: 'Vision-Language Models & Image Generation',
+          base: 'Multimodal foundations and practical pipelines for text+image understanding and generation.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Overview', desc: 'Where VLMs shine: reading diagrams, invoices, QC inspection photos, and UI screenshots.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Practical text+image pipelines for visual extraction, captioning, and grounded inspection.' },
+            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Build a multimodal workflow analyzing technical images/forms alongside structured outputs.' }
+          }
+        },
+        {
+          id: '4.2',
+          name: 'Agentic AI Systems',
+          base: 'Planning, tool use, memory, orchestration (e.g., LangGraph-style concepts) and multi-agent workflows.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Core Map', desc: 'How planning, tool calling, short/long memory, and multi-agent handoffs fit together.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Designing stateful LangGraph-style orchestration graphs with branching & retry limits.' },
+            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Implement a multi-agent flow (Planner → Tool Worker → Reviewer) with human approval gate.' }
+          }
+        }
+      ]
+    },
+    {
+      num: 'Module 5',
+      title: 'Deployment, Optimisation & AI Safety',
+      tagline: 'The difference between a demo and a product is engineering decisions.',
+      color: '#059669',
+      outcome: 'You can deploy GenAI systems that are production-ready, responsible, and built for real users.',
+      topics: [
+        {
+          id: '5.1',
+          name: 'Production-Grade RAG & Agent Orchestration',
+          base: 'Take RAG/agents from prototype to production scale: reliability, failure modes, and iteration loops.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Checklist', desc: 'Top 5 reasons AI demos break in production and quick reliability fixes.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Handling timeouts, rate limits, fallback routing, and continuous feedback iteration loops.' },
+            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Add tracing, failure-mode tests, retries, and structured fallbacks to an agent pipeline.' }
+          }
+        },
+        {
+          id: '5.2',
+          name: 'Model Serving & API Development',
+          base: 'vLLM-style serving concepts, FastAPI, containerisation, monitoring and performance baselining.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Overview', desc: 'API wrapping basics: latency, throughput, streaming, and why containerization matters.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'FastAPI endpoint design, vLLM-style batching concepts, and key latency/token metrics.' },
+            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Package an LLM/RAG endpoint in FastAPI + container spec with performance baselining.' }
+          }
+        },
+        {
+          id: '5.3',
+          name: 'Responsible and Trusted GenAI',
+          base: 'Guardrails, privacy, hallucination handling, cost control, and documentation for internal governance.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Essentials', desc: 'Core safety rules: PII masking, hallucination refusals, token caps & secret hygiene.' },
+            '4h': { depth: 'Core', tag: 'Core', desc: 'Input/output guardrails, cost budgets, caching, and lightweight governance documentation.' },
+            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Red-team prompts for injection/leaks, apply guardrails, and write an AI governance card.' }
+          }
+        },
+        {
+          id: '5.4',
+          name: 'Industry Capstone Project',
+          base: 'Your signature end-to-end build: designed, built, evaluated, and deployed with mentorship.',
+          notes: {
+            '2h': { depth: 'Concept', tag: 'Brief', desc: 'Scope your 1-page domain problem statement and pick the right architecture.' },
+            '4h': { depth: 'Core', tag: 'Blueprint', desc: 'Complete the 5-step Capstone Blueprint with evaluation metrics & risk plan.' },
+            '8h': { depth: 'Lab', tag: 'Build', desc: 'Build the working prototype, run eval checks, and compile your technical report.' }
+          }
+        }
+      ]
+    }
+  ];
+
+  const TRACKS = {
+    '2h': {
+      title: '2-Hour Express Track — Complete End-to-End Overview',
+      desc: 'Short on time? Cover all 5 modules in one focused 120-minute session so you understand the entire GenAI & Agentic AI stack, trade-offs, and safe rollout decisions.',
+      totalLabel: '120 min total (2 Hours)',
+      minutes: [20, 25, 15, 30, 30],
+      deliverable: 'Model Selection Matrix + Prompt/RAG Decision Checklist + 1-Page Capstone Problem Scope'
+    },
+    '4h': {
+      title: '4-Hour Applied Track — Architecture, Evals & Multi-Agent Design',
+      desc: 'Ideal for a half-day workshop. Moves past concepts into hybrid RAG, RAGAS-style evaluation, LoRA/QLoRA fundamentals, LangGraph-style multi-agent graphs, FastAPI, and guardrails.',
+      totalLabel: '240 min total (4 Hours)',
+      minutes: [35, 55, 35, 55, 60],
+      deliverable: 'Enterprise RAG & Hybrid Search Spec + Multi-Agent Workflow Diagram + Evaluation & Guardrail Plan'
+    },
+    '8h': {
+      title: '8-Hour Deep-Dive Track — Full Engineering & Lab Sprint',
+      desc: 'Full-day intensive covering every sub-topic (1.1–5.4) with hands-on labs: benchmarking models, debugging RAG, PEFT/LoRA sprint, VLMs, multi-agent orchestration, FastAPI serving & capstone prototyping.',
+      totalLabel: '480 min total (8 Hours)',
+      minutes: [60, 105, 90, 105, 120],
+      deliverable: 'Working RAG + Multi-Agent Prototype + Eval Scorecard + Containerized API Spec + Technical Report'
+    }
+  };
+
+  function fmtMin(m) {
+    if (m < 60) return `${m} min`;
+    const h = Math.floor(m / 60);
+    const r = m % 60;
+    return r ? `${h}h ${r}m` : `${h} hr`;
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  const summaryEl = document.getElementById('track-summary');
+  const gridEl = document.getElementById('plan-grid');
+  const buttons = document.querySelectorAll('#track-switch .track-btn');
+
+  function renderTrack(key) {
+    const t = TRACKS[key] || TRACKS['2h'];
+    const total = t.minutes.reduce((a, b) => a + b, 0);
+
+    buttons.forEach(btn => {
+      const isAct = btn.dataset.track === key;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+
+    summaryEl.innerHTML = `
+      <div class="ts-top">
+        <div>
+          <h3>${esc(t.title)}</h3>
+          <p>${esc(t.desc)}</p>
+        </div>
+        <div class="ts-total">${esc(t.totalLabel)}</div>
+      </div>
+      <div class="pace-bar" aria-label="Time allocation across 5 modules">
+        ${TRACK_MODULES.map((m, i) => `
+          <div class="pace-seg" style="width:${(t.minutes[i] / total * 100).toFixed(2)}%;background:${m.color}" title="${esc(m.num)}: ${fmtMin(t.minutes[i])}"></div>
+        `).join('')}
+      </div>
+      <div class="pace-legend">
+        ${TRACK_MODULES.map((m, i) => `
+          <span><i class="pace-dot" style="background:${m.color}"></i><strong>${esc(m.num)}:</strong> ${fmtMin(t.minutes[i])}</span>
+        `).join('')}
+      </div>
+      <div class="ts-deliverable"><strong>Target Deliverable:</strong> ${esc(t.deliverable)}</div>
+    `;
+
+    gridEl.innerHTML = TRACK_MODULES.map((m, i) => `
+      <div class="plan-card" style="--mcol:${m.color}">
+        <div class="pc-head">
+          <div class="pc-title">
+            <span class="pc-num">${esc(m.num)}</span>
+            <h4>${esc(m.title)}</h4>
+          </div>
+          <span class="pc-time">⏱ ${fmtMin(t.minutes[i])}</span>
+        </div>
+        <p class="pc-tag">${esc(m.tagline)}</p>
+        <div class="pc-topics">
+          ${m.topics.map(tp => {
+            const note = tp.notes[key];
+            const cls = note.depth === 'Lab' ? 'lab' : (note.depth === 'Concept' ? 'fast' : '');
+            return `
+              <div class="pc-topic">
+                <div class="pc-topic-top">
+                  <strong>${esc(tp.id)} ${esc(tp.name)}</strong>
+                  <span class="pc-depth ${cls}">${esc(note.tag)}</span>
+                </div>
+                <p>${esc(note.desc)}</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="pc-outcome"><strong>Outcome:</strong> ${esc(m.outcome)}</div>
+      </div>
+    `).join('');
+  }
+
+  buttons.forEach(btn => {
+    btn.onclick = () => renderTrack(btn.dataset.track);
+  });
+
+  renderTrack('2h');
+})();
+</script>
 </body>
 </html>
