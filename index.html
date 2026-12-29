@@ -15,6 +15,47 @@
 #more-solutions .card p{font-size:12px;line-height:1.4}
 @media(max-width:900px){#more-solutions .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#more-solutions .cards{grid-template-columns:1fr}}
+
+/* ISA-95 Automation Pyramid & Architecture Hierarchy */
+.isa-shell{background:linear-gradient(145deg,#071422 0%,#0d253c 68%,#083a4a 100%);border:1px solid rgba(100,225,223,.24);border-radius:26px;padding:30px;color:#f1f5f9;box-shadow:0 22px 54px rgba(8,21,36,.18)}
+.isa-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:26px;align-items:center}
+.isa-pyr-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;padding:6px 0}
+.isa-pyr-caption{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#8cb3c9;margin-bottom:4px}
+.isa-lvl{
+  position:relative;border:1px solid rgba(255,255,255,.22);border-radius:12px;color:#fff;cursor:pointer;
+  padding:13px 16px;text-align:center;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,filter .18s ease;
+  display:flex;flex-direction:column;align-items:center;gap:2px;outline:none
+}
+.isa-lvl:hover,.isa-lvl:focus-visible{transform:translateY(-2px) scale(1.015);border-color:#64e1df;filter:brightness(1.08)}
+.isa-lvl.is-active{border-color:#64e1df;box-shadow:0 0 0 3px rgba(100,225,223,.25),0 14px 28px rgba(0,0,0,.35);transform:scale(1.02)}
+.isa-lvl .lvl-num{font-size:10px;font-weight:850;letter-spacing:1.4px;text-transform:uppercase;color:#e0fbfb;opacity:.92}
+.isa-lvl strong{font-size:14.5px;line-height:1.25;letter-spacing:-.1px;color:#fff}
+.isa-lvl small{font-size:11.5px;color:rgba(241,245,249,.86);line-height:1.3}
+.isa-lvl[data-lvl="4"]{width:48%;min-width:210px;background:linear-gradient(135deg,#1d4ed8,#1e40af)}
+.isa-lvl[data-lvl="3"]{width:62%;min-width:240px;background:linear-gradient(135deg,#0d9488,#0f766e)}
+.isa-lvl[data-lvl="2"]{width:75%;min-width:260px;background:linear-gradient(135deg,#0284c7,#0369a1)}
+.isa-lvl[data-lvl="1"]{width:88%;min-width:270px;background:linear-gradient(135deg,#164e63,#155e75)}
+.isa-lvl[data-lvl="0"]{width:100%;background:linear-gradient(135deg,#1e293b,#334155)}
+.isa-divider{width:88%;display:flex;align-items:center;gap:10px;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#64e1df;margin:2px 0}
+.isa-divider::before,.isa-divider::after{content:"";flex:1;height:1px;border-top:1.5px dashed rgba(100,225,223,.5)}
+.isa-detail{background:rgba(6,18,32,.68);border:1px solid rgba(100,225,223,.26);border-radius:18px;padding:22px 24px;display:grid;gap:12px;backdrop-filter:blur(8px)}
+.isa-d-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.isa-d-badge{font-size:10.5px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(16,183,165,.22);border:1px solid rgba(100,225,223,.4);color:#64e1df}
+.isa-d-time{font-size:11.5px;font-weight:700;color:#cbd5e1}
+.isa-detail h3{margin:0;font-size:21px;line-height:1.2;color:#fff;letter-spacing:-.4px}
+.isa-detail p{margin:0;font-size:13.5px;color:#c7d9e8;line-height:1.55}
+.isa-tags{display:flex;flex-wrap:wrap;gap:6px}
+.isa-tags span{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e2f1fa}
+.isa-nx-box{background:rgba(16,183,165,.12);border:1px solid rgba(100,225,223,.28);border-radius:12px;padding:11px 13px;font-size:12.5px;color:#d6faf6;line-height:1.45}
+.isa-nx-box strong{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#64e1df;margin-bottom:2px}
+.isa-d-link{display:inline-flex;align-items:center;gap:6px;justify-self:start;color:#06202b;background:var(--teal);padding:9px 15px;border-radius:10px;font-size:13px;font-weight:800;transition:.16s}
+.isa-d-link:hover{background:#55d9ca;transform:translateY(-1px)}
+.isa-flow{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.isa-flow-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.isa-flow-item strong{display:block;font-size:12.5px;color:#64e1df;margin-bottom:3px}
+.isa-flow-item span{font-size:12px;color:#c3d4e3;line-height:1.4;display:block}
+@media(max-width:960px){.isa-grid{grid-template-columns:1fr}.isa-flow{grid-template-columns:1fr}}
+@media(max-width:640px){.isa-shell{padding:20px 16px}.isa-lvl[data-lvl="4"],.isa-lvl[data-lvl="3"],.isa-lvl[data-lvl="2"],.isa-lvl[data-lvl="1"],.isa-lvl[data-lvl="0"]{width:100%;min-width:0}.isa-divider{width:100%}}
 </style>
 <link rel="stylesheet" href="interactive.css">
 <script src="blogs-data.js" defer></script>
@@ -27,6 +68,48 @@
 <section class="hero nx-full-hero-slider" id="home"><div class="container hero-grid"><div><div class="eyebrow">Open Industrial Digitalization Platform</div><h1>Make Your Next Manufacturing Challenge the Start of Digital Transformation.</h1><p>Connect manufacturing operations, equipment, enterprise systems and industrial intelligence with an open platform built for real-world manufacturing.</p><div class="actions"><a class="btn" href="#platform">Explore Our Platform</a><a class="btn outline" href="nexoravc-enquiry-page.html">Request a Demo</a></div><div class="tagline"><span>MES & ERP</span><span>OPC UA & PLC</span><span>SECS/GEM</span><span>Industrial AI</span></div></div><div class="hero-visual"><div class="visual-overlay"><a class="tile" href="production-operations.html"><div class="icon">◈</div><strong>Production Operations</strong><span>Execution · Tracking · Traceability</span></a><a class="tile" href="connected-equipment.html"><div class="icon">⌘</div><strong>Connected Equipment</strong><span>PLC · OPC UA · SECS/GEM</span></a><a class="tile" href="quality-materials.html"><div class="icon">▦</div><strong>Quality &amp; Materials</strong><span>QMS · WMS · Lifecycle</span></a><a class="tile" href="industrial-ai.html"><div class="icon">✧</div><strong>Industrial Intelligence</strong><span>Analytics · AI · Insights</span></a></div></div></div></section>
 <section class="section" id="platform"><div class="container"><div class="heading"><span class="pill">Unified Platform</span><h2>One Platform. Every Manufacturing Operation Connected.</h2><p>Bring shop-floor operations, enterprise systems and industrial data together with a modular, open architecture that evolves with your factory.</p></div><div class="cards"><a class="card" href="mes-product.html"><div class="icon">▣</div><h3>Manufacturing Execution System</h3><p>Work orders, production tracking, routing, genealogy, traceability, dispatching and real-time shop-floor execution.</p></a><a class="card" href="mom.html"><div class="icon">⌘</div><h3>Manufacturing Operations Management</h3><p>Coordinate production resources, workflows, planning, operations and performance across manufacturing.</p></a><a class="card" href="qms.html"><div class="icon">✓</div><h3>Quality Management System</h3><p>Inspection plans, process quality, non-conformance, corrective actions and quality traceability.</p></a><a class="card" href="equipment-management.html"><div class="icon">⚙</div><h3>Equipment Management</h3><p>Equipment lifecycle, maintenance, downtime, performance, reliability and preventive maintenance.</p></a><a class="card" href="wms.html"><div class="icon">▤</div><h3>Warehouse Management</h3><p>Inventory, material movement, warehouse execution, material traceability and shop-floor supply.</p></a><a class="card" href="industrial-ai.html"><div class="icon">✧</div><h3>Industrial AI</h3><p>Turn operational data into insights through analytics, anomaly detection and intelligent optimization.</p></a></div></div></section>
 <section class="section alt" id="solutions"><div class="container"><div class="heading"><span class="pill">Modular & Scalable</span><h2>Start with a Challenge. Expand Across Your Factory.</h2><p>Deploy the capabilities you need, integrate with your existing systems and scale at your own pace.</p></div><div class="architecture"><div class="archrow"><a class="archnode" href="platform-architecture.html"><strong>Enterprise Layer</strong><small>ERP · Planning · Business Apps</small></a><a class="archnode" href="mes-product.html"><strong>Operations Layer</strong><small>MES · MOM · QMS · WMS</small></a><a class="archnode" href="industrial-ai.html"><strong>Intelligence Layer</strong><small>Industrial AI · Analytics</small></a></div><div class="arrow">↕ &nbsp; OPEN INTEGRATION &nbsp; ↕</div><div class="archrow"><a class="archnode" href="connectivity.html"><strong>Connectivity Layer</strong><small>OPC UA · PLC · APIs · SECS/GEM</small></a></div><div class="arrow">↕</div><div class="archrow"><a class="archnode" href="equipment-automation.html"><strong>Shop Floor & Equipment</strong><small>Machines · Sensors · Lines · Robots</small></a></div></div></div></section>
+<section class="section" id="isa95"><div class="container">
+  <div class="heading"><span class="pill">ISA-95 Standard</span><h2>ISA-95 Architecture &amp; Automation Hierarchy</h2><p>Aligned to the ANSI/ISA-95 model connecting shop-floor equipment (OT) with manufacturing operations and enterprise business systems (IT). Click any level to explore how NexoraVC integrates across the stack.</p></div>
+  <div class="isa-shell">
+    <div class="isa-grid">
+      <div class="isa-pyr-wrap" role="tablist" aria-label="ISA-95 Hierarchy Levels">
+        <div class="isa-pyr-caption"><span>▲ Enterprise / IT Layer</span><span>Click a level to inspect</span></div>
+        <button type="button" class="isa-lvl" data-lvl="4" role="tab" aria-selected="false">
+          <span class="lvl-num">Level 4 · Months / Days</span>
+          <strong>Business Planning &amp; Logistics</strong>
+          <small>ERP · PLM · SCM · CRM · Demand Planning</small>
+        </button>
+        <button type="button" class="isa-lvl is-active" data-lvl="3" role="tab" aria-selected="true">
+          <span class="lvl-num">Level 3 · Shifts / Hours / Min</span>
+          <strong>Manufacturing Operations Management</strong>
+          <small>MES · MOM · QMS · WMS · Equipment Mgmt</small>
+        </button>
+        <div class="isa-divider">IT / OT Integration Boundary · OPC UA · MQTT · REST APIs</div>
+        <button type="button" class="isa-lvl" data-lvl="2" role="tab" aria-selected="false">
+          <span class="lvl-num">Level 2 · Seconds</span>
+          <strong>Monitoring &amp; Supervisory Control</strong>
+          <small>SCADA · HMI · DCS · Data Historian</small>
+        </button>
+        <button type="button" class="isa-lvl" data-lvl="1" role="tab" aria-selected="false">
+          <span class="lvl-num">Level 1 · Milliseconds</span>
+          <strong>Sensing &amp; Manipulation</strong>
+          <small>PLCs · RTUs · CNC · Robot Controllers</small>
+        </button>
+        <button type="button" class="isa-lvl" data-lvl="0" role="tab" aria-selected="false">
+          <span class="lvl-num">Level 0 · Real-Time Physical</span>
+          <strong>Physical Production Process</strong>
+          <small>Sensors · Actuators · Motors · Production Lines</small>
+        </button>
+      </div>
+      <aside class="isa-detail" id="isa-detail" aria-live="polite"></aside>
+    </div>
+    <div class="isa-flow">
+      <div class="isa-flow-item"><strong>1 · OT Data Capture (L0 → L2)</strong><span>Acquire machine signals, alarms, process parameters and sensor telemetry via PLC, OPC UA, MQTT and SECS/GEM.</span></div>
+      <div class="isa-flow-item"><strong>2 · Execution Core (Level 3)</strong><span>Orchestrate work orders, quality inspections, material genealogy, maintenance and Industrial AI insights in real time.</span></div>
+      <div class="isa-flow-item"><strong>3 · Enterprise Sync (L3 ↔ L4)</strong><span>Close the loop with ERP production orders, inventory updates, BOMs, schedules and executive KPI reporting.</span></div>
+    </div>
+  </div>
+</div></section>
 <section class="section connect" id="connectivity"><div class="container"><div class="heading"><span class="pill">Industrial Integration</span><h2>Connect the Machines. Unlock the Data.</h2><p>Integrate equipment, automation, manufacturing systems and enterprise applications through industrial connectivity and open interfaces.</p></div><div class="protocols"><a class="protocol" href="connectivity.html"><h3>OPC UA</h3><p>Structured industrial data exchange and interoperability across automation systems.</p></a><a class="protocol" href="connectivity.html"><h3>PLC Connectivity</h3><p>Connect controllers, machine signals, process data and shop-floor automation.</p></a><a class="protocol" href="connectivity.html"><h3>SECS/GEM</h3><p>Host-to-equipment communication and automation for semiconductor and compatible equipment.</p></a><a class="protocol" href="connectivity.html"><h3>HSMS / SECS-II</h3><p>Equipment communication and data exchange using applicable industry standards.</p></a><a class="protocol" href="platform-architecture.html"><h3>ERP Integration</h3><p>Connect business systems, production orders, materials and operational reporting.</p></a><a class="protocol" href="connectivity.html"><h3>APIs & Data</h3><p>Enable application integration and build a connected foundation for industrial analytics.</p></a></div></div></section>
 <section class="section alt" id="more-solutions"><div class="container"><div class="heading"><span class="pill">Explore Solutions</span><h2>Manufacturing applications across your operation.</h2><p>Explore dedicated capabilities and solution pages.</p></div><div class="cards"><article class="card"><div class="icon">◈</div><h3><a href="mes-product.html">MES →</a></h3><p>Manufacturing execution and traceability.</p></article><article class="card"><div class="icon">◈</div><h3><a href="mom.html">MOM →</a></h3><p>Manufacturing operations coordination.</p></article><article class="card"><div class="icon">◈</div><h3><a href="qms.html">QMS →</a></h3><p>Connected quality processes.</p></article><article class="card"><div class="icon">◈</div><h3><a href="wms.html">WMS →</a></h3><p>Material flow and inventory.</p></article><article class="card"><div class="icon">◈</div><h3><a href="equipment-management.html">Equipment Management →</a></h3><p>Maintenance and equipment lifecycle.</p></article><article class="card"><div class="icon">◈</div><h3><a href="equipment-automation.html">Equipment Automation →</a></h3><p>Machine and controller connectivity.</p></article><article class="card"><div class="icon">◈</div><h3><a href="industrial-ai.html">Industrial AI →</a></h3><p>Analytics and intelligence.</p></article><article class="card"><div class="icon">◈</div><h3><a href="connectivity.html">Connectivity →</a></h3><p>OPC UA, PLC and SECS/GEM.</p></article><article class="card"><div class="icon">◈</div><h3><a href="discrete-manufacturing.html">Discrete Manufacturing →</a></h3><p>Digital workflows for discrete operations.</p></article><article class="card"><div class="icon">◈</div><h3><a href="process-manufacturing.html">Process Manufacturing →</a></h3><p>Process production and records.</p></article><article class="card"><div class="icon">◈</div><h3><a href="photovoltaics.html">Photovoltaics & New Energy →</a></h3><p>Solar and new energy manufacturing.</p></article></div></div></section><section class="section" id="about"><div class="container"><div class="heading"><span class="pill">Our Approach</span><h2>Your Factory. Your Data. Your Digital Future.</h2><p>We believe manufacturing digital transformation should be open, modular and driven by real operational needs. Start with one machine, process or production line. Expand across operations, systems and facilities as your transformation evolves.</p></div><div class="cards"><article class="card"><h3>Open by Design</h3><p>Integration-focused architecture built to connect diverse equipment and systems.</p></article><article class="card"><h3>Manufacturing First</h3><p>Solutions grounded in factory processes, operational constraints and practical needs.</p></article><article class="card"><h3>Built to Scale</h3><p>Modular capabilities that can grow from a pilot to a wider digital manufacturing ecosystem.</p></article></div></div></section>
 <section class="section alt" id="services"><div class="container"><div class="heading"><span class="pill">Services</span><h2>Implementation &amp; Support Services.</h2><p>Practical engineering and deployment support to move from initial planning to connected daily operations.</p></div><div class="cards"><a class="card" href="mes-product.html"><div class="icon">◈</div><h3>MES Implementation &amp; Rollout →</h3><p>Scoping, process mapping, configuration, pilot deployment and go-live support tailored to your production lines.</p></a><a class="card" href="connectivity.html"><div class="icon">⇄</div><h3>System &amp; Equipment Integration →</h3><p>Connect ERP, PLC, OPC UA, SECS/GEM and shop-floor devices with reliable, maintainable data interfaces.</p></a><a class="card" href="training.html"><div class="icon">⚙</div><h3>Training &amp; Ongoing Support →</h3><p>Operator onboarding, administrator enablement, monitoring and continuous improvement as your operations evolve.</p></a></div>
@@ -83,5 +166,72 @@ document.addEventListener('DOMContentLoaded',function(){
     return '<article class="card"><div class="pill" style="margin-bottom:10px">'+esc(p.category||'Article')+'</div><h3><a href="'+esc(href)+'">'+esc(p.title)+' →</a></h3><p>'+esc(p.summary)+'</p></article>';
   }).join('');
 });
+
+(function(){
+  var data={
+    '4':{
+      badge:'Level 4 · IT / Enterprise',time:'Months · Weeks · Days',
+      title:'Business Planning & Logistics',
+      desc:'Sets plant-wide schedules, material requirements, customer orders, financials and supply-chain commitments across one or multiple factories.',
+      tags:['ERP','PLM','SCM','CRM','B2MML / REST APIs','Costing & Demand'],
+      nx:'Bi-directional order, BOM, inventory and KPI integration between enterprise applications and the factory execution layer.',
+      href:'platform-architecture.html',cta:'Explore Platform Architecture →'
+    },
+    '3':{
+      badge:'Level 3 · MOM Core',time:'Shifts · Hours · Minutes',
+      title:'Manufacturing Operations Management',
+      desc:'Turns business orders into real-time shop-floor execution—coordinating work orders, quality checks, warehouse replenishment, equipment reliability and analytics.',
+      tags:['MES','MOM','QMS','WMS','CMMS / EAM','Industrial AI','OEE & Genealogy'],
+      nx:'Core NexoraVC suite: MES, MOM, QMS, WMS, Equipment Management and Industrial AI working together on a unified data model.',
+      href:'mes-product.html',cta:'Explore NexoraVC MES →'
+    },
+    '2':{
+      badge:'Level 2 · Supervisory OT',time:'Seconds',
+      title:'Monitoring & Supervisory Control',
+      desc:'Visualizes live process status, manages alarms, historians and supervisory setpoints across cells and production lines right below the IT/OT boundary.',
+      tags:['SCADA','HMI','DCS','Historian','OPC UA','MQTT / UNS'],
+      nx:'Open industrial connectivity bridging SCADA/historian data streams into real-time dashboards, alerts and MES workflows.',
+      href:'connectivity.html',cta:'Explore Industrial Connectivity →'
+    },
+    '1':{
+      badge:'Level 1 · Control OT',time:'Milliseconds',
+      title:'Sensing & Manipulation',
+      desc:'Executes deterministic control logic to read sensors and command actuators, drives, valves, robots and automated assembly stations.',
+      tags:['PLCs','RTUs','CNC','Robot Controllers','SECS/GEM','Edge Gateways'],
+      nx:'Connect PLCs and automated equipment using OPC UA, SECS/GEM, HSMS and edge gateways for reliable cycle-level data capture.',
+      href:'equipment-automation.html',cta:'Explore Equipment Automation →'
+    },
+    '0':{
+      badge:'Level 0 · Shop Floor',time:'Real-Time Physical',
+      title:'Physical Production Process',
+      desc:'The actual manufacturing assets and physical transformation processes—machining, assembly, coating, testing, packaging and energy equipment.',
+      tags:['Machines','Sensors','Actuators','Drives','Motors','Vision Cameras'],
+      nx:'Asset-level readiness, instrumentation checks, field commissioning and preventive maintenance support across production lines.',
+      href:'equipment-management.html',cta:'Explore Equipment Management →'
+    }
+  };
+  var panel=document.getElementById('isa-detail');
+  var btns=document.querySelectorAll('.isa-lvl[data-lvl]');
+  if(!panel||!btns.length)return;
+  function show(lvl){
+    var d=data[lvl]||data['3'];
+    btns.forEach(function(b){
+      var on=b.getAttribute('data-lvl')===lvl;
+      b.classList.toggle('is-active',on);
+      b.setAttribute('aria-selected',on?'true':'false');
+    });
+    panel.innerHTML='<div class="isa-d-top"><span class="isa-d-badge">'+d.badge+'</span><span class="isa-d-time">Timescale: '+d.time+'</span></div>'+
+      '<h3>'+d.title+'</h3><p>'+d.desc+'</p>'+
+      '<div class="isa-tags">'+d.tags.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div>'+
+      '<div class="isa-nx-box"><strong>NexoraVC Role</strong>'+d.nx+'</div>'+
+      '<a class="isa-d-link" href="'+d.href+'">'+d.cta+'</a>';
+  }
+  btns.forEach(function(b){
+    var lvl=b.getAttribute('data-lvl');
+    b.addEventListener('click',function(){show(lvl);});
+    b.addEventListener('mouseenter',function(){show(lvl);});
+  });
+  show('3');
+})();
 </script>
 </body></html>
