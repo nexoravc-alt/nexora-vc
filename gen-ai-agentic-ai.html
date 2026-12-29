@@ -89,37 +89,82 @@ a{color:inherit;text-decoration:none}
 .mod-outcome{margin-top:14px;padding-top:13px;border-top:1px solid #e2e9ef;display:flex;align-items:flex-start;gap:9px;font-size:13.5px;font-weight:650;color:#142338}
 .mod-outcome .mo-ico{color:var(--teal);font-weight:900;font-size:15px;line-height:1.35}
 
-/* PDF-Sourced Lesson Content Block (strictly scoped to 2 Months -> Module 1.1) */
-.pdf-lesson{margin-top:12px;border:1px solid #bfe6e1;border-radius:12px;background:#f7fcfb;overflow:hidden}
-.pdf-lesson summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:13px;font-weight:750;color:#065f46;background:#e7f8f5;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pdf-lesson summary::-webkit-details-marker{display:none}
-.pdf-lesson summary::after{content:'Hide ▴';font-size:11px;font-weight:800;color:#078e85;text-transform:uppercase;letter-spacing:.5px}
-.pdf-lesson:not([open]) summary::after{content:'Read ▾'}
-.pl-body{padding:16px 18px;display:grid;gap:16px;font-size:13px;color:#1e293b;line-height:1.55}
-.pl-source{font-size:11.5px;color:#475569;background:#fff;border:1px solid #dbe4ee;border-radius:8px;padding:7px 10px}
-.pl-source strong{color:#0b2f52}
-.pl-block h5{margin:0 0 8px;font-size:14px;color:#0b2f52;letter-spacing:-.1px}
-.pl-block p{margin:0 0 8px;font-size:13px;color:#334155}
-.pl-block ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.8px;color:#1e293b}
-.pl-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
-.pl-cmp-card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:11px 13px}
-.pl-cmp-card.gen{border-color:#99e2d8;background:#f0fdfa}
-.pl-cmp-card h6{margin:0 0 5px;font-size:12.5px;color:#0b2f52;text-transform:uppercase;letter-spacing:.4px}
-.pl-cmp-card.gen h6{color:#065f46}
-.pl-cmp-card p{margin:0 0 6px;font-size:12.2px;color:#334155}
-.pl-cmp-card small{display:block;font-size:11.5px;color:#475569;line-height:1.4}
-.pl-era-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.pl-era{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:11px 12px}
-.pl-era .pe-yr{font-size:10.5px;font-weight:800;color:#078e85;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:3px}
-.pl-era strong{display:block;font-size:12.8px;color:#0b2f52;margin-bottom:4px}
-.pl-era p{margin:0;font-size:12px;color:#334155;line-height:1.45}
-.pl-tbl-wrap{overflow-x:auto}
-.pl-tbl{width:100%;border-collapse:collapse;font-size:12.2px;background:#fff;border:1px solid #d5e0ea;border-radius:8px;overflow:hidden}
-.pl-tbl th{background:#0b2f52;color:#fff;padding:7px 10px;text-align:left;font-weight:700}
-.pl-tbl td{padding:7px 10px;border-top:1px solid #e2e9ef;vertical-align:top;color:#1e293b}
-.pl-tbl td:first-child{font-weight:700;color:#0b2f52;white-space:nowrap}
-.pl-note{font-size:11.5px;color:#64748b;font-style:italic;background:#f1f5f9;border-radius:8px;padding:8px 11px;margin:0}
-@media(max-width:760px){.pl-cmp,.pl-era-grid{grid-template-columns:1fr}}
+/* Clickable 1.1 Heading Accordion + 9th–10th Grade Pictorial Lesson */
+.mod-topic.collapsible{display:block;padding:0;border-bottom:1px dashed #d6e1eb}
+.topic-toggle{width:100%;display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:start;text-align:left;background:transparent;border:none;padding:13px 10px;margin:0 -10px;border-radius:12px;cursor:pointer;font-family:inherit;transition:.16s}
+.topic-toggle:hover{background:#f0fdfa}
+.topic-toggle[aria-expanded="true"]{background:#e7f8f5}
+.tt-chip{font-size:11px;font-weight:800;color:#065f46;background:#d1fae5;border:1px solid #6ee7b7;padding:4px 10px;border-radius:999px;white-space:nowrap;align-self:center}
+.topic-toggle[aria-expanded="true"] .tt-chip{background:#0b2f52;color:#64e1df;border-color:#0b2f52}
+.pic-drawer{display:none;margin:10px 0 14px;padding:18px;border-radius:16px;border:1.5px solid #99e2d8;background:linear-gradient(180deg,#f7fcfb,#eef7fb);box-shadow:inset 0 1px 0 #fff}
+.pic-drawer.open{display:grid;gap:18px;animation:picFade .22s ease}
+@keyframes picFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+.pic-source{font-size:11.5px;color:#334155;background:#fff;border:1px solid #dbe4ee;border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.pic-source strong{color:#0b2f52}
+.pic-sec{background:#fff;border:1px solid #d7e4ef;border-radius:14px;padding:16px}
+.pic-sec-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.pic-step-dot{width:28px;height:28px;border-radius:9px;background:#0b2f52;color:#64e1df;font-size:13px;font-weight:850;display:grid;place-items:center;flex-shrink:0}
+.pic-sec-head h5{margin:0;font-size:15.5px;color:#0b2f52}
+.pic-lead{margin:0 0 12px;font-size:13.2px;color:#334155;line-height:1.55}
+
+/* Visual 1: Judge vs Artist */
+.vs-wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.vs-box{border-radius:14px;padding:14px;border:1.5px solid #cbd5e1;background:#f8fafc;display:grid;gap:9px}
+.vs-box.gen{border-color:#5eead4;background:#f0fdfa}
+.vs-tag{display:inline-flex;align-self:start;font-size:10px;font-weight:850;letter-spacing:.7px;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e3a8a}
+.vs-box.gen .vs-tag{background:#ccfbf1;color:#065f46}
+.vs-box h6{margin:0;font-size:14.5px;color:#0b2f52}
+.vs-box.gen h6{color:#065f46}
+.vs-svg{width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid #e2e8f0}
+.vs-mini{font-size:12px;color:#334155;line-height:1.45;margin:0}
+.vs-bubble{background:#fff;border:1px dashed #94a3b8;border-radius:10px;padding:8px 10px;font-size:12px;color:#0f172a;font-weight:600}
+.vs-box.gen .vs-bubble{border-color:#14b8a6;color:#065f46}
+.vs-badge{align-self:center;width:40px;height:40px;border-radius:50%;background:#0b2f52;color:#64e1df;font-weight:900;font-size:13px;display:grid;place-items:center}
+
+/* Visual 2: Next-Word Guesser */
+.next-flow{display:grid;grid-template-columns:1fr auto 1.25fr;gap:14px;align-items:center;background:#f8fbff;border:1px solid #dbe7f3;border-radius:12px;padding:14px}
+.nf-prompt{background:#0b2f52;color:#fff;border-radius:12px;padding:14px;text-align:center;font-size:15px;font-weight:750}
+.nf-prompt span{display:inline-block;margin-left:4px;border-bottom:3px solid #64e1df;padding:0 10px;color:#64e1df}
+.nf-arrow{font-size:24px;font-weight:900;color:#10b7a5}
+.nf-bars{display:grid;gap:6px}
+.nf-row{display:grid;grid-template-columns:76px 1fr 44px;gap:8px;align-items:center;font-size:12px;font-weight:700;color:#1e293b}
+.nf-track{height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.nf-fill{height:100%;border-radius:999px;background:#10b7a5}
+.nf-fill.low{background:#94a3b8}
+.nf-super{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.nf-super span{font-size:11.8px;font-weight:700;padding:5px 10px;border-radius:999px;background:#e7f8f5;color:#065f46;border:1px solid #99e2d8}
+
+/* Visual 3: Illustrated Timeline */
+.tl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tl-card{border:1px solid #dbe4ee;border-radius:13px;padding:13px;background:#f8fafc;display:grid;gap:7px;position:relative}
+.tl-card.nn{border-color:#99e2d8;background:#f0fdfa}
+.tl-yr{font-size:10.5px;font-weight:850;color:#078e85;text-transform:uppercase;letter-spacing:.6px}
+.tl-icon{width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid #dbe4ee;display:grid;place-items:center}
+.tl-card h6{margin:0;font-size:13.8px;color:#0b2f52}
+.tl-card p{margin:0;font-size:12px;color:#334155;line-height:1.45}
+.tl-chat{background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:7px 9px;font-size:11.5px;color:#1e293b;line-height:1.4}
+.tl-limit{font-size:11px;font-weight:700;color:#9a3412;background:#ffedd5;border-radius:8px;padding:5px 8px}
+
+/* Visual 4: Flashcards + Temperature Meter */
+.fc-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.fw-card{border:1px solid #dbe4ee;border-radius:12px;padding:11px 12px;background:#f8fbfd;display:grid;gap:4px}
+.fw-top{display:flex;align-items:center;gap:7px}
+.fw-ico{width:28px;height:28px;border-radius:8px;background:#e7f8f5;display:grid;place-items:center;font-size:14px;flex-shrink:0}
+.fw-card strong{font-size:12.8px;color:#0b2f52;line-height:1.2}
+.fw-card p{margin:0;font-size:11.8px;color:#334155;line-height:1.42}
+.fw-card small{font-size:10.8px;color:#0f766e;font-weight:650}
+.temp-meter{margin-top:12px;border-radius:12px;border:1px solid #dbe4ee;background:#f8fbff;padding:11px 14px}
+.temp-bar{height:12px;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#10b7a5,#f59e0b,#ef4444);margin:6px 0}
+.temp-labels{display:flex;justify-content:space-between;font-size:11.2px;font-weight:700;color:#334155;gap:8px}
+.pl-note{font-size:11.5px;color:#475569;font-style:italic;background:#fff;border:1px dashed #cbd5e1;border-radius:10px;padding:8px 12px;margin:0}
+
+@media(max-width:780px){
+  .vs-wrap,.next-flow,.tl-grid{grid-template-columns:1fr}
+  .vs-badge,.nf-arrow{justify-self:center;transform:rotate(90deg)}
+  .topic-toggle{grid-template-columns:42px 1fr;gap:8px}
+  .tt-chip{grid-column:2;justify-self:start;margin-top:4px}
+}
 
 /* Closing Callout Banner */
 .grad-banner{margin-top:26px;background:linear-gradient(135deg,#081524,#102b43 70%,#0a4350);color:#dbeafe;border-radius:18px;padding:26px 28px;text-align:center;border:1px solid rgba(100,225,223,.26);box-shadow:0 16px 36px rgba(8,21,36,.14)}
@@ -595,77 +640,152 @@ const TRACKS = {
   }
 };
 
-// Exact PDF-sourced content ONLY for 2 Months -> Module 1.1
+// Pictorial 9th–10th Grade PDF-Sourced Lesson ONLY for 2 Months -> Module 1.1
 // Source: Introduction to Generative AI with Large Language Models (Moody Amakobe, GDSI, CC BY 4.0)
 const PDF_CONTENT_2M_1_1_HTML = `
-  <details class="pdf-lesson" open>
-    <summary><span>📖 Module 1.1 Content (From Provided PDF · Ch. 1.1 &amp; 1.2)</span></summary>
-    <div class="pl-body">
-      <div class="pl-source"><strong>Source:</strong> <em>Introduction to Generative AI with Large Language Models</em> — Moody Amakobe (Global Data Science Institute, CC BY 4.0), Key Terminologies (p. 10), Ch. 1.1 (pp. 11–13) &amp; Ch. 1.2 (pp. 13–15).</div>
-
-      <div class="pl-block">
-        <h5>1. What is Generative AI? (The Analyst vs. The Creator)</h5>
-        <p>Generative Artificial Intelligence (GenAI) is a subset of AI that focuses on creating new, original content—such as text, images, music, videos, or code—rather than merely analyzing or classifying existing data. Unlike traditional discriminative models, it uses probabilistic models to synthesize novel outputs that capture and extend patterns found in training data.</p>
-        <div class="pl-cmp">
-          <div class="pl-cmp-card">
-            <h6>Discriminative AI (The Analyst)</h6>
-            <p><strong>Goal:</strong> Classify, categorize, or predict within boundaries defined by its training data.</p>
-            <small><strong>Output:</strong> Labels, classifications, predictions<br><strong>Examples:</strong> Spam detection, sentiment analysis, fraud detection, medical diagnosis<br><strong>Analogy:</strong> Museum Security Guard — judges "Authentic" or "Fake"<br><strong>Task:</strong> "Is this customer review positive or negative?"</small>
-          </div>
-          <div class="pl-cmp-card gen">
-            <h6>Generative AI (The Creator)</h6>
-            <p><strong>Goal:</strong> Create entirely new, original content from learned patterns.</p>
-            <small><strong>Output:</strong> Text, images, code, music, videos<br><strong>Examples:</strong> ChatGPT, DALL-E, Stable Diffusion, MidJourney, GitHub Copilot<br><strong>Analogy:</strong> Master Artist — creates completely original works<br><strong>Task:</strong> "Write a positive review for this product."</small>
-          </div>
-        </div>
-        <ul>
-          <li><strong>Why It’s Revolutionary:</strong> Extrapolates beyond training data in meaningful ways—constructing novel text (e.g., describing a futuristic city), images (e.g., "cyberpunk cat wearing a space helmet"), or code (e.g., autocompleting a Fibonacci function from a comment) rather than retrieving stored matches.</li>
-          <li><strong>Fundamental Mechanism:</strong> Predicts the next token given a sequence of words. At sufficient scale, <em>emergent capabilities</em> arise (not explicitly programmed): understanding context and nuance, following complex instructions, reasoning through multi-step problems, and adapting writing style.</li>
-        </ul>
-      </div>
-
-      <div class="pl-block">
-        <h5>2. Evolution Toward Neural Networks &amp; Modern LLMs (PDF Ch. 1.2)</h5>
-        <div class="pl-era-grid">
-          <div class="pl-era">
-            <span class="pe-yr">1950s–1960s</span>
-            <strong>Early Rule-Based Systems</strong>
-            <p>Alan Turing proposed the "Imitation Game" / Turing Test (1950). <strong>ELIZA</strong> (1966, Joseph Weizenbaum, MIT) used pattern matching and substitution rules (e.g., "I am feeling sad today" → "Why do you say you are feeling sad today?") with no true understanding.</p>
-          </div>
-          <div class="pl-era">
-            <span class="pe-yr">1980s–1990s</span>
-            <strong>Statistical Revolution</strong>
-            <p><strong>N-gram models</strong> predicted the next word from the previous N−1 words (Bigram N=2, Trigram N=3), and Hidden Markov Models powered speech recognition. <em>Limitation:</em> struggled with long-range dependencies (e.g., resolving "it" in the trophy/suitcase sentence).</p>
-          </div>
-          <div class="pl-era">
-            <span class="pe-yr">2000s–2010s</span>
-            <strong>The Neural Network Era</strong>
-            <p><strong>RNNs</strong> introduced sequence "memory," and <strong>LSTMs</strong> (1997) added gates controlling what to remember, forget, and output—enabling Google’s Smart Compose, translation, and basic conversational AI. <em>Limitation:</em> slow sequential processing (one word at a time) and memory decay over long documents.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="pl-block">
-        <h5>3. Key Terminologies for Module 1.1 (PDF p. 10)</h5>
-        <div class="pl-tbl-wrap">
-          <table class="pl-tbl">
-            <thead><tr><th>Term</th><th>Definition (from PDF)</th><th>Example / Context</th></tr></thead>
-            <tbody>
-              <tr><td>Generative AI</td><td>AI systems that create new content (text, images, code) rather than just classifying or predicting existing data</td><td>ChatGPT writing an essay, DALL-E creating images</td></tr>
-              <tr><td>Large Language Model (LLM)</td><td>Neural networks trained on vast amounts of text data to understand and generate human-like language</td><td>GPT-4, Claude, Llama 2</td></tr>
-              <tr><td>Pre-training</td><td>The initial phase where models learn language patterns from massive text datasets</td><td>Training GPT on books, articles, and web content</td></tr>
-              <tr><td>Fine-tuning</td><td>Adapting a pre-trained model for specific tasks or domains</td><td>Training a medical AI assistant using healthcare data</td></tr>
-              <tr><td>Inference</td><td>The process of using a trained model to generate new outputs</td><td>Asking ChatGPT a question and receiving an answer</td></tr>
-              <tr><td>Prompt</td><td>The input text given to a generative model to elicit a specific response</td><td>"Write a professional email about…"</td></tr>
-              <tr><td>Temperature</td><td>Parameter controlling randomness in model outputs (0 = deterministic, 1+ = creative)</td><td>Low for factual answers, high for creative writing</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <p class="pl-note"><strong>Scope note:</strong> Only content present in the provided PDF for 1.1 is shown above. Detailed neural-network math (e.g., backpropagation/gradient descent) is not in this PDF and has not been added. Tokens, Embeddings, and Transformer Architecture appear in Module 1.2.</p>
+  <div class="pic-drawer" id="lesson-1-1" aria-hidden="true">
+    <div class="pic-source">
+      <span><strong>Easy Visual Guide (Grade 9–10 Level)</strong> — Module 1.1</span>
+      <span>Source: Moody Amakobe PDF (CC BY 4.0), pp. 10–15</span>
     </div>
-  </details>
+
+    <!-- PICTURE 1: Judge AI vs Artist AI -->
+    <div class="pic-sec">
+      <div class="pic-sec-head"><span class="pic-step-dot">1</span><h5>Two Types of AI: The Judge vs. The Artist</h5></div>
+      <p class="pic-lead">Older AI only <strong>checks and sorts</strong> things it has seen before. <strong>Generative AI</strong> can <strong>make brand-new things</strong> — stories, pictures, music, videos, or computer code!</p>
+      <div class="vs-wrap">
+        <div class="vs-box">
+          <span class="vs-tag">Traditional · Discriminative AI</span>
+          <h6>🕵️ The Analyst (Security Guard)</h6>
+          <svg class="vs-svg" viewBox="0 0 260 88" aria-label="Discriminative AI diagram">
+            <rect x="8" y="20" width="68" height="48" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="42" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Email /</text>
+            <text x="42" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Payment</text>
+            <line x1="78" y1="44" x2="96" y2="44" stroke="#0284c7" stroke-width="2.5"/>
+            <polygon points="95,38 106,44 95,50" fill="#0284c7"/>
+            <rect x="108" y="16" width="52" height="56" rx="10" fill="#0b2f52"/>
+            <circle cx="134" cy="40" r="10" fill="none" stroke="#64e1df" stroke-width="2.5"/>
+            <line x1="141" y1="47" x2="148" y2="54" stroke="#64e1df" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="134" y="65" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CHECK</text>
+            <line x1="162" y1="44" x2="180" y2="44" stroke="#0284c7" stroke-width="2.5"/>
+            <polygon points="179,38 190,44 179,50" fill="#0284c7"/>
+            <rect x="192" y="20" width="60" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="222" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Real or</text>
+            <text x="222" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Fake?</text>
+          </svg>
+          <p class="vs-mini"><strong>Examples:</strong> Spam email filter, fraud alert, checking mood of a review, spotting illness.</p>
+          <div class="vs-bubble">“Is this movie review happy or sad?”</div>
+        </div>
+
+        <div class="vs-badge">VS</div>
+
+        <div class="vs-box gen">
+          <span class="vs-tag">Modern · Generative AI</span>
+          <h6>🎨 The Creator (Master Artist)</h6>
+          <svg class="vs-svg" viewBox="0 0 260 88" aria-label="Generative AI diagram">
+            <rect x="8" y="20" width="68" height="48" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+            <text x="42" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Your</text>
+            <text x="42" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Idea</text>
+            <line x1="78" y1="44" x2="96" y2="44" stroke="#0d9488" stroke-width="2.5"/>
+            <polygon points="95,38 106,44 95,50" fill="#0d9488"/>
+            <rect x="108" y="16" width="52" height="56" rx="10" fill="#0f766e"/>
+            <polygon points="134,26 138,37 149,38 140,45 143,56 134,50 125,56 128,45 119,38 130,37" fill="#64e1df"/>
+            <text x="134" y="66" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CREATE</text>
+            <line x1="162" y1="44" x2="180" y2="44" stroke="#0d9488" stroke-width="2.5"/>
+            <polygon points="179,38 190,44 179,50" fill="#0d9488"/>
+            <rect x="192" y="20" width="60" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="222" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Brand-New</text>
+            <text x="222" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Output!</text>
+          </svg>
+          <p class="vs-mini"><strong>Examples:</strong> ChatGPT stories, DALL-E &amp; Stable Diffusion art, GitHub Copilot code.</p>
+          <div class="vs-bubble">“Write a brand-new happy review!”</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PICTURE 2: Next-Word Guesser -->
+    <div class="pic-sec">
+      <div class="pic-sec-head"><span class="pic-step-dot">2</span><h5>The Secret Trick: Guess the Next Word!</h5></div>
+      <p class="pic-lead">Text AI works like your phone’s keyboard autocomplete — just way bigger! It does <strong>not</strong> copy-paste from a folder. It learns patterns from millions of pages and guesses the best next word (token).</p>
+      <div class="next-flow">
+        <div class="nf-prompt">“The sky is<span>?</span>”</div>
+        <div class="nf-arrow" aria-hidden="true">➜</div>
+        <div class="nf-bars">
+          <div class="nf-row"><span>blue</span><div class="nf-track"><div class="nf-fill" style="width:92%"></div></div><span>Likely</span></div>
+          <div class="nf-row"><span>gray</span><div class="nf-track"><div class="nf-fill" style="width:68%"></div></div><span>Good</span></div>
+          <div class="nf-row"><span>cloudy</span><div class="nf-track"><div class="nf-fill" style="width:55%"></div></div><span>Good</span></div>
+          <div class="nf-row"><span>purple</span><div class="nf-track"><div class="nf-fill low" style="width:12%"></div></div><span>Rare</span></div>
+          <div class="nf-row"><span>triangular</span><div class="nf-track"><div class="nf-fill low" style="width:4%"></div></div><span>Unlikely</span></div>
+        </div>
+      </div>
+      <div class="nf-super">
+        <span>✨ Understands mood &amp; context</span>
+        <span>✨ Follows tricky instructions</span>
+        <span>✨ Solves multi-step puzzles</span>
+        <span>✨ Switches writing style</span>
+      </div>
+    </div>
+
+    <!-- PICTURE 3: How Text AI Grew Up -->
+    <div class="pic-sec">
+      <div class="pic-sec-head"><span class="pic-step-dot">3</span><h5>How Text AI Grew Up (3 Easy Steps)</h5></div>
+      <div class="tl-grid">
+        <div class="tl-card">
+          <span class="tl-yr">Step 1 · 1950s–1960s</span>
+          <div class="tl-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b2f52" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><line x1="12" y1="3" x2="12" y2="7"/><circle cx="9" cy="13" r="1.5" fill="#0b2f52"/><circle cx="15" cy="13" r="1.5" fill="#0b2f52"/></svg>
+          </div>
+          <h6>Script Robots (ELIZA, 1966)</h6>
+          <p>After Alan Turing’s 1950 test idea, MIT built <strong>ELIZA</strong>. It just matched words using fixed rules — it didn’t truly understand anything.</p>
+          <div class="tl-chat">You: “I feel sad.”<br>ELIZA: “Why do you say you feel sad?”</div>
+          <div class="tl-limit">⚠ Problem: No real understanding</div>
+        </div>
+
+        <div class="tl-card">
+          <span class="tl-yr">Step 2 · 1980s–1990s</span>
+          <div class="tl-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>
+          </div>
+          <h6>Word-Math Models (N-grams)</h6>
+          <p>Guessed the next word using only <strong>1 or 2 words right before it</strong> (Bigram = 1 back, Trigram = 2 back).</p>
+          <div class="tl-chat">“The cat sat on the <strong>___</strong>”<br>→ Guess: <strong>mat</strong> or <strong>floor</strong></div>
+          <div class="tl-limit">⚠ Problem: Forgets earlier words in long sentences</div>
+        </div>
+
+        <div class="tl-card nn">
+          <span class="tl-yr">Step 3 · 2000s–2010s</span>
+          <div class="tl-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><line x1="7.2" y1="10.7" x2="9.8" y2="7.3"/><line x1="7.2" y1="13.3" x2="9.8" y2="16.7"/><line x1="14.2" y1="7.3" x2="16.8" y2="10.7"/><line x1="14.2" y1="16.7" x2="16.8" y2="13.3"/></svg>
+          </div>
+          <h6>Neural Memory (RNNs &amp; LSTMs)</h6>
+          <p><strong>RNNs</strong> added memory, and <strong>LSTMs (1997)</strong> added 3 smart doors: <strong>Keep · Forget · Share</strong>. Powered Gmail Smart Compose &amp; translation!</p>
+          <div class="tl-chat">Reads: <strong>word 1 → word 2 → word 3…</strong></div>
+          <div class="tl-limit">⚠ Problem: Slow (1 word at a time) &amp; memory fades</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PICTURE 4: 7 Easy Flashcards -->
+    <div class="pic-sec">
+      <div class="pic-sec-head"><span class="pic-step-dot">4</span><h5>7 Important Words — Easy Flashcards</h5></div>
+      <div class="fc-words">
+        <div class="fw-card"><div class="fw-top"><span class="fw-ico">🎨</span><strong>Generative AI</strong></div><p>AI that creates new text, art, or code instead of just sorting old items.</p><small>Ex: ChatGPT, DALL-E</small></div>
+        <div class="fw-card"><div class="fw-top"><span class="fw-ico">🧠</span><strong>LLM (Large Language Model)</strong></div><p>A huge neural network trained on tons of text to read and write like humans.</p><small>Ex: GPT-4, Claude, Llama 2</small></div>
+        <div class="fw-card"><div class="fw-top"><span class="fw-ico">📚</span><strong>Pre-training</strong></div><p>Step 1: Reading books, articles, and web pages to learn how language works.</p><small>Like finishing school</small></div>
+        <div class="fw-card"><div class="fw-top"><span class="fw-ico">🎯</span><strong>Fine-tuning</strong></div><p>Step 2: Extra practice on one special subject so the AI becomes a helper in that field.</p><small>Ex: Medical helper AI</small></div>
+        <div class="fw-card"><div class="fw-top"><span class="fw-ico">💬</span><strong>Inference</strong></div><p>Using the finished AI to actually answer your question right now.</p><small>Chatting with ChatGPT</small></div>
+        <div class="fw-card"><div class="fw-top"><span class="fw-ico">⌨️</span><strong>Prompt</strong></div><p>The instruction or question you type to tell the AI what you want.</p><small>Ex: “Write a short email…”</small></div>
+        <div class="fw-card"><div class="fw-top"><span class="fw-ico">🌡️</span><strong>Temperature</strong></div><p>The “creativity dial” — low gives safe, exact answers; high gives wild, creative ones.</p><small>0 = Exact · 1+ = Creative</small></div>
+      </div>
+      <div class="temp-meter">
+        <div style="font-size:11.8px;font-weight:800;color:#0b2f52;">Temperature Dial (from PDF p. 21)</div>
+        <div class="temp-bar"></div>
+        <div class="temp-labels"><span>❄️ 0.0 · Safe &amp; Exact</span><span>⚖️ 0.7 · Balanced</span><span>🔥 1.0+ · Very Creative</span></div>
+      </div>
+    </div>
+
+    <p class="pl-note">Only ideas found in your provided PDF (Ch. 1.1, Ch. 1.2 &amp; p. 10) are shown here — nothing extra added. Tokens, Embeddings &amp; Transformers come next in Module 1.2.</p>
+  </div>
 `;
 
 let currentTrack = '2m';
@@ -720,16 +840,33 @@ function renderTrack(key) {
         <div class="mod-card-body">
           <p class="mod-tagline">${esc(m.tagline)}</p>
           <div class="mod-topics">
-            ${m.topics.map(tp => `
-              <div class="mod-topic">
-                <div class="mt-num">${esc(tp.n)}</div>
-                <div class="mt-body">
-                  <strong>${esc(tp.title)}</strong>
-                  <p>${esc(tp.desc)}</p>
-                  ${(currentTrack === '2m' && tp.n === '1.1') ? PDF_CONTENT_2M_1_1_HTML : ''}
+            ${m.topics.map(tp => {
+              const hasPicLesson = currentTrack === '2m' && tp.n === '1.1';
+              if (hasPicLesson) {
+                return `
+                  <div class="mod-topic collapsible">
+                    <button type="button" class="topic-toggle" id="toggle-1-1" aria-expanded="false" aria-controls="lesson-1-1">
+                      <div class="mt-num">${esc(tp.n)}</div>
+                      <div class="mt-body">
+                        <strong>${esc(tp.title)}</strong>
+                        <p>${esc(tp.desc)}</p>
+                      </div>
+                      <span class="tt-chip" id="chip-1-1">Visual Guide ▾</span>
+                    </button>
+                    ${PDF_CONTENT_2M_1_1_HTML}
+                  </div>
+                `;
+              }
+              return `
+                <div class="mod-topic">
+                  <div class="mt-num">${esc(tp.n)}</div>
+                  <div class="mt-body">
+                    <strong>${esc(tp.title)}</strong>
+                    <p>${esc(tp.desc)}</p>
+                  </div>
                 </div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
           ${callout}
           <div class="mod-outcome">
@@ -740,6 +877,20 @@ function renderTrack(key) {
       </article>
     `;
   }).join('');
+
+  // Wire click-heading-to-expand/collapse for 2 Months -> Module 1.1
+  const tgl = document.getElementById('toggle-1-1');
+  const drw = document.getElementById('lesson-1-1');
+  const chip = document.getElementById('chip-1-1');
+  if (tgl && drw) {
+    tgl.onclick = () => {
+      const willOpen = !drw.classList.contains('open');
+      drw.classList.toggle('open', willOpen);
+      drw.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      tgl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (chip) chip.textContent = willOpen ? 'Close ▴' : 'Visual Guide ▾';
+    };
+  }
 }
 
 document.querySelectorAll('#track-switch .track-btn').forEach(btn => {
