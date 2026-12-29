@@ -2,69 +2,226 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Nexoravc Gen AI & Agentic AI Training: Practical 6-module curriculum covering LLM fundamentals, prompt engineering, RAG knowledge assistants, tool-calling AI agents, multi-step workflows, evaluation, guardrails, and deployment.">
-<title>Gen AI &amp; Agentic AI Training | Nexoravc</title>
-<link rel="stylesheet" href="training-module.css">
+<meta name="description" content="Nexoravc GenAI & Agentic AI Curriculum: Choose 2 Months, 4 Months, or 8 Months (32 Weeks · 96 Hours Live). Covers LLM foundations, RAG, fine-tuning (LoRA/QLoRA), multimodal & agentic AI, deployment, AI safety, 5 portfolio systems, and an industry capstone.">
+<title>Gen AI &amp; Agentic AI Curriculum | Nexoravc</title>
 <link rel="stylesheet" href="interactive.css">
 <script src="interactive.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
 <style>
-/* Interactive 2h / 4h / 8h Learning Tracks */
-.track-switch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.track-btn{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 18px;cursor:pointer;text-align:left;font-family:inherit;transition:.18s;min-width:190px;flex:1}
+:root{--navy:#081524;--navy2:#10243a;--teal:#10b7a5;--cyan:#64e1df;--ink:#142338;--muted:#627287;--bg:#f5f8fb;--white:#fff;--line:#e2e9ef;--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,94%);margin:auto}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:30;background:#081524;color:#fff;border-bottom:1px solid #ffffff1a}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.7px;font-weight:600}
+.nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#06202b;padding:11px 18px;border-radius:12px;font-weight:750;font-size:14px;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
+.btn:hover{transform:translateY(-2px);background:#55d9ca}
+.btn.outline{background:transparent;border-color:#ffffff55;color:#fff}
+.btn.outline:hover{background:#ffffff14;border-color:var(--cyan);color:var(--cyan)}
+.btn.sm{padding:8px 14px;font-size:12.5px;border-radius:10px}
+
+/* Hero */
+.hero{background:radial-gradient(ellipse at 78% 28%,#18445f 0%,transparent 52%),linear-gradient(130deg,#071422,#102b43 72%,#083c4c);color:#fff;padding:64px 0 58px}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--cyan);font-size:13px;font-weight:600;margin-bottom:14px;opacity:.92}
+.back-link:hover{opacity:1;text-decoration:underline}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.12;letter-spacing:-1.1px;margin:12px 0 12px;max-width:780px}
+.hero-sub{color:#dbeafe;font-size:17px;font-weight:600;margin:0 0 10px}
+.hero p.hero-desc{color:#c4d5e4;font-size:14.5px;max-width:680px;margin:0;line-height:1.65}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+/* Sections */
+.section{padding:58px 0}
+.section.alt{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.heading{max-width:780px;margin-bottom:26px}
+.heading h2{font-size:clamp(24px,2.8vw,32px);line-height:1.18;margin:8px 0 8px;letter-spacing:-.6px;color:var(--navy)}
+.heading p{color:var(--muted);font-size:14.5px;margin:0;line-height:1.6}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.9px;color:#078e85;background:#e7f8f5;border-radius:100px;padding:4px 10px;text-transform:uppercase}
+
+/* Duration Switcher: 2 Months · 4 Months · 8 Months */
+.track-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.track-btn{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 18px;cursor:pointer;text-align:left;font-family:inherit;transition:.18s}
 .track-btn:hover{border-color:var(--teal);transform:translateY(-2px)}
-.track-btn.active{background:linear-gradient(135deg,#081524,#102b43);color:#fff;border-color:#0b1f33;box-shadow:0 12px 26px rgba(8,21,36,.18)}
-.track-btn strong{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;color:var(--navy);line-height:1.2}
+.track-btn.active{background:linear-gradient(135deg,#081524,#102b43);color:#fff;border-color:#0b1f33;box-shadow:0 12px 28px rgba(8,21,36,.18)}
+.track-btn strong{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:17px;color:var(--navy)}
 .track-btn.active strong{color:#fff}
-.track-btn .tb-pill{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;padding:3px 8px;border-radius:999px;background:#e7f8f5;color:#078e85}
-.track-btn.active .tb-pill{background:var(--teal);color:#06202b}
-.track-btn small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+.tb-badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;padding:3px 8px;border-radius:999px;background:#e7f8f5;color:#078e85}
+.track-btn.active .tb-badge{background:var(--teal);color:#06202b}
+.track-btn small{display:block;font-size:12.5px;color:var(--muted);margin-top:5px}
 .track-btn.active small{color:#c4d5e4}
 
-.track-summary{background:linear-gradient(135deg,#081524,#0e334a);color:#f1f5f9;border-radius:16px;padding:20px 22px;margin-bottom:18px;border:1px solid rgba(100,225,223,.24)}
-.ts-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-.ts-top h3{margin:0 0 4px;font-size:19px;color:#fff}
-.ts-top p{margin:0;font-size:13px;color:#c4d5e4;max-width:680px}
-.ts-total{background:rgba(100,225,223,.14);border:1px solid rgba(100,225,223,.34);color:var(--cyan);padding:7px 13px;border-radius:10px;font-size:12.5px;font-weight:800;white-space:nowrap}
+/* Schedule Summary Strip */
+.track-bar{background:linear-gradient(135deg,#081524,#0e334a);color:#f1f5f9;border-radius:16px;padding:20px 22px;margin-bottom:22px;border:1px solid rgba(100,225,223,.24)}
+.tb-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.tb-top h3{margin:0;font-size:18px;color:#fff}
+.tb-stat{background:rgba(100,225,223,.14);border:1px solid rgba(100,225,223,.34);color:var(--cyan);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
 .pace-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.1);gap:2px}
 .pace-seg{height:100%;transition:width .35s ease}
-.pace-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;font-size:11.5px;color:#dbeafe}
+.pace-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;font-size:12px;color:#dbeafe}
 .pace-legend span{display:inline-flex;align-items:center;gap:6px}
 .pace-dot{width:9px;height:9px;border-radius:3px;display:inline-block}
-.ts-deliverable{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#e2edf7}
-.ts-deliverable strong{color:var(--cyan)}
 
-.plan-grid{display:grid;gap:14px}
-.plan-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 8px 22px rgba(8,21,36,.04);border-left:5px solid var(--mcol,#10b7a5)}
-.pc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.pc-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.pc-num{font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#0b1f33;color:#64e1df}
-.pc-head h4{margin:0;font-size:17.5px;color:var(--navy);letter-spacing:-.2px}
-.pc-time{font-size:12px;font-weight:800;color:#065f46;background:#e7f8f5;border:1px solid #99e2d8;padding:4px 11px;border-radius:999px;white-space:nowrap}
-.pc-tag{margin:0 0 12px;font-size:13px;color:var(--muted);font-style:italic}
-.pc-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px}
-.pc-topic{background:#f5f9fc;border:1px solid #e2eaf2;border-radius:11px;padding:11px 13px}
-.pc-topic-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.pc-topic strong{font-size:13px;color:var(--navy);line-height:1.25}
-.pc-depth{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#075985;white-space:nowrap}
-.pc-depth.lab{background:#dcfce7;color:#166534}
-.pc-depth.fast{background:#fef3c7;color:#92400e}
-.pc-topic p{margin:0;font-size:12px;color:#334155;line-height:1.45}
-.pc-outcome{font-size:12.5px;color:#064e3b;background:#f0fdfa;border:1px solid #b6e4df;border-radius:9px;padding:8px 12px}
-.pc-outcome strong{color:#047857}
+/* 5-Module Curriculum Cards (clean layout matching your screenshots) */
+.mod-stack{display:grid;gap:22px}
+.mod-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(8,21,36,.05)}
+.mod-tab-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 24px;background:linear-gradient(135deg,#0b2f52,#0e4c70);color:#fff}
+.mod-tab-head h3{margin:0;font-size:19px;letter-spacing:-.2px;color:#fff}
+.mod-meta-pill{font-size:12px;font-weight:750;color:#e6fffa;background:rgba(100,225,223,.2);border:1px solid rgba(100,225,223,.4);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.mod-card-body{padding:20px 24px 22px}
+.mod-tagline{margin:0 0 16px;font-size:13.5px;color:#0f4c64;font-weight:650;padding-bottom:12px;border-bottom:1px solid #e6edf3}
+.mod-topics{display:grid}
+.mod-topic{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:13px 0;border-bottom:1px dashed #d6e1eb}
+.mod-topic:last-child{border-bottom:none}
+.mt-num{font-size:15px;font-weight:850;color:#0d7c74;line-height:1.35;font-variant-numeric:tabular-nums}
+.mt-body strong{display:block;font-size:15.5px;color:var(--navy);margin-bottom:3px}
+.mt-body p{margin:0;font-size:13.5px;color:#475569;line-height:1.5}
+.mod-peft-callout{margin:14px 0 6px;padding:11px 16px;border-left:4px solid var(--teal);background:#f0fdfa;border-radius:0 10px 10px 0}
+.mod-peft-callout strong{display:block;font-size:14px;color:#065f46}
+.mod-peft-callout span{font-size:12.5px;color:#0f766e}
+.mod-outcome{margin-top:14px;padding-top:13px;border-top:1px solid #e2e9ef;display:flex;align-items:flex-start;gap:9px;font-size:13.5px;font-weight:650;color:#142338}
+.mod-outcome .mo-ico{color:var(--teal);font-weight:900;font-size:15px;line-height:1.35}
 
-/* Capstone 5-Step Blueprint */
-.cap-steps{display:grid;gap:10px}
-.cap-step{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;box-shadow:0 6px 18px rgba(8,21,36,.04)}
-.cap-step-n{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#081524,#134e6f);color:var(--cyan);display:grid;place-items:center;font-weight:850;font-size:15px}
-.cap-step h4{margin:0 0 3px;font-size:15.5px;color:var(--navy)}
-.cap-step p{margin:0;font-size:13px;color:#334155;line-height:1.5}
-.portfolio-banner{background:linear-gradient(135deg,#081524,#102b43);color:#e2edf7;border-radius:14px;padding:16px 20px;margin-top:18px;border:1px solid rgba(100,225,223,.25);font-size:13.5px;text-align:center}
-.portfolio-banner strong{color:#64e1df}
-@media(max-width:620px){.cap-step{grid-template-columns:1fr}.cap-step-n{width:38px;height:38px}}
+/* Closing Callout Banner */
+.grad-banner{margin-top:26px;background:linear-gradient(135deg,#081524,#102b43 70%,#0a4350);color:#dbeafe;border-radius:18px;padding:26px 28px;text-align:center;border:1px solid rgba(100,225,223,.26);box-shadow:0 16px 36px rgba(8,21,36,.14)}
+.grad-banner p{margin:0 0 8px;font-size:15px;max-width:760px;margin-left:auto;margin-right:auto}
+.grad-banner strong{display:block;font-size:17px;color:#64e1df;line-height:1.4}
+
+/* What You Will Build — 5 Production Systems */
+.build-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.build-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 8px 22px rgba(8,21,36,.04);display:flex;gap:16px;align-items:flex-start}
+.build-card.wide{grid-column:1 / -1;max-width:580px}
+.build-ico{width:50px;height:50px;border-radius:13px;border:1.5px solid #99e2d8;background:#e7f8f5;color:#078e85;display:grid;place-items:center;font-size:22px;font-weight:800;flex-shrink:0}
+.build-card h3{margin:0 0 6px;font-size:14.5px;letter-spacing:.6px;text-transform:uppercase;color:#0b2f52}
+.build-card p{margin:0;font-size:13.5px;color:#475569;line-height:1.55}
+
+/* Your Capstone — 5 Steps */
+.cap-list{display:grid;gap:14px}
+.cap-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;align-items:flex-start;gap:16px;box-shadow:0 6px 18px rgba(8,21,36,.04)}
+.cap-ico{width:46px;height:46px;border-radius:12px;background:#eef6fb;border:1px solid #cfe3ef;color:#0b4f6c;display:grid;place-items:center;font-size:18px;font-weight:850;flex-shrink:0}
+.cap-item h3{margin:0 0 4px;font-size:16px;color:#0b2f52}
+.cap-item p{margin:0;font-size:13.5px;color:#475569;line-height:1.55}
+
+/* CTA & Footer */
+.cta{padding:60px 0;background:linear-gradient(120deg,#e8f8f5,#edf5fc)}
+.cta-box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(22px,2.5vw,28px);line-height:1.2;margin:8px 0 6px;color:var(--navy)}
+.cta p{color:var(--muted);font-size:14px;max-width:620px;margin:0}
+.footer{background:#071422;color:#c3d3df;padding:50px 0 24px}
+.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.footer h4{color:#fff}
+.footer p,.footer a{color:#b7c7d5;font-size:14px}
+.footerlinks{display:grid;gap:9px}
+.copyright{border-top:1px solid #ffffff1a;margin-top:32px;padding-top:20px;font-size:12px;color:#8da2b4}
+
+/* Export PDF Modal & Print View */
+.pdf-backdrop{position:fixed;inset:0;z-index:220;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,18,32,.78);backdrop-filter:blur(6px)}
+.pdf-backdrop.open{display:flex}
+.pdf-card{width:min(520px,100%);max-height:90vh;overflow-y:auto;background:#0b1f33;color:#f1f5f9;border:1px solid rgba(100,225,223,.32);border-radius:18px;padding:26px;box-shadow:0 24px 64px rgba(0,0,0,.55);position:relative}
+.pdf-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.08);color:#cbd5e1;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+.pdf-close:hover{background:rgba(255,255,255,.16);color:#fff}
+.pdf-badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--cyan);background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.28);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.pdf-card h3{margin:0 0 6px;font-size:21px;color:#fff}
+.pdf-card p.pdf-sub{margin:0 0 16px;font-size:13px;color:#b8cfe0;line-height:1.5}
+.pdf-opts{display:grid;gap:8px;margin-bottom:16px}
+.pdf-opt{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer;transition:.16s}
+.pdf-opt.selected{border-color:var(--cyan);background:rgba(16,183,165,.18);box-shadow:0 0 0 2px rgba(100,225,223,.18)}
+.pdf-opt input{margin:3px 0 0;accent-color:var(--teal);flex-shrink:0}
+.pdf-opt strong{display:block;font-size:13.5px;color:#fff}
+.pdf-opt small{display:block;font-size:11.5px;color:#b8cfe0;margin-top:2px}
+.pdf-settings{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:rgba(6,16,28,.65);border:1px solid rgba(255,255,255,.1);margin-bottom:16px;flex-wrap:wrap}
+.pdf-set-lbl{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.8px;color:#93c5d8;display:block;margin-bottom:6px}
+.pdf-seg{display:flex;gap:6px}
+.pdf-seg button{padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#cbd5e1;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.pdf-seg button.active{background:var(--teal);color:#06202b;border-color:var(--teal)}
+.pdf-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.pdf-hint{font-size:11.5px;color:#8fa8bd;margin:12px 0 0;text-align:center}
+
+#print-root{display:none;color:#142338;font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.45}
+.pr-header{background:#081524;color:#fff;padding:18px 22px;border-radius:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-eyebrow{color:#64e1df;font-size:9.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:4px}
+.pr-header h1{margin:0;font-size:20px}
+.pr-header p{margin:4px 0 0;font-size:11px;color:#c4d5e4}
+.pr-meta{text-align:right;font-size:10px;color:#cbd5e1;white-space:nowrap}
+.pr-meta strong{color:#64e1df;display:block;font-size:11px;margin-bottom:2px}
+.pr-sec-title{font-size:14px;font-weight:800;color:#081524;margin:16px 0 10px;padding-bottom:5px;border-bottom:2px solid #10b7a5}
+.pr-mod{border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px;margin-bottom:10px;break-inside:avoid;page-break-inside:avoid}
+.pr-mod-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.pr-mod-head h3{margin:0;font-size:13px;color:#081524}
+.pr-mod-meta{font-size:9.5px;font-weight:700;color:#078e85;background:#e7f8f5;padding:2px 8px;border-radius:999px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-mod p.pr-tag{margin:0 0 6px;font-size:10px;color:#0f4c64;font-weight:600}
+.pr-mod ul{margin:0;padding-left:16px;display:grid;gap:3px;font-size:10px;color:#1e293b}
+.pr-out{margin-top:7px;font-size:10px;color:#065f46;font-weight:650;padding-top:6px;border-top:1px solid #e2e9ef}
+.pr-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pr-card{border:1px solid #d5e0ea;border-radius:9px;padding:10px 12px;break-inside:avoid;background:#f8fbfd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-card h4{margin:0 0 4px;font-size:11px;color:#0b2f52}
+.pr-card p{margin:0;font-size:9.8px;color:#334155}
+.pr-banner{margin-top:12px;padding:10px 14px;background:#081524;color:#e2edf7;border-radius:9px;font-size:10px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-banner strong{color:#64e1df;display:block;margin-top:3px}
+.pr-footer{margin-top:16px;padding-top:8px;border-top:1px solid #cbd5e1;font-size:9.5px;color:#64748b;display:flex;justify-content:space-between}
+@media print{
+  body.pdf-exporting{background:#fff !important;margin:0 !important;padding:0 !important}
+  body.pdf-exporting > *:not(#print-root){display:none !important}
+  body.pdf-exporting #print-root{display:block !important}
+}
+
+/* Direct-Access Login Gate (matches solar-semiconductor.html) */
+body.locked{overflow:hidden}
+body.locked main,body.locked footer{visibility:hidden}
+.gate-overlay{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 70% 25%,#18445f 0%,transparent 52%),linear-gradient(140deg,#071422,#0f2940 75%,#083c4c)}
+.gate-overlay.open{display:flex}
+.gate-card{width:min(420px,100%);background:#0b1f33;color:#f1f5f9;border:1px solid rgba(100,225,223,.32);border-radius:18px;padding:30px 26px;box-shadow:0 26px 70px rgba(0,0,0,.55)}
+.gate-badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--cyan);background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.28);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.gate-card h2{margin:0 0 6px;font-size:22px;color:#fff;letter-spacing:-.3px}
+.gate-card p{margin:0 0 18px;font-size:13px;color:#b8cfe0;line-height:1.5}
+.gate-field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.gate-field label{font-size:12px;font-weight:650;color:#dbeafe}
+.gate-wrap{position:relative}
+.gate-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(6,16,28,.75);color:#fff;font-size:14px;outline:none}
+.gate-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(100,225,223,.18)}
+.gate-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;font-size:11.5px;font-weight:700;cursor:pointer;padding:4px}
+.gate-toggle:hover{color:var(--cyan)}
+.gate-err{min-height:18px;font-size:12.5px;font-weight:600;color:#fca5a5;margin-bottom:10px}
+@keyframes gateShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.gate-card.shake{animation:gateShake .32s ease}
+
+@media(max-width:860px){.track-switch,.build-grid{grid-template-columns:1fr}.build-card.wide{max-width:none}}
+@media(max-width:620px){.footergrid{grid-template-columns:1fr}.mod-tab-head,.mod-card-body{padding-left:16px;padding-right:16px}}
 </style>
 </head>
 <body>
+
+<div class="gate-overlay" id="gate-overlay" aria-hidden="true">
+  <div class="gate-card" id="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-badge">🔒 Authorized Access</div>
+    <h2 id="gate-title">NexoraVC Training Login</h2>
+    <p>Enter your NexoraVC ID and password to access the Gen AI &amp; Agentic AI Curriculum.</p>
+    <form id="gate-form" autocomplete="off">
+      <div class="gate-field">
+        <label for="gate-id">Login ID</label>
+        <input class="gate-input" id="gate-id" type="text" placeholder="Enter your ID" required />
+      </div>
+      <div class="gate-field">
+        <label for="gate-pw">Password</label>
+        <div class="gate-wrap">
+          <input class="gate-input" id="gate-pw" type="password" placeholder="Enter password" required style="padding-right:56px;" />
+          <button type="button" class="gate-toggle" id="gate-toggle">Show</button>
+        </div>
+      </div>
+      <div class="gate-err" id="gate-err"></div>
+      <button type="submit" class="btn" style="width:100%;padding:11px;margin-bottom:10px;">Unlock &amp; Enter →</button>
+      <a class="btn outline sm" href="training.html#gen-ai-agentic-ai" style="width:100%;">← Back to Training Programs</a>
+    </form>
+  </div>
+</div>
+
 <header class="nav">
   <div class="container navin">
     <a class="brand" href="index.html">
@@ -73,682 +230,637 @@
     </a>
     <div class="nav-right">
       <a class="btn outline sm" href="training.html#gen-ai-agentic-ai">← All Training Tracks</a>
+      <button type="button" class="btn outline sm" id="export-pdf-btn">⬇ Export PDF</button>
+      <button type="button" class="btn outline sm" id="lock-page-btn" title="Lock this page">🔒 Lock</button>
       <a class="btn sm" href="mailto:nexoravc@gmail.com?subject=Gen%20AI%20%26%20Agentic%20AI%20Training%20Inquiry">Request Training</a>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- HERO -->
   <section class="hero">
     <div class="container">
       <a class="back-link" href="training.html#gen-ai-agentic-ai">← Back to Services · Training &amp; Ongoing Support</a>
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Program 07 · Applied Generative AI &amp; Autonomous Workflows</div>
-          <h1>Gen AI, RAG &amp; Agentic AI Engineering Training</h1>
-          <p>Move beyond casual chat prompts to build reliable, grounded AI systems for real industrial and business operations. Master structured prompting, Retrieval-Augmented Generation (RAG), tool-calling AI agents, evaluation harnesses, guardrails, and safe deployment.</p>
-          <div class="actions">
-            <a class="btn" href="#study-tracks">2 / 4 / 8 Hr Plans</a>
-            <a class="btn outline" href="#curriculum">Explore 6 Modules</a>
-            <a class="btn outline" href="#process-flow">RAG &amp; Agent Pipeline</a>
-            <a class="btn outline" href="#portfolio-systems">What You Will Build</a>
-          </div>
-        </div>
-        <div class="tm-mock" aria-label="Preview of an Agentic AI tool-calling workflow">
-          <div class="mock-top">
-            <div class="mock-dots"><span></span><span></span><span></span><strong style="margin-left:6px;color:#e2e8f0;">sop_rag_agent.py</strong></div>
-            <span class="mock-tag">Agent Live</span>
-          </div>
-          <pre class="mock-code"><span class="cm"># Grounded SOP Assistant + Tool Calling</span>
-<span class="kw">def</span> answer_shift_issue(query):
-  docs = vector_db.<span class="kw">search</span>(query, top_k=4)
-  plan = llm.<span class="kw">reason</span>(context=docs, tools=[log_ticket])
-  <span class="kw">if</span> plan.needs_approval:
-    <span class="kw">return</span> <span class="str">"Awaiting Supervisor Sign-Off"</span>
-  <span class="kw">return</span> plan.cited_response</pre>
-          <div class="mock-kpis">
-            <div class="mock-kpi"><strong>RAG</strong><small>Cited SOP Answers</small></div>
-            <div class="mock-kpi"><strong>Tools</strong><small>API &amp; DB Actions</small></div>
-            <div class="mock-kpi"><strong>Evals</strong><small>Zero-Guess Checks</small></div>
-          </div>
-        </div>
+      <div class="eyebrow">Program 07 · Gen AI &amp; Agentic AI</div>
+      <h1>The Curriculum</h1>
+      <p class="hero-sub" id="hero-track-sub">32 Weeks (8 Months) · 96 Hours Live · 3 Hours Per Week</p>
+      <p class="hero-desc">Choose your program duration — <strong>2 Months</strong>, <strong>4 Months</strong>, or <strong>8 Months</strong> — covering all 5 modules from LLM foundations and RAG to fine-tuning, multimodal &amp; agentic AI, deployment, and AI safety.</p>
+      <div class="actions">
+        <a class="btn" href="#curriculum">Explore 5 Modules</a>
+        <a class="btn outline" href="#what-you-build">What You Will Build</a>
+        <a class="btn outline" href="#capstone">Your Capstone</a>
+        <button type="button" class="btn outline" id="export-pdf-hero">⬇ Export PDF</button>
       </div>
     </div>
   </section>
 
-  <section class="kpi-strip">
-    <div class="container">
-      <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-val">6<span> Modules</span></div><div class="kpi-label">Applied AI Track</div><div class="kpi-sub">Prompting to evaluated agents</div></div>
-        <div class="kpi-card"><div class="kpi-val">RAG</div><div class="kpi-label">Grounded Knowledge</div><div class="kpi-sub">Chunking, embeddings &amp; citations</div></div>
-        <div class="kpi-card"><div class="kpi-val">6<span> Projects</span></div><div class="kpi-label">Real-World Builds</div><div class="kpi-sub">SOP bots, triage &amp; report agents</div></div>
-        <div class="kpi-card"><div class="kpi-val">Safe<span> AI</span></div><div class="kpi-label">Guardrails &amp; Evals</div><div class="kpi-sub">Human-in-the-loop &amp; hallucination tests</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="heading"><span class="pill">Who Should Join</span><h2>Built for Developers, Analysts &amp; Operations Innovators</h2><p>Learn practical patterns that turn company SOPs, maintenance logs, and business data into accurate, auditable AI assistants.</p></div>
-      <div class="grid-3">
-        <div class="card"><span class="num-badge">01</span><h3>Engineers &amp; Operations Leads</h3><p>Deploy practical AI helpers for SOP lookup, breakdown triage, shift-handover summaries, and quality 8D drafting.</p><ul><li>Structured prompt playbooks</li><li>Grounded manual &amp; SOP Q&amp;A</li><li>Time-saving workflow automation</li></ul></div>
-        <div class="card"><span class="num-badge">02</span><h3>Software &amp; Data Developers</h3><p>Build production-minded RAG pipelines, JSON tool-calling agents, observability traces, and regression eval suites.</p><ul><li>Embeddings &amp; hybrid retrieval</li><li>Function calling &amp; MCP basics</li><li>Cost, latency &amp; accuracy tuning</li></ul></div>
-        <div class="card"><span class="num-badge">03</span><h3>Managers &amp; Business Builders</h3><p>Evaluate AI use cases rigorously, protect confidential data, and govern human-in-the-loop approval gates.</p><ul><li>Build vs. buy decision rubric</li><li>Data privacy &amp; PII redaction</li><li>ROI measurement &amp; rollout plan</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container">
-      <div class="heading"><span class="pill">Architecture Shift</span><h2>Basic Chat vs. RAG Assistant vs. Agentic AI Workflow</h2><p>Understand which level solves your problem cleanly without over-engineering or risking hallucinations.</p></div>
-      <div class="table-wrap">
-        <table class="cmp">
-          <thead><tr><th>Capability</th><th>Plain LLM Chat</th><th>RAG Knowledge Assistant</th><th class="hl">Agentic AI + Guardrails</th></tr></thead>
-          <tbody>
-            <tr><td>Company / Plant Docs</td><td>No access (guesses from training)</td><td>Searches SOPs, PDFs &amp; wikis live</td><td class="hl">Retrieves docs + queries live APIs/SQL</td></tr>
-            <tr><td>Answer Accuracy</td><td>Prone to confident guesses</td><td>Grounded with page citations</td><td class="hl">Grounded + self-checked via eval rules</td></tr>
-            <tr><td>Taking Actions</td><td>Text output only</td><td>Read-only Q&amp;A</td><td class="hl">Drafts tickets, emails &amp; structured updates</td></tr>
-            <tr><td>Safety Control</td><td>Prompt-only reminder</td><td>Strict source-only refusal</td><td class="hl">Human approval gate + audit logging</td></tr>
-            <tr><td>Best Fit</td><td>Brainstorming &amp; drafting</td><td>SOP, HR &amp; manual lookup bots</td><td class="hl">Multi-step triage, reporting &amp; ops workflows</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- FLEXIBLE 2 / 4 / 8 HOUR LEARNING PLANS -->
-  <section class="section" id="study-tracks">
+  <!-- THE CURRICULUM: 2 / 4 / 8 MONTHS -->
+  <section class="section" id="curriculum">
     <div class="container">
       <div class="heading">
-        <span class="pill">Complete 5-Module Roadmap · Pick Your Time</span>
-        <h2>Learn the Whole GenAI &amp; Agentic AI Curriculum in 2, 4, or 8 Hours</h2>
-        <p>Choose how much time you have today. Every track covers all 5 core modules — from LLM foundations and RAG to fine-tuning (LoRA/QLoRA), multimodal &amp; agentic AI, and production deployment — paced automatically to fit your schedule.</p>
+        <span class="pill">Choose Your Track</span>
+        <h2>2 Months · 4 Months · 8 Months</h2>
+        <p>Every duration covers the same 5 core modules — paced cleanly into weekly live hours.</p>
       </div>
 
-      <div class="track-switch" id="track-switch" role="tablist" aria-label="Learning Duration Tracks">
-        <button type="button" class="track-btn active" data-track="2h" role="tab" aria-selected="true">
-          <strong>⚡ 2 Hours <span class="tb-pill">Express</span></strong>
-          <small>Complete big-picture overview across all 5 modules (120 mins)</small>
+      <div class="track-switch" id="track-switch" role="tablist" aria-label="Program Duration">
+        <button type="button" class="track-btn" data-track="2m" role="tab" aria-selected="false">
+          <strong>2 Months <span class="tb-badge">Fast Track</span></strong>
+          <small>8 Weeks · 24 Hours Live · 3 Hours Per Week</small>
         </button>
-        <button type="button" class="track-btn" data-track="4h" role="tab" aria-selected="false">
-          <strong>🛠 4 Hours <span class="tb-pill">Applied</span></strong>
-          <small>Core architecture, RAG evals, PEFT &amp; multi-agent design (240 mins)</small>
+        <button type="button" class="track-btn" data-track="4m" role="tab" aria-selected="false">
+          <strong>4 Months <span class="tb-badge">Balanced</span></strong>
+          <small>16 Weeks · 48 Hours Live · 3 Hours Per Week</small>
         </button>
-        <button type="button" class="track-btn" data-track="8h" role="tab" aria-selected="false">
-          <strong>🚀 8 Hours <span class="tb-pill">Deep Dive</span></strong>
-          <small>Full syllabus, lab sprint, API serving &amp; capstone build (480 mins)</small>
+        <button type="button" class="track-btn active" data-track="8m" role="tab" aria-selected="true">
+          <strong>8 Months <span class="tb-badge">Full Program</span></strong>
+          <small>32 Weeks · 96 Hours Live · 3 Hours Per Week</small>
         </button>
       </div>
 
-      <div class="track-summary" id="track-summary"></div>
-      <div class="plan-grid" id="plan-grid"></div>
-      <div class="portfolio-banner">
-        Graduate as the engineer who can take a real business problem, design the right <strong>LLM / RAG / Agent</strong> approach, and deploy it safely from end to end — <strong>the person your team turns to when AI needs to actually work.</strong>
+      <div class="track-bar" id="track-bar"></div>
+      <div class="mod-stack" id="mod-stack"></div>
+
+      <div class="grad-banner">
+        <p>You graduate as the engineer who can take a business problem, design the right LLM/agent approach, and deploy it safely from end to end.</p>
+        <strong>You become the person your team turns to when AI needs to actually work.</strong>
       </div>
     </div>
   </section>
 
-  <!-- WHAT YOU WILL BUILD: 5 PRODUCTION SYSTEMS -->
-  <section class="section alt" id="portfolio-systems">
+  <!-- WHAT YOU WILL BUILD -->
+  <section class="section alt" id="what-you-build">
     <div class="container">
       <div class="heading">
-        <span class="pill">What You Will Build</span>
-        <h2>5 Production-Ready AI Portfolio Systems</h2>
-        <p>Not simple tutorials — five practical systems designed so you can demonstrate, defend, and extend them in real engineering and business environments.</p>
+        <span class="pill">Portfolio Systems</span>
+        <h2>What You Will Build</h2>
+        <p>You graduate with a portfolio of five systems you can demonstrate, defend, and extend. Five production systems. Not tutorials. Each one is designed to be portfolio-ready — systems you can demonstrate and discuss in depth.</p>
       </div>
-      <div class="grid-3">
-        <div class="card"><span class="num-badge">01</span><h3>Enterprise RAG System</h3><p>RAG system with hybrid search and reranking. Handles large document collections and includes an evaluation pipeline to measure and improve accuracy.</p><div class="proj-tags"><span>Hybrid Search</span><span>Reranking</span><span>RAGAS-Style Evals</span></div></div>
-        <div class="card"><span class="num-badge">02</span><h3>Fine-Tuned LLM</h3><p>Open-source LLM fine-tuned on domain-specific data using LoRA / QLoRA and deployed as an API endpoint you can call and benchmark against baseline.</p><div class="proj-tags"><span>LoRA</span><span>QLoRA</span><span>PEFT</span></div></div>
-        <div class="card"><span class="num-badge">03</span><h3>Multi-Agent System</h3><p>Agents that plan tasks, use tools, share memory, and work together for coordinated multi-step workflows — deployed and runnable end-to-end.</p><div class="proj-tags"><span>Planning</span><span>Tool Use</span><span>LangGraph-Style</span></div></div>
-        <div class="card"><span class="num-badge">04</span><h3>Deployed GenAI API</h3><p>Production API serving your model or agent pipeline using FastAPI / vLLM-style serving concepts — containerized, monitored, and ready for real traffic.</p><div class="proj-tags"><span>FastAPI</span><span>vLLM Concepts</span><span>Containers</span></div></div>
-        <div class="card"><span class="num-badge">05</span><h3>Industry Capstone</h3><p>Your signature end-to-end build — from domain problem selection and architecture through evaluation, safety guardrails, and live deployment.</p><div class="proj-tags"><span>End-to-End</span><span>Evaluated</span><span>Deployed</span></div></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- CAPSTONE BLUEPRINT -->
-  <section class="section" id="capstone-blueprint">
-    <div class="container">
-      <div class="heading">
-        <span class="pill">Capstone Blueprint</span>
-        <h2>Build Agentic AI Systems in Your Chosen Domain</h2>
-        <p>Follow this structured 5-step execution framework to turn any real industry challenge into a working prototype and technical report.</p>
-      </div>
-      <div class="cap-steps">
-        <div class="cap-step"><div class="cap-step-n">01</div><div><h4>Domain-Driven Problem Selection</h4><p>Choose a real-world challenge across Healthcare, BFSI, Manufacturing, or related domains with clear operational pain points and measurable goals.</p></div></div>
-        <div class="cap-step"><div class="cap-step-n">02</div><div><h4>Multi-Agent System Design</h4><p>Architect autonomous agents capable of planning, reasoning, tool usage, and task execution, coordinated through robust, bounded agent workflows.</p></div></div>
-        <div class="cap-step"><div class="cap-step-n">03</div><div><h4>End-to-End System Implementation</h4><p>Build a complete agentic pipeline integrating data retrieval, decision logic, monitoring, guardrails, and ethical safeguards.</p></div></div>
-        <div class="cap-step"><div class="cap-step-n">04</div><div><h4>Evaluation &amp; Performance Metrics</h4><p>Measure system effectiveness using clear performance indicators, accuracy/faithfulness benchmarks, reliability checks, cost tracking, and operational considerations.</p></div></div>
-        <div class="cap-step"><div class="cap-step-n">05</div><div><h4>Working Prototype &amp; Technical Report</h4><p>Deliver a fully functional prototype paired with a structured report covering architecture, implementation insights, results, and deployment considerations.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt" id="curriculum">
-    <div class="container">
-      <div class="heading"><span class="pill">Complete Syllabus</span><h2>Interactive 6-Module Curriculum Explorer</h2><p>Click each module to inspect key skills, lab deliverables, and a reusable prompt or code pattern.</p></div>
-      <div class="step-tabs" id="mod-tabs" role="tablist"></div>
-      <div class="step-panel" id="mod-panel" role="tabpanel"></div>
-    </div>
-  </section>
-
-  <section class="fc-section" id="process-flow">
-    <div class="container">
-      <div class="heading"><span class="pill">Agent Execution Flow</span><h2>End-to-End RAG &amp; Tool-Calling Agent Pipeline</h2><p>Trace how a user question flows through guardrails, retrieval, reasoning, tool execution, and cited delivery.</p></div>
-      <div class="fc-toolbar">
-        <div class="fc-ctrl-group">
-          <button type="button" class="btn sm" id="fc-play">▶ Play Flow Trace</button>
-          <button type="button" class="btn outline sm" id="fc-prev">← Prev</button>
-          <button type="button" class="btn outline sm" id="fc-next">Next →</button>
-          <button type="button" class="btn outline sm" id="fc-reset">↺ Reset</button>
+      <div class="build-grid">
+        <div class="build-card">
+          <div class="build-ico" aria-hidden="true">▤</div>
+          <div>
+            <h3>Enterprise RAG System</h3>
+            <p>RAG system with hybrid search and reranking. Handles large document collections. Includes evaluation pipeline so you can measure and improve accuracy.</p>
+          </div>
         </div>
-        <div class="fc-status" id="fc-status">Stage 1 of 8 · Input</div>
+        <div class="build-card">
+          <div class="build-ico" aria-hidden="true">◎</div>
+          <div>
+            <h3>Fine-Tuned LLM</h3>
+            <p>Open-source LLM fine-tuned on domain-specific data using LoRA/QLoRA. Deployed as an API you can call.</p>
+          </div>
+        </div>
+        <div class="build-card">
+          <div class="build-ico" aria-hidden="true">⬡</div>
+          <div>
+            <h3>Multi-Agent System</h3>
+            <p>Agents that plan tasks, use tools, and work together. Built for workflows that require multiple steps and coordination. Deployed and runnable end-to-end.</p>
+          </div>
+        </div>
+        <div class="build-card">
+          <div class="build-ico" aria-hidden="true">⚙</div>
+          <div>
+            <h3>Deployed GenAI API</h3>
+            <p>Production API serving your model. Containerized, monitored, ready for real traffic.</p>
+          </div>
+        </div>
+        <div class="build-card wide">
+          <div class="build-ico" aria-hidden="true">★</div>
+          <div>
+            <h3>Industry Capstone</h3>
+            <p>Your signature project. A complete system — from business problem to deployed solution — built with mentorship.</p>
+          </div>
+        </div>
       </div>
-      <div class="fc-board">
-        <div class="fc-zone-lbl">Phase A · Input Safety, Retrieval &amp; Context Assembly</div>
-        <div class="fc-row" id="fc-row-1"></div>
-        <div class="fc-drop"><span>⬇ Grounded context + tool schemas drive controlled agent reasoning</span><span class="fc-drop-line"></span><span>Phase B continues below</span></div>
-        <div class="fc-zone-lbl">Phase B · Reasoning, Human Gate, Evaluation &amp; Logging</div>
-        <div class="fc-row" id="fc-row-2"></div>
-      </div>
-      <div class="fc-detail" id="fc-detail"></div>
     </div>
   </section>
 
-  <section class="section" id="projects">
+  <!-- YOUR CAPSTONE -->
+  <section class="section" id="capstone">
     <div class="container">
-      <div class="heading"><span class="pill">Applied Learning</span><h2>6 Hands-On Gen AI &amp; Agentic Capstones</h2><p>Build practical prototypes you can adapt immediately for internal teams, plants, or client demos.</p></div>
-      <div class="grid-3">
-        <div class="card"><span class="num-badge">A1</span><h3>Structured Prompt &amp; JSON Extractor</h3><p>Extract clean defect codes, dates, SKUs, and actions from messy emails or shift logs into validated JSON schemas.</p><div class="proj-tags"><span>Prompting</span><span>JSON Schema</span><span>Parsing</span></div></div>
-        <div class="card"><span class="num-badge">A2</span><h3>Plant SOP &amp; Manual RAG Bot</h3><p>Index maintenance PDFs and safety SOPs with chunk overlap, return answers with exact source citations, and refuse unknowns.</p><div class="proj-tags"><span>RAG</span><span>Embeddings</span><span>Citations</span></div></div>
-        <div class="card"><span class="num-badge">A3</span><h3>Shift Handover &amp; 8D Report Drafter</h3><p>Summarize downtime logs and operator notes into structured Tier-1 handover briefs and draft 8D problem statements.</p><div class="proj-tags"><span>Summarization</span><span>8D</span><span>Ops</span></div></div>
-        <div class="card"><span class="num-badge">A4</span><h3>Tool-Calling Ticket &amp; Alert Agent</h3><p>Combine doc lookup with safe API tools to categorize faults, check spare parts, and draft maintenance tickets for approval.</p><div class="proj-tags"><span>Tool Calling</span><span>Agent</span><span>Human Gate</span></div></div>
-        <div class="card"><span class="num-badge">A5</span><h3>Automated LLM Eval Test Suite</h3><p>Score 30 golden Q&amp;A cases for faithfulness, citation accuracy, refusal behavior, latency, and token cost per run.</p><div class="proj-tags"><span>Evals</span><span>Golden Set</span><span>Regression</span></div></div>
-        <div class="card"><span class="num-badge">A6</span><h3>Multi-Step Research &amp; Briefing Flow</h3><p>Chain planner → retriever → synthesizer → reviewer steps to produce consistent, fact-checked executive briefs.</p><div class="proj-tags"><span>Orchestration</span><span>Multi-Agent</span><span>Review</span></div></div>
+      <div class="heading">
+        <span class="pill">Industry Project</span>
+        <h2>Your Capstone: Build Agentic AI Systems in Your Chosen Domain</h2>
+        <p>Five structured pillars taking your signature build from problem selection to working prototype and technical report.</p>
+      </div>
+
+      <div class="cap-list">
+        <div class="cap-item">
+          <div class="cap-ico" aria-hidden="true">01</div>
+          <div>
+            <h3>Domain-Driven Problem Selection</h3>
+            <p>Choose a real-world challenge across Healthcare, BFSI, Manufacturing, or related domains.</p>
+          </div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-ico" aria-hidden="true">02</div>
+          <div>
+            <h3>Multi-Agent System Design</h3>
+            <p>Architect autonomous agents capable of planning, reasoning, tool usage, and task execution, coordinated through robust agent workflows.</p>
+          </div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-ico" aria-hidden="true">03</div>
+          <div>
+            <h3>End-to-End System Implementation</h3>
+            <p>Build a complete agentic pipeline integrating data retrieval, decision logic, monitoring, and ethical safeguards.</p>
+          </div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-ico" aria-hidden="true">04</div>
+          <div>
+            <h3>Evaluation &amp; Performance Metrics</h3>
+            <p>Measure system effectiveness using clear performance indicators, reliability checks, and operational considerations.</p>
+          </div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-ico" aria-hidden="true">05</div>
+          <div>
+            <h3>Working Prototype &amp; Technical Report</h3>
+            <p>Deliver a fully functional prototype with a structured report covering architecture, implementation insights, results, and deployment considerations.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="container">
-      <div class="heading"><span class="pill">Quick Reference</span><h2>Gen AI &amp; Agentic Engineering Cheat Sheet</h2><p>Practical design principles that keep AI applications accurate, affordable, and safe in production.</p></div>
-      <div class="grid-4">
-        <div class="card"><h3>Prompt Anatomy</h3><ul class="cs-list"><li><code>Role</code> — Clear persona &amp; domain scope</li><li><code>Context</code> — Grounded docs / verified facts</li><li><code>Task + Rules</code> — Explicit constraints &amp; refusal</li><li><code>Output Format</code> — Strict JSON or bullet spec</li></ul></div>
-        <div class="card"><h3>RAG Quality Levers</h3><ul class="cs-list"><li><code>Chunking</code> — 400–800 tokens + overlap</li><li><code>Hybrid Search</code> — Keyword BM25 + vector</li><li><code>Reranking</code> — Boost top exact matches</li><li><code>Citations</code> — Always show doc + page ref</li></ul></div>
-        <div class="card"><h3>Agent Reliability</h3><ul class="cs-list"><li><code>Typed Tools</code> — Strict parameter schemas</li><li><code>Max Steps</code> — Cap loops to prevent runaway</li><li><code>Idempotency</code> — Safe retries on API blips</li><li><code>Approval Gate</code> — Confirm writes/emails</li></ul></div>
-        <div class="card"><h3>Safety &amp; Evals</h3><ul class="cs-list"><li><code>No Secrets</code> — Keys stay server-side only</li><li><code>PII Filter</code> — Redact sensitive fields first</li><li><code>Golden Tests</code> — Re-run on every prompt edit</li><li><code>Fallback</code> — Escalate cleanly to human</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="heading"><span class="pill">Training Formats</span><h2>Flexible Delivery for Teams &amp; Institutions</h2><p>Available live online, on-site workshops, or customized around your internal SOPs and workflow bottlenecks.</p></div>
-      <div class="grid-3">
-        <div class="card"><span class="num-badge">A</span><h3>Productivity &amp; Prompting Sprint (2 Days)</h3><p>Hands-on AI workflows for non-coders: structured prompting, document analysis, meeting/shift summaries, and safe data habits.</p><ul><li>Ready-to-use prompt library</li><li>Department use-case clinics</li><li>Certificate of completion</li></ul></div>
-        <div class="card"><span class="num-badge">B</span><h3>RAG &amp; Agentic Builder Track (4 Weeks)</h3><p>Complete 6-module program covering APIs, embeddings, RAG architecture, tool calling, evaluations, and deployment.</p><ul><li>Live coding &amp; architecture reviews</li><li>Reusable starter repos</li><li>Capstone demo day</li></ul></div>
-        <div class="card"><span class="num-badge">C</span><h3>Private Enterprise AI Workshop</h3><p>Identify high-ROI internal automation pilots, map data security boundaries, and prototype one team workflow live.</p><ul><li>Security &amp; governance review</li><li>Scoped PoC architecture doc</li><li>Post-workshop advisory</li></ul></div>
-      </div>
-    </div>
-  </section>
-
+  <!-- CTA -->
   <section class="cta">
     <div class="container cta-box">
-      <div><span class="pill">Plan a Session</span><h2>Ready to Build Reliable Gen AI &amp; Agentic Workflows?</h2><p>Share your team's technical level and target use cases (SOP bots, analytics, automation, or software teams) to shape the cohort.</p></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn" href="mailto:nexoravc@gmail.com?subject=Gen%20AI%20%26%20Agentic%20AI%20Training%20Inquiry">Request a Session →</a><a class="btn secondary" href="training.html">← All Training Tracks</a></div>
+      <div>
+        <span class="pill">Plan a Session</span>
+        <h2>Ready to Start Your 2, 4, or 8-Month Cohort?</h2>
+        <p>Share your preferred track duration, team size, and domain focus to schedule the Gen AI &amp; Agentic AI program.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="mailto:nexoravc@gmail.com?subject=Gen%20AI%20%26%20Agentic%20AI%20Training%20Inquiry">Request Training →</a>
+        <a class="btn outline" style="color:var(--navy);border-color:#94a3b8;" href="training.html">← All Training Tracks</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="footer"><div class="container"><div class="footergrid"><div><a class="brand" href="index.html"><span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span><span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><p>Connecting manufacturing operations, equipment, enterprise systems and industrial intelligence.</p></div><div><h4>Platform</h4><div class="footerlinks"><a href="platform-architecture.html">Architecture</a><a href="mes-product.html">MES</a><a href="mom.html">MOM</a><a href="qms.html">QMS</a><a href="wms.html">WMS</a><a href="equipment-management.html">Equipment Management</a><a href="equipment-automation.html">Equipment Automation</a><a href="industrial-ai.html">Industrial AI</a><a href="connectivity.html">Connectivity</a></div></div><div><h4>Industries &amp; Contact</h4><div class="footerlinks"><a href="discrete-manufacturing.html">Discrete Manufacturing</a><a href="process-manufacturing.html">Process Manufacturing</a><a href="photovoltaics.html">Photovoltaics &amp; New Energy</a><a href="training.html">Training &amp; Support</a><a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a></div></div></div><div class="copyright">© 2026 Nexoravc. All rights reserved.</div></div></footer>
 
+<!-- Export PDF Modal -->
+<div class="pdf-backdrop" id="pdf-modal" aria-hidden="true">
+  <div class="pdf-card" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <button type="button" class="pdf-close" id="pdf-close" aria-label="Close">×</button>
+    <div class="pdf-badge">⬇ Export PDF</div>
+    <h3 id="pdf-modal-title">Export GenAI &amp; Agentic AI Curriculum</h3>
+    <p class="pdf-sub" id="pdf-sub-label">Download a clean PDF of your currently selected track.</p>
+    <div class="pdf-opts" id="pdf-opts">
+      <label class="pdf-opt selected">
+        <input type="radio" name="pdfScope" value="full" checked>
+        <div><strong>Full Program Brochure</strong><small>Selected track schedule (2 / 4 / 8 Months), all 5 modules, 5 builds &amp; capstone</small></div>
+      </label>
+      <label class="pdf-opt">
+        <input type="radio" name="pdfScope" value="modules">
+        <div><strong>5-Module Curriculum Only</strong><small>Modules 1–5 with weekly schedule, sub-topics &amp; outcomes</small></div>
+      </label>
+      <label class="pdf-opt">
+        <input type="radio" name="pdfScope" value="builds">
+        <div><strong>What You Will Build &amp; Capstone</strong><small>The 5 portfolio systems and 5-step capstone blueprint</small></div>
+      </label>
+    </div>
+    <div class="pdf-settings">
+      <div>
+        <span class="pdf-set-lbl">Orientation</span>
+        <div class="pdf-seg" id="pdf-orient">
+          <button type="button" data-orient="portrait" class="active">Portrait</button>
+          <button type="button" data-orient="landscape">Landscape</button>
+        </div>
+      </div>
+    </div>
+    <div class="pdf-actions">
+      <button type="button" class="btn outline sm" id="pdf-cancel">Cancel</button>
+      <button type="button" class="btn sm" id="pdf-confirm">Export / Save as PDF →</button>
+    </div>
+    <p class="pdf-hint">Opens your browser print dialog — choose <strong>Save as PDF</strong> as the destination.</p>
+  </div>
+</div>
+
+<div id="print-root" aria-hidden="true"></div>
+
 <script>
-window.NEXORAVC_MODULE_DATA = {
-  modules: [
-    {
-      num: '01', short: 'LLMs & Prompts', level: 'Foundational', duration: '3 Hours',
-      title: 'LLM Fundamentals & Prompt Engineering',
-      desc: 'Understand how tokens, context windows, temperature, and reasoning models behave — then write repeatable, structured prompts that produce reliable outputs.',
-      points: [
-        'Tokens, context limits, latency vs. capability model selection',
-        'System vs. user instructions, few-shot examples & chain-of-thought cues',
-        'Structured JSON outputs for downstream apps & Excel/BI pipelines',
-        'Minimizing hallucinations with explicit "I don’t know" rules'
-      ],
-      codeLabel: 'Prompt Pattern · Strict Shift-Log Extractor',
-      code: `SYSTEM: Extract downtime events ONLY from the provided log.
-If a field is missing, return null. Never invent values.
-OUTPUT JSON:
-[{"machine": "str", "minutes": "num", "cause": "str|null"}]`,
-      lab: 'Build a reusable prompt pack extracting structured KPIs from messy shift notes.',
-      outcome: 'Consistent, machine-readable outputs instead of ad-hoc chat paragraphs.'
+// Exact Curriculum Data (2 Months · 4 Months · 8 Months)
+const MODULES = [
+  {
+    id: 1,
+    color: '#0d9488',
+    label: 'Module 1',
+    title: 'Foundations of GenAI & LLMs',
+    tagline: 'Build first-principles understanding',
+    topics: [
+      { n: '1.1', title: 'AI & Deep Learning Essentials', desc: 'Neural network foundations: the minimum you need to reason about modern LLM behaviour.' },
+      { n: '1.2', title: 'The Transformer Architecture', desc: 'Attention, tokenisation, embeddings, positional encoding: how LLMs actually process language.' },
+      { n: '1.3', title: 'Working with Foundation Models', desc: 'GPT, Gemini, LLaMA, Mistral: how to select the right model for cost, capability, and constraints.' }
+    ],
+    outcome: 'You understand how transformers work and can justify your model choices to peers, leaders, and clients.'
+  },
+  {
+    id: 2,
+    color: '#0284c7',
+    label: 'Module 2',
+    title: 'Advanced Prompting & RAG Systems',
+    tagline: 'RAG is easy to demo. Hard to deploy',
+    topics: [
+      { n: '2.1', title: 'Advanced Prompt Engineering', desc: 'Systematic prompting patterns: tool-calling, retrieval-aware prompts, safety prompts, and failure handling.' },
+      { n: '2.2', title: 'RAG Fundamentals', desc: 'Chunking, retrieval architectures, vector databases: building retrieval that finds the right information.' },
+      { n: '2.3', title: 'Advanced RAG Techniques', desc: 'Hybrid search, re-ranking, evaluation (e.g., RAGAS-style thinking), debugging retrieval failures.' }
+    ],
+    outcome: 'You can design RAG systems with measurable, improvable quality, not guesswork.'
+  },
+  {
+    id: 3,
+    color: '#4f46e5',
+    label: 'Module 3',
+    title: 'LLM Fine-Tuning & Alignment',
+    tagline: 'The module most programmes rush. We go deep.',
+    topics: [
+      { n: '3.1', title: 'Fine-Tuning Fundamentals', desc: 'When to fine-tune versus prompt versus RAG: a decision framework so you choose what works, not what’s trendy.' },
+      { n: '3.2', title: 'Parameter-Efficient Fine-Tuning (PEFT)', desc: 'LoRA, QLoRA and related methods: fine-tune open models on focused datasets and evaluate gains versus baseline.' },
+      { n: '3.3', title: 'Lab Sprint & Review', desc: 'Hands-on consolidation: dataset prep, training runs, evaluation, and iteration.' }
+    ],
+    calloutTitle: {
+      '2m': 'Focused sprint on PEFT methods.',
+      '4m': 'Dedicated focus on PEFT methods.',
+      '8m': 'Three full weeks on PEFT methods.'
     },
-    {
-      num: '02', short: 'Embeddings & RAG', level: 'Core', duration: '4 Hours',
-      title: 'RAG & Knowledge-Base Assistants',
-      desc: 'Connect LLMs securely to your own PDFs, SOPs, manuals, and FAQs using chunking, embeddings, hybrid search, and inline source citations.',
-      points: [
-        'Document parsing, table handling, chunk size & overlap strategy',
-        'Vector embeddings, cosine similarity & hybrid keyword+semantic retrieval',
-        'Metadata filtering (plant, line, revision date) preventing stale answers',
-        'Ground-truth citation formatting & explicit out-of-scope refusals'
-      ],
-      codeLabel: 'RAG Pipeline · Retrieval + Grounded Prompt',
-      code: `chunks = hybrid_search(query, filters={"status": "active"}, k=5)
-if max(c.score for c in chunks) < 0.35:
-    return "Not found in approved SOP documents."
-prompt = f"Answer using ONLY these sources:\\n{format_with_ids(chunks)}"
-return llm.generate(prompt, temperature=0.1)`,
-      lab: 'Build a working SOP Q&A assistant that cites exact document titles and refuses guesses.',
-      outcome: 'Trustworthy internal knowledge bot backed by approved documents.'
-    },
-    {
-      num: '03', short: 'Tool Calling', level: 'Intermediate', duration: '3.5 Hours',
-      title: 'Tool Calling, APIs & Structured Actions',
-      desc: 'Give AI models controlled, strongly typed access to databases, calculators, ticket systems, and REST APIs without exposing raw credentials.',
-      points: [
-        'Defining clean JSON tool schemas with strict parameter descriptions',
-        'Separating LLM tool selection from deterministic backend execution',
-        'Read-only tools vs. write tools (always confirm destructive actions)',
-        'MCP (Model Context Protocol) concepts for reusable tool connectors'
-      ],
-      codeLabel: 'Tool Schema · Create Maintenance Ticket',
-      code: `{
-  "name": "draft_maintenance_ticket",
-  "description": "Draft a ticket for supervisor approval.",
-  "parameters": {
-    "type": "object",
-    "required": ["machine_id", "severity", "summary"],
-    "properties": {
-      "machine_id": { "type": "string" },
-      "severity":   { "enum": ["LOW", "MEDIUM", "HIGH"] },
-      "summary":    { "type": "string" }
-    }
+    calloutSub: 'because this is where proprietary data delivers real leverage',
+    outcome: 'You can fine-tune models on domain data and know when it is worth the effort.'
+  },
+  {
+    id: 4,
+    color: '#0891b2',
+    label: 'Module 4',
+    title: 'Multimodal & Agentic AI',
+    tagline: 'AI that sees. AI that reasons. AI that acts',
+    topics: [
+      { n: '4.1', title: 'Vision-Language Models & Image Generation', desc: 'Multimodal foundations and practical pipelines for text+image understanding and generation.' },
+      { n: '4.2', title: 'Agentic AI Systems', desc: 'Planning, tool use, memory, orchestration (e.g., LangGraph-style concepts) and multi-agent workflows.' }
+    ],
+    outcome: 'You can build multimodal applications and agentic workflows for real business use cases.'
+  },
+  {
+    id: 5,
+    color: '#059669',
+    label: 'Module 5',
+    title: 'Deployment, Optimisation & AI Safety',
+    tagline: 'The difference between a demo and a product is engineering decisions.',
+    topics: [
+      { n: '5.1', title: 'Production-Grade RAG & Agent Orchestration', desc: 'Take RAG/agents from prototype to production scale: reliability, failure modes, and iteration loops.' },
+      { n: '5.2', title: 'Model Serving & API Development', desc: 'vLLM-style serving concepts, FastAPI, containerisation, monitoring and performance baselining.' },
+      { n: '5.3', title: 'Responsible and Trusted GenAI', desc: 'Guardrails, privacy, hallucination handling, cost control, and documentation for internal governance.' },
+      { n: '5.4', title: 'Industry Capstone Project', desc: 'Your signature end-to-end build: designed, built, evaluated, and deployed with mentorship.' }
+    ],
+    outcome: 'You can deploy GenAI systems that are production-ready, responsible, and built for real users.'
   }
-}`,
-      lab: 'Connect a read-only SQL/JSON lookup tool and a draft-ticket tool to an assistant.',
-      outcome: 'Safe, auditable AI actions powered by real system data.'
-    },
-    {
-      num: '04', short: 'Agentic Flows', level: 'Intermediate–Adv', duration: '4 Hours',
-      title: 'Multi-Step Agentic AI Workflows',
-      desc: 'Design predictable workflows combining routing, planning, memory, retries, and human-in-the-loop checkpoints — using agents only where dynamic reasoning helps.',
-      points: [
-        'Workflows (deterministic steps) vs. autonomous agents (dynamic loops)',
-        'Planner → Worker → Reviewer patterns and state persistence',
-        'Step caps, timeouts, loop detection & graceful fallback branches',
-        'Short-term session memory vs. long-term structured user/org memory'
-      ],
-      codeLabel: 'Control Loop · Bounded Agent Execution',
-      code: `for step in range(MAX_STEPS):
-    action = llm.next_action(state, tools)
-    if action.type == "FINAL":
-        return action.answer
-    if action.requires_human:
-        return pause_for_approval(state, action)
-    state.append(run_tool_safely(action))
-return fallback_escalate("Max steps reached")`,
-      lab: 'Orchestrate a 3-step triage flow: classify issue → check SOP → draft ticket for approval.',
-      outcome: 'Reliable multi-step automation with clear stopping conditions.'
-    },
-    {
-      num: '05', short: 'Evals & Guardrails', level: 'Advanced', duration: '3.5 Hours',
-      title: 'Evaluating Accuracy, Cost & AI Safety',
-      desc: 'Stop guessing whether a prompt change made your assistant better — measure faithfulness, retrieval recall, prompt-injection resistance, and unit cost.',
-      points: [
-        'Building a 30–50 case golden dataset covering easy, edge & refusal queries',
-        'Automated metrics: Retrieval Recall@K, Faithfulness & Citation Match',
-        'Defending against prompt injection, data exfiltration & PII leaks',
-        'Token-cost budgeting, caching, and small-model routing for routine steps'
-      ],
-      codeLabel: 'Eval Scorecard · Release Gate Thresholds',
-      code: `Faithfulness (grounded in docs):   >= 95%
-Retrieval Hit Rate (top-5):        >= 90%
-Out-of-Scope Refusal Accuracy:     >= 95%
-Median Response Latency:           <= 3.0 s
-Prompt-Injection Red-Team Pass:    100%`,
-      lab: 'Run an automated golden eval comparing two chunking/prompt configurations.',
-      outcome: 'Objective quality gates before putting any AI tool in front of users.'
-    },
-    {
-      num: '06', short: 'Deploy & Ops', level: 'Applied', duration: '3 Hours',
-      title: 'Deployment, Observability & Governance',
-      desc: 'Ship AI assistants cleanly with server-side secret handling, trace logging, user feedback thumbs, rate limits, and ongoing knowledge refresh.',
-      points: [
-        'Keeping API keys strictly on backend/Workers (never in frontend JS)',
-        'Tracing prompts, retrieved chunks, tool calls, tokens & user ratings',
-        'Incremental SOP re-indexing when document revisions change',
-        'Acceptable-use policy, role-based access & human accountability'
-      ],
-      codeLabel: 'Production Checklist · Pre-Launch Gate',
-      code: `1. Keys stored in env secrets (zero client-side leakage)
-2. Rate limiting & max token caps enabled per session
-3. Feedback capture + failed-query review queue live
-4. Access control filters docs to user's permitted role
-5. Scheduled SOP re-index keeps citations current`,
-      lab: 'Package a RAG/agent assistant behind an API endpoint with logging and rate limits.',
-      outcome: 'Production-ready, governed AI deployment your team can trust.'
-    }
-  ],
-  stages: [
-    { id: 0, num: '01', zone: 'Input', title: 'User Query', sub: 'Chat, form or event', full: 'Step 01 · Query Capture & Context Metadata', desc: 'A user asks a question or an automated event triggers the workflow along with user role, plant/line scope, and session ID.', tags: ['User Role', 'Session ID', 'Scope', 'Rate Limit'], qc: 'Authenticate caller and apply per-user rate limits before LLM calls.' },
-    { id: 1, num: '02', zone: 'Guardrail', title: 'Input Safety', sub: 'PII & injection check', full: 'Step 02 · Input Screening & Redaction', desc: 'Check for prompt-injection patterns, redact sensitive credentials/PII, and route simple queries to cheaper deterministic handlers.', tags: ['PII Mask', 'Injection Guard', 'Router', 'Policy'], qc: 'Block prohibited requests and log masked telemetry safely.' },
-    { id: 2, num: '03', zone: 'Retrieve', title: 'Hybrid Search', sub: 'Vector + keyword SOPs', full: 'Step 03 · Permission-Aware Knowledge Retrieval', desc: 'Search approved vector + BM25 indexes filtered strictly by document status (active revision) and the user’s access scope.', tags: ['Embeddings', 'BM25', 'Active Rev', 'RBAC'], qc: 'Discard stale revisions and enforce minimum similarity threshold.' },
-    { id: 3, num: '04', zone: 'Context', title: 'Prompt Assembly', sub: 'System + cited chunks', full: 'Step 04 · Grounded Context Assembly', desc: 'Combine system instructions, tool schemas, conversation memory, and top-ranked source snippets tagged with document IDs.', tags: ['System Rule', 'Citations', 'Token Budget', 'Memory'], qc: 'Stay inside context budget so key rules never get truncated.' },
-    { id: 4, num: '05', zone: 'Reason', title: 'LLM Reasoning', sub: 'Plan or direct answer', full: 'Step 05 · Controlled Reasoning & Tool Selection', desc: 'The model evaluates retrieved evidence and either synthesizes a cited answer or selects a typed tool call for live data/actions.', tags: ['Low Temp', 'JSON Schema', 'Tool Call', 'Refusal Rule'], qc: 'Refuse gracefully if sources lack enough evidence to answer.' },
-    { id: 5, num: '06', zone: 'Action', title: 'Tool / Human Gate', sub: 'Read API or approve', full: 'Step 06 · Safe Tool Execution & Approval', desc: 'Read-only API lookups execute immediately; state-changing actions (sending emails, creating orders) pause for human confirmation.', tags: ['REST / SQL', 'Human Gate', 'Timeout', 'Idempotent'], qc: 'Validate every tool argument server-side before execution.' },
-    { id: 6, num: '07', zone: 'Verify', title: 'Output Check', sub: 'Citations & schema', full: 'Step 07 · Faithfulness & Format Verification', desc: 'Validate JSON schema, confirm cited document IDs actually existed in Step 03, and strip any accidental hallucinated links.', tags: ['Citation Check', 'Schema Valid', 'PII Scan', 'Confidence'], qc: 'Trigger fallback escalation if verification detects unsupported claims.' },
-    { id: 7, num: '08', zone: 'Observe', title: 'Deliver & Trace', sub: 'UI + evals & feedback', full: 'Step 08 · Cited Delivery, Telemetry & Feedback', desc: 'Return the concise answer with clickable source references, store trace cost/latency, and capture thumbs up/down for eval tuning.', tags: ['Trace Log', 'Cost Track', 'Feedback', 'Golden Set'], qc: 'Review downvoted traces weekly to improve chunking and prompts.' }
-  ]
+];
+
+const TRACKS = {
+  '2m': {
+    label: '2 Months',
+    subtitle: '8 Weeks (2 Months) · 24 Hours Live · 3 Hours Per Week',
+    totalWeeks: 8,
+    totalHours: 24,
+    schedule: [
+      { weeks: 'Week 1', hours: 3 },
+      { weeks: 'Weeks 2–3', hours: 6 },
+      { weeks: 'Week 4', hours: 3 },
+      { weeks: 'Weeks 5–6', hours: 6 },
+      { weeks: 'Weeks 7–8', hours: 6 }
+    ]
+  },
+  '4m': {
+    label: '4 Months',
+    subtitle: '16 Weeks (4 Months) · 48 Hours Live · 3 Hours Per Week',
+    totalWeeks: 16,
+    totalHours: 48,
+    schedule: [
+      { weeks: 'Weeks 1–3', hours: 9 },
+      { weeks: 'Weeks 4–6', hours: 9 },
+      { weeks: 'Weeks 7–9', hours: 9 },
+      { weeks: 'Weeks 10–12', hours: 9 },
+      { weeks: 'Weeks 13–16', hours: 12 }
+    ]
+  },
+  '8m': {
+    label: '8 Months',
+    subtitle: '32 Weeks (8 Months) · 96 Hours Live · 3 Hours Per Week',
+    totalWeeks: 32,
+    totalHours: 96,
+    schedule: [
+      { weeks: 'Weeks 1–6', hours: 18 },
+      { weeks: 'Weeks 7–12', hours: 18 },
+      { weeks: 'Weeks 13–18', hours: 18 },
+      { weeks: 'Weeks 19–24', hours: 18 },
+      { weeks: 'Weeks 25–32', hours: 24 }
+    ]
+  }
 };
-</script>
-<script src="training-module.js"></script>
-<script>
-// Interactive 2-Hour / 4-Hour / 8-Hour Learning Track Switcher (5 Core Curriculum Modules)
-(function () {
-  const TRACK_MODULES = [
-    {
-      num: 'Module 1',
-      title: 'Foundations of GenAI & LLMs',
-      tagline: 'Build first-principles understanding',
-      color: '#0d9488',
-      outcome: 'You understand how transformers work and can justify your model choices to peers, leaders, and clients.',
-      topics: [
-        {
-          id: '1.1',
-          name: 'AI & Deep Learning Essentials',
-          base: 'Neural network foundations: the minimum you need to reason about modern LLM behaviour.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Concept', desc: 'High-level intuition of weights, training vs. inference, and why scale unlocks reasoning.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Forward pass, loss, backpropagation intuition, and core limitations affecting LLM reliability.' },
-            '8h': { depth: 'Lab', tag: 'Deep Dive', desc: 'Hands-on walkthrough of neural layers, embeddings geometry, and failure modes in modern LLMs.' }
-          }
-        },
-        {
-          id: '1.2',
-          name: 'The Transformer Architecture',
-          base: 'Attention, tokenisation, embeddings, positional encoding: how LLMs actually process language.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Concept', desc: 'Tokens, context windows, and why self-attention powers coherent long-range answers.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Tokenisation, embeddings, positional encoding, and self-attention impact on latency & cost.' },
-            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Inspect real token counts, context-budget trade-offs, and embedding similarity examples.' }
-          }
-        },
-        {
-          id: '1.3',
-          name: 'Working with Foundation Models',
-          base: 'GPT, Gemini, LLaMA, Mistral: how to select the right model for cost, capability, and constraints.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Checklist', desc: 'Quick matrix comparing closed vs. open models (GPT, Gemini, LLaMA, Mistral) by task.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Model selection framework across cost, context size, speed, privacy, and licensing.' },
-            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Benchmark two models side-by-side on the same domain prompts and justify your choice.' }
-          }
-        }
-      ]
-    },
-    {
-      num: 'Module 2',
-      title: 'Advanced Prompting & RAG Systems',
-      tagline: 'RAG is easy to demo. Hard to deploy.',
-      color: '#0284c7',
-      outcome: 'You can design RAG systems with measurable, improvable quality — not guesswork.',
-      topics: [
-        {
-          id: '2.1',
-          name: 'Advanced Prompt Engineering',
-          base: 'Systematic prompting patterns: tool-calling, retrieval-aware prompts, safety prompts, and failure handling.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Templates', desc: 'Reusable prompt skeleton for grounded answers, strict JSON, and safe refusal rules.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Tool-calling cues, retrieval-aware system prompts, and edge-case failure handling.' },
-            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Build and stress-test a structured prompt suite with safety checks and fallback handling.' }
-          }
-        },
-        {
-          id: '2.2',
-          name: 'RAG Fundamentals',
-          base: 'Chunking, retrieval architectures, vector databases: building retrieval that finds the right information.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Flow', desc: 'Core ingest → chunk → embed → store → retrieve → cite architecture overview.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Chunk size/overlap trade-offs, metadata filters, and choosing vector databases cleanly.' },
-            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Index real PDFs/SOPs into a vector store with page-level metadata and inline citations.' }
-          }
-        },
-        {
-          id: '2.3',
-          name: 'Advanced RAG Techniques',
-          base: 'Hybrid search, re-ranking, evaluation (e.g., RAGAS-style thinking), debugging retrieval failures.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Snapshot', desc: 'Why naive vector search fails and how hybrid search + reranking immediately lift recall.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Combining BM25 + vector search, cross-encoder reranking, and RAGAS-style evaluation metrics.' },
-            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Debug failed retrieval cases and score faithfulness, relevance, and recall before/after rerank.' }
-          }
-        }
-      ]
-    },
-    {
-      num: 'Module 3',
-      title: 'LLM Fine-Tuning & Alignment',
-      tagline: 'Where proprietary data delivers real leverage.',
-      color: '#4f46e5',
-      outcome: 'You can fine-tune models on domain data and know when it is worth the effort.',
-      topics: [
-        {
-          id: '3.1',
-          name: 'Fine-Tuning Fundamentals',
-          base: 'When to fine-tune versus prompt versus RAG: a decision framework so you choose what works, not what’s trendy.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Framework', desc: 'Fast decision matrix: Prompting vs. RAG vs. Fine-Tuning for cost, freshness & style.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Data quality requirements, instruction formats, and calculating ROI before training.' },
-            '8h': { depth: 'Lab', tag: 'Deep Dive', desc: 'Audit a real use case and design the exact Prompt/RAG/Fine-Tune mix with baseline metrics.' }
-          }
-        },
-        {
-          id: '3.2',
-          name: 'Parameter-Efficient Fine-Tuning (PEFT)',
-          base: 'LoRA, QLoRA and related methods: fine-tune open models on focused datasets and evaluate gains versus baseline.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Overview', desc: 'How LoRA & QLoRA adapt only tiny weight matrices instead of retraining entire models.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Adapter ranks, 4-bit quantization trade-offs, and evaluating fine-tuned vs. base outputs.' },
-            '8h': { depth: 'Lab', tag: 'Lab Sprint', desc: 'Configure a LoRA/QLoRA training recipe on domain examples and measure baseline uplift.' }
-          }
-        },
-        {
-          id: '3.3',
-          name: 'Lab Sprint & Review',
-          base: 'Hands-on consolidation: dataset prep, training runs, evaluation, and iteration.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Checklist', desc: '5-point dataset cleaning checklist (dedupe, balance, hold-out set) before any run.' },
-            '4h': { depth: 'Core', tag: 'Walkthrough', desc: 'End-to-end sample workflow from JSONL dataset prep to loss curve & evaluation review.' },
-            '8h': { depth: 'Lab', tag: 'Lab Sprint', desc: 'Full consolidation sprint: clean dataset, execute run, inspect errors, and iterate.' }
-          }
-        }
-      ]
-    },
-    {
-      num: 'Module 4',
-      title: 'Multimodal & Agentic AI',
-      tagline: 'AI that sees. AI that reasons. AI that acts.',
-      color: '#0891b2',
-      outcome: 'You can build multimodal applications and agentic workflows for real business use cases.',
-      topics: [
-        {
-          id: '4.1',
-          name: 'Vision-Language Models & Image Generation',
-          base: 'Multimodal foundations and practical pipelines for text+image understanding and generation.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Overview', desc: 'Where VLMs shine: reading diagrams, invoices, QC inspection photos, and UI screenshots.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Practical text+image pipelines for visual extraction, captioning, and grounded inspection.' },
-            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Build a multimodal workflow analyzing technical images/forms alongside structured outputs.' }
-          }
-        },
-        {
-          id: '4.2',
-          name: 'Agentic AI Systems',
-          base: 'Planning, tool use, memory, orchestration (e.g., LangGraph-style concepts) and multi-agent workflows.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Core Map', desc: 'How planning, tool calling, short/long memory, and multi-agent handoffs fit together.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Designing stateful LangGraph-style orchestration graphs with branching & retry limits.' },
-            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Implement a multi-agent flow (Planner → Tool Worker → Reviewer) with human approval gate.' }
-          }
-        }
-      ]
-    },
-    {
-      num: 'Module 5',
-      title: 'Deployment, Optimisation & AI Safety',
-      tagline: 'The difference between a demo and a product is engineering decisions.',
-      color: '#059669',
-      outcome: 'You can deploy GenAI systems that are production-ready, responsible, and built for real users.',
-      topics: [
-        {
-          id: '5.1',
-          name: 'Production-Grade RAG & Agent Orchestration',
-          base: 'Take RAG/agents from prototype to production scale: reliability, failure modes, and iteration loops.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Checklist', desc: 'Top 5 reasons AI demos break in production and quick reliability fixes.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Handling timeouts, rate limits, fallback routing, and continuous feedback iteration loops.' },
-            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Add tracing, failure-mode tests, retries, and structured fallbacks to an agent pipeline.' }
-          }
-        },
-        {
-          id: '5.2',
-          name: 'Model Serving & API Development',
-          base: 'vLLM-style serving concepts, FastAPI, containerisation, monitoring and performance baselining.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Overview', desc: 'API wrapping basics: latency, throughput, streaming, and why containerization matters.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'FastAPI endpoint design, vLLM-style batching concepts, and key latency/token metrics.' },
-            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Package an LLM/RAG endpoint in FastAPI + container spec with performance baselining.' }
-          }
-        },
-        {
-          id: '5.3',
-          name: 'Responsible and Trusted GenAI',
-          base: 'Guardrails, privacy, hallucination handling, cost control, and documentation for internal governance.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Essentials', desc: 'Core safety rules: PII masking, hallucination refusals, token caps & secret hygiene.' },
-            '4h': { depth: 'Core', tag: 'Core', desc: 'Input/output guardrails, cost budgets, caching, and lightweight governance documentation.' },
-            '8h': { depth: 'Lab', tag: 'Lab', desc: 'Red-team prompts for injection/leaks, apply guardrails, and write an AI governance card.' }
-          }
-        },
-        {
-          id: '5.4',
-          name: 'Industry Capstone Project',
-          base: 'Your signature end-to-end build: designed, built, evaluated, and deployed with mentorship.',
-          notes: {
-            '2h': { depth: 'Concept', tag: 'Brief', desc: 'Scope your 1-page domain problem statement and pick the right architecture.' },
-            '4h': { depth: 'Core', tag: 'Blueprint', desc: 'Complete the 5-step Capstone Blueprint with evaluation metrics & risk plan.' },
-            '8h': { depth: 'Lab', tag: 'Build', desc: 'Build the working prototype, run eval checks, and compile your technical report.' }
-          }
-        }
-      ]
-    }
-  ];
 
-  const TRACKS = {
-    '2h': {
-      title: '2-Hour Express Track — Complete End-to-End Overview',
-      desc: 'Short on time? Cover all 5 modules in one focused 120-minute session so you understand the entire GenAI & Agentic AI stack, trade-offs, and safe rollout decisions.',
-      totalLabel: '120 min total (2 Hours)',
-      minutes: [20, 25, 15, 30, 30],
-      deliverable: 'Model Selection Matrix + Prompt/RAG Decision Checklist + 1-Page Capstone Problem Scope'
-    },
-    '4h': {
-      title: '4-Hour Applied Track — Architecture, Evals & Multi-Agent Design',
-      desc: 'Ideal for a half-day workshop. Moves past concepts into hybrid RAG, RAGAS-style evaluation, LoRA/QLoRA fundamentals, LangGraph-style multi-agent graphs, FastAPI, and guardrails.',
-      totalLabel: '240 min total (4 Hours)',
-      minutes: [35, 55, 35, 55, 60],
-      deliverable: 'Enterprise RAG & Hybrid Search Spec + Multi-Agent Workflow Diagram + Evaluation & Guardrail Plan'
-    },
-    '8h': {
-      title: '8-Hour Deep-Dive Track — Full Engineering & Lab Sprint',
-      desc: 'Full-day intensive covering every sub-topic (1.1–5.4) with hands-on labs: benchmarking models, debugging RAG, PEFT/LoRA sprint, VLMs, multi-agent orchestration, FastAPI serving & capstone prototyping.',
-      totalLabel: '480 min total (8 Hours)',
-      minutes: [60, 105, 90, 105, 120],
-      deliverable: 'Working RAG + Multi-Agent Prototype + Eval Scorecard + Containerized API Spec + Technical Report'
-    }
-  };
+let currentTrack = '8m';
 
-  function fmtMin(m) {
-    if (m < 60) return `${m} min`;
-    const h = Math.floor(m / 60);
-    const r = m % 60;
-    return r ? `${h}h ${r}m` : `${h} hr`;
-  }
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
-  function esc(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
+function renderTrack(key) {
+  currentTrack = TRACKS[key] ? key : '8m';
+  const t = TRACKS[currentTrack];
 
-  const summaryEl = document.getElementById('track-summary');
-  const gridEl = document.getElementById('plan-grid');
-  const buttons = document.querySelectorAll('#track-switch .track-btn');
-
-  function renderTrack(key) {
-    const t = TRACKS[key] || TRACKS['2h'];
-    const total = t.minutes.reduce((a, b) => a + b, 0);
-
-    buttons.forEach(btn => {
-      const isAct = btn.dataset.track === key;
-      btn.classList.toggle('active', isAct);
-      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-    });
-
-    summaryEl.innerHTML = `
-      <div class="ts-top">
-        <div>
-          <h3>${esc(t.title)}</h3>
-          <p>${esc(t.desc)}</p>
-        </div>
-        <div class="ts-total">${esc(t.totalLabel)}</div>
-      </div>
-      <div class="pace-bar" aria-label="Time allocation across 5 modules">
-        ${TRACK_MODULES.map((m, i) => `
-          <div class="pace-seg" style="width:${(t.minutes[i] / total * 100).toFixed(2)}%;background:${m.color}" title="${esc(m.num)}: ${fmtMin(t.minutes[i])}"></div>
-        `).join('')}
-      </div>
-      <div class="pace-legend">
-        ${TRACK_MODULES.map((m, i) => `
-          <span><i class="pace-dot" style="background:${m.color}"></i><strong>${esc(m.num)}:</strong> ${fmtMin(t.minutes[i])}</span>
-        `).join('')}
-      </div>
-      <div class="ts-deliverable"><strong>Target Deliverable:</strong> ${esc(t.deliverable)}</div>
-    `;
-
-    gridEl.innerHTML = TRACK_MODULES.map((m, i) => `
-      <div class="plan-card" style="--mcol:${m.color}">
-        <div class="pc-head">
-          <div class="pc-title">
-            <span class="pc-num">${esc(m.num)}</span>
-            <h4>${esc(m.title)}</h4>
-          </div>
-          <span class="pc-time">⏱ ${fmtMin(t.minutes[i])}</span>
-        </div>
-        <p class="pc-tag">${esc(m.tagline)}</p>
-        <div class="pc-topics">
-          ${m.topics.map(tp => {
-            const note = tp.notes[key];
-            const cls = note.depth === 'Lab' ? 'lab' : (note.depth === 'Concept' ? 'fast' : '');
-            return `
-              <div class="pc-topic">
-                <div class="pc-topic-top">
-                  <strong>${esc(tp.id)} ${esc(tp.name)}</strong>
-                  <span class="pc-depth ${cls}">${esc(note.tag)}</span>
-                </div>
-                <p>${esc(note.desc)}</p>
-              </div>
-            `;
-          }).join('')}
-        </div>
-        <div class="pc-outcome"><strong>Outcome:</strong> ${esc(m.outcome)}</div>
-      </div>
-    `).join('');
-  }
-
-  buttons.forEach(btn => {
-    btn.onclick = () => renderTrack(btn.dataset.track);
+  document.querySelectorAll('#track-switch .track-btn').forEach(btn => {
+    const act = btn.dataset.track === currentTrack;
+    btn.classList.toggle('active', act);
+    btn.setAttribute('aria-selected', act ? 'true' : 'false');
   });
 
-  renderTrack('2h');
+  document.getElementById('hero-track-sub').textContent = t.subtitle;
+
+  document.getElementById('track-bar').innerHTML = `
+    <div class="tb-top">
+      <h3>${esc(t.label)} Schedule — ${esc(t.subtitle)}</h3>
+      <span class="tb-stat">${t.totalHours} Hours Live</span>
+    </div>
+    <div class="pace-bar" aria-label="Schedule allocation across 5 modules">
+      ${MODULES.map((m, i) => `
+        <div class="pace-seg" style="width:${(t.schedule[i].hours / t.totalHours * 100).toFixed(2)}%;background:${m.color}" title="${esc(m.label)}: ${esc(t.schedule[i].weeks)} · ${t.schedule[i].hours} Hours Live"></div>
+      `).join('')}
+    </div>
+    <div class="pace-legend">
+      ${MODULES.map((m, i) => `
+        <span><i class="pace-dot" style="background:${m.color}"></i><strong>${esc(m.label)}:</strong> ${esc(t.schedule[i].weeks)} · ${t.schedule[i].hours} hrs</span>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('mod-stack').innerHTML = MODULES.map((m, i) => {
+    const sc = t.schedule[i];
+    const callout = m.calloutTitle ? `
+      <div class="mod-peft-callout">
+        <strong>${esc(m.calloutTitle[currentTrack])}</strong>
+        <span>${esc(m.calloutSub)}</span>
+      </div>
+    ` : '';
+    return `
+      <article class="mod-card">
+        <div class="mod-tab-head" style="background:linear-gradient(135deg,#081f38,${m.color})">
+          <h3>${esc(m.label)} · ${esc(m.title)}</h3>
+          <span class="mod-meta-pill">${esc(sc.weeks)} · ${sc.hours} Hours Live</span>
+        </div>
+        <div class="mod-card-body">
+          <p class="mod-tagline">${esc(m.tagline)}</p>
+          <div class="mod-topics">
+            ${m.topics.map(tp => `
+              <div class="mod-topic">
+                <div class="mt-num">${esc(tp.n)}</div>
+                <div class="mt-body">
+                  <strong>${esc(tp.title)}</strong>
+                  <p>${esc(tp.desc)}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          ${callout}
+          <div class="mod-outcome">
+            <span class="mo-ico" aria-hidden="true">↗</span>
+            <span>${esc(m.outcome)}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+document.querySelectorAll('#track-switch .track-btn').forEach(btn => {
+  btn.onclick = () => renderTrack(btn.dataset.track);
+});
+renderTrack('8m');
+
+// Export PDF Options Modal
+(function () {
+  const modal = document.getElementById('pdf-modal');
+  const printRoot = document.getElementById('print-root');
+  const subLbl = document.getElementById('pdf-sub-label');
+  let orientation = 'portrait';
+  let pageStyleEl = null;
+  let savedTitle = document.title;
+
+  function selectedScope() {
+    const el = document.querySelector('input[name="pdfScope"]:checked');
+    return el ? el.value : 'full';
+  }
+  function syncUI() {
+    modal.querySelectorAll('#pdf-opts .pdf-opt').forEach(lbl => {
+      lbl.classList.toggle('selected', lbl.querySelector('input').checked);
+    });
+  }
+  function openModal() {
+    subLbl.textContent = `Exporting ${TRACKS[currentTrack].label} track (${TRACKS[currentTrack].subtitle}).`;
+    syncUI();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  function buildModulesHtml() {
+    const t = TRACKS[currentTrack];
+    return `<h2 class="pr-sec-title">The Curriculum — ${esc(t.subtitle)}</h2>` +
+      MODULES.map((m, i) => `
+        <div class="pr-mod">
+          <div class="pr-mod-head">
+            <h3>${esc(m.label)} — ${esc(m.title)}</h3>
+            <span class="pr-mod-meta">${esc(t.schedule[i].weeks)} · ${t.schedule[i].hours} hrs live</span>
+          </div>
+          <p class="pr-tag">${esc(m.tagline)}</p>
+          <ul>${m.topics.map(tp => `<li><strong>${esc(tp.n)} ${esc(tp.title)}:</strong> ${esc(tp.desc)}</li>`).join('')}</ul>
+          <div class="pr-out">↗ ${esc(m.outcome)}</div>
+        </div>
+      `).join('') +
+      `<div class="pr-banner">You graduate as the engineer who can take a business problem, design the right LLM/agent approach, and deploy it safely from end to end.<strong>You become the person your team turns to when AI needs to actually work.</strong></div>`;
+  }
+
+  function buildPortfolioHtml() {
+    const builds = Array.from(document.querySelectorAll('#what-you-build .build-card')).map(c =>
+      `<div class="pr-card"><h4>${esc(c.querySelector('h3')?.textContent.trim())}</h4><p>${esc(c.querySelector('p')?.textContent.trim())}</p></div>`
+    ).join('');
+    const caps = Array.from(document.querySelectorAll('#capstone .cap-item')).map(c =>
+      `<div class="pr-card"><h4>${esc(c.querySelector('.cap-ico')?.textContent.trim())} · ${esc(c.querySelector('h3')?.textContent.trim())}</h4><p>${esc(c.querySelector('p')?.textContent.trim())}</p></div>`
+    ).join('');
+    return `
+      <h2 class="pr-sec-title">What You Will Build — 5 Portfolio Systems</h2>
+      <div class="pr-grid-2">${builds}</div>
+      <h2 class="pr-sec-title">Your Capstone: Build Agentic AI Systems in Your Chosen Domain</h2>
+      <div class="pr-grid-2">${caps}</div>
+    `;
+  }
+
+  function runExport() {
+    const scope = selectedScope();
+    const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    let body = '';
+    if (scope === 'full') body = buildModulesHtml() + buildPortfolioHtml();
+    else if (scope === 'modules') body = buildModulesHtml();
+    else body = buildPortfolioHtml();
+
+    printRoot.innerHTML = `
+      <div class="pr-header">
+        <div>
+          <div class="pr-eyebrow">NexoraVC · Program 07</div>
+          <h1>Gen AI &amp; Agentic AI Curriculum</h1>
+          <p>${esc(TRACKS[currentTrack].subtitle)}</p>
+        </div>
+        <div class="pr-meta"><strong>nexoravc@gmail.com</strong>Exported: ${esc(today)}</div>
+      </div>
+      ${body}
+      <div class="pr-footer"><span>© 2026 NexoraVC · Open Industrial Digital Platform</span><span>Gen AI &amp; Agentic AI (${esc(TRACKS[currentTrack].label)})</span></div>
+    `;
+
+    savedTitle = document.title;
+    document.title = `NexoraVC_GenAI_AgenticAI_${TRACKS[currentTrack].label.replace(/\s+/g, '_')}_${scope}`;
+    if (pageStyleEl) pageStyleEl.remove();
+    pageStyleEl = document.createElement('style');
+    pageStyleEl.textContent = `@page { size: A4 ${orientation}; margin: 12mm; }`;
+    document.head.appendChild(pageStyleEl);
+
+    closeModal();
+    document.body.classList.add('pdf-exporting');
+    const onAfter = () => {
+      window.removeEventListener('afterprint', onAfter);
+      document.body.classList.remove('pdf-exporting');
+      if (pageStyleEl) { pageStyleEl.remove(); pageStyleEl = null; }
+      document.title = savedTitle;
+    };
+    window.addEventListener('afterprint', onAfter);
+    setTimeout(() => window.print(), 60);
+  }
+
+  document.getElementById('export-pdf-btn').onclick = openModal;
+  document.getElementById('export-pdf-hero').onclick = openModal;
+  document.getElementById('pdf-close').onclick = closeModal;
+  document.getElementById('pdf-cancel').onclick = closeModal;
+  document.getElementById('pdf-confirm').onclick = runExport;
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  modal.querySelectorAll('input[name="pdfScope"]').forEach(r => r.addEventListener('change', syncUI));
+  modal.querySelectorAll('#pdf-orient button').forEach(btn => {
+    btn.onclick = () => {
+      orientation = btn.dataset.orient;
+      modal.querySelectorAll('#pdf-orient button').forEach(b => b.classList.toggle('active', b === btn));
+    };
+  });
+})();
+
+// Direct-URL Access Gate (same credentials & session key as solar-semiconductor.html)
+(function () {
+  const AUTH_KEY = 'nexoravc_topcon_auth';
+  const EXPECTED_HASH = 'f9e0c4d27fcb60fedc982f2f413fa323627d1fca7ba7b0217df457d4482bd69d';
+  const overlay = document.getElementById('gate-overlay');
+  const card = document.getElementById('gate-card');
+  const form = document.getElementById('gate-form');
+  const idInp = document.getElementById('gate-id');
+  const pwInp = document.getElementById('gate-pw');
+  const errEl = document.getElementById('gate-err');
+  const toggleBtn = document.getElementById('gate-toggle');
+  const lockBtn = document.getElementById('lock-page-btn');
+
+  function sha256Fallback(ascii) {
+    function rightRotate(v, n) { return (v >>> n) | (v << (32 - n)); }
+    const mathPow = Math.pow, maxWord = mathPow(2, 32), lp = 'length';
+    let i, j, result = '', words = [], asciiBitLength = ascii[lp] * 8;
+    let hash = [], k = [], primeCounter = 0, isComposite = {};
+    for (let c = 2; primeCounter < 64; c++) {
+      if (!isComposite[c]) {
+        for (i = 0; i < 313; i += c) isComposite[i] = c;
+        hash[primeCounter] = (mathPow(c, .5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(c, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii[lp] % 64 - 56) ascii += '\x00';
+    for (i = 0; i < ascii[lp]; i++) {
+      j = ascii.charCodeAt(i);
+      if (j >> 8) return '';
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words[lp]] = ((asciiBitLength / maxWord) | 0);
+    words[words[lp]] = (asciiBitLength);
+    for (j = 0; j < words[lp];) {
+      const w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const t1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+          (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+        const t2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(t1 + t2) | 0].concat(hash);
+        hash[4] = (hash[4] + t1) | 0;
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? 0 : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  async function hashPair(id, pw) {
+    const text = id + '::' + pw;
+    if (window.crypto && window.crypto.subtle) {
+      try {
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (e) {}
+    }
+    return sha256Fallback(text);
+  }
+
+  function showLock() {
+    document.body.classList.add('locked');
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    errEl.textContent = '';
+    pwInp.value = '';
+    setTimeout(() => idInp.focus(), 50);
+  }
+  function unlock() {
+    document.body.classList.remove('locked');
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  if (sessionStorage.getItem(AUTH_KEY) !== '1') showLock();
+  lockBtn.onclick = () => { sessionStorage.removeItem(AUTH_KEY); showLock(); };
+  toggleBtn.onclick = () => {
+    const show = pwInp.type === 'password';
+    pwInp.type = show ? 'text' : 'password';
+    toggleBtn.textContent = show ? 'Hide' : 'Show';
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const digest = await hashPair(idInp.value.trim(), pwInp.value);
+    if (digest === EXPECTED_HASH) {
+      sessionStorage.setItem(AUTH_KEY, '1');
+      unlock();
+    } else {
+      errEl.textContent = 'Invalid ID or password. Please try again.';
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      pwInp.select();
+    }
+  });
 })();
 </script>
 </body>
