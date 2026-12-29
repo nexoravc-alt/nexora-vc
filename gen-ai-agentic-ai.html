@@ -89,6 +89,38 @@ a{color:inherit;text-decoration:none}
 .mod-outcome{margin-top:14px;padding-top:13px;border-top:1px solid #e2e9ef;display:flex;align-items:flex-start;gap:9px;font-size:13.5px;font-weight:650;color:#142338}
 .mod-outcome .mo-ico{color:var(--teal);font-weight:900;font-size:15px;line-height:1.35}
 
+/* PDF-Sourced Lesson Content Block (strictly scoped to 2 Months -> Module 1.1) */
+.pdf-lesson{margin-top:12px;border:1px solid #bfe6e1;border-radius:12px;background:#f7fcfb;overflow:hidden}
+.pdf-lesson summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:13px;font-weight:750;color:#065f46;background:#e7f8f5;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pdf-lesson summary::-webkit-details-marker{display:none}
+.pdf-lesson summary::after{content:'Hide ▴';font-size:11px;font-weight:800;color:#078e85;text-transform:uppercase;letter-spacing:.5px}
+.pdf-lesson:not([open]) summary::after{content:'Read ▾'}
+.pl-body{padding:16px 18px;display:grid;gap:16px;font-size:13px;color:#1e293b;line-height:1.55}
+.pl-source{font-size:11.5px;color:#475569;background:#fff;border:1px solid #dbe4ee;border-radius:8px;padding:7px 10px}
+.pl-source strong{color:#0b2f52}
+.pl-block h5{margin:0 0 8px;font-size:14px;color:#0b2f52;letter-spacing:-.1px}
+.pl-block p{margin:0 0 8px;font-size:13px;color:#334155}
+.pl-block ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.8px;color:#1e293b}
+.pl-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.pl-cmp-card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:11px 13px}
+.pl-cmp-card.gen{border-color:#99e2d8;background:#f0fdfa}
+.pl-cmp-card h6{margin:0 0 5px;font-size:12.5px;color:#0b2f52;text-transform:uppercase;letter-spacing:.4px}
+.pl-cmp-card.gen h6{color:#065f46}
+.pl-cmp-card p{margin:0 0 6px;font-size:12.2px;color:#334155}
+.pl-cmp-card small{display:block;font-size:11.5px;color:#475569;line-height:1.4}
+.pl-era-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pl-era{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:11px 12px}
+.pl-era .pe-yr{font-size:10.5px;font-weight:800;color:#078e85;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:3px}
+.pl-era strong{display:block;font-size:12.8px;color:#0b2f52;margin-bottom:4px}
+.pl-era p{margin:0;font-size:12px;color:#334155;line-height:1.45}
+.pl-tbl-wrap{overflow-x:auto}
+.pl-tbl{width:100%;border-collapse:collapse;font-size:12.2px;background:#fff;border:1px solid #d5e0ea;border-radius:8px;overflow:hidden}
+.pl-tbl th{background:#0b2f52;color:#fff;padding:7px 10px;text-align:left;font-weight:700}
+.pl-tbl td{padding:7px 10px;border-top:1px solid #e2e9ef;vertical-align:top;color:#1e293b}
+.pl-tbl td:first-child{font-weight:700;color:#0b2f52;white-space:nowrap}
+.pl-note{font-size:11.5px;color:#64748b;font-style:italic;background:#f1f5f9;border-radius:8px;padding:8px 11px;margin:0}
+@media(max-width:760px){.pl-cmp,.pl-era-grid{grid-template-columns:1fr}}
+
 /* Closing Callout Banner */
 .grad-banner{margin-top:26px;background:linear-gradient(135deg,#081524,#102b43 70%,#0a4350);color:#dbeafe;border-radius:18px;padding:26px 28px;text-align:center;border:1px solid rgba(100,225,223,.26);box-shadow:0 16px 36px rgba(8,21,36,.14)}
 .grad-banner p{margin:0 0 8px;font-size:15px;max-width:760px;margin-left:auto;margin-right:auto}
@@ -244,7 +276,7 @@ body.locked main,body.locked footer{visibility:hidden}
       <a class="back-link" href="training.html#gen-ai-agentic-ai">← Back to Services · Training &amp; Ongoing Support</a>
       <div class="eyebrow">Program 07 · Gen AI &amp; Agentic AI</div>
       <h1>The Curriculum</h1>
-      <p class="hero-sub" id="hero-track-sub">32 Weeks (8 Months) · 96 Hours Live · 3 Hours Per Week</p>
+      <p class="hero-sub" id="hero-track-sub">8 Weeks (2 Months) · 24 Hours Live · 3 Hours Per Week</p>
       <p class="hero-desc">Choose your program duration — <strong>2 Months</strong>, <strong>4 Months</strong>, or <strong>8 Months</strong> — covering all 5 modules from LLM foundations and RAG to fine-tuning, multimodal &amp; agentic AI, deployment, and AI safety.</p>
       <div class="actions">
         <a class="btn" href="#curriculum">Explore 5 Modules</a>
@@ -265,7 +297,7 @@ body.locked main,body.locked footer{visibility:hidden}
       </div>
 
       <div class="track-switch" id="track-switch" role="tablist" aria-label="Program Duration">
-        <button type="button" class="track-btn" data-track="2m" role="tab" aria-selected="false">
+        <button type="button" class="track-btn active" data-track="2m" role="tab" aria-selected="true">
           <strong>2 Months <span class="tb-badge">Fast Track</span></strong>
           <small>8 Weeks · 24 Hours Live · 3 Hours Per Week</small>
         </button>
@@ -273,7 +305,7 @@ body.locked main,body.locked footer{visibility:hidden}
           <strong>4 Months <span class="tb-badge">Balanced</span></strong>
           <small>16 Weeks · 48 Hours Live · 3 Hours Per Week</small>
         </button>
-        <button type="button" class="track-btn active" data-track="8m" role="tab" aria-selected="true">
+        <button type="button" class="track-btn" data-track="8m" role="tab" aria-selected="false">
           <strong>8 Months <span class="tb-badge">Full Program</span></strong>
           <small>32 Weeks · 96 Hours Live · 3 Hours Per Week</small>
         </button>
@@ -563,7 +595,80 @@ const TRACKS = {
   }
 };
 
-let currentTrack = '8m';
+// Exact PDF-sourced content ONLY for 2 Months -> Module 1.1
+// Source: Introduction to Generative AI with Large Language Models (Moody Amakobe, GDSI, CC BY 4.0)
+const PDF_CONTENT_2M_1_1_HTML = `
+  <details class="pdf-lesson" open>
+    <summary><span>📖 Module 1.1 Content (From Provided PDF · Ch. 1.1 &amp; 1.2)</span></summary>
+    <div class="pl-body">
+      <div class="pl-source"><strong>Source:</strong> <em>Introduction to Generative AI with Large Language Models</em> — Moody Amakobe (Global Data Science Institute, CC BY 4.0), Key Terminologies (p. 10), Ch. 1.1 (pp. 11–13) &amp; Ch. 1.2 (pp. 13–15).</div>
+
+      <div class="pl-block">
+        <h5>1. What is Generative AI? (The Analyst vs. The Creator)</h5>
+        <p>Generative Artificial Intelligence (GenAI) is a subset of AI that focuses on creating new, original content—such as text, images, music, videos, or code—rather than merely analyzing or classifying existing data. Unlike traditional discriminative models, it uses probabilistic models to synthesize novel outputs that capture and extend patterns found in training data.</p>
+        <div class="pl-cmp">
+          <div class="pl-cmp-card">
+            <h6>Discriminative AI (The Analyst)</h6>
+            <p><strong>Goal:</strong> Classify, categorize, or predict within boundaries defined by its training data.</p>
+            <small><strong>Output:</strong> Labels, classifications, predictions<br><strong>Examples:</strong> Spam detection, sentiment analysis, fraud detection, medical diagnosis<br><strong>Analogy:</strong> Museum Security Guard — judges "Authentic" or "Fake"<br><strong>Task:</strong> "Is this customer review positive or negative?"</small>
+          </div>
+          <div class="pl-cmp-card gen">
+            <h6>Generative AI (The Creator)</h6>
+            <p><strong>Goal:</strong> Create entirely new, original content from learned patterns.</p>
+            <small><strong>Output:</strong> Text, images, code, music, videos<br><strong>Examples:</strong> ChatGPT, DALL-E, Stable Diffusion, MidJourney, GitHub Copilot<br><strong>Analogy:</strong> Master Artist — creates completely original works<br><strong>Task:</strong> "Write a positive review for this product."</small>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Why It’s Revolutionary:</strong> Extrapolates beyond training data in meaningful ways—constructing novel text (e.g., describing a futuristic city), images (e.g., "cyberpunk cat wearing a space helmet"), or code (e.g., autocompleting a Fibonacci function from a comment) rather than retrieving stored matches.</li>
+          <li><strong>Fundamental Mechanism:</strong> Predicts the next token given a sequence of words. At sufficient scale, <em>emergent capabilities</em> arise (not explicitly programmed): understanding context and nuance, following complex instructions, reasoning through multi-step problems, and adapting writing style.</li>
+        </ul>
+      </div>
+
+      <div class="pl-block">
+        <h5>2. Evolution Toward Neural Networks &amp; Modern LLMs (PDF Ch. 1.2)</h5>
+        <div class="pl-era-grid">
+          <div class="pl-era">
+            <span class="pe-yr">1950s–1960s</span>
+            <strong>Early Rule-Based Systems</strong>
+            <p>Alan Turing proposed the "Imitation Game" / Turing Test (1950). <strong>ELIZA</strong> (1966, Joseph Weizenbaum, MIT) used pattern matching and substitution rules (e.g., "I am feeling sad today" → "Why do you say you are feeling sad today?") with no true understanding.</p>
+          </div>
+          <div class="pl-era">
+            <span class="pe-yr">1980s–1990s</span>
+            <strong>Statistical Revolution</strong>
+            <p><strong>N-gram models</strong> predicted the next word from the previous N−1 words (Bigram N=2, Trigram N=3), and Hidden Markov Models powered speech recognition. <em>Limitation:</em> struggled with long-range dependencies (e.g., resolving "it" in the trophy/suitcase sentence).</p>
+          </div>
+          <div class="pl-era">
+            <span class="pe-yr">2000s–2010s</span>
+            <strong>The Neural Network Era</strong>
+            <p><strong>RNNs</strong> introduced sequence "memory," and <strong>LSTMs</strong> (1997) added gates controlling what to remember, forget, and output—enabling Google’s Smart Compose, translation, and basic conversational AI. <em>Limitation:</em> slow sequential processing (one word at a time) and memory decay over long documents.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pl-block">
+        <h5>3. Key Terminologies for Module 1.1 (PDF p. 10)</h5>
+        <div class="pl-tbl-wrap">
+          <table class="pl-tbl">
+            <thead><tr><th>Term</th><th>Definition (from PDF)</th><th>Example / Context</th></tr></thead>
+            <tbody>
+              <tr><td>Generative AI</td><td>AI systems that create new content (text, images, code) rather than just classifying or predicting existing data</td><td>ChatGPT writing an essay, DALL-E creating images</td></tr>
+              <tr><td>Large Language Model (LLM)</td><td>Neural networks trained on vast amounts of text data to understand and generate human-like language</td><td>GPT-4, Claude, Llama 2</td></tr>
+              <tr><td>Pre-training</td><td>The initial phase where models learn language patterns from massive text datasets</td><td>Training GPT on books, articles, and web content</td></tr>
+              <tr><td>Fine-tuning</td><td>Adapting a pre-trained model for specific tasks or domains</td><td>Training a medical AI assistant using healthcare data</td></tr>
+              <tr><td>Inference</td><td>The process of using a trained model to generate new outputs</td><td>Asking ChatGPT a question and receiving an answer</td></tr>
+              <tr><td>Prompt</td><td>The input text given to a generative model to elicit a specific response</td><td>"Write a professional email about…"</td></tr>
+              <tr><td>Temperature</td><td>Parameter controlling randomness in model outputs (0 = deterministic, 1+ = creative)</td><td>Low for factual answers, high for creative writing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="pl-note"><strong>Scope note:</strong> Only content present in the provided PDF for 1.1 is shown above. Detailed neural-network math (e.g., backpropagation/gradient descent) is not in this PDF and has not been added. Tokens, Embeddings, and Transformer Architecture appear in Module 1.2.</p>
+    </div>
+  </details>
+`;
+
+let currentTrack = '2m';
 
 function esc(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -621,6 +726,7 @@ function renderTrack(key) {
                 <div class="mt-body">
                   <strong>${esc(tp.title)}</strong>
                   <p>${esc(tp.desc)}</p>
+                  ${(currentTrack === '2m' && tp.n === '1.1') ? PDF_CONTENT_2M_1_1_HTML : ''}
                 </div>
               </div>
             `).join('')}
@@ -639,7 +745,7 @@ function renderTrack(key) {
 document.querySelectorAll('#track-switch .track-btn').forEach(btn => {
   btn.onclick = () => renderTrack(btn.dataset.track);
 });
-renderTrack('8m');
+renderTrack('2m');
 
 // Export PDF Options Modal
 (function () {
@@ -672,6 +778,17 @@ renderTrack('8m');
 
   function buildModulesHtml() {
     const t = TRACKS[currentTrack];
+    const pdf11Print = currentTrack === '2m'
+      ? `<div class="pr-mod" style="background:#f7fcfb;border-color:#99e2d8">
+          <div class="pr-mod-head"><h3>Module 1.1 Detailed Notes (From Provided PDF · Ch. 1.1 &amp; 1.2)</h3><span class="pr-mod-meta">2 Months Only</span></div>
+          <p class="pr-tag">Source: Introduction to Generative AI with Large Language Models — Moody Amakobe (GDSI, CC BY 4.0), pp. 10–15</p>
+          <ul>
+            <li><strong>Generative vs. Discriminative AI:</strong> Discriminative models classify/predict within training boundaries (spam, sentiment, fraud; Museum Security Guard). Generative models create new content (text, images, code; Master Artist) using next-token prediction with emergent capabilities.</li>
+            <li><strong>Evolution Toward Neural Networks:</strong> 1950s–1960s Rule-Based (Turing Test 1950, ELIZA 1966) → 1980s–1990s Statistical N-grams (Bigram/Trigram, no long-range dependencies) → 2000s–2010s Neural Network Era (RNN memory &amp; LSTM gates; slow sequential processing &amp; memory decay).</li>
+            <li><strong>Core Terms (p. 10):</strong> Generative AI, Large Language Model (LLM), Pre-training, Fine-tuning, Inference, Prompt, Temperature.</li>
+          </ul>
+        </div>`
+      : '';
     return `<h2 class="pr-sec-title">The Curriculum — ${esc(t.subtitle)}</h2>` +
       MODULES.map((m, i) => `
         <div class="pr-mod">
@@ -683,6 +800,7 @@ renderTrack('8m');
           <ul>${m.topics.map(tp => `<li><strong>${esc(tp.n)} ${esc(tp.title)}:</strong> ${esc(tp.desc)}</li>`).join('')}</ul>
           <div class="pr-out">↗ ${esc(m.outcome)}</div>
         </div>
+        ${m.id === 1 ? pdf11Print : ''}
       `).join('') +
       `<div class="pr-banner">You graduate as the engineer who can take a business problem, design the right LLM/agent approach, and deploy it safely from end to end.<strong>You become the person your team turns to when AI needs to actually work.</strong></div>`;
   }
