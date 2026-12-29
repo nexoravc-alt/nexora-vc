@@ -577,6 +577,8 @@ body.locked main,body.locked footer{visibility:hidden}
 <div id="print-root" aria-hidden="true"></div>
 
 <script src="genai-2m-lessons.js"></script>
+<script src="genai-4m-lessons.js"></script>
+<script src="genai-8m-lessons.js"></script>
 <script>
 // Exact Curriculum Data (2 Months · 4 Months · 8 Months)
 const MODULES = [
@@ -697,6 +699,12 @@ const TRACKS = {
 
 let currentTrack = '2m';
 
+function getTrackLessons(track) {
+  if (track === '4m') return window.GENAI_4M_LESSONS || null;
+  if (track === '8m') return window.GENAI_8M_LESSONS || null;
+  return window.GENAI_2M_LESSONS || null;
+}
+
 function esc(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -760,9 +768,10 @@ function renderTrack(key) {
           <p class="mod-tagline">${esc(m.tagline)}</p>
           <div class="mod-topics">
             ${m.topics.map(tp => {
-              const lessonHtml = (currentTrack === '2m' && window.GENAI_2M_LESSONS) ? window.GENAI_2M_LESSONS[tp.n] : '';
+              const lessonsMap = getTrackLessons(currentTrack);
+              const lessonHtml = lessonsMap ? lessonsMap[tp.n] : '';
               if (lessonHtml) {
-                const safeId = 'lesson-' + tp.n.replace('.', '-');
+                const safeId = (currentTrack === '2m' ? 'lesson-' : 'lesson-' + currentTrack + '-') + tp.n.replace('.', '-');
                 return `
                   <div class="mod-topic collapsible">
                     <button type="button" class="topic-toggle" data-target="${safeId}" aria-expanded="false" aria-controls="${safeId}">
@@ -865,14 +874,15 @@ renderTrack('2m');
         const callout = m.calloutTitle
           ? `<div class="mod-peft-callout" style="margin:8px 0 4px;padding:7px 11px;-webkit-print-color-adjust:exact;print-color-adjust:exact"><strong>${esc(m.calloutTitle[currentTrack])}</strong> <span>— ${esc(m.calloutSub)}</span></div>`
           : '';
+        const lessonsMap = getTrackLessons(currentTrack);
         const topicsHtml = m.topics.map(tp => {
-          const visual = (currentTrack === '2m' && window.GENAI_2M_LESSONS && window.GENAI_2M_LESSONS[tp.n])
-            ? `<div class="pr-visual">${window.GENAI_2M_LESSONS[tp.n].replace(/id="lesson-[^"]+"/g, '').replace('aria-hidden="true"', '')}</div>`
+          const visual = (lessonsMap && lessonsMap[tp.n])
+            ? `<div class="pr-visual">${lessonsMap[tp.n].replace(/id="lesson-[^"]+"/g, '').replace('aria-hidden="true"', '')}</div>`
             : '';
           return `<li><strong>${esc(tp.n)} ${esc(tp.title)}:</strong> ${esc(tp.desc)}${visual}</li>`;
         }).join('');
         return `
-          <div class="pr-mod${currentTrack === '2m' ? ' has-visuals' : ''}">
+          <div class="pr-mod${lessonsMap ? ' has-visuals' : ''}">
             <div class="pr-mod-head">
               <h3>${esc(m.label)} — ${esc(m.title)}</h3>
               <span class="pr-mod-meta">${esc(t.schedule[i].weeks)} · ${t.schedule[i].hours} hrs live</span>

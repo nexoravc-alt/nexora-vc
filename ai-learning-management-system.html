@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NexoraVC AI-Powered Learning Management System: Interactive LMS demo with Learner Portal, Instructor & Admin Studio, live quizzes, certificates and AI study recommendations.">
+<title>AI-Powered Learning Management System | Enterprise Software Development</title>
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+:root{
+  --navy:#081524;--navy2:#0f2740;--teal:#10b7a5;--teal-dk:#078e85;--cyan:#64e1df;
+  --blue:#0284c7;--ink:#142338;--muted:#627287;--bg:#f4f8fb;--card:#fff;--line:#dfe8f0;
+  --ok:#059669;--ok-bg:#e6f9f1;--warn:#d97706;--warn-bg:#fef3c7;--bad:#dc2626;--bad-bg:#fee2e2;
+  --info:#0284c7;--info-bg:#e0f2fe;--radius:16px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.container{width:min(1260px,95%);margin:auto}
+
+/* Header fallback (enhanced by interactive.js) */
+.nav{position:sticky;top:0;z-index:30;background:#081524;color:#fff;border-bottom:1px solid #ffffff1a}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.7px;font-weight:600}
+.links{display:flex;gap:22px;align-items:center;font-size:14px;color:#d3deeb}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:#06202b;padding:11px 18px;border-radius:12px;font-weight:750;border:1px solid transparent;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#55d9ca}
+
+/* Hero */
+.lms-hero{background:radial-gradient(ellipse at 78% 22%,rgba(56,189,248,.22),transparent 52%),radial-gradient(ellipse at 18% 85%,rgba(16,183,165,.22),transparent 48%),linear-gradient(135deg,#071422 0%,#0f2940 70%,#083c4c 100%);color:#fff;padding:48px 0 42px}
+.lms-eyebrow{color:var(--cyan);font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.lms-hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center}
+.lms-hero h1{margin:10px 0 10px;font-size:clamp(28px,3.8vw,44px);line-height:1.12;letter-spacing:-1px}
+.lms-hero p{margin:0;color:#c9dbe8;font-size:14.5px;max-width:680px;line-height:1.6}
+.lms-hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lms-hero-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(100,225,223,.3);color:#e6fffa;font-size:12px;font-weight:700;cursor:pointer;transition:.16s}
+.lms-hero-pill:hover{background:rgba(16,183,165,.28);border-color:var(--cyan)}
+.lms-hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.lms-hstat{background:rgba(6,18,32,.55);border:1px solid rgba(100,225,223,.24);border-radius:14px;padding:14px 16px}
+.lms-hstat strong{display:block;font-size:22px;color:var(--cyan);line-height:1.15}
+.lms-hstat small{font-size:11.5px;color:#cbd5e1}
+
+/* Workspace Bar */
+.lms-ws{padding:26px 0 56px}
+.lms-tabs-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(8,21,36,.05);margin-bottom:20px;position:sticky;top:76px;z-index:15}
+.lms-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.lms-tab{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:11px;border:1px solid transparent;background:#f1f6fa;color:#273b53;font-size:13px;font-weight:750;cursor:pointer;transition:.16s}
+.lms-tab:hover{background:#e4f5f3;color:var(--teal-dk)}
+.lms-tab.active{background:linear-gradient(135deg,#081524,#11324f);color:#fff;box-shadow:0 8px 18px rgba(8,21,36,.16)}
+.lms-tab .tab-cnt{font-size:10.5px;font-weight:800;background:rgba(16,183,165,.2);color:var(--teal-dk);padding:2px 7px;border-radius:999px}
+.lms-tab.active .tab-cnt{background:var(--teal);color:#06202b}
+.lms-reset-btn{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#475569;font-size:12px;font-weight:700;cursor:pointer;transition:.16s}
+.lms-reset-btn:hover{border-color:var(--bad);color:var(--bad);background:#fef2f2}
+
+/* Panels & Common UI */
+.lms-panel{display:none;scroll-margin-top:150px}
+.lms-panel.active{display:block;animation:lmsIn .18s ease}
+@keyframes lmsIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lms-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 6px 20px rgba(8,21,36,.04)}
+.lms-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid transparent;background:var(--teal);color:#06202b;font-size:12.5px;font-weight:800;cursor:pointer;transition:.16s}
+.lms-btn:hover:not(:disabled){background:#4cd8c8;transform:translateY(-1px)}
+.lms-btn:disabled{opacity:.45;cursor:not-allowed}
+.lms-btn.dark{background:#0b1f33;color:#fff}
+.lms-btn.dark:hover:not(:disabled){background:#16395c}
+.lms-btn.sec{background:#fff;border-color:var(--line);color:var(--ink)}
+.lms-btn.sec:hover:not(:disabled){border-color:var(--teal);color:var(--teal-dk);background:#f1fbf9}
+.lms-btn.danger{background:#fef2f2;color:var(--bad);border-color:#fecaca}
+.lms-btn.sm{padding:6px 10px;font-size:11.5px;border-radius:8px}
+.lms-inp,.lms-sel{width:100%;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--ink);font-size:13px;outline:none;transition:.15s}
+.lms-inp:focus,.lms-sel:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(16,183,165,.18)}
+.lms-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-warn{background:var(--warn-bg);color:#92400e}
+.b-bad{background:var(--bad-bg);color:var(--bad)}
+.b-info{background:var(--info-bg);color:var(--info)}
+.b-slate{background:#eef2f6;color:#334155}
+.lms-sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lms-sec-head h2{margin:0;font-size:20px;color:var(--navy);letter-spacing:-.3px}
+.lms-sec-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+
+/* Learner Portal */
+.learn-layout{display:grid;grid-template-columns:1.35fr .95fr;gap:18px;align-items:start}
+.learn-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.learn-search{flex:1;min-width:210px}
+.cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cat-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#334155;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.cat-chip:hover{border-color:var(--teal);color:var(--teal-dk)}
+.cat-chip.active{background:#0b1f33;color:#64e1df;border-color:#0b1f33}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.course-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:8px;transition:.16s;cursor:pointer}
+.course-card:hover{border-color:rgba(16,183,165,.55);box-shadow:0 10px 22px rgba(8,21,36,.07);transform:translateY(-2px)}
+.course-card.selected{border-color:var(--teal);box-shadow:0 0 0 3px rgba(16,183,165,.18)}
+.course-top{display:flex;gap:10px;align-items:flex-start}
+.course-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#e7f8f5,#e0f2fe);border:1px solid #b6e4df;display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.course-cat{font-size:10px;font-weight:800;color:var(--teal-dk);text-transform:uppercase;letter-spacing:.6px}
+.course-title{font-size:14px;font-weight:800;color:var(--navy);line-height:1.25;margin:2px 0 0}
+.course-meta{font-size:11.5px;color:var(--muted)}
+.prog-bar{height:8px;background:#e8f0f6;border-radius:999px;overflow:hidden}
+.prog-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .25s ease}
+.course-foot{margin-top:auto;padding-top:8px;border-top:1px solid #eef2f6;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+
+/* Active Course Player */
+.player-sticky{position:sticky;top:148px;display:grid;gap:14px}
+.lesson-list{display:grid;gap:7px;margin:12px 0}
+.lesson-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;border:1px solid #e2eaf2;background:#f8fbfd;cursor:pointer;transition:.14s;font-size:13px}
+.lesson-item:hover{border-color:var(--teal);background:#f1fbf9}
+.lesson-item.done{background:var(--ok-bg);border-color:#a7f3d0}
+.lesson-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal-dk);cursor:pointer;flex-shrink:0}
+.lesson-item .l-title{flex:1;font-weight:650;color:var(--navy)}
+.lesson-item.done .l-title{color:#065f46}
+.lesson-item small{color:var(--muted);font-size:11px;white-space:nowrap}
+
+.quiz-box{background:#f5f9fc;border:1px solid #d9e5f0;border-radius:12px;padding:14px;margin-top:8px}
+.quiz-box h4{margin:0 0 8px;font-size:13.5px;color:var(--navy)}
+.quiz-opts{display:grid;gap:6px;margin-bottom:10px}
+.quiz-opt{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;font-size:12.5px;cursor:pointer;text-align:left;transition:.14s}
+.quiz-opt:hover{border-color:var(--teal)}
+.quiz-opt.correct{background:var(--ok-bg);border-color:#10b981;color:#065f46;font-weight:700}
+.quiz-opt.wrong{background:var(--bad-bg);border-color:#ef4444;color:#991b1b}
+.cert-box{background:radial-gradient(circle at 90% 15%,rgba(100,225,223,.25),transparent 52%),linear-gradient(135deg,#071422,#102d48);color:#fff;border-radius:14px;padding:16px 18px;border:1px solid rgba(100,225,223,.35)}
+.cert-box h4{margin:4px 0 4px;font-size:16px;color:#fff}
+.cert-box p{margin:0;font-size:12.2px;color:#c7dbe8}
+
+/* Instructor / Admin Studio */
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(8,21,36,.04)}
+.kpi-box small{font-size:11.5px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.kpi-box strong{display:block;font-size:26px;font-weight:850;color:var(--navy);margin:4px 0 2px;line-height:1.1}
+.kpi-box span{font-size:11.5px;color:#0f766e;font-weight:650}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 48px;gap:10px;align-items:center;font-size:12px;margin-bottom:8px}
+.bar-track{height:12px;background:#edf2f7;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--blue))}
+.add-course-form{display:grid;grid-template-columns:1.5fr 1fr .9fr .8fr auto;gap:8px;align-items:end;background:#f4fbfa;border:1px solid #b6e4df;border-radius:12px;padding:12px;margin-bottom:14px}
+.form-lbl{font-size:11px;font-weight:750;color:#475569;display:block;margin-bottom:3px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.lms-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px;background:#fff}
+.lms-tbl th{background:#0b1f33;color:#fff;padding:10px 12px;text-align:left;font-size:11.5px;letter-spacing:.3px;white-space:nowrap}
+.lms-tbl td{padding:9px 12px;border-top:1px solid #e6edf3;vertical-align:middle}
+.lms-tbl tbody tr:hover td{background:#f8fbfd}
+
+/* AI Assistant Tab */
+.ai-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px;align-items:start}
+.ai-dark-card{background:radial-gradient(circle at 88% 18%,rgba(100,225,223,.18),transparent 48%),linear-gradient(135deg,#071422,#102b44);color:#fff;border-radius:16px;padding:20px;border:1px solid rgba(100,225,223,.26)}
+.ai-dark-card h3{margin:0 0 6px;font-size:18px}
+.ai-dark-card p{margin:0 0 14px;color:#bdd3e3;font-size:13px}
+.ai-path-list{display:grid;gap:9px;margin-top:12px}
+.ai-path-item{background:rgba(255,255,255,.07);border:1px solid rgba(100,225,223,.22);border-radius:12px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ai-path-item strong{display:block;font-size:13.5px;color:#fff}
+.ai-path-item small{color:#a9c5d8;font-size:11.5px}
+.chat-log{display:grid;gap:9px;max-height:310px;overflow-y:auto;padding:12px;background:#f5f9fc;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.chat-msg{padding:10px 12px;border-radius:12px;font-size:12.8px;line-height:1.5;max-width:92%}
+.chat-msg.bot{background:#fff;border:1px solid #d9e5f0;color:var(--ink);justify-self:start}
+.chat-msg.user{background:#0b1f33;color:#e6fffa;justify-self:end}
+.quick-prompts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.qp-btn{padding:5px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:11.5px;font-weight:650;color:#334155;cursor:pointer;transition:.14s}
+.qp-btn:hover{border-color:var(--teal);color:var(--teal-dk);background:#f1fbf9}
+.chat-row{display:flex;gap:8px}
+
+/* Toast */
+.lms-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:#081524;color:#fff;border:1px solid rgba(100,225,223,.4);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;z-index:2000;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.lms-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Feature Overview Strip */
+.lms-arch{padding:44px 0;background:#fff;border-top:1px solid var(--line)}
+.lms-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lms-arch-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#f8fbfd}
+.lms-arch-card h3{margin:0 0 6px;font-size:15px;color:var(--navy)}
+.lms-arch-card ul{margin:0;padding-left:16px;font-size:12.5px;color:#334155;display:grid;gap:4px}
+
+@media(max-width:1080px){
+  .lms-hero-grid,.learn-layout,.admin-grid,.ai-layout{grid-template-columns:1fr}
+  .player-sticky{position:static}
+  .kpi-row,.lms-arch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .add-course-form{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .course-grid,.kpi-row,.lms-arch-grid,.add-course-form{grid-template-columns:1fr}
+  .lms-tabs-bar{top:68px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="index.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span>
+      <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="enterprise-software-development.html">Enterprise Software</a>
+      <a href="training.html">Training</a>
+    </nav>
+    <a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="lms-hero">
+    <div class="container">
+      <div class="lms-hero-grid">
+        <div>
+          <div class="lms-eyebrow">Services · Enterprise Software Development</div>
+          <h1>AI-Powered Learning Management System</h1>
+          <p>One connected training and upskilling platform uniting <strong>Learner Courses &amp; Quizzes</strong>, <strong>Instructor &amp; Admin Analytics Studio</strong>, and an <strong>AI Study Coach &amp; Learning Path Builder</strong>. Changes sync live in your browser.</p>
+          <div class="lms-hero-pills">
+            <button type="button" class="lms-hero-pill" data-jump="learner">🎓 Learner Portal</button>
+            <button type="button" class="lms-hero-pill" data-jump="admin">📊 Instructor &amp; Admin</button>
+            <button type="button" class="lms-hero-pill" data-jump="ai">✨ AI Study Coach</button>
+          </div>
+        </div>
+        <div class="lms-hero-stats">
+          <div class="lms-hstat"><strong id="hero-courses">6</strong><small>Active Courses</small></div>
+          <div class="lms-hstat"><strong id="hero-lessons">0</strong><small>Lessons Completed</small></div>
+          <div class="lms-hstat"><strong id="hero-learners">5</strong><small>Tracked Learners</small></div>
+          <div class="lms-hstat"><strong id="hero-certs">0</strong><small>Certificates Earned</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WORKSPACE -->
+  <section class="lms-ws">
+    <div class="container">
+      <div class="lms-tabs-bar">
+        <div class="lms-tabs" role="tablist" aria-label="LMS modules">
+          <button type="button" class="lms-tab active" data-tab="learner" role="tab" aria-selected="true">🎓 Learner Portal <span class="tab-cnt" id="cnt-enrolled">0</span></button>
+          <button type="button" class="lms-tab" data-tab="admin" role="tab" aria-selected="false">📊 Instructor &amp; Admin <span class="tab-cnt" id="cnt-courses">6</span></button>
+          <button type="button" class="lms-tab" data-tab="ai" role="tab" aria-selected="false">✨ AI Study Coach</button>
+        </div>
+        <button type="button" class="lms-reset-btn" id="reset-demo-btn">↺ Reset Demo Data</button>
+      </div>
+
+      <!-- TAB 1: LEARNER PORTAL -->
+      <div class="lms-panel active" id="panel-learner">
+        <div class="lms-sec-head">
+          <div>
+            <h2>Learner Course Portal</h2>
+            <p>Select any course to open lessons, check off completed modules, take a quick graded quiz and unlock a completion certificate.</p>
+          </div>
+        </div>
+
+        <div class="learn-layout">
+          <div>
+            <div class="learn-toolbar">
+              <input type="search" class="lms-inp learn-search" id="course-search" placeholder="Search courses, skills or categories...">
+              <select class="lms-sel" id="level-filter" style="width:auto;min-width:140px">
+                <option value="all">All Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="cat-chips" id="cat-chips"></div>
+            <div class="course-grid" id="course-grid"></div>
+          </div>
+
+          <aside class="player-sticky">
+            <div class="lms-card" id="course-player"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TAB 2: INSTRUCTOR & ADMIN STUDIO -->
+      <div class="lms-panel" id="panel-admin">
+        <div class="lms-sec-head">
+          <div>
+            <h2>Instructor &amp; Admin Studio</h2>
+            <p>Track completion metrics, publish new courses directly to the Learner Portal and manage learner progress records.</p>
+          </div>
+        </div>
+
+        <div class="kpi-row" id="admin-kpis"></div>
+
+        <div class="admin-grid">
+          <div class="lms-card">
+            <h3 style="margin:0 0 12px;font-size:15px;color:var(--navy)">Courses by Category</h3>
+            <div id="cat-chart"></div>
+          </div>
+          <div class="lms-card">
+            <h3 style="margin:0 0 12px;font-size:15px;color:var(--navy)">Cohort Progress Distribution</h3>
+            <div id="cohort-chart"></div>
+          </div>
+        </div>
+
+        <div class="lms-card" style="margin-bottom:16px">
+          <h3 style="margin:0 0 10px;font-size:15px;color:var(--navy)">+ Publish New Course</h3>
+          <form class="add-course-form" id="add-course-form">
+            <div>
+              <label class="form-lbl" for="nc-title">Course Title</label>
+              <input class="lms-inp" id="nc-title" placeholder="e.g. OPC UA & Edge Analytics" required>
+            </div>
+            <div>
+              <label class="form-lbl" for="nc-cat">Category</label>
+              <select class="lms-sel" id="nc-cat">
+                <option>AI &amp; Data</option>
+                <option>Automation</option>
+                <option>Software Dev</option>
+                <option>Manufacturing</option>
+                <option>Leadership</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-lbl" for="nc-level">Level</label>
+              <select class="lms-sel" id="nc-level">
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-lbl" for="nc-dur">Duration</label>
+              <input class="lms-inp" id="nc-dur" placeholder="e.g. 6 hrs" value="6 hrs" required>
+            </div>
+            <button type="submit" class="lms-btn">+ Add Course</button>
+          </form>
+
+          <div class="tbl-wrap">
+            <table class="lms-tbl">
+              <thead>
+                <tr><th>Course</th><th>Category</th><th>Level</th><th>Duration</th><th>Lessons</th><th>Your Progress</th><th>Action</th></tr>
+              </thead>
+              <tbody id="admin-courses-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lms-card">
+          <h3 style="margin:0 0 12px;font-size:15px;color:var(--navy)">Learner Progress Roster</h3>
+          <div class="tbl-wrap">
+            <table class="lms-tbl">
+              <thead>
+                <tr><th>Learner</th><th>Role / Dept</th><th>Assigned Track</th><th>Progress</th><th>Quiz Score</th><th>Certificate</th></tr>
+              </thead>
+              <tbody id="admin-learners-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: AI STUDY COACH -->
+      <div class="lms-panel" id="panel-ai">
+        <div class="lms-sec-head">
+          <div>
+            <h2>AI Study Coach &amp; Learning Path Builder</h2>
+            <p>Generate a personalized learning roadmap based on your goal, and ask instant study questions powered by live course progress.</p>
+          </div>
+        </div>
+
+        <div class="ai-layout">
+          <div class="ai-dark-card">
+            <h3>✨ Personalized Learning Path</h3>
+            <p>Choose your target role and the LMS recommends the highest-priority courses from your catalogue.</p>
+            <label class="form-lbl" for="goal-select" style="color:#a9c5d8">Target Role / Goal</label>
+            <select class="lms-sel" id="goal-select" style="margin-bottom:10px">
+              <option value="ai">AI &amp; Gen AI Engineer</option>
+              <option value="automation">Industrial Automation Lead</option>
+              <option value="analytics">Data &amp; BI Specialist</option>
+              <option value="web">Full-Stack Web Developer</option>
+            </select>
+            <div class="ai-path-list" id="ai-path-list"></div>
+          </div>
+
+          <div class="lms-card">
+            <h3 style="margin:0 0 6px;font-size:16px;color:var(--navy)">💬 Instant Study Assistant</h3>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted)">Ask about your progress, next recommended lesson, quiz prep or certificates (local demo assistant).</p>
+            <div class="quick-prompts">
+              <button type="button" class="qp-btn" data-prompt="What should I learn next?">What should I learn next?</button>
+              <button type="button" class="qp-btn" data-prompt="How do I earn a certificate?">How do I earn a certificate?</button>
+              <button type="button" class="qp-btn" data-prompt="Summarize my progress">Summarize my progress</button>
+              <button type="button" class="qp-btn" data-prompt="Give me a quick study tip">Quick study tip</button>
+            </div>
+            <div class="chat-log" id="chat-log"></div>
+            <form class="chat-row" id="chat-form">
+              <input class="lms-inp" id="chat-input" placeholder="Ask the AI study coach..." autocomplete="off">
+              <button type="submit" class="lms-btn dark">Ask</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE OVERVIEW STRIP -->
+  <section class="lms-arch">
+    <div class="container">
+      <div class="lms-arch-grid">
+        <div class="lms-arch-card">
+          <h3>🎓 Learner Portal</h3>
+          <ul><li>Searchable course catalogue</li><li>Interactive lesson checklist</li><li>Graded knowledge-check quizzes</li><li>Auto-unlocked certificates</li></ul>
+        </div>
+        <div class="lms-arch-card">
+          <h3>📊 Instructor &amp; Admin Studio</h3>
+          <ul><li>KPI &amp; cohort analytics</li><li>Live course publishing form</li><li>Learner roster &amp; scores</li><li>Certificate status tracking</li></ul>
+        </div>
+        <div class="lms-arch-card">
+          <h3>✨ AI Study Coach</h3>
+          <ul><li>Role-based learning roadmaps</li><li>Progress-aware next steps</li><li>Interactive study Q&amp;A</li><li>Smart skill-gap tips</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lms-toast" id="lms-toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const STORE_KEY = 'nexoravc_lms_demo_v1';
+
+  const DEFAULT_COURSES = [
+    {
+      id: 'LMS-1', title: 'Generative AI & Agentic Workflows', cat: 'AI & Data', level: 'Intermediate', dur: '12 hrs', ico: '🤖',
+      desc: 'Build LLM prompts, retrieval pipelines (RAG) and tool-using AI agents for business automation.',
+      lessons: [
+        { id: 'l1', title: 'LLM Foundations & Prompt Structure', mins: '18m' },
+        { id: 'l2', title: 'Embeddings & Retrieval-Augmented Generation', mins: '24m' },
+        { id: 'l3', title: 'Function Calling & Agent Loops', mins: '26m' },
+        { id: 'l4', title: 'Evaluation, Safety & Guardrails', mins: '20m' }
+      ],
+      done: ['l1', 'l2'],
+      quiz: {
+        q: 'Why does RAG improve LLM answers on company documents?',
+        opts: ['It retrieves relevant verified context before generating', 'It removes all tokens from the prompt', 'It disables model temperature permanently'],
+        ans: 0
+      },
+      quizScore: null
+    },
+    {
+      id: 'LMS-2', title: 'PLC, SCADA & Industrial Automation', cat: 'Automation', level: 'Beginner', dur: '10 hrs', ico: '⚙️',
+      desc: 'Hands-on fundamentals of PLC ladder logic, SCADA screens, sensors and shop-floor connectivity.',
+      lessons: [
+        { id: 'l1', title: 'PLC Architecture & I/O Modules', mins: '15m' },
+        { id: 'l2', title: 'Ladder Logic Timers & Counters', mins: '22m' },
+        { id: 'l3', title: 'SCADA Tags, Alarms & Trends', mins: '19m' },
+        { id: 'l4', title: 'OPC UA & Modbus Basics', mins: '21m' }
+      ],
+      done: ['l1', 'l2', 'l3', 'l4'],
+      quiz: {
+        q: 'Which protocol is widely used for secure, structured industrial interoperability?',
+        opts: ['OPC UA', 'FTP', 'POP3'],
+        ans: 0
+      },
+      quizScore: 100
+    },
+    {
+      id: 'LMS-3', title: 'Power BI & Executive Dashboards', cat: 'AI & Data', level: 'Beginner', dur: '8 hrs', ico: '📈',
+      desc: 'Clean data with Power Query, design star-schema models and publish interactive KPI dashboards.',
+      lessons: [
+        { id: 'l1', title: 'Importing & Cleaning Data (Power Query)', mins: '16m' },
+        { id: 'l2', title: 'Relationships & Star Schema Design', mins: '20m' },
+        { id: 'l3', title: 'Essential DAX Measures & KPIs', mins: '25m' }
+      ],
+      done: ['l1'],
+      quiz: {
+        q: 'What is the main benefit of a star schema in Power BI?',
+        opts: ['Faster filtering and cleaner DAX calculations', 'Larger file sizes', 'Manual copy-pasting of visuals'],
+        ans: 0
+      },
+      quizScore: null
+    },
+    {
+      id: 'LMS-4', title: 'Modern Full-Stack Web Development', cat: 'Software Dev', level: 'Intermediate', dur: '14 hrs', ico: '💻',
+      desc: 'Master responsive HTML/CSS, JavaScript APIs, REST backends and deployment best practices.',
+      lessons: [
+        { id: 'l1', title: 'Semantic HTML & CSS Grid/Flexbox', mins: '20m' },
+        { id: 'l2', title: 'Async JavaScript & Fetch APIs', mins: '24m' },
+        { id: 'l3', title: 'REST Endpoints & Authentication', mins: '28m' },
+        { id: 'l4', title: 'Testing, Performance & CI/CD', mins: '18m' }
+      ],
+      done: [],
+      quiz: {
+        q: 'Which HTTP status code indicates a resource was successfully created?',
+        opts: ['201 Created', '302 Found', '404 Not Found'],
+        ans: 0
+      },
+      quizScore: null
+    },
+    {
+      id: 'LMS-5', title: 'Smart Manufacturing & MES Execution', cat: 'Manufacturing', level: 'Advanced', dur: '11 hrs', ico: '🏭',
+      desc: 'Connect work orders, OEE analytics, quality traceability and automated equipment alerts.',
+      lessons: [
+        { id: 'l1', title: 'Work Order Routing & Genealogy', mins: '22m' },
+        { id: 'l2', title: 'Calculating Availability, Performance & Quality (OEE)', mins: '25m' },
+        { id: 'l3', title: 'Non-Conformance & CAPA Workflows', mins: '18m' }
+      ],
+      done: ['l1'],
+      quiz: {
+        q: 'Which three factors multiply together to calculate OEE?',
+        opts: ['Availability × Performance × Quality', 'Cost × Speed × Inventory', 'Shift × Headcount × Scrap'],
+        ans: 0
+      },
+      quizScore: null
+    },
+    {
+      id: 'LMS-6', title: 'Digital Leadership & Change Management', cat: 'Leadership', level: 'Beginner', dur: '5 hrs', ico: '🧭',
+      desc: 'Lead cross-functional adoption of AI tools, automation pilots and data-driven workflows.',
+      lessons: [
+        { id: 'l1', title: 'Setting Clear Rollout Metrics', mins: '14m' },
+        { id: 'l2', title: 'Stakeholder Communication Playbook', mins: '16m' },
+        { id: 'l3', title: 'Sustaining Adoption After Go-Live', mins: '15m' }
+      ],
+      done: [],
+      quiz: {
+        q: 'What most improves adoption of a new enterprise platform?',
+        opts: ['Role-based training and clear success metrics', 'Skipping user feedback', 'Launching with no documentation'],
+        ans: 0
+      },
+      quizScore: null
+    }
+  ];
+
+  const DEFAULT_LEARNERS = [
+    { name: 'Aarav Sharma', dept: 'Production Engineering', track: 'Smart Manufacturing & MES Execution', pct: 84, score: '92%', cert: 'In Progress' },
+    { name: 'Neha Verma', dept: 'Data & Analytics', track: 'Power BI & Executive Dashboards', pct: 100, score: '100%', cert: 'Issued' },
+    { name: 'Karan Mehta', dept: 'Software Team', track: 'Generative AI & Agentic Workflows', pct: 65, score: '80%', cert: 'In Progress' },
+    { name: 'Priya Iyer', dept: 'Automation', track: 'PLC, SCADA & Industrial Automation', pct: 100, score: '95%', cert: 'Issued' },
+    { name: 'Rohan Joshi', dept: 'Operations', track: 'Digital Leadership & Change Management', pct: 40, score: '—', cert: 'Pending' }
+  ];
+
+  const GOAL_MAP = {
+    ai: ['LMS-1', 'LMS-3', 'LMS-4'],
+    automation: ['LMS-2', 'LMS-5', 'LMS-6'],
+    analytics: ['LMS-3', 'LMS-1', 'LMS-5'],
+    web: ['LMS-4', 'LMS-1', 'LMS-6']
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return {
+      courses: JSON.parse(JSON.stringify(DEFAULT_COURSES)),
+      learners: JSON.parse(JSON.stringify(DEFAULT_LEARNERS)),
+      selectedCourseId: 'LMS-1',
+      chat: [
+        { role: 'bot', text: 'Hi! I am your AI Study Coach. Ask me what to learn next, how certificates unlock, or for a quick summary of your progress.' }
+      ]
+    };
+  }
+
+  let state = loadState();
+  let activeCat = 'All';
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  let toastT;
+  function toast(msg) {
+    const el = document.getElementById('lms-toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function coursePct(c) {
+    if (!c.lessons.length) return 0;
+    return Math.round((c.done.length / c.lessons.length) * 100);
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.lms-tab').forEach(b => {
+      const on = b.dataset.tab === tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.lms-panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'panel-' + tab);
+    });
+  }
+
+  document.querySelectorAll('.lms-tab').forEach(b => {
+    b.onclick = () => switchTab(b.dataset.tab);
+  });
+  document.querySelectorAll('[data-jump]').forEach(b => {
+    b.onclick = () => {
+      switchTab(b.dataset.jump);
+      document.querySelector('.lms-tabs-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  });
+
+  function renderStats() {
+    const totalDone = state.courses.reduce((s, c) => s + c.done.length, 0);
+    const certs = state.courses.filter(c => coursePct(c) === 100).length;
+    const enrolled = state.courses.filter(c => c.done.length > 0).length;
+
+    document.getElementById('hero-courses').textContent = state.courses.length;
+    document.getElementById('hero-lessons').textContent = totalDone;
+    document.getElementById('hero-learners').textContent = state.learners.length;
+    document.getElementById('hero-certs').textContent = certs;
+    document.getElementById('cnt-enrolled').textContent = enrolled;
+    document.getElementById('cnt-courses').textContent = state.courses.length;
+  }
+
+  function renderCategories() {
+    const cats = ['All', ...new Set(state.courses.map(c => c.cat))];
+    document.getElementById('cat-chips').innerHTML = cats.map(c =>
+      `<button type="button" class="cat-chip${activeCat === c ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+    ).join('');
+    document.querySelectorAll('#cat-chips .cat-chip').forEach(b => {
+      b.onclick = () => { activeCat = b.dataset.cat; renderCategories(); renderCourseGrid(); };
+    });
+  }
+
+  function renderCourseGrid() {
+    const q = (document.getElementById('course-search').value || '').trim().toLowerCase();
+    const lv = document.getElementById('level-filter').value;
+    const list = state.courses.filter(c => {
+      if (activeCat !== 'All' && c.cat !== activeCat) return false;
+      if (lv !== 'all' && c.level !== lv) return false;
+      if (q && !(c.title + ' ' + c.cat + ' ' + c.desc).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const grid = document.getElementById('course-grid');
+    if (!list.length) {
+      grid.innerHTML = `<div class="lms-card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No courses match your search.</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(c => {
+      const pct = coursePct(c);
+      const badge = pct === 100
+        ? `<span class="lms-badge b-ok">Completed</span>`
+        : pct > 0 ? `<span class="lms-badge b-info">In Progress</span>`
+        : `<span class="lms-badge b-slate">Not Started</span>`;
+      return `
+        <article class="course-card${state.selectedCourseId === c.id ? ' selected' : ''}" data-cid="${esc(c.id)}">
+          <div class="course-top">
+            <span class="course-ico" aria-hidden="true">${esc(c.ico || '📘')}</span>
+            <div>
+              <div class="course-cat">${esc(c.cat)}</div>
+              <div class="course-title">${esc(c.title)}</div>
+              <div class="course-meta">${esc(c.level)} · ${esc(c.dur)} · ${c.lessons.length} lessons</div>
+            </div>
+          </div>
+          <div style="font-size:12.2px;color:#475c73;">${esc(c.desc)}</div>
+          <div class="prog-bar"><i style="width:${pct}%"></i></div>
+          <div class="course-foot">
+            <strong>${pct}%</strong>
+            ${badge}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.course-card').forEach(el => {
+      el.onclick = () => {
+        state.selectedCourseId = el.dataset.cid;
+        saveState();
+        renderCourseGrid();
+        renderPlayer();
+      };
+    });
+  }
+
+  function renderPlayer() {
+    const box = document.getElementById('course-player');
+    const c = state.courses.find(x => x.id === state.selectedCourseId) || state.courses[0];
+    if (!c) { box.innerHTML = `<p style="color:var(--muted)">Select a course to begin.</p>`; return; }
+    state.selectedCourseId = c.id;
+    const pct = coursePct(c);
+
+    const lessonsHtml = c.lessons.map(l => {
+      const checked = c.done.includes(l.id);
+      return `
+        <label class="lesson-item${checked ? ' done' : ''}">
+          <input type="checkbox" data-lid="${esc(l.id)}" ${checked ? 'checked' : ''}>
+          <span class="l-title">${esc(l.title)}</span>
+          <small>${esc(l.mins)}</small>
+        </label>
+      `;
+    }).join('');
+
+    const quizHtml = c.quiz ? `
+      <div class="quiz-box">
+        <h4>📝 Quick Knowledge Check ${c.quizScore === 100 ? '<span class="lms-badge b-ok" style="margin-left:6px">Passed</span>' : ''}</h4>
+        <div style="font-size:12.8px;color:#273b53;margin-bottom:8px;">${esc(c.quiz.q)}</div>
+        <div class="quiz-opts">
+          ${c.quiz.opts.map((o, i) => `<button type="button" class="quiz-opt" data-qi="${i}">${esc(o)}</button>`).join('')}
+        </div>
+        <div id="quiz-feedback" style="font-size:12px;font-weight:650;"></div>
+      </div>
+    ` : '';
+
+    const certHtml = pct === 100 ? `
+      <div class="cert-box">
+        <span class="lms-badge" style="background:rgba(16,183,165,.28);color:#64e1df;">🏅 Certificate Unlocked</span>
+        <h4>${esc(c.title)}</h4>
+        <p>Completed 100% of lessons${c.quizScore === 100 ? ' & passed the knowledge check' : ''}. Ready for PDF credential issuance.</p>
+      </div>
+    ` : `
+      <div style="padding:11px 13px;border-radius:11px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:12px;color:var(--muted);">
+        Complete all ${c.lessons.length} lessons (${c.done.length}/${c.lessons.length} done) to unlock the course certificate.
+      </div>
+    `;
+
+    box.innerHTML = `
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+        <div>
+          <span class="course-cat">${esc(c.cat)} · ${esc(c.level)}</span>
+          <h3 style="margin:3px 0 0;font-size:18px;color:var(--navy);line-height:1.25">${esc(c.ico || '📘')} ${esc(c.title)}</h3>
+        </div>
+        <span class="lms-badge ${pct === 100 ? 'b-ok' : 'b-info'}">${pct}%</span>
+      </div>
+      <div class="prog-bar" style="margin-top:10px"><i style="width:${pct}%"></i></div>
+      <div class="lesson-list">${lessonsHtml}</div>
+      ${certHtml}
+      ${quizHtml}
+    `;
+
+    box.querySelectorAll('input[data-lid]').forEach(inp => {
+      inp.onchange = () => {
+        const lid = inp.dataset.lid;
+        if (inp.checked && !c.done.includes(lid)) c.done.push(lid);
+        if (!inp.checked) c.done = c.done.filter(x => x !== lid);
+        saveState();
+        renderAll();
+        if (coursePct(c) === 100) toast('Certificate unlocked for ' + c.title + '!');
+      };
+    });
+
+    box.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.qi);
+        const fb = document.getElementById('quiz-feedback');
+        box.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+        if (idx === c.quiz.ans) {
+          btn.classList.add('correct');
+          c.quizScore = 100;
+          fb.style.color = '#059669';
+          fb.textContent = 'Correct! Score recorded (100%).';
+          saveState(); renderStats();
+          toast('Quiz passed!');
+        } else {
+          btn.classList.add('wrong');
+          c.quizScore = 0;
+          fb.style.color = '#dc2626';
+          fb.textContent = 'Not quite — review the lesson above and try again.';
+          saveState();
+        }
+      };
+    });
+  }
+
+  function renderAdmin() {
+    const avgPct = state.learners.length
+      ? Math.round(state.learners.reduce((s, l) => s + l.pct, 0) / state.learners.length) : 0;
+    const issued = state.learners.filter(l => l.cert === 'Issued').length + state.courses.filter(c => coursePct(c) === 100).length;
+
+    document.getElementById('admin-kpis').innerHTML = `
+      <div class="kpi-box"><small>Active Courses</small><strong>${state.courses.length}</strong><span>Published in catalogue</span></div>
+      <div class="kpi-box"><small>Enrolled Learners</small><strong>${state.learners.length + 1}</strong><span>Includes current session</span></div>
+      <div class="kpi-box"><small>Avg. Cohort Completion</small><strong>${avgPct}%</strong><span>Live learner roster</span></div>
+      <div class="kpi-box"><small>Certificates Issued</small><strong>${issued}</strong><span>Cohort + your session</span></div>
+    `;
+
+    // Category distribution chart
+    const catCounts = {};
+    state.courses.forEach(c => { catCounts[c.cat] = (catCounts[c.cat] || 0) + 1; });
+    const maxCat = Math.max(1, ...Object.values(catCounts));
+    document.getElementById('cat-chart').innerHTML = Object.entries(catCounts).map(([k, v]) => `
+      <div class="bar-row"><span>${esc(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v / maxCat * 100)}%"></div></div><strong>${v}</strong></div>
+    `).join('');
+
+    // Cohort progress chart
+    document.getElementById('cohort-chart').innerHTML = state.learners.map(l => `
+      <div class="bar-row"><span>${esc(l.name.split(' ')[0])}</span><div class="bar-track"><div class="bar-fill" style="width:${l.pct}%"></div></div><strong>${l.pct}%</strong></div>
+    `).join('');
+
+    // Courses table
+    document.getElementById('admin-courses-body').innerHTML = state.courses.map(c => {
+      const pct = coursePct(c);
+      return `
+        <tr>
+          <td><strong>${esc(c.ico || '📘')} ${esc(c.title)}</strong></td>
+          <td>${esc(c.cat)}</td>
+          <td><span class="lms-badge b-slate">${esc(c.level)}</span></td>
+          <td>${esc(c.dur)}</td>
+          <td>${c.lessons.length}</td>
+          <td><span class="lms-badge ${pct === 100 ? 'b-ok' : pct > 0 ? 'b-info' : 'b-slate'}">${pct}%</span></td>
+          <td><button type="button" class="lms-btn danger sm" data-del="${esc(c.id)}">Delete</button></td>
+        </tr>
+      `;
+    }).join('');
+
+    document.querySelectorAll('[data-del]').forEach(btn => {
+      btn.onclick = () => {
+        if (state.courses.length <= 1) { toast('Keep at least one course'); return; }
+        state.courses = state.courses.filter(c => c.id !== btn.dataset.del);
+        if (state.selectedCourseId === btn.dataset.del) state.selectedCourseId = state.courses[0].id;
+        saveState(); renderAll(); toast('Course removed');
+      };
+    });
+
+    // Learners table
+    document.getElementById('admin-learners-body').innerHTML = state.learners.map(l => {
+      const cls = l.cert === 'Issued' ? 'b-ok' : l.cert === 'In Progress' ? 'b-info' : 'b-warn';
+      return `
+        <tr>
+          <td><strong>${esc(l.name)}</strong></td>
+          <td>${esc(l.dept)}</td>
+          <td>${esc(l.track)}</td>
+          <td><strong>${l.pct}%</strong></td>
+          <td>${esc(l.score)}</td>
+          <td><span class="lms-badge ${cls}">${esc(l.cert)}</span></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderAiPath() {
+    const goal = document.getElementById('goal-select').value;
+    const ids = GOAL_MAP[goal] || [];
+    const recs = ids.map(id => state.courses.find(c => c.id === id)).filter(Boolean);
+    document.getElementById('ai-path-list').innerHTML = recs.map((c, idx) => {
+      const pct = coursePct(c);
+      return `
+        <div class="ai-path-item">
+          <div>
+            <strong>Step ${idx + 1}: ${esc(c.title)}</strong>
+            <small>${esc(c.level)} · ${esc(c.dur)} · ${pct}% complete</small>
+          </div>
+          <button type="button" class="lms-btn sm" data-open="${esc(c.id)}">${pct === 100 ? 'Review' : 'Start'}</button>
+        </div>
+      `;
+    }).join('');
+    document.querySelectorAll('[data-open]').forEach(btn => {
+      btn.onclick = () => {
+        state.selectedCourseId = btn.dataset.open;
+        saveState(); renderAll(); switchTab('learner');
+      };
+    });
+  }
+
+  function renderChat() {
+    const log = document.getElementById('chat-log');
+    log.innerHTML = state.chat.map(m => `<div class="chat-msg ${m.role}">${esc(m.text)}</div>`).join('');
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function replyTo(q) {
+    const low = q.toLowerCase();
+    const totalLessons = state.courses.reduce((s, c) => s + c.lessons.length, 0);
+    const doneLessons = state.courses.reduce((s, c) => s + c.done.length, 0);
+    const nextCourse = state.courses.find(c => coursePct(c) < 100);
+    const doneCourses = state.courses.filter(c => coursePct(c) === 100).length;
+
+    if (low.includes('next') || low.includes('start') || low.includes('recommend')) {
+      return nextCourse
+        ? `I recommend continuing "${nextCourse.title}" (${coursePct(nextCourse)}% complete). Open the Learner Portal to finish its remaining ${nextCourse.lessons.length - nextCourse.done.length} lesson(s).`
+        : 'Amazing work — you have completed every course in the catalogue! Try publishing a new course in the Instructor & Admin tab.';
+    }
+    if (low.includes('cert')) {
+      return `Check off 100% of lessons inside any course to unlock its completion certificate immediately. You currently have ${doneCourses} certificate(s) earned.`;
+    }
+    if (low.includes('progress') || low.includes('summary') || low.includes('status')) {
+      const overall = totalLessons ? Math.round(doneLessons / totalLessons * 100) : 0;
+      return `Overall progress: ${doneLessons}/${totalLessons} lessons complete (${overall}%), ${doneCourses}/${state.courses.length} courses finished.`;
+    }
+    if (low.includes('tip')) {
+      return 'Study tip: Complete one short lesson, then immediately answer the knowledge check quiz while concepts are fresh to boost recall.';
+    }
+    return `You have completed ${doneLessons} of ${totalLessons} lessons across ${state.courses.length} courses. ${nextCourse ? `Try "${nextCourse.title}" next, or use the goal selector on the left for a custom roadmap.` : 'All courses are complete!'}`;
+  }
+
+  function sendChat(text) {
+    const t = text.trim();
+    if (!t) return;
+    state.chat.push({ role: 'user', text: t });
+    state.chat.push({ role: 'bot', text: replyTo(t) });
+    if (state.chat.length > 24) state.chat = state.chat.slice(-24);
+    saveState(); renderChat();
+  }
+
+  document.getElementById('course-search').oninput = renderCourseGrid;
+  document.getElementById('level-filter').onchange = renderCourseGrid;
+  document.getElementById('goal-select').onchange = renderAiPath;
+
+  document.getElementById('add-course-form').onsubmit = (e) => {
+    e.preventDefault();
+    const title = document.getElementById('nc-title').value.trim();
+    const cat = document.getElementById('nc-cat').value;
+    const level = document.getElementById('nc-level').value;
+    const dur = document.getElementById('nc-dur').value.trim() || '6 hrs';
+    if (!title) return;
+    const newCourse = {
+      id: 'LMS-' + (Date.now().toString().slice(-4)),
+      title, cat, level, dur, ico: '📘',
+      desc: `Custom ${level.toLowerCase()} ${cat} track published from the Instructor & Admin Studio.`,
+      lessons: [
+        { id: 'l1', title: 'Module 1: Core Concepts & Overview', mins: '15m' },
+        { id: 'l2', title: 'Module 2: Guided Practical Walkthrough', mins: '22m' },
+        { id: 'l3', title: 'Module 3: Assessment & Next Steps', mins: '18m' }
+      ],
+      done: [],
+      quiz: {
+        q: `What is the primary outcome of "${title}"?`,
+        opts: ['Applying core concepts to real workflows', 'Skipping structured practice', 'Ignoring KPIs'],
+        ans: 0
+      },
+      quizScore: null
+    };
+    state.courses.unshift(newCourse);
+    state.selectedCourseId = newCourse.id;
+    document.getElementById('nc-title').value = '';
+    saveState(); renderAll();
+    toast(`Published "${title}" to Learner Portal`);
+  };
+
+  document.getElementById('chat-form').onsubmit = (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('chat-input');
+    sendChat(inp.value);
+    inp.value = '';
+  };
+
+  document.querySelectorAll('.qp-btn').forEach(b => {
+    b.onclick = () => sendChat(b.dataset.prompt);
+  });
+
+  document.getElementById('reset-demo-btn').onclick = () => {
+    localStorage.removeItem(STORE_KEY);
+    state = loadState();
+    activeCat = 'All';
+    document.getElementById('course-search').value = '';
+    document.getElementById('level-filter').value = 'all';
+    renderAll();
+    toast('Demo data reset');
+  };
+
+  function renderAll() {
+    renderStats();
+    renderCategories();
+    renderCourseGrid();
+    renderPlayer();
+    renderAdmin();
+    renderAiPath();
+    renderChat();
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

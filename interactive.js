@@ -116,6 +116,10 @@
               title: "NexoraVC Pharmacy Platform",
               href: "nexoravc-pharmacy-platform.html",
             },
+            {
+              title: "AI-Powered Learning Management System",
+              href: "ai-learning-management-system.html",
+            },
           ],
         },
         {
@@ -946,6 +950,7 @@
               <a href="nexoravc_restaurant_management_demo.html">AI Restaurant Management</a>
               <a href="hrms-portal.html">AI HRMS Portal</a>
               <a href="nexoravc-pharmacy-platform.html">NexoraVC Pharmacy Platform</a>
+              <a href="ai-learning-management-system.html">AI Learning Management System</a>
               <a href="about-us.html">About Us</a>
               <a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a>
             </div>
