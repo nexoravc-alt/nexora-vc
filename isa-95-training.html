@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ISA-95 Training Curriculum: Practical enterprise-control system integration covering ISA-95 (IEC/ISO 62264) Parts 1–5, Levels 0–4, B2MML data models, transactions, MOM Part 3 activities, URS definition, and implementation patterns.">
+<title>ISA-95 Training | NexoraVC</title>
+<link rel="stylesheet" href="training-module.css">
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+</head>
+<body>
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="index.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
+      <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <div class="nav-right">
+      <a class="btn outline sm" href="training.html#isa-95-training">← All Training Tracks</a>
+      <a class="btn sm" href="mailto:nexoravc@gmail.com?subject=ISA-95%20Training%20Inquiry">Request Training</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <a class="back-link" href="training.html#isa-95-training">← Back to Services · Training &amp; Ongoing Support</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Program 12 · Enterprise-Control System Integration</div>
+          <h1>ISA-95 Training (IEC/ISO 62264)</h1>
+          <p>Learn the practical applications of the ISA-95 standard across Levels 0–4: standard terminology, MOM/MES models, Material/Equipment/Asset data exchanges, B2MML XML structures, Part 5 transaction verbs, integration layers, and Part 3 User Requirement Specifications (URS).</p>
+          <div class="actions">
+            <a class="btn" href="#curriculum">Explore 6 Modules</a>
+            <a class="btn outline" href="#process-flow">Levels 0–4 &amp; Integration Flow</a>
+            <a class="btn outline" href="#benefits">Benefits &amp; Patterns</a>
+          </div>
+        </div>
+        <div class="hero-img-card">
+          <div class="hero-visual-box" style="padding:28px;background:radial-gradient(circle at 80% 20%,rgba(100,225,223,.22),transparent 52%),linear-gradient(145deg,#071422,#0f2d47);color:#fff;display:grid;gap:10px;border-radius:16px">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;color:#64e1df;text-transform:uppercase">ANSI/ISA-95 · IEC/ISO 62264</div>
+            <div style="display:grid;gap:6px;font-size:12.5px">
+              <div style="background:#1d4ed8;padding:8px 12px;border-radius:8px;font-weight:750">Part 1 · Models &amp; Terminology</div>
+              <div style="background:#0d9488;padding:8px 12px;border-radius:8px;font-weight:750">Part 2 · Objects &amp; Attributes</div>
+              <div style="background:#0284c7;padding:8px 12px;border-radius:8px;font-weight:750">Part 3 · Models of Manufacturing Operations</div>
+              <div style="background:#164e63;padding:8px 12px;border-radius:8px;font-weight:750">Part 4 · MOM Integration Objects &amp; Attributes</div>
+              <div style="background:#334155;padding:8px 12px;border-radius:8px;font-weight:750">Part 5 · Business-to-Manufacturing Transactions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-strip">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-val">5<span> Parts</span></div><div class="kpi-label">ISA-95 Standard</div><div class="kpi-sub">IEC/ISO 62264 aligned</div></div>
+        <div class="kpi-card"><div class="kpi-val">L0–L4</div><div class="kpi-label">Hierarchy Levels</div><div class="kpi-sub">Physical process to ERP</div></div>
+        <div class="kpi-card"><div class="kpi-val">4<span> Categories</span></div><div class="kpi-label">MOM Operations</div><div class="kpi-sub">Production · Quality · Inventory · Maint.</div></div>
+        <div class="kpi-card"><div class="kpi-val">2–4<span> mo</span></div><div class="kpi-label">ERP-MOM Integration</div><div class="kpi-sub">&gt;90% success vs. &lt;50% prior</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE VS AFTER ISA-95 -->
+  <section class="section">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Standard Overview</span>
+        <h2>Before vs. After ISA-95 &amp; Key Standard Parts</h2>
+        <p>ISA-95 redefined industry-specific MES into standardized Manufacturing Operations Management (MOM) with vendor-independent terminology and repeatable ERP-to-shop-floor integration.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th>Area</th><th>Prior to ISA-95</th><th class="hl">After ISA-95</th></tr></thead>
+          <tbody>
+            <tr><td>MOM Definition</td><td>Unstructured, very industry-specific MES with no common definitions</td><td class="hl">Well-defined MOM activities with common cross-industry terminology</td></tr>
+            <tr><td>ERP ↔ MES/MOM Integration</td><td>1–2 years, &lt;50% successful</td><td class="hl">2–4 months, &gt;90% successful</td></tr>
+            <tr><td>System Specification</td><td>Took years to reach agreement</td><td class="hl">Typical specifications complete in &lt;6 months</td></tr>
+            <tr><td>Vendor &amp; Site Comparison</td><td>Hard to compare solutions across vendors or plants</td><td class="hl">Common requirements simplify vendor matching &amp; facility comparison</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MES/MOM BENEFITS -->
+  <section class="section alt" id="benefits">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Quantified Value</span>
+        <h2>Example Operational Benefits from MES / MOM</h2>
+        <p>Typical annual benefit and reduction ranges across manufacturing execution, records, quality, and material control.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th>Benefit Category</th><th>Annual Benefit Range</th><th class="hl">Reduction Range</th></tr></thead>
+          <tbody>
+            <tr><td>Document Review &amp; Approval (SOPs)</td><td>$100,000 – $3 Million</td><td class="hl">10% – 80%</td></tr>
+            <tr><td>Batch Record Preparation &amp; Handling</td><td>$11,000 – $1.3 Million</td><td class="hl">40% – 80%</td></tr>
+            <tr><td>Batch Record Review</td><td>$115,000 – $1.0 Million</td><td class="hl">40% – 80%</td></tr>
+            <tr><td>Data Entry &amp; Calculations</td><td>$20,000 – $4.6 Million</td><td class="hl">40% – 90%</td></tr>
+            <tr><td>Deviations</td><td>$6,000 – $1.3 Million</td><td class="hl">25% – 60%</td></tr>
+            <tr><td>Logbook Handling</td><td>$7,000 – $105,000</td><td class="hl">25% – 80%</td></tr>
+            <tr><td>Material Losses</td><td>Value of preventable discards</td><td class="hl">30% – 60%</td></tr>
+            <tr><td>Testing (Preventable Deviations)</td><td>Preventable deviation testing</td><td class="hl">30% – 50%</td></tr>
+            <tr><td><strong>Total Annual Benefits Range</strong></td><td><strong>$450,000 – &gt;$10 Million</strong></td><td class="hl"><strong>Plus reduced inventory carrying &amp; added throughput</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CURRICULUM MODULES (Populated by training-module.js) -->
+  <section class="section" id="curriculum">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">6 Core Modules</span>
+        <h2>ISA-95 Standard &amp; Practical Application Curriculum</h2>
+        <p>Explore each module covering ISA-95 Parts 1–5, domain boundaries, data models, transactions, enterprise integration layers, and Part 3 MOM activity models.</p>
+      </div>
+      <div class="mod-nav" id="mod-nav"></div>
+      <div id="mod-view"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE INTEGRATION FLOW (Populated by training-module.js) -->
+  <section class="section alt" id="process-flow">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Interactive Hierarchy &amp; Flow</span>
+        <h2>ISA-95 Levels 0–4 &amp; Scheduling / Integration Flow</h2>
+        <p>Select any stage to trace how business plans flow down through Levels 4–0 and return as real-time operations performance.</p>
+      </div>
+      <div class="flow-grid" id="flow-grid"></div>
+      <div class="flow-detail" id="flow-detail"></div>
+    </div>
+  </section>
+
+  <!-- ISA-95 PART 5 TRANSACTIONS & MOM CATEGORIES -->
+  <section class="section">
+    <div class="container">
+      <div class="heading">
+        <span class="pill">Part 5 &amp; Part 3 Reference</span>
+        <h2>Transaction Verbs &amp; The 4 Categories of MOM Activities</h2>
+        <p>Core message verbs for Level 3–4 exchanges and the four operational categories that cover &gt;80% of MOM requirements.</p>
+      </div>
+      <div class="grid-2" style="margin-bottom:24px">
+        <div class="card">
+          <h3>Part 5 Transaction Verbs</h3>
+          <ul>
+            <li><strong>GET → SHOW:</strong> Request information on one or more objects (supports wildcard &amp; attribute filtering).</li>
+            <li><strong>PROCESS → ACKNOWLEDGE:</strong> Send new information to be processed (e.g., new schedule or performance; uses <code>FINAL</code> flag when complete).</li>
+            <li><strong>CHANGE → RESPOND:</strong> Modify specified attributes/elements (e.g., updating material lot quantity).</li>
+            <li><strong>CANCEL:</strong> Request removal/cancellation of a specified noun.</li>
+            <li><strong>SYNC ADD / CHANGE / DELETE:</strong> Owner broadcasts object lifecycle updates.</li>
+            <li><strong>CONFIRM:</strong> Confirmation response to a prior request.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Part 3 · 4 MOM Categories &amp; Supporting Activities</h3>
+          <ul>
+            <li><strong>Production Operations Management:</strong> Transform raw materials, energy, equipment, personnel &amp; information into products.</li>
+            <li><strong>Quality Test Operations Management:</strong> Coordinate, direct &amp; track quality measurement and reporting.</li>
+            <li><strong>Material Movement &amp; Inventory Management:</strong> Manage product/material inventory and transfer movements.</li>
+            <li><strong>Maintenance Operations Management:</strong> Maintain equipment, tools &amp; assets for manufacturing availability.</li>
+            <li><strong>Supporting Activities:</strong> Security, information, configuration, documents, regulatory compliance, incidents &amp; deviations.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><span class="num-badge">Ex 01</span><h3>Equipment / Vessel Tracking</h3><p>Tracking transfer vessels, cleanliness/sterility/in-use status, and intra- or inter-plant location reduces availability delays and wrong-equipment errors.</p></div>
+        <div class="card"><span class="num-badge">Ex 02</span><h3>Investigations &amp; RFT Studies</h3><p>Where &gt;80% of investigation time is spent collecting data, focused Data Collection &amp; Analysis cuts study and deviation turnaround sharply.</p></div>
+        <div class="card"><span class="num-badge">Ex 03</span><h3>Typical Implementation Patterns</h3><p>Common initial scope pairs MES (scheduling, tracking, performance) with a Production Historian or DCS. Site implementations typically range $200K–$2M with 2%–3% YoY productivity payback.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container cta-box">
+      <div><span class="pill">Plan a Session</span><h2>Want Practical ISA-95 Training for Your Engineering or IT/OT Team?</h2><p>Share your plant type, current ERP/MES/DCS systems, and integration goals to tailor an ISA-95 &amp; MOM requirements workshop.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn" href="mailto:nexoravc@gmail.com?subject=ISA-95%20Training%20Inquiry">Request Training →</a><a class="btn secondary" href="training.html">← All Training Tracks</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footergrid"><div><a class="brand" href="index.html"><span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span><span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span></a><p>Connecting manufacturing operations, equipment, enterprise systems and industrial intelligence.</p></div><div><h4>Platform</h4><div class="footerlinks"><a href="platform-architecture.html">Architecture</a><a href="mes-product.html">MES</a><a href="mom.html">MOM</a><a href="qms.html">QMS</a><a href="wms.html">WMS</a><a href="equipment-management.html">Equipment Management</a><a href="equipment-automation.html">Equipment Automation</a><a href="industrial-ai.html">Industrial AI</a><a href="connectivity.html">Connectivity</a></div></div><div><h4>Industries &amp; Contact</h4><div class="footerlinks"><a href="discrete-manufacturing.html">Discrete Manufacturing</a><a href="process-manufacturing.html">Process Manufacturing</a><a href="photovoltaics.html">Photovoltaics &amp; New Energy</a><a href="training.html">Training &amp; Support</a><a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a></div></div></div><div class="copyright">© 2026 NexoraVC. All rights reserved.</div></div></footer>
+
+<script>
+window.NEXORAVC_MODULE_DATA = {
+  modules: [
+    {
+      num: '01', short: 'ISA-95 Overview', level: 'Foundational', duration: '2 Hours',
+      title: 'Introduction to ISA-95, History & Standard Structure',
+      desc: 'Understand why ISA-95 (also published as IEC/ISO 62264) replaced ad-hoc MES definitions with a common, vendor-independent framework for enterprise-control integration.',
+      points: [
+        'Part 1 (Models & Terminology) and Part 2 (Objects & Attributes)',
+        'Part 3 (Models of Manufacturing Operations) and Part 4 (MOM integration objects & attributes)',
+        'Part 5 (Business-to-Manufacturing Transactions)',
+        'Shift from industry-specific MES to standardized MOM with common terminology',
+        'Measured project impact: ERP-MOM integration cut from 1–2 yrs (<50% success) to 2–4 mo (>90% success)'
+      ],
+      codeLabel: 'Standard Parts Map · ANSI/ISA-95 / IEC/ISO 62264',
+      code: `Part 1 (95.01)  -> Models and Terminology
+Part 2 (95.02)  -> Objects and Attributes
+Part 3 (95.03)  -> Models of Manufacturing Operations (MOM)
+Part 4 (95.04)  -> Objects & Attributes for MOM Integration
+Part 5 (95.05)  -> Business-to-Manufacturing Transactions`,
+      lab: 'Identify the main pain points in your current ERP-to-shop-floor communication and map which ISA-95 part addresses each gap.',
+      outcome: 'Shared terminology across end-users, consultants, engineers, and vendors.'
+    },
+    {
+      num: '02', short: 'Levels & Domains', level: 'Foundational', duration: '2.5 Hours',
+      title: 'Levels 0–4, Domain Criteria & Process Segments',
+      desc: 'Separate business logistics (Level 4) from manufacturing operations and control (Levels 3–1–0) using objective criteria and business-view Process Segments.',
+      points: [
+        'Level 4: Business Planning & Logistics (ERP — months, weeks, days, shifts)',
+        'Level 3: MOM (MES, Batch, LIMS, Asset Mgmt — shifts, hours, minutes, seconds)',
+        'Levels 2–1–0: Monitoring/supervisory control, sensing/manipulation (PLC/DCS/OCS/vision/flow), and physical process (batch, discrete, continuous)',
+        'Inclusion criteria for Levels 3–2–1: critical to plant safety, reliability, efficiency, product quality, or regulatory/cGMP compliance',
+        'Explicit boundary: HR payroll/salaries and job titles are NOT part of MOM',
+        'Process Segments example: Raw Materials → Make Active Ingredient → Make Pills → Package Doses → Finished Products'
+      ],
+      codeLabel: 'Domain Boundary Check · What Belongs in Levels 3–2–1?',
+      code: `Include if directly about Personnel, Equipment, or Material AND critical to:
+  [1] Plant safety
+  [2] Plant reliability
+  [3] Plant efficiency
+  [4] Product quality
+  [5] Regulatory / cGMP compliance
+Exclude: Salary administration, job titles, non-manufacturing HR functions.`,
+      lab: 'Map one production area into Levels 0–4 and break its business view into Process Segments tracking inventory, throughput, resources, and time.',
+      outcome: 'Clear, defensible scope boundary between ERP and MOM/control systems.'
+    },
+    {
+      num: '03', short: 'Data Models', level: 'Core', duration: '3 Hours',
+      title: 'Level 3–4 Information Exchanges & B2MML Data Models',
+      desc: 'Master the five exchanged Level 3–4 information areas and the standardized Material, Equipment, and Physical Asset models represented in XML/B2MML.',
+      points: [
+        'Resource Information (Personnel, Equipment, Physical Asset, Material, Segments)',
+        'Operations Definition (how to make), Capability (what is available), Schedule (what to make & use), and Performance (what was made & used)',
+        'Material Master (Material Class, Material Definition) vs. Material Inventory (Material Lot, Material Sublot + Properties, location, status)',
+        'Material test model: Material Test Specification ↔ QA Test Result (example: HCl Acid → HCl 50% → Lot HCL-50-100019 → Barrel 15; pH 7.0, Density 1.05, Color Straw, Purity 99.5%)',
+        'Role-Based Equipment Model (equipment class/properties, capability tests: validated, in-use, sterile, capacity, heat transfer efficiency)',
+        'Physical Asset Model (specific assets, asset classes, capability tests: in maintenance, last used date, stock power)'
+      ],
+      codeLabel: 'Sample B2MML XML · Material Lot Message',
+      code: `<Material>
+  <MaterialLot>
+    <ID>W89</ID>
+    <Description>A lot of material</Description>
+    <MaterialDefinitionID>WXE908</MaterialDefinitionID>
+    <Location>Tank 1</Location>
+    <Quantity UnitOfMeasure="KL">4500</Quantity>
+    <MaterialLotProperty>
+      <ID>dateTimeProduction</ID>
+      <Value>2001-01-06T00:14:23+11:30</Value>
+    </MaterialLotProperty>
+    <MaterialLotProperty>
+      <ID>Quality Status</ID>
+      <Value>Good</Value>
+    </MaterialLotProperty>
+  </MaterialLot>
+</Material>`,
+      lab: 'Model one raw material lot, one piece of role-based equipment, and one physical asset with custom properties and test specifications.',
+      outcome: 'Vendor-independent data models ready for ERP-MOM exchange mapping.'
+    },
+    {
+      num: '04', short: 'Scheduling & Perf', level: 'Core', duration: '2.5 Hours',
+      title: 'Operations Schedule, Scheduling Hierarchy & Performance',
+      desc: 'Trace how plans cascade from the Business Plan down to Work Directives/Control Recipes, and how Operations Performance reports actual execution back up.',
+      points: [
+        'Operations Schedule: materials to make, priority/dates, materials/equipment/personnel required, and production parameters per segment, location, or shift/order',
+        'Scheduling Hierarchy: Business Plan → Marketing Plan → Production Plan → Operations Schedule (MPS) → Work Schedule (line) → Job/Batch List (cell) → Work Directive/Control Recipe (unit)',
+        'Operations Performance: actual material produced & consumed, equipment used & duration, personnel used & duration per segment/location/order',
+        'Schema vs. mapping: B2MML provides the format (like a blank check), not source/target field definitions — data mapping spreadsheets remain essential'
+      ],
+      codeLabel: 'Cascade · Operations Schedule Hierarchy',
+      code: `Business Plan (Business Area / Time)
+  -> Marketing Plan (Product Family / Time)
+  -> Production Plan (Product / Time)
+  -> Operations Schedule / MPS (Site / Product / Time)
+  -> Work Schedule (Line / Product / Time)
+  -> Job List / Batch List (Process Cell / Batch)
+  -> Work Directive / Control Recipe (Unit / Batch)`,
+      lab: 'Map sample ERP schedule fields to B2MML Segment Requirement properties and define corresponding Operations Performance actuals.',
+      outcome: 'Complete data-mapping design linking planned schedules to actual shop-floor performance.'
+    },
+    {
+      num: '05', short: 'Transactions & ESB', level: 'Applied', duration: '3 Hours',
+      title: 'Part 5 Transactions & Enterprise Integration Layers',
+      desc: 'Design reliable application-to-application exchanges across ERP and MOM using ISA-95 Part 5 verbs, push/pull patterns, and the 6 integration layers.',
+      points: [
+        'Part 5 Verbs: GET/SHOW, PROCESS/ACKNOWLEDGE, CANCEL, CHANGE/RESPOND, SYNC ADD/CHANGE/DELETE, and CONFIRM',
+        'Push pattern: ERP sends PROCESS Production Schedule → MOM sends partial & FINAL PROCESS Production Performance updates',
+        'Push/Pull pattern: MOM sends GET Material Lot (ReceiptStatus="New") → ERP returns SHOW (400) → MOM sends CHANGE quantity updates (300 → 200 → 0)',
+        'Integration realities: ESBs, XML, SOAP/REST, Web Services, one-way vs. two-way translations, firewalls, and differing system ages/time cycles',
+        '6 Integration Layers: (1) Convert Formats (B2MML), (2) Convert Names (local ↔ global tags/status), (3) Transaction Logic, (4) Send/Receive (pub/sub & query/response), (5) Exchange across ESB/network, (6) Link to ESB (API/Web Service)'
+      ],
+      codeLabel: 'Push & Pull Sequence · Manage Material Lot Quantity',
+      code: `MOM (L3)  -- GET MaterialLot (ReceiptStatus="New") -->  ERP (L4)
+ERP (L4)  -- SHOW MaterialLot (quantity = 400)      -->  MOM (L3)
+MOM (L3)  -- CHANGE MaterialLot (quantity = 300)    -->  ERP (L4)
+MOM (L3)  -- CHANGE MaterialLot (quantity = 200)    -->  ERP (L4)
+MOM (L3)  -- CHANGE MaterialLot (quantity = 0)      -->  ERP (L4)`,
+      lab: 'Diagram one two-way ERP ↔ MOM transaction flow across all 6 integration layers including local-to-canonical name translation.',
+      outcome: 'Practical integration blueprint beyond XML schema validation alone.'
+    },
+    {
+      num: '06', short: 'Part 3 MOM & URS', level: 'Applied', duration: '3 Hours',
+      title: 'Part 3 MOM Activity Models, URS & Practical Patterns',
+      desc: 'Convert ISA-95 Part 3 tasks and activities (>80% of MOM scope) into a vendor-independent User Requirement Specification (URS) and realistic phased rollout.',
+      points: [
+        '4 MOM Categories: Production, Quality Test, Material Movement/Inventory, and Maintenance Operations Management',
+        '8 Core Activities per category: Resource Mgmt, Detailed Scheduling, Dispatching, Execution Mgmt, Data Collection, Tracking, Performance Analysis, and Definition Mgmt (with ISO 22400 KPIs)',
+        'Supporting activities: security, information, configuration, documents, regulatory compliance, and incidents/deviations',
+        'Building a vendor-independent URS: pick target categories (most projects start with 1–2), define line of responsibility, list supported resources, and write requirements in ISA-95 terms',
+        'Proven patterns: Equipment/vessel tracking, Investigations & RFT data collection (>80% effort reduction), MES + Historian pattern, MES + DCS pattern',
+        'Industry segments & economics: Pharma, Automotive, Discrete Assembly, Food & Beverage, Process; typical site scope $200K–$2M with 2%–3% YoY productivity payback'
+      ],
+      codeLabel: '8 Core Activities · Each ISA-95 Part 3 MOM Category',
+      code: `1. Resource Management         5. Data Collection
+2. Detailed Scheduling         6. Tracking
+3. Dispatching                 7. Performance Analysis (ISO 22400 KPIs)
+4. Execution Management        8. Definition Management`,
+      lab: 'Draft a scoped ISA-95 Part 3 URS checklist for 1–2 MOM categories defining boundary lines against Level 4 ERP and Level 2 DCS/PLC.',
+      outcome: 'Vendor-independent MOM requirements document ready for solution comparison and phased implementation.'
+    }
+  ],
+  stages: [
+    { id: 0, num: '01', zone: 'Level 4', title: 'Business & Logistics', sub: 'ERP · Plans & inventory', full: 'Level 4 · Business Planning & Logistics (Months, Weeks, Days, Shifts)', desc: 'Establishes plant production schedules, material use, delivery, shipping, and inventory targets.', tags: ['ERP', 'Forecasting', 'MPS', 'Inventory Targets'], qc: 'Separate logistics scope from Level 3 operational execution.' },
+    { id: 1, num: '02', zone: 'L4 → L3', title: 'Schedule Exchange', sub: 'PROCESS / GET · B2MML', full: 'Level 4 ↔ Level 3 · Standardized Information Exchange', desc: 'Exchanges Operations Definitions, Capabilities, Schedules, Performance, and Resource models via XML/B2MML and Part 5 verbs.', tags: ['B2MML', 'XML', 'GET / SHOW', 'PROCESS / CHANGE'], qc: 'Document both canonical schema and local-to-global name mapping.' },
+    { id: 2, num: '03', zone: 'ESB', title: '6 Integration Layers', sub: 'Formats · Names · Logic', full: 'Enterprise Service Bus · One-Way & Two-Way Translation', desc: 'Converts local formats and names to canonical forms, executes transaction logic, and exchanges messages via pub/sub or query/response over SOAP/REST.', tags: ['ESB', 'SOAP / REST', 'Canonical Names', 'Transaction Logic'], qc: 'Verify error handling, retries, and message ownership across firewalls.' },
+    { id: 3, num: '04', zone: 'Level 3', title: 'MOM Core Activities', sub: 'Prod · Quality · Inv · Maint', full: 'Level 3 · Manufacturing Operations Management (Shifts, Hours, Min, Sec)', desc: 'Coordinates workflow/recipe execution, dispatching, detailed scheduling, tracking, data collection, and ISO 22400 performance analysis.', tags: ['MES', 'LIMS', 'Inventory', 'Maintenance'], qc: 'Keep all activities tied to safety, reliability, efficiency, quality, or compliance.' },
+    { id: 4, num: '05', zone: 'L3 → L2', title: 'Work Directives', sub: 'Commands & procedures', full: 'Level 3 → Level 2 · Dispatching to Control Layer', desc: 'Converts schedules into Work Schedules, Job/Batch Lists, and Work Directives or Control Recipes sent to line and unit control.', tags: ['Work Directive', 'Control Recipe', 'Operational Commands', 'Procedures'], qc: 'Confirm responsibility boundary between MES execution and DCS/PLC logic.' },
+    { id: 5, num: '06', zone: 'Level 2', title: 'Supervisory Control', sub: 'PLC · DCS · OCS · Historian', full: 'Level 2 · Monitoring, Supervisory & Automated Control', desc: 'Executes control procedures, captures process parameters, monitors alarms, and stores operational time-series data in historians.', tags: ['PLC', 'DCS', 'OCS', 'Historian'], qc: 'Verify time synchronization and engineering units across controllers.' },
+    { id: 6, num: '07', zone: 'Level 1', title: 'Sensing & Action', sub: 'Intelligent devices · I/O', full: 'Level 1 · Sensing & Manipulation of the Production Process', desc: 'Reads sensors, vision systems, and flow meters while commanding actuators and equipment loops in real time.', tags: ['Sensors', 'Vision', 'Flow', 'Actuators'], qc: 'Validate signal integrity and instrument calibration status.' },
+    { id: 7, num: '08', zone: 'Level 0', title: 'Physical Process', sub: 'Batch · Discrete · Continuous', full: 'Level 0 · Physical Production Process', desc: 'The actual manufacturing transformation producing finished goods; actual performance flows back up to close the ERP/MOM loop.', tags: ['Batch', 'Discrete', 'Continuous', 'FINAL Feedback'], qc: 'Close orders with FINAL Production Performance reporting back to Level 4.' }
+  ]
+};
+</script>
+<script src="training-module.js"></script>
+</body>
+</html>
