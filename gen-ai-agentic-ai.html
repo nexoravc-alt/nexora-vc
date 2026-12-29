@@ -62,7 +62,10 @@ a{color:inherit;text-decoration:none}
 .track-bar{background:linear-gradient(135deg,#081524,#0e334a);color:#f1f5f9;border-radius:16px;padding:20px 22px;margin-bottom:22px;border:1px solid rgba(100,225,223,.24)}
 .tb-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .tb-top h3{margin:0;font-size:18px;color:#fff}
+.tb-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tb-stat{background:rgba(100,225,223,.14);border:1px solid rgba(100,225,223,.34);color:var(--cyan);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.tb-export-btn{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#06202b;border:none;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;transition:.18s;white-space:nowrap}
+.tb-export-btn:hover{background:#55d9ca;transform:translateY(-1px)}
 .pace-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.1);gap:2px}
 .pace-seg{height:100%;transition:width .35s ease}
 .pace-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;font-size:12px;color:#dbeafe}
@@ -159,6 +162,29 @@ a{color:inherit;text-decoration:none}
 .temp-labels{display:flex;justify-content:space-between;font-size:11.2px;font-weight:700;color:#334155;gap:8px}
 .pl-note{font-size:11.5px;color:#475569;font-style:italic;background:#fff;border:1px dashed #cbd5e1;border-radius:10px;padding:8px 12px;margin:0}
 
+/* Module 1.2 Pictorial Transformer Helpers */
+.tok-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f8fbff;border:1px solid #dbe7f3;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.tok-src{font-weight:800;color:#0b2f52;font-size:13.5px;padding:5px 10px;background:#fff;border:1px solid #cbd5e1;border-radius:8px}
+.tok-arr{font-weight:900;color:#10b7a5;font-size:16px}
+.tok-chip{font-family:Consolas,ui-monospace,monospace;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:8px;color:#fff}
+.tok-chip.c1{background:#0284c7}.tok-chip.c2{background:#0d9488}.tok-chip.c3{background:#4f46e5}.tok-chip.c4{background:#0891b2}
+.tok-id{display:block;font-size:9px;font-weight:600;opacity:.85;text-align:center}
+.pos-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pos-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px}
+.pos-card.alt{background:#f0fdfa;border-color:#99e2d8}
+.pos-tiles{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pos-tile{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid #cbd5e1;border-radius:9px;padding:5px 9px;font-size:12.5px;font-weight:750;color:#0b2f52}
+.pos-tile b{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:6px;background:#0b2f52;color:#64e1df;font-size:10.5px}
+.pos-card.alt .pos-tile b{background:#0d9488;color:#fff}
+.tr-pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+.tr-box{background:linear-gradient(155deg,#081f38,#0e3d5e);color:#fff;border-radius:12px;padding:11px 9px;text-align:center;display:grid;gap:3px;align-content:center}
+.tr-box b{color:#64e1df;font-size:10px;letter-spacing:.7px;text-transform:uppercase}
+.tr-box strong{font-size:12.5px;line-height:1.2}
+.tr-box small{font-size:10.5px;color:#cbd5e1;line-height:1.3}
+.tr-box.end{background:linear-gradient(145deg,#0d9488,#059669)}
+.eq-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f0fdfa;border:1px solid #99e2d8;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:750;color:#065f46;margin-top:8px}
+@media(max-width:780px){.pos-cmp,.tr-pipe{grid-template-columns:1fr}}
+
 @media(max-width:780px){
   .vs-wrap,.next-flow,.tl-grid{grid-template-columns:1fr}
   .vs-badge,.nf-arrow{justify-self:center;transform:rotate(90deg)}
@@ -230,11 +256,15 @@ a{color:inherit;text-decoration:none}
 .pr-meta strong{color:#64e1df;display:block;font-size:11px;margin-bottom:2px}
 .pr-sec-title{font-size:14px;font-weight:800;color:#081524;margin:16px 0 10px;padding-bottom:5px;border-bottom:2px solid #10b7a5}
 .pr-mod{border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px;margin-bottom:10px;break-inside:avoid;page-break-inside:avoid}
-.pr-mod-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.pr-mod.has-visuals{break-inside:auto;page-break-inside:auto}
+.pr-mod-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px;break-after:avoid;page-break-after:avoid}
 .pr-mod-head h3{margin:0;font-size:13px;color:#081524}
 .pr-mod-meta{font-size:9.5px;font-weight:700;color:#078e85;background:#e7f8f5;padding:2px 8px;border-radius:999px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pr-mod p.pr-tag{margin:0 0 6px;font-size:10px;color:#0f4c64;font-weight:600}
-.pr-mod ul{margin:0;padding-left:16px;display:grid;gap:3px;font-size:10px;color:#1e293b}
+.pr-mod p.pr-tag{margin:0 0 6px;font-size:10px;color:#0f4c64;font-weight:600;break-after:avoid;page-break-after:avoid}
+.pr-mod ul{margin:0;padding-left:16px;display:block;font-size:10px;color:#1e293b}
+.pr-mod ul > li{margin-bottom:4px}
+.pr-mod.has-visuals ul{padding-left:0;list-style:none}
+.pr-mod.has-visuals ul > li{margin-bottom:10px}
 .pr-out{margin-top:7px;font-size:10px;color:#065f46;font-weight:650;padding-top:6px;border-top:1px solid #e2e9ef}
 .pr-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .pr-card{border:1px solid #d5e0ea;border-radius:9px;padding:10px 12px;break-inside:avoid;background:#f8fbfd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -242,7 +272,31 @@ a{color:inherit;text-decoration:none}
 .pr-card p{margin:0;font-size:9.8px;color:#334155}
 .pr-banner{margin-top:12px;padding:10px 14px;background:#081524;color:#e2edf7;border-radius:9px;font-size:10px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pr-banner strong{color:#64e1df;display:block;margin-top:3px}
-.pr-footer{margin-top:16px;padding-top:8px;border-top:1px solid #cbd5e1;font-size:9.5px;color:#64748b;display:flex;justify-content:space-between}
+.pr-pace{margin:0 0 12px;padding:9px 12px;background:#081524;border-radius:10px;color:#dbeafe;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-pace .pace-bar{height:9px;margin-bottom:6px}
+.pr-pace .pace-legend{font-size:9px;gap:5px 12px;margin-top:0}
+/* Use block layout in print so Chromium/Edge never leaves blank gaps when paginating visual guides */
+.pr-visual .pic-drawer{display:block !important;animation:none !important;margin:6px 0 4px;padding:9px 10px;border-width:1px;border-radius:10px;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-visual .pic-source{margin-bottom:7px;padding:5px 9px;font-size:9.5px;break-after:avoid;page-break-after:avoid}
+.pr-visual .pic-sec{display:block;padding:8px 10px;margin:0 0 7px;border-radius:9px;break-inside:avoid;page-break-inside:avoid}
+.pr-visual .pic-sec:last-child{margin-bottom:0}
+.pr-visual .pic-sec-head{margin-bottom:5px}
+.pr-visual .pic-step-dot{width:20px;height:20px;font-size:10.5px;border-radius:6px}
+.pr-visual .pic-sec-head h5{font-size:11px}
+.pr-visual .pic-lead{font-size:9.2px;margin-bottom:6px;line-height:1.4}
+.pr-visual .vs-wrap,.pr-visual .next-flow,.pr-visual .tl-grid,.pr-visual .pos-cmp{gap:7px}
+.pr-visual .vs-box,.pr-visual .tl-card,.pr-visual .fw-card,.pr-visual .pos-card{padding:8px 9px}
+.pr-visual .vs-svg{max-height:135px;width:100%}
+.pr-visual .vs-mini,.pr-visual .tl-card p,.pr-visual .fw-card p{font-size:8.6px;line-height:1.35}
+.pr-visual .vs-bubble{font-size:8.8px;padding:5px 7px}
+.pr-visual .tr-pipe{gap:5px}
+.pr-visual .tr-box{padding:7px 5px}
+.pr-visual .tr-box strong{font-size:9.5px}
+.pr-visual .tr-box small{font-size:8.2px}
+.pr-visual .fc-words{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pr-visual .temp-meter{margin-top:6px;padding:6px 9px}
+.pr-visual .vs-box,.pr-visual .tl-card,.pr-visual .fw-card,.pr-visual .tr-box,.pr-visual .nf-prompt,.pr-visual .tok-chip,.pr-visual .nf-fill,.pr-visual .temp-bar,.pr-visual .eq-pill,.pr-visual .tl-limit,.pr-visual .tt-chip,.pr-visual .pic-step-dot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-footer{margin-top:14px;padding-top:8px;border-top:1px solid #cbd5e1;font-size:9.5px;color:#64748b;display:flex;justify-content:space-between}
 @media print{
   body.pdf-exporting{background:#fff !important;margin:0 !important;padding:0 !important}
   body.pdf-exporting > *:not(#print-root){display:none !important}
@@ -522,6 +576,7 @@ body.locked main,body.locked footer{visibility:hidden}
 
 <div id="print-root" aria-hidden="true"></div>
 
+<script src="genai-2m-lessons.js"></script>
 <script>
 // Exact Curriculum Data (2 Months · 4 Months · 8 Months)
 const MODULES = [
@@ -640,154 +695,6 @@ const TRACKS = {
   }
 };
 
-// Pictorial 9th–10th Grade PDF-Sourced Lesson ONLY for 2 Months -> Module 1.1
-// Source: Introduction to Generative AI with Large Language Models (Moody Amakobe, GDSI, CC BY 4.0)
-const PDF_CONTENT_2M_1_1_HTML = `
-  <div class="pic-drawer" id="lesson-1-1" aria-hidden="true">
-    <div class="pic-source">
-      <span><strong>Easy Visual Guide (Grade 9–10 Level)</strong> — Module 1.1</span>
-      <span>Source: Moody Amakobe PDF (CC BY 4.0), pp. 10–15</span>
-    </div>
-
-    <!-- PICTURE 1: Judge AI vs Artist AI -->
-    <div class="pic-sec">
-      <div class="pic-sec-head"><span class="pic-step-dot">1</span><h5>Two Types of AI: The Judge vs. The Artist</h5></div>
-      <p class="pic-lead">Older AI only <strong>checks and sorts</strong> things it has seen before. <strong>Generative AI</strong> can <strong>make brand-new things</strong> — stories, pictures, music, videos, or computer code!</p>
-      <div class="vs-wrap">
-        <div class="vs-box">
-          <span class="vs-tag">Traditional · Discriminative AI</span>
-          <h6>🕵️ The Analyst (Security Guard)</h6>
-          <svg class="vs-svg" viewBox="0 0 260 88" aria-label="Discriminative AI diagram">
-            <rect x="8" y="20" width="68" height="48" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-            <text x="42" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Email /</text>
-            <text x="42" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Payment</text>
-            <line x1="78" y1="44" x2="96" y2="44" stroke="#0284c7" stroke-width="2.5"/>
-            <polygon points="95,38 106,44 95,50" fill="#0284c7"/>
-            <rect x="108" y="16" width="52" height="56" rx="10" fill="#0b2f52"/>
-            <circle cx="134" cy="40" r="10" fill="none" stroke="#64e1df" stroke-width="2.5"/>
-            <line x1="141" y1="47" x2="148" y2="54" stroke="#64e1df" stroke-width="2.5" stroke-linecap="round"/>
-            <text x="134" y="65" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CHECK</text>
-            <line x1="162" y1="44" x2="180" y2="44" stroke="#0284c7" stroke-width="2.5"/>
-            <polygon points="179,38 190,44 179,50" fill="#0284c7"/>
-            <rect x="192" y="20" width="60" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-            <text x="222" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Real or</text>
-            <text x="222" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Fake?</text>
-          </svg>
-          <p class="vs-mini"><strong>Examples:</strong> Spam email filter, fraud alert, checking mood of a review, spotting illness.</p>
-          <div class="vs-bubble">“Is this movie review happy or sad?”</div>
-        </div>
-
-        <div class="vs-badge">VS</div>
-
-        <div class="vs-box gen">
-          <span class="vs-tag">Modern · Generative AI</span>
-          <h6>🎨 The Creator (Master Artist)</h6>
-          <svg class="vs-svg" viewBox="0 0 260 88" aria-label="Generative AI diagram">
-            <rect x="8" y="20" width="68" height="48" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
-            <text x="42" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Your</text>
-            <text x="42" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Idea</text>
-            <line x1="78" y1="44" x2="96" y2="44" stroke="#0d9488" stroke-width="2.5"/>
-            <polygon points="95,38 106,44 95,50" fill="#0d9488"/>
-            <rect x="108" y="16" width="52" height="56" rx="10" fill="#0f766e"/>
-            <polygon points="134,26 138,37 149,38 140,45 143,56 134,50 125,56 128,45 119,38 130,37" fill="#64e1df"/>
-            <text x="134" y="66" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CREATE</text>
-            <line x1="162" y1="44" x2="180" y2="44" stroke="#0d9488" stroke-width="2.5"/>
-            <polygon points="179,38 190,44 179,50" fill="#0d9488"/>
-            <rect x="192" y="20" width="60" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-            <text x="222" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Brand-New</text>
-            <text x="222" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Output!</text>
-          </svg>
-          <p class="vs-mini"><strong>Examples:</strong> ChatGPT stories, DALL-E &amp; Stable Diffusion art, GitHub Copilot code.</p>
-          <div class="vs-bubble">“Write a brand-new happy review!”</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PICTURE 2: Next-Word Guesser -->
-    <div class="pic-sec">
-      <div class="pic-sec-head"><span class="pic-step-dot">2</span><h5>The Secret Trick: Guess the Next Word!</h5></div>
-      <p class="pic-lead">Text AI works like your phone’s keyboard autocomplete — just way bigger! It does <strong>not</strong> copy-paste from a folder. It learns patterns from millions of pages and guesses the best next word (token).</p>
-      <div class="next-flow">
-        <div class="nf-prompt">“The sky is<span>?</span>”</div>
-        <div class="nf-arrow" aria-hidden="true">➜</div>
-        <div class="nf-bars">
-          <div class="nf-row"><span>blue</span><div class="nf-track"><div class="nf-fill" style="width:92%"></div></div><span>Likely</span></div>
-          <div class="nf-row"><span>gray</span><div class="nf-track"><div class="nf-fill" style="width:68%"></div></div><span>Good</span></div>
-          <div class="nf-row"><span>cloudy</span><div class="nf-track"><div class="nf-fill" style="width:55%"></div></div><span>Good</span></div>
-          <div class="nf-row"><span>purple</span><div class="nf-track"><div class="nf-fill low" style="width:12%"></div></div><span>Rare</span></div>
-          <div class="nf-row"><span>triangular</span><div class="nf-track"><div class="nf-fill low" style="width:4%"></div></div><span>Unlikely</span></div>
-        </div>
-      </div>
-      <div class="nf-super">
-        <span>✨ Understands mood &amp; context</span>
-        <span>✨ Follows tricky instructions</span>
-        <span>✨ Solves multi-step puzzles</span>
-        <span>✨ Switches writing style</span>
-      </div>
-    </div>
-
-    <!-- PICTURE 3: How Text AI Grew Up -->
-    <div class="pic-sec">
-      <div class="pic-sec-head"><span class="pic-step-dot">3</span><h5>How Text AI Grew Up (3 Easy Steps)</h5></div>
-      <div class="tl-grid">
-        <div class="tl-card">
-          <span class="tl-yr">Step 1 · 1950s–1960s</span>
-          <div class="tl-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b2f52" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><line x1="12" y1="3" x2="12" y2="7"/><circle cx="9" cy="13" r="1.5" fill="#0b2f52"/><circle cx="15" cy="13" r="1.5" fill="#0b2f52"/></svg>
-          </div>
-          <h6>Script Robots (ELIZA, 1966)</h6>
-          <p>After Alan Turing’s 1950 test idea, MIT built <strong>ELIZA</strong>. It just matched words using fixed rules — it didn’t truly understand anything.</p>
-          <div class="tl-chat">You: “I feel sad.”<br>ELIZA: “Why do you say you feel sad?”</div>
-          <div class="tl-limit">⚠ Problem: No real understanding</div>
-        </div>
-
-        <div class="tl-card">
-          <span class="tl-yr">Step 2 · 1980s–1990s</span>
-          <div class="tl-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>
-          </div>
-          <h6>Word-Math Models (N-grams)</h6>
-          <p>Guessed the next word using only <strong>1 or 2 words right before it</strong> (Bigram = 1 back, Trigram = 2 back).</p>
-          <div class="tl-chat">“The cat sat on the <strong>___</strong>”<br>→ Guess: <strong>mat</strong> or <strong>floor</strong></div>
-          <div class="tl-limit">⚠ Problem: Forgets earlier words in long sentences</div>
-        </div>
-
-        <div class="tl-card nn">
-          <span class="tl-yr">Step 3 · 2000s–2010s</span>
-          <div class="tl-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><line x1="7.2" y1="10.7" x2="9.8" y2="7.3"/><line x1="7.2" y1="13.3" x2="9.8" y2="16.7"/><line x1="14.2" y1="7.3" x2="16.8" y2="10.7"/><line x1="14.2" y1="16.7" x2="16.8" y2="13.3"/></svg>
-          </div>
-          <h6>Neural Memory (RNNs &amp; LSTMs)</h6>
-          <p><strong>RNNs</strong> added memory, and <strong>LSTMs (1997)</strong> added 3 smart doors: <strong>Keep · Forget · Share</strong>. Powered Gmail Smart Compose &amp; translation!</p>
-          <div class="tl-chat">Reads: <strong>word 1 → word 2 → word 3…</strong></div>
-          <div class="tl-limit">⚠ Problem: Slow (1 word at a time) &amp; memory fades</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PICTURE 4: 7 Easy Flashcards -->
-    <div class="pic-sec">
-      <div class="pic-sec-head"><span class="pic-step-dot">4</span><h5>7 Important Words — Easy Flashcards</h5></div>
-      <div class="fc-words">
-        <div class="fw-card"><div class="fw-top"><span class="fw-ico">🎨</span><strong>Generative AI</strong></div><p>AI that creates new text, art, or code instead of just sorting old items.</p><small>Ex: ChatGPT, DALL-E</small></div>
-        <div class="fw-card"><div class="fw-top"><span class="fw-ico">🧠</span><strong>LLM (Large Language Model)</strong></div><p>A huge neural network trained on tons of text to read and write like humans.</p><small>Ex: GPT-4, Claude, Llama 2</small></div>
-        <div class="fw-card"><div class="fw-top"><span class="fw-ico">📚</span><strong>Pre-training</strong></div><p>Step 1: Reading books, articles, and web pages to learn how language works.</p><small>Like finishing school</small></div>
-        <div class="fw-card"><div class="fw-top"><span class="fw-ico">🎯</span><strong>Fine-tuning</strong></div><p>Step 2: Extra practice on one special subject so the AI becomes a helper in that field.</p><small>Ex: Medical helper AI</small></div>
-        <div class="fw-card"><div class="fw-top"><span class="fw-ico">💬</span><strong>Inference</strong></div><p>Using the finished AI to actually answer your question right now.</p><small>Chatting with ChatGPT</small></div>
-        <div class="fw-card"><div class="fw-top"><span class="fw-ico">⌨️</span><strong>Prompt</strong></div><p>The instruction or question you type to tell the AI what you want.</p><small>Ex: “Write a short email…”</small></div>
-        <div class="fw-card"><div class="fw-top"><span class="fw-ico">🌡️</span><strong>Temperature</strong></div><p>The “creativity dial” — low gives safe, exact answers; high gives wild, creative ones.</p><small>0 = Exact · 1+ = Creative</small></div>
-      </div>
-      <div class="temp-meter">
-        <div style="font-size:11.8px;font-weight:800;color:#0b2f52;">Temperature Dial (from PDF p. 21)</div>
-        <div class="temp-bar"></div>
-        <div class="temp-labels"><span>❄️ 0.0 · Safe &amp; Exact</span><span>⚖️ 0.7 · Balanced</span><span>🔥 1.0+ · Very Creative</span></div>
-      </div>
-    </div>
-
-    <p class="pl-note">Only ideas found in your provided PDF (Ch. 1.1, Ch. 1.2 &amp; p. 10) are shown here — nothing extra added. Tokens, Embeddings &amp; Transformers come next in Module 1.2.</p>
-  </div>
-`;
-
 let currentTrack = '2m';
 
 function esc(s) {
@@ -809,7 +716,10 @@ function renderTrack(key) {
   document.getElementById('track-bar').innerHTML = `
     <div class="tb-top">
       <h3>${esc(t.label)} Schedule — ${esc(t.subtitle)}</h3>
-      <span class="tb-stat">${t.totalHours} Hours Live</span>
+      <div class="tb-actions">
+        <span class="tb-stat">${t.totalHours} Hours Live</span>
+        <button type="button" class="tb-export-btn" id="tb-export-pdf" title="Export ${esc(t.label)} curriculum as PDF">⬇ Export PDF</button>
+      </div>
     </div>
     <div class="pace-bar" aria-label="Schedule allocation across 5 modules">
       ${MODULES.map((m, i) => `
@@ -822,6 +732,15 @@ function renderTrack(key) {
       `).join('')}
     </div>
   `;
+
+  const tbExportBtn = document.getElementById('tb-export-pdf');
+  if (tbExportBtn) {
+    tbExportBtn.onclick = () => {
+      if (typeof window.exportGenAiTrackPdf === 'function') {
+        window.exportGenAiTrackPdf('full');
+      }
+    };
+  }
 
   document.getElementById('mod-stack').innerHTML = MODULES.map((m, i) => {
     const sc = t.schedule[i];
@@ -841,19 +760,20 @@ function renderTrack(key) {
           <p class="mod-tagline">${esc(m.tagline)}</p>
           <div class="mod-topics">
             ${m.topics.map(tp => {
-              const hasPicLesson = currentTrack === '2m' && tp.n === '1.1';
-              if (hasPicLesson) {
+              const lessonHtml = (currentTrack === '2m' && window.GENAI_2M_LESSONS) ? window.GENAI_2M_LESSONS[tp.n] : '';
+              if (lessonHtml) {
+                const safeId = 'lesson-' + tp.n.replace('.', '-');
                 return `
                   <div class="mod-topic collapsible">
-                    <button type="button" class="topic-toggle" id="toggle-1-1" aria-expanded="false" aria-controls="lesson-1-1">
+                    <button type="button" class="topic-toggle" data-target="${safeId}" aria-expanded="false" aria-controls="${safeId}">
                       <div class="mt-num">${esc(tp.n)}</div>
                       <div class="mt-body">
                         <strong>${esc(tp.title)}</strong>
                         <p>${esc(tp.desc)}</p>
                       </div>
-                      <span class="tt-chip" id="chip-1-1">Visual Guide ▾</span>
+                      <span class="tt-chip">Visual Guide ▾</span>
                     </button>
-                    ${PDF_CONTENT_2M_1_1_HTML}
+                    ${lessonHtml}
                   </div>
                 `;
               }
@@ -878,19 +798,19 @@ function renderTrack(key) {
     `;
   }).join('');
 
-  // Wire click-heading-to-expand/collapse for 2 Months -> Module 1.1
-  const tgl = document.getElementById('toggle-1-1');
-  const drw = document.getElementById('lesson-1-1');
-  const chip = document.getElementById('chip-1-1');
-  if (tgl && drw) {
+  // Wire click-heading-to-expand/collapse for visual lesson topics (1.1, 1.2)
+  document.querySelectorAll('.topic-toggle').forEach(tgl => {
     tgl.onclick = () => {
+      const drw = document.getElementById(tgl.dataset.target);
+      const chip = tgl.querySelector('.tt-chip');
+      if (!drw) return;
       const willOpen = !drw.classList.contains('open');
       drw.classList.toggle('open', willOpen);
       drw.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
       tgl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
       if (chip) chip.textContent = willOpen ? 'Close ▴' : 'Visual Guide ▾';
     };
-  }
+  });
 }
 
 document.querySelectorAll('#track-switch .track-btn').forEach(btn => {
@@ -929,30 +849,41 @@ renderTrack('2m');
 
   function buildModulesHtml() {
     const t = TRACKS[currentTrack];
-    const pdf11Print = currentTrack === '2m'
-      ? `<div class="pr-mod" style="background:#f7fcfb;border-color:#99e2d8">
-          <div class="pr-mod-head"><h3>Module 1.1 Detailed Notes (From Provided PDF · Ch. 1.1 &amp; 1.2)</h3><span class="pr-mod-meta">2 Months Only</span></div>
-          <p class="pr-tag">Source: Introduction to Generative AI with Large Language Models — Moody Amakobe (GDSI, CC BY 4.0), pp. 10–15</p>
-          <ul>
-            <li><strong>Generative vs. Discriminative AI:</strong> Discriminative models classify/predict within training boundaries (spam, sentiment, fraud; Museum Security Guard). Generative models create new content (text, images, code; Master Artist) using next-token prediction with emergent capabilities.</li>
-            <li><strong>Evolution Toward Neural Networks:</strong> 1950s–1960s Rule-Based (Turing Test 1950, ELIZA 1966) → 1980s–1990s Statistical N-grams (Bigram/Trigram, no long-range dependencies) → 2000s–2010s Neural Network Era (RNN memory &amp; LSTM gates; slow sequential processing &amp; memory decay).</li>
-            <li><strong>Core Terms (p. 10):</strong> Generative AI, Large Language Model (LLM), Pre-training, Fine-tuning, Inference, Prompt, Temperature.</li>
-          </ul>
-        </div>`
-      : '';
-    return `<h2 class="pr-sec-title">The Curriculum — ${esc(t.subtitle)}</h2>` +
-      MODULES.map((m, i) => `
-        <div class="pr-mod">
-          <div class="pr-mod-head">
-            <h3>${esc(m.label)} — ${esc(m.title)}</h3>
-            <span class="pr-mod-meta">${esc(t.schedule[i].weeks)} · ${t.schedule[i].hours} hrs live</span>
-          </div>
-          <p class="pr-tag">${esc(m.tagline)}</p>
-          <ul>${m.topics.map(tp => `<li><strong>${esc(tp.n)} ${esc(tp.title)}:</strong> ${esc(tp.desc)}</li>`).join('')}</ul>
-          <div class="pr-out">↗ ${esc(m.outcome)}</div>
+    const paceHtml = `
+      <div class="pr-pace">
+        <div class="pace-bar">
+          ${MODULES.map((m, i) => `<div class="pace-seg" style="width:${(t.schedule[i].hours / t.totalHours * 100).toFixed(2)}%;background:${m.color}"></div>`).join('')}
         </div>
-        ${m.id === 1 ? pdf11Print : ''}
-      `).join('') +
+        <div class="pace-legend">
+          ${MODULES.map((m, i) => `<span><i class="pace-dot" style="background:${m.color}"></i><strong>${esc(m.label)}:</strong> ${esc(t.schedule[i].weeks)} · ${t.schedule[i].hours} hrs</span>`).join('')}
+        </div>
+      </div>
+    `;
+    return `<h2 class="pr-sec-title">The Curriculum — ${esc(t.subtitle)}</h2>` +
+      paceHtml +
+      MODULES.map((m, i) => {
+        const callout = m.calloutTitle
+          ? `<div class="mod-peft-callout" style="margin:8px 0 4px;padding:7px 11px;-webkit-print-color-adjust:exact;print-color-adjust:exact"><strong>${esc(m.calloutTitle[currentTrack])}</strong> <span>— ${esc(m.calloutSub)}</span></div>`
+          : '';
+        const topicsHtml = m.topics.map(tp => {
+          const visual = (currentTrack === '2m' && window.GENAI_2M_LESSONS && window.GENAI_2M_LESSONS[tp.n])
+            ? `<div class="pr-visual">${window.GENAI_2M_LESSONS[tp.n].replace(/id="lesson-[^"]+"/g, '').replace('aria-hidden="true"', '')}</div>`
+            : '';
+          return `<li><strong>${esc(tp.n)} ${esc(tp.title)}:</strong> ${esc(tp.desc)}${visual}</li>`;
+        }).join('');
+        return `
+          <div class="pr-mod${currentTrack === '2m' ? ' has-visuals' : ''}">
+            <div class="pr-mod-head">
+              <h3>${esc(m.label)} — ${esc(m.title)}</h3>
+              <span class="pr-mod-meta">${esc(t.schedule[i].weeks)} · ${t.schedule[i].hours} hrs live</span>
+            </div>
+            <p class="pr-tag">${esc(m.tagline)}</p>
+            <ul>${topicsHtml}</ul>
+            ${callout}
+            <div class="pr-out">↗ ${esc(m.outcome)}</div>
+          </div>
+        `;
+      }).join('') +
       `<div class="pr-banner">You graduate as the engineer who can take a business problem, design the right LLM/agent approach, and deploy it safely from end to end.<strong>You become the person your team turns to when AI needs to actually work.</strong></div>`;
   }
 
@@ -971,8 +902,8 @@ renderTrack('2m');
     `;
   }
 
-  function runExport() {
-    const scope = selectedScope();
+  function runExport(overrideScope) {
+    const scope = typeof overrideScope === 'string' ? overrideScope : selectedScope();
     const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     let body = '';
     if (scope === 'full') body = buildModulesHtml() + buildPortfolioHtml();
@@ -1010,6 +941,8 @@ renderTrack('2m');
     window.addEventListener('afterprint', onAfter);
     setTimeout(() => window.print(), 60);
   }
+
+  window.exportGenAiTrackPdf = runExport;
 
   document.getElementById('export-pdf-btn').onclick = openModal;
   document.getElementById('export-pdf-hero').onclick = openModal;

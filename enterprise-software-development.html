@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NexoraVC Enterprise Software Development: AI-Powered Restaurant Management System, AI-Powered HRMS Portal, and NexoraVC Pharmacy Platform.">
+<title>Enterprise Software Development | NexoraVC</title>
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+:root{
+  --navy:#081524;
+  --navy2:#10243a;
+  --teal:#10b7a5;
+  --teal-dk:#078e85;
+  --blue:#1685bd;
+  --cyan:#64e1df;
+  --ink:#142338;
+  --muted:#5e7085;
+  --bg:#f4f8fb;
+  --white:#fff;
+  --line:#dfe8f0;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.58;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.container{width:min(1220px,94%);margin:auto}
+
+/* Header fallback (enhanced by interactive.js) */
+.nav{position:sticky;top:0;z-index:30;background:#081524;color:#fff;border-bottom:1px solid #ffffff1a}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.7px;font-weight:600}
+.links{display:flex;gap:22px;align-items:center;font-size:14px;color:#d3deeb}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#06202b;padding:11px 18px;border-radius:12px;font-weight:750;font-size:13.5px;border:1px solid transparent;transition:.2s ease;cursor:pointer}
+.btn:hover{transform:translateY(-2px);background:#55d9ca}
+.btn.outline{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.btn.outline:hover{background:rgba(100,225,223,.12);border-color:var(--cyan);color:#fff}
+.btn.ghost{background:#f1f6fa;border-color:#d6e2ec;color:var(--navy)}
+.btn.ghost:hover{background:#e7f7f5;border-color:rgba(16,183,165,.45);color:var(--teal-dk);transform:translateY(-1px)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.dark:hover{background:#12304f;color:var(--cyan)}
+
+/* Hero */
+.esd-hero{
+  background:
+    radial-gradient(ellipse at 82% 22%,rgba(16,183,165,.26),transparent 52%),
+    radial-gradient(ellipse at 18% 85%,rgba(22,133,189,.22),transparent 48%),
+    linear-gradient(132deg,#071422 0%,#0f2940 70%,#083c4c 100%);
+  color:#fff;
+  padding:66px 0 58px;
+}
+.eyebrow{color:var(--cyan);font-size:11.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--cyan);font-size:13px;font-weight:650;margin-bottom:14px;opacity:.92}
+.back-link:hover{opacity:1;text-decoration:underline}
+.esd-hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.esd-hero h1{margin:10px 0 14px;font-size:clamp(32px,4.4vw,52px);line-height:1.1;letter-spacing:-1.4px}
+.esd-hero p{margin:0;color:#c7d9e8;font-size:15.5px;max-width:650px}
+.esd-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.esd-jump a{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(100,225,223,.3);color:#e8f8f7;
+  font-size:12.5px;font-weight:700;transition:.18s ease;
+}
+.esd-jump a:hover{background:rgba(16,183,165,.26);border-color:var(--cyan);transform:translateY(-1px)}
+
+.esd-overview-card{
+  background:rgba(6,18,32,.6);border:1px solid rgba(100,225,223,.24);border-radius:20px;padding:22px;
+  backdrop-filter:blur(10px);display:grid;gap:12px;
+}
+.esd-overview-item{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:.18s ease;
+}
+.esd-overview-item:hover{background:rgba(100,225,223,.12);border-color:rgba(100,225,223,.32)}
+.esd-oi-ico{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(16,183,165,.28),rgba(22,133,189,.28));
+  border:1px solid rgba(100,225,223,.35);color:var(--cyan);font-size:18px;
+}
+.esd-overview-item strong{display:block;font-size:13.5px;color:#fff;line-height:1.25}
+.esd-overview-item span{display:block;font-size:11.5px;color:#a9c2d6;margin-top:2px}
+
+/* Solutions Section */
+.esd-section{padding:56px 0}
+.esd-head{max-width:740px;margin-bottom:32px}
+.esd-pill{
+  display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:1.1px;
+  text-transform:uppercase;color:var(--teal-dk);background:#e7f8f5;border:1px solid rgba(16,183,165,.25);
+  border-radius:999px;padding:5px 11px;
+}
+.esd-head h2{margin:10px 0 8px;font-size:clamp(24px,3vw,34px);line-height:1.18;letter-spacing:-.8px;color:var(--navy)}
+.esd-head p{margin:0;color:var(--muted);font-size:15px}
+
+.esd-stack{display:grid;gap:28px}
+.esd-card{
+  background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;
+  box-shadow:0 12px 34px rgba(8,21,36,.06);scroll-margin-top:98px;
+  display:grid;grid-template-columns:340px 1fr;
+}
+.esd-card-visual{
+  padding:28px 26px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+  position:relative;overflow:hidden;
+}
+.esd-card-visual::after{
+  content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(100,225,223,.22),transparent 70%);pointer-events:none;
+}
+.esd-v-rest{background:radial-gradient(circle at 80% 15%,rgba(16,183,165,.34),transparent 52%),linear-gradient(155deg,#071422 0%,#102b43 68%,#08424d 100%)}
+.esd-v-hrms{background:radial-gradient(circle at 80% 15%,rgba(56,189,248,.3),transparent 52%),linear-gradient(155deg,#0a162c 0%,#15294f 68%,#0b435c 100%)}
+.esd-v-pharm{background:radial-gradient(circle at 80% 15%,rgba(45,212,191,.34),transparent 52%),linear-gradient(155deg,#061826 0%,#0d3048 68%,#074c52 100%)}
+
+.esd-v-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.esd-v-num{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan)}
+.esd-v-badge{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#e6f6f8}
+.esd-v-ico{
+  width:56px;height:56px;border-radius:16px;background:rgba(100,225,223,.14);border:1px solid rgba(100,225,223,.35);
+  display:grid;place-items:center;color:var(--cyan);margin-bottom:14px;
+}
+.esd-card-visual h3{margin:0 0 8px;font-size:23px;line-height:1.2;letter-spacing:-.5px;color:#fff}
+.esd-card-visual p{margin:0;color:#c3d8e6;font-size:13.5px;line-height:1.55}
+.esd-v-tags{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.esd-v-tags span{
+  font-size:11px;font-weight:650;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#d8ecf7;
+}
+
+.esd-card-body{padding:28px 30px;display:flex;flex-direction:column;gap:20px}
+.esd-lead{margin:0;color:#334a62;font-size:14.5px;line-height:1.6}
+.esd-mod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.esd-mod-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.esd-mod{
+  background:#f7fafd;border:1px solid #e2eaf2;border-radius:14px;padding:14px 15px;
+  display:flex;flex-direction:column;gap:4px;transition:.16s ease;
+}
+.esd-mod:hover{border-color:rgba(16,183,165,.45);background:#f1fbf9}
+.esd-mod strong{font-size:13px;color:var(--navy);line-height:1.3}
+.esd-mod span{font-size:12px;color:var(--muted);line-height:1.45}
+.esd-mod ul{margin:4px 0 0;padding-left:15px;font-size:12px;color:#475c73;display:grid;gap:3px}
+.esd-mod a.mod-link{margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:750;color:var(--teal-dk);display:inline-flex;align-items:center;gap:4px}
+.esd-mod a.mod-link:hover{text-decoration:underline}
+
+.esd-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.esd-actions-left{display:flex;gap:10px;flex-wrap:wrap}
+.esd-note{font-size:12px;color:var(--muted)}
+
+/* Bottom CTA */
+.esd-cta{padding:0 0 64px}
+.esd-cta-box{
+  background:radial-gradient(circle at 88% 20%,rgba(100,225,223,.22),transparent 46%),linear-gradient(132deg,#071422 0%,#0f2942 75%,#093f4f 100%);
+  border:1px solid rgba(100,225,223,.24);border-radius:24px;padding:38px 40px;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+}
+.esd-cta-box h2{margin:8px 0 8px;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.6px}
+.esd-cta-box p{margin:0;color:#c2d7e6;font-size:14.5px;max-width:600px}
+
+@media(max-width:1080px){
+  .esd-hero-grid,.esd-card{grid-template-columns:1fr}
+  .esd-mod-grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .esd-mod-grid,.esd-mod-grid.cols-4{grid-template-columns:1fr}
+  .esd-card-body,.esd-card-visual{padding:22px 20px}
+  .esd-cta-box{padding:28px 22px}
+  .links{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="index.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="28" height="24"></span>
+      <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="training.html">Training</a>
+      <a href="nexoravc-enquiry-page.html">Contact</a>
+    </nav>
+    <a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="esd-hero">
+    <div class="container">
+      <a class="back-link" href="index.html">← Back to Home</a>
+      <div class="esd-hero-grid">
+        <div>
+          <span class="eyebrow">Services · Enterprise Software Development</span>
+          <h1>AI-Powered Business Software &amp; Interactive Demos</h1>
+          <p>Explore custom enterprise applications built by NexoraVC — combining operational workflows, real-time dashboards and AI-assisted insights across hospitality, human resources and pharmacy operations.</p>
+          <div class="esd-jump">
+            <a href="#restaurant">AI Restaurant Management ↓</a>
+            <a href="#hrms">AI HRMS Portal ↓</a>
+            <a href="#pharmacy">NexoraVC Pharmacy Platform ↓</a>
+            <a href="nexoravc-enquiry-page.html">Talk to Our Team →</a>
+          </div>
+        </div>
+        <aside class="esd-overview-card" aria-label="Featured software solutions">
+          <a class="esd-overview-item" href="#restaurant">
+            <span class="esd-oi-ico" aria-hidden="true">🍽️</span>
+            <div>
+              <strong>AI-Powered Restaurant Management System</strong>
+              <span>QR ordering, kitchen display, payments &amp; AI insights</span>
+            </div>
+          </a>
+          <a class="esd-overview-item" href="#hrms">
+            <span class="esd-oi-ico" aria-hidden="true">👥</span>
+            <div>
+              <strong>AI-Powered HRMS Portal</strong>
+              <span>Core HR, payroll, attendance, compliance &amp; ESS</span>
+            </div>
+          </a>
+          <a class="esd-overview-item" href="#pharmacy">
+            <span class="esd-oi-ico" aria-hidden="true">💊</span>
+            <div>
+              <strong>NexoraVC Pharmacy Platform</strong>
+              <span>Customer storefront, admin inventory &amp; delivery logistics</span>
+            </div>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 3 SOLUTIONS ON ONE PAGE -->
+  <section class="esd-section">
+    <div class="container">
+      <div class="esd-head">
+        <span class="esd-pill">Featured Platforms</span>
+        <h2>Explore our enterprise software solutions</h2>
+        <p>Review the modules included in each platform below, or launch any interactive demo to test the workflows live in your browser.</p>
+      </div>
+
+      <div class="esd-stack">
+
+        <!-- 1. AI-POWERED RESTAURANT MANAGEMENT SYSTEM -->
+        <article class="esd-card" id="restaurant">
+          <div class="esd-card-visual esd-v-rest">
+            <div>
+              <div class="esd-v-top">
+                <span class="esd-v-num">Solution 01</span>
+                <span class="esd-v-badge">Interactive Demo</span>
+              </div>
+              <div class="esd-v-ico" style="margin-top:22px" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              </div>
+              <h3>AI-Powered Restaurant Management System</h3>
+              <p>Connect front-of-house QR table ordering, live kitchen execution, billing reconciliation and AI business insights in one workspace.</p>
+            </div>
+            <div class="esd-v-tags">
+              <span>Admin Console</span>
+              <span>Customer View</span>
+              <span>Kitchen Display</span>
+              <span>AI Insights</span>
+            </div>
+          </div>
+
+          <div class="esd-card-body">
+            <p class="esd-lead">Orders placed in Customer View sync immediately to Orders, Kitchen Display, Payments and AI Insights — built for modern dining and multi-table operations.</p>
+
+            <div class="esd-mod-grid">
+              <div class="esd-mod">
+                <strong>QR Table Ordering</strong>
+                <span>Guests browse live menus, filter categories, adjust quantities and place orders directly from their table.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>Live Kitchen Display</strong>
+                <span>Structured New, Preparing and Ready lanes keep chefs synchronized on priorities, tables and ticket throughput.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>Menu &amp; Price Control</strong>
+                <span>Add new dishes, update pricing, edit descriptions and toggle item availability across customer-facing screens.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>Payment &amp; Billing Ledger</strong>
+                <span>Track collected revenue, pending counter settlements and recorded transactions ready for gateway integration.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>AI Business Insights</strong>
+                <span>Surface top-selling dishes, average ticket value, payment follow-ups and recommended shift actions from live orders.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>Integration Ready</strong>
+                <span>Architected to connect with POS hardware, UPI/card gateways, cloud databases, thermal printers and reporting APIs.</span>
+              </div>
+            </div>
+
+            <div class="esd-actions">
+              <div class="esd-actions-left">
+                <a class="btn dark" href="nexoravc_restaurant_management_demo.html">Launch Restaurant Demo →</a>
+                <a class="btn ghost" href="nexoravc-enquiry-page.html">Request Custom Quote</a>
+              </div>
+              <span class="esd-note">Admin Console &amp; Guest Table Ordering</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. AI-POWERED HRMS PORTAL -->
+        <article class="esd-card" id="hrms">
+          <div class="esd-card-visual esd-v-hrms">
+            <div>
+              <div class="esd-v-top">
+                <span class="esd-v-num">Solution 02</span>
+                <span class="esd-v-badge">Interactive Demo</span>
+              </div>
+              <div class="esd-v-ico" style="margin-top:22px" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>AI-Powered HRMS Portal</h3>
+              <p>Unified HR Admin and Employee Self-Service portal covering employee lifecycle, attendance, payroll, compliance and analytics.</p>
+            </div>
+            <div class="esd-v-tags">
+              <span>HR Admin View</span>
+              <span>Employee View</span>
+              <span>Self-Service</span>
+              <span>CSV Exports</span>
+            </div>
+          </div>
+
+          <div class="esd-card-body">
+            <p class="esd-lead">Switch between HR Admin and Employee views to manage daily attendance, login/logout logs, leave workflows, payroll runs, statutory compliance, documents and internal requests.</p>
+
+            <div class="esd-mod-grid cols-4">
+              <div class="esd-mod">
+                <strong>Core HR Management</strong>
+                <span>Registered employee accounts, IDs, roles, work emails and employment records.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>Payroll Management</strong>
+                <span>Payroll runs, taxation declarations, Form 12BB and investment proof workflows.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>Attendance &amp; Leave</strong>
+                <span>Daily status tracking, calendar views, login/logout timestamps and leave approvals.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>Statutory Compliance</strong>
+                <span>Compliance rules, audit logs, share preclearance and company policy handbook.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>Performance Management</strong>
+                <span>Annual goals, appraisals, feedback tracking and career progression workflows.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>ESS Requests &amp; Helpdesk</strong>
+                <span>Document records, ID/visiting card requests, expenses, safety app and support tickets.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>HR Analytics &amp; Exports</strong>
+                <span>Consolidated company-wide attendance summaries and one-click CSV report exports.</span>
+              </div>
+              <div class="esd-mod">
+                <strong>Roles, RBAC &amp; Audit Logs</strong>
+                <span>Role switching, proxy approvers and temporary delegation access controls.</span>
+              </div>
+            </div>
+
+            <div class="esd-actions">
+              <div class="esd-actions-left">
+                <a class="btn dark" href="hrms-portal.html">Launch HRMS Portal →</a>
+                <a class="btn ghost" href="nexoravc-enquiry-page.html">Request Custom Quote</a>
+              </div>
+              <span class="esd-note">HR Admin &amp; Employee Self-Service Views</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. NEXORAVC PHARMACY PLATFORM -->
+        <article class="esd-card" id="pharmacy">
+          <div class="esd-card-visual esd-v-pharm">
+            <div>
+              <div class="esd-v-top">
+                <span class="esd-v-num">Solution 03</span>
+                <span class="esd-v-badge">Interactive Demo</span>
+              </div>
+              <div class="esd-v-ico" style="margin-top:22px" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+              </div>
+              <h3>NexoraVC Pharmacy Platform</h3>
+              <p>End-to-end pharmacy commerce and fulfillment demo uniting Customer Medicine Storefront, Admin Inventory &amp; Orders, and Delivery Logistics.</p>
+            </div>
+            <div class="esd-v-tags">
+              <span>Customer Module</span>
+              <span>Admin Module</span>
+              <span>Logistics Module</span>
+              <span>Live Sync</span>
+            </div>
+          </div>
+
+          <div class="esd-card-body">
+            <p class="esd-lead">Every action syncs in real time across Customer, Admin and Logistics modules — place an order in the storefront, manage stock in the admin dashboard and assign delivery riders immediately.</p>
+
+            <div class="esd-mod-grid">
+              <div class="esd-mod">
+                <strong>Customer Module</strong>
+                <ul>
+                  <li>Medicine catalogue (Rx &amp; OTC)</li>
+                  <li>Live search &amp; category filters</li>
+                  <li>Shopping cart with GST &amp; delivery calc</li>
+                  <li>Order placement &amp; Order ID tracking</li>
+                </ul>
+                <a class="mod-link" href="nexoravc-pharmacy-platform.html#customer">Open Customer Module →</a>
+              </div>
+              <div class="esd-mod">
+                <strong>Admin Module</strong>
+                <ul>
+                  <li>Pharmacy inventory table</li>
+                  <li>Stock management &amp; low-stock alerts</li>
+                  <li>Order management &amp; status updates</li>
+                  <li>KPIs &amp; analytics dashboard</li>
+                </ul>
+                <a class="mod-link" href="nexoravc-pharmacy-platform.html#admin">Open Admin Module →</a>
+              </div>
+              <div class="esd-mod">
+                <strong>Logistics Module</strong>
+                <ul>
+                  <li>Delivery rider assignment</li>
+                  <li>4-step order tracking stepper</li>
+                  <li>Live delivery status updates</li>
+                  <li>Rider workload overview</li>
+                </ul>
+                <a class="mod-link" href="nexoravc-pharmacy-platform.html#logistics">Open Logistics Module →</a>
+              </div>
+            </div>
+
+            <div class="esd-actions">
+              <div class="esd-actions-left">
+                <a class="btn dark" href="nexoravc-pharmacy-platform.html">Launch Pharmacy Platform →</a>
+                <a class="btn ghost" href="nexoravc-enquiry-page.html">Request Custom Quote</a>
+              </div>
+              <span class="esd-note">Customer, Admin &amp; Logistics Synced</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="esd-cta">
+    <div class="container">
+      <div class="esd-cta-box">
+        <div>
+          <span class="eyebrow">Custom Delivery</span>
+          <h2>Need a custom enterprise application tailored to your workflow?</h2>
+          <p>Talk with NexoraVC about customizing any of these platforms with your branding, authentication, payment gateways, ERP/API integrations and cloud deployment.</p>
+        </div>
+        <a class="btn" href="nexoravc-enquiry-page.html">Get in Touch →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

@@ -95,23 +95,6 @@
       ],
     },
     {
-      id: "ai-products",
-      label: "AI Product Solutions",
-      hint: "AI-powered business applications built by NexoraVC",
-      items: [
-        {
-          title: "AI-Powered Restaurant Management System",
-          desc: "Smart dining, ordering & restaurant operations demo",
-          href: "nexoravc_restaurant_management_demo.html",
-        },
-        {
-          title: "AI-Powered HRMS Portal",
-          desc: "People operations, attendance & self-service portal",
-          href: "hrms-portal.html",
-        },
-      ],
-    },
-    {
       id: "services",
       label: "Services",
       hint: "Software, talent, industrial automation & technical training services",
@@ -119,7 +102,21 @@
         {
           title: "Enterprise Software Development",
           desc: "Custom software, AI-powered solutions, HRMS, ERP and enterprise application development.",
-          href: "nexoravc-enquiry-page.html",
+          href: "enterprise-software-development.html",
+          children: [
+            {
+              title: "AI-Powered Restaurant Management System",
+              href: "nexoravc_restaurant_management_demo.html",
+            },
+            {
+              title: "AI-Powered HRMS Portal",
+              href: "hrms-portal.html",
+            },
+            {
+              title: "NexoraVC Pharmacy Platform",
+              href: "nexoravc-pharmacy-platform.html",
+            },
+          ],
         },
         {
           title: "Talent Acquisition",
@@ -223,9 +220,19 @@
       }
       if (
         group.items &&
-        group.items.some(
-          (it) => it.href.split("#")[0].toLowerCase() === currentFile
-        )
+        group.items.some((it) => {
+          if (it.href.split("#")[0].toLowerCase() === currentFile) return true;
+          if (Array.isArray(it.children)) {
+            return it.children.some((sub) => {
+              if (sub.href.split("#")[0].toLowerCase() === currentFile) return true;
+              return (
+                Array.isArray(sub.children) &&
+                sub.children.some((d) => d.href.split("#")[0].toLowerCase() === currentFile)
+              );
+            });
+          }
+          return false;
+        })
       ) {
         return group.id;
       }
@@ -274,10 +281,21 @@
               : "";
             if (Array.isArray(item.children) && item.children.length) {
               const subItemsHtml = item.children
-                .map(
-                  (sub) =>
-                    `<a class="nx-mega-sublink" href="${sub.href}"><span class="nx-mega-subdot" aria-hidden="true"></span><span>${sub.title}</span></a>`
-                )
+                .map((sub) => {
+                  if (Array.isArray(sub.children) && sub.children.length) {
+                    const deepHtml = sub.children
+                      .map(
+                        (d) =>
+                          `<a class="nx-mega-sublink" href="${d.href}"><span class="nx-mega-subdot" aria-hidden="true"></span><span>${d.title}</span></a>`
+                      )
+                      .join("");
+                    return `<div class="nx-mega-subnested">
+                      <a class="nx-mega-sublink nx-has-deep" href="${sub.href}"><span class="nx-mega-subdot" aria-hidden="true"></span><span>${sub.title}</span><span class="nx-sub-caret" aria-hidden="true">›</span></a>
+                      <div class="nx-mega-deeplist">${deepHtml}</div>
+                    </div>`;
+                  }
+                  return `<a class="nx-mega-sublink" href="${sub.href}"><span class="nx-mega-subdot" aria-hidden="true"></span><span>${sub.title}</span></a>`;
+                })
                 .join("");
               return `<div class="nx-mega-nested">
                 <div class="nx-mega-nested-head">
@@ -333,10 +351,18 @@
             const nestedMob =
               Array.isArray(item.children) && item.children.length
                 ? `<div class="nx-mob-nested">${item.children
-                    .map(
-                      (sub) =>
-                        `<a class="nx-mob-sublink" href="${sub.href}">${sub.title}</a>`
-                    )
+                    .map((sub) => {
+                      const deepMob =
+                        Array.isArray(sub.children) && sub.children.length
+                          ? `<div class="nx-mob-nested">${sub.children
+                              .map(
+                                (d) =>
+                                  `<a class="nx-mob-sublink" href="${d.href}">${d.title}</a>`
+                              )
+                              .join("")}</div>`
+                          : "";
+                      return `<a class="nx-mob-sublink" href="${sub.href}">${sub.title}</a>${deepMob}`;
+                    })
                     .join("")}</div>`
                 : "";
             return `<a class="nx-mob-link${
@@ -907,7 +933,7 @@
           <div>
             <h4>Platform</h4>
             <div class="nx-footer-links">
-              <a href="nexoravc-enquiry-page.html">Enterprise Software Development</a>
+              <a href="enterprise-software-development.html">Enterprise Software Development</a>
               <a href="nexoravc-enquiry-page.html">Talent Acquisition</a>
               <a href="index.html">Industrial Automation &amp; Digital Transformation</a>
               <a href="training.html">Training &amp; Development</a>
@@ -919,6 +945,7 @@
               <a href="iot-platform.html">Live IoT Platform</a>
               <a href="nexoravc_restaurant_management_demo.html">AI Restaurant Management</a>
               <a href="hrms-portal.html">AI HRMS Portal</a>
+              <a href="nexoravc-pharmacy-platform.html">NexoraVC Pharmacy Platform</a>
               <a href="about-us.html">About Us</a>
               <a href="mailto:nexoravc@gmail.com">nexoravc@gmail.com</a>
             </div>

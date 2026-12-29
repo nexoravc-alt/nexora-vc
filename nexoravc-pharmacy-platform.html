@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NexoraVC Pharmacy Platform: Interactive demo uniting Customer Medicine Storefront, Pharmacy Admin Inventory & Orders Dashboard, and Delivery Logistics Tracking.">
+<title>NexoraVC Pharmacy Platform | Enterprise Software Development</title>
+<link rel="stylesheet" href="interactive.css">
+<script src="interactive.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+:root{
+  --navy:#081524;--navy2:#0f2740;--teal:#10b7a5;--teal-dk:#078e85;--cyan:#64e1df;
+  --ink:#142338;--muted:#627287;--bg:#f4f8fb;--card:#fff;--line:#dfe8f0;
+  --ok:#059669;--ok-bg:#e6f9f1;--warn:#d97706;--warn-bg:#fef3c7;--bad:#dc2626;--bad-bg:#fee2e2;
+  --info:#0284c7;--info-bg:#e0f2fe;--radius:16px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.container{width:min(1260px,95%);margin:auto}
+
+/* Header fallback (enhanced by interactive.js) */
+.nav{position:sticky;top:0;z-index:30;background:#081524;color:#fff;border-bottom:1px solid #ffffff1a}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.7px;font-weight:600}
+.links{display:flex;gap:22px;align-items:center;font-size:14px;color:#d3deeb}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:#06202b;padding:11px 18px;border-radius:12px;font-weight:750;border:1px solid transparent;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#55d9ca}
+
+/* Hero */
+.ph-hero{background:radial-gradient(ellipse at 78% 24%,rgba(16,183,165,.24),transparent 52%),linear-gradient(135deg,#071422 0%,#0f2940 70%,#083c4c 100%);color:#fff;padding:48px 0 42px}
+.ph-eyebrow{color:var(--cyan);font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.ph-hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center}
+.ph-hero h1{margin:10px 0 10px;font-size:clamp(28px,3.8vw,44px);line-height:1.12;letter-spacing:-1px}
+.ph-hero p{margin:0;color:#c9dbe8;font-size:14.5px;max-width:680px;line-height:1.6}
+.ph-hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ph-hero-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(100,225,223,.3);color:#e6fffa;font-size:12px;font-weight:700;cursor:pointer;transition:.16s}
+.ph-hero-pill:hover{background:rgba(16,183,165,.28);border-color:var(--cyan)}
+.ph-hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ph-hstat{background:rgba(6,18,32,.55);border:1px solid rgba(100,225,223,.24);border-radius:14px;padding:14px 16px}
+.ph-hstat strong{display:block;font-size:22px;color:var(--cyan);line-height:1.15}
+.ph-hstat small{font-size:11.5px;color:#cbd5e1}
+
+/* Workspace Bar */
+.ph-ws{padding:26px 0 56px}
+.ph-tabs-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(8,21,36,.05);margin-bottom:20px;position:sticky;top:76px;z-index:15}
+.ph-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.ph-tab{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:11px;border:1px solid transparent;background:#f1f6fa;color:#273b53;font-size:13px;font-weight:750;cursor:pointer;transition:.16s}
+.ph-tab:hover{background:#e4f5f3;color:var(--teal-dk)}
+.ph-tab.active{background:linear-gradient(135deg,#081524,#11324f);color:#fff;box-shadow:0 8px 18px rgba(8,21,36,.16)}
+.ph-tab .tab-cnt{font-size:10.5px;font-weight:800;background:rgba(16,183,165,.2);color:var(--teal-dk);padding:2px 7px;border-radius:999px}
+.ph-tab.active .tab-cnt{background:var(--teal);color:#06202b}
+.ph-reset-btn{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#475569;font-size:12px;font-weight:700;cursor:pointer;transition:.16s}
+.ph-reset-btn:hover{border-color:var(--bad);color:var(--bad);background:#fef2f2}
+
+/* Panels & Common UI */
+.ph-panel{display:none;scroll-margin-top:150px}
+.ph-panel.active{display:block;animation:phIn .18s ease}
+@keyframes phIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ph-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 6px 20px rgba(8,21,36,.04)}
+.ph-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid transparent;background:var(--teal);color:#06202b;font-size:12.5px;font-weight:800;cursor:pointer;transition:.16s}
+.ph-btn:hover:not(:disabled){background:#4cd8c8;transform:translateY(-1px)}
+.ph-btn:disabled{opacity:.45;cursor:not-allowed}
+.ph-btn.dark{background:#0b1f33;color:#fff}
+.ph-btn.dark:hover:not(:disabled){background:#16395c}
+.ph-btn.sec{background:#fff;border-color:var(--line);color:var(--ink)}
+.ph-btn.sec:hover:not(:disabled){border-color:var(--teal);color:var(--teal-dk);background:#f1fbf9}
+.ph-btn.danger{background:#fef2f2;color:var(--bad);border-color:#fecaca}
+.ph-btn.sm{padding:6px 10px;font-size:11.5px;border-radius:8px}
+.ph-inp,.ph-sel{width:100%;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--ink);font-size:13px;outline:none;transition:.15s}
+.ph-inp:focus,.ph-sel:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(16,183,165,.18)}
+.ph-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-warn{background:var(--warn-bg);color:#92400e}
+.b-bad{background:var(--bad-bg);color:var(--bad)}
+.b-info{background:var(--info-bg);color:var(--info)}
+.b-slate{background:#eef2f6;color:#334155}
+.ph-sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ph-sec-head h2{margin:0;font-size:20px;color:var(--navy);letter-spacing:-.3px}
+.ph-sec-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+
+/* Customer Module */
+.cust-layout{display:grid;grid-template-columns:1.65fr .85fr;gap:18px;align-items:start}
+.cust-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cust-search{flex:1;min-width:210px}
+.cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cat-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#334155;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.cat-chip:hover{border-color:var(--teal);color:var(--teal-dk)}
+.cat-chip.active{background:#0b1f33;color:#64e1df;border-color:#0b1f33}
+.med-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.med-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:.16s}
+.med-card:hover{border-color:rgba(16,183,165,.5);box-shadow:0 10px 22px rgba(8,21,36,.07);transform:translateY(-2px)}
+.med-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.med-ico{width:38px;height:38px;border-radius:11px;background:#e7f8f5;border:1px solid #b6e4df;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.med-cat{font-size:10px;font-weight:800;color:var(--teal-dk);text-transform:uppercase;letter-spacing:.6px}
+.med-name{font-size:14px;font-weight:800;color:var(--navy);line-height:1.25;margin:2px 0 0}
+.med-mfr{font-size:11.5px;color:var(--muted)}
+.med-foot{margin-top:auto;padding-top:8px;border-top:1px solid #eef2f6;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.med-price{font-size:16px;font-weight:850;color:var(--navy)}
+.med-price small{font-size:10.5px;color:var(--muted);font-weight:600;display:block}
+.cart-sticky{position:sticky;top:148px;display:grid;gap:14px}
+.cart-items{display:grid;gap:8px;max-height:260px;overflow-y:auto;margin:10px 0}
+.cart-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 10px;background:#f6fafc;border:1px solid #e4edf3;border-radius:10px;font-size:12.5px}
+.cart-row strong{display:block;color:var(--navy);line-height:1.2}
+.cart-row small{color:var(--muted);font-size:11px}
+.qty-box{display:inline-flex;align-items:center;gap:5px}
+.qty-btn{width:24px;height:24px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:800;font-size:13px;line-height:1}
+.qty-btn:hover{border-color:var(--teal);color:var(--teal-dk)}
+.cart-sum{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:5px;font-size:12.5px;margin-bottom:12px}
+.cart-sum div{display:flex;justify-content:space-between}
+.cart-sum .tot{font-size:15px;font-weight:850;color:var(--navy);border-top:1px dashed #cbd5e1;padding-top:6px;margin-top:4px}
+.form-grid{display:grid;gap:8px;margin-bottom:10px}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form-lbl{font-size:11px;font-weight:750;color:#475569;display:block;margin-bottom:3px}
+
+/* Admin Module */
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(8,21,36,.04)}
+.kpi-box small{font-size:11.5px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.kpi-box strong{display:block;font-size:26px;font-weight:850;color:var(--navy);margin:4px 0 2px;line-height:1.1}
+.kpi-box span{font-size:11.5px;color:#0f766e;font-weight:650}
+.kpi-box.warn strong{color:var(--warn)}
+.admin-charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.bar-row{display:grid;grid-template-columns:120px 1fr 48px;gap:10px;align-items:center;font-size:12px;margin-bottom:8px}
+.bar-track{height:12px;background:#edf2f7;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#0284c7)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.ph-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px;background:#fff}
+.ph-tbl th{background:#0b1f33;color:#fff;padding:10px 12px;text-align:left;font-size:11.5px;letter-spacing:.3px;white-space:nowrap}
+.ph-tbl td{padding:9px 12px;border-top:1px solid #e6edf3;vertical-align:middle}
+.ph-tbl tbody tr:hover td{background:#f8fbfd}
+.add-med-form{display:grid;grid-template-columns:1.5fr 1fr .8fr .7fr .7fr .9fr auto;gap:8px;align-items:end;background:#f4fbfa;border:1px solid #b6e4df;border-radius:12px;padding:12px;margin-bottom:14px}
+
+/* Logistics Module */
+.log-grid{display:grid;gap:14px}
+.log-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(8,21,36,.04);display:grid;gap:12px}
+.log-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.log-head h3{margin:0;font-size:15.5px;color:var(--navy)}
+.log-head p{margin:2px 0 0;font-size:12.2px;color:var(--muted)}
+.log-ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.step-node{border:1px solid #dbe4ee;background:#f8fafc;border-radius:10px;padding:9px 10px;font-size:11.5px;font-weight:750;color:#64748b;text-align:center;position:relative}
+.step-node.done{background:var(--ok-bg);border-color:#6ee7b7;color:#065f46}
+.step-node.curr{background:#0b1f33;border-color:#0b1f33;color:#64e1df}
+
+/* Toast */
+.ph-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:#081524;color:#fff;border:1px solid rgba(100,225,223,.4);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;z-index:2000;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.ph-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Architecture Summary Strip */
+.ph-arch{padding:44px 0;background:#fff;border-top:1px solid var(--line)}
+.ph-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ph-arch-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#f8fbfd}
+.ph-arch-card h3{margin:0 0 6px;font-size:15px;color:var(--navy)}
+.ph-arch-card ul{margin:0;padding-left:16px;font-size:12.5px;color:#334155;display:grid;gap:4px}
+
+@media(max-width:1080px){
+  .ph-hero-grid,.cust-layout,.admin-charts{grid-template-columns:1fr}
+  .cart-sticky{position:static}
+  .med-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi-row,.ph-arch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .add-med-form{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  .med-grid,.kpi-row,.ph-arch-grid,.stepper,.form-row-2,.add-med-form{grid-template-columns:1fr}
+  .ph-tabs-bar{top:68px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="index.html">
+      <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25"></span>
+      <span>NEXORAVC<small>OPEN INDUSTRIAL DIGITAL PLATFORM</small></span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="nexoravc_restaurant_management_demo.html">AI Restaurant</a>
+      <a href="hrms-portal.html">AI HRMS</a>
+      <a href="nexoravc-pharmacy-platform.html">Pharmacy Platform</a>
+    </nav>
+    <a class="btn" href="nexoravc-enquiry-page.html">Talk to Our Team</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="ph-hero">
+    <div class="container">
+      <div class="ph-hero-grid">
+        <div>
+          <div class="ph-eyebrow">Services · Enterprise Software Development</div>
+          <h1>NexoraVC Pharmacy Platform</h1>
+          <p>One connected pharmacy application uniting <strong>Customer Medicine Ordering</strong>, <strong>Admin Inventory &amp; Order Management</strong>, and <strong>Delivery Logistics Tracking</strong>.</p>
+          <div class="ph-hero-pills">
+            <button type="button" class="ph-hero-pill" data-jump="customer">🛒 Customer Module</button>
+            <button type="button" class="ph-hero-pill" data-jump="admin">📊 Admin Module</button>
+            <button type="button" class="ph-hero-pill" data-jump="logistics">🚚 Logistics Module</button>
+          </div>
+        </div>
+        <div class="ph-hero-stats">
+          <div class="ph-hstat"><strong id="hero-meds">10</strong><small>Medicines in Catalogue</small></div>
+          <div class="ph-hstat"><strong id="hero-orders">4</strong><small>Synced Live Orders</small></div>
+          <div class="ph-hstat"><strong id="hero-low">2</strong><small>Low-Stock Alerts</small></div>
+          <div class="ph-hstat"><strong>3 Modules</strong><small>Customer · Admin · Logistics</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WORKSPACE -->
+  <section class="ph-ws">
+    <div class="container">
+      <div class="ph-tabs-bar">
+        <div class="ph-tabs" role="tablist" aria-label="Pharmacy Platform Modules">
+          <button type="button" class="ph-tab active" data-tab="customer" role="tab">🛒 Customer Module <span class="tab-cnt" id="cnt-cart">0</span></button>
+          <button type="button" class="ph-tab" data-tab="admin" role="tab">📊 Admin Module <span class="tab-cnt" id="cnt-low">0</span></button>
+          <button type="button" class="ph-tab" data-tab="logistics" role="tab">🚚 Logistics Module <span class="tab-cnt" id="cnt-active">0</span></button>
+        </div>
+        <button type="button" class="ph-reset-btn" id="ph-reset-btn" title="Restore sample pharmacy data">↺ Reset Demo Data</button>
+      </div>
+
+      <!-- 1. CUSTOMER MODULE -->
+      <div class="ph-panel active" id="panel-customer">
+        <div class="ph-sec-head">
+          <div>
+            <h2>Customer Module — Medicine Storefront &amp; Ordering</h2>
+            <p>Search medicines, filter by category, add items to your cart, and place an order. Orders sync immediately to Admin &amp; Logistics.</p>
+          </div>
+        </div>
+
+        <div class="cust-layout">
+          <div>
+            <div class="cust-toolbar">
+              <input type="search" class="ph-inp cust-search" id="med-search" placeholder="Search medicines by name, salt, or manufacturer (e.g., Paracetamol, Vitamin D3)...">
+              <select class="ph-sel" id="med-stock-filter" style="width:auto;min-width:140px;">
+                <option value="all">All Stock Status</option>
+                <option value="in">In Stock Only</option>
+                <option value="rx">Prescription (Rx)</option>
+                <option value="otc">OTC Only</option>
+              </select>
+            </div>
+            <div class="cat-chips" id="cat-chips"></div>
+            <div class="med-grid" id="med-grid"></div>
+          </div>
+
+          <aside class="cart-sticky">
+            <div class="ph-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <h3 style="margin:0;font-size:16px;color:var(--navy);">🛒 Shopping Cart</h3>
+                <button type="button" class="ph-btn sec sm" id="clear-cart-btn">Clear</button>
+              </div>
+              <div class="cart-items" id="cart-items"></div>
+              <div class="cart-sum" id="cart-sum"></div>
+
+              <form id="order-form" class="form-grid">
+                <div>
+                  <label class="form-lbl" for="ord-name">Customer Name</label>
+                  <input class="ph-inp" id="ord-name" type="text" placeholder="e.g., Rahul Sharma" required>
+                </div>
+                <div class="form-row-2">
+                  <div>
+                    <label class="form-lbl" for="ord-phone">Phone</label>
+                    <input class="ph-inp" id="ord-phone" type="tel" placeholder="98XXXXXXXX" required>
+                  </div>
+                  <div>
+                    <label class="form-lbl" for="ord-pay">Payment</label>
+                    <select class="ph-sel" id="ord-pay">
+                      <option value="UPI">UPI</option>
+                      <option value="COD">Cash on Delivery</option>
+                      <option value="Card">Card</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="form-lbl" for="ord-addr">Delivery Address</label>
+                  <input class="ph-inp" id="ord-addr" type="text" placeholder="House / Street / Area / City" required>
+                </div>
+                <button type="submit" class="ph-btn" id="place-order-btn" style="width:100%;padding:11px;">Place Order →</button>
+              </form>
+            </div>
+
+            <div class="ph-card">
+              <h3 style="margin:0 0 8px;font-size:15px;color:var(--navy);">🔎 Track My Order</h3>
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <input class="ph-inp" id="track-input" type="text" placeholder="Order ID (e.g., PH-1041)">
+                <button type="button" class="ph-btn dark sm" id="track-btn">Track</button>
+              </div>
+              <div id="track-result" style="font-size:12.5px;color:var(--muted);">Enter any Order ID to view live rider assignment and delivery progress.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 2. ADMIN MODULE -->
+      <div class="ph-panel" id="panel-admin">
+        <div class="ph-sec-head">
+          <div>
+            <h2>Admin Module — Inventory, Stock &amp; Order Dashboard</h2>
+            <p>Monitor live revenue, restock low-inventory medicines, add new SKUs, and manage incoming customer orders.</p>
+          </div>
+        </div>
+
+        <div class="kpi-row" id="admin-kpis"></div>
+
+        <div class="admin-charts">
+          <div class="ph-card">
+            <h3 style="margin:0 0 12px;font-size:15px;color:var(--navy);">Orders by Delivery Status</h3>
+            <div id="chart-status"></div>
+          </div>
+          <div class="ph-card">
+            <h3 style="margin:0 0 12px;font-size:15px;color:var(--navy);">Stock Units by Medicine Category</h3>
+            <div id="chart-category"></div>
+          </div>
+        </div>
+
+        <div class="ph-card" style="margin-bottom:18px;">
+          <div class="ph-sec-head" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;font-size:16px;color:var(--navy);">Pharmacy Inventory &amp; Stock Management</h3>
+              <p style="font-size:12px;">Changes update the Customer storefront immediately.</p>
+            </div>
+          </div>
+
+          <form class="add-med-form" id="add-med-form">
+            <div><label class="form-lbl">Medicine Name</label><input class="ph-inp" id="nm-name" placeholder="e.g., Cetirizine 10mg" required></div>
+            <div><label class="form-lbl">Category</label>
+              <select class="ph-sel" id="nm-cat">
+                <option>Pain &amp; Fever</option><option>Cold &amp; Care</option><option>Vitamins</option>
+                <option>Diabetes</option><option>Digestive</option><option>First Aid</option>
+              </select>
+            </div>
+            <div><label class="form-lbl">Manufacturer</label><input class="ph-inp" id="nm-mfr" placeholder="Cipla" required></div>
+            <div><label class="form-lbl">Price (₹)</label><input class="ph-inp" id="nm-price" type="number" min="1" step="1" placeholder="45" required></div>
+            <div><label class="form-lbl">Stock</label><input class="ph-inp" id="nm-stock" type="number" min="0" step="1" placeholder="40" required></div>
+            <div><label class="form-lbl">Type</label><select class="ph-sel" id="nm-rx"><option value="false">OTC</option><option value="true">Rx</option></select></div>
+            <button type="submit" class="ph-btn dark" style="height:37px;">+ Add</button>
+          </form>
+
+          <div class="tbl-wrap">
+            <table class="ph-tbl">
+              <thead><tr><th>Medicine</th><th>Category</th><th>Type</th><th>Price</th><th>Stock</th><th>Status</th><th>Quick Actions</th></tr></thead>
+              <tbody id="inv-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ph-card">
+          <h3 style="margin:0 0 12px;font-size:16px;color:var(--navy);">Order Management</h3>
+          <div class="tbl-wrap">
+            <table class="ph-tbl">
+              <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Rider</th><th>Status</th></tr></thead>
+              <tbody id="adm-orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. LOGISTICS MODULE -->
+      <div class="ph-panel" id="panel-logistics">
+        <div class="ph-sec-head">
+          <div>
+            <h2>Logistics Module — Delivery Assignment &amp; Live Tracking</h2>
+            <p>Assign orders to delivery riders and step delivery status forward — synced instantly with Admin &amp; Customer order tracking.</p>
+          </div>
+          <div class="log-ctrl">
+            <button type="button" class="cat-chip active" data-lfilter="all">All Orders</button>
+            <button type="button" class="cat-chip" data-lfilter="unassigned">Unassigned</button>
+            <button type="button" class="cat-chip" data-lfilter="transit">In Progress</button>
+            <button type="button" class="cat-chip" data-lfilter="delivered">Delivered</button>
+          </div>
+        </div>
+
+        <div class="kpi-row" id="log-kpis"></div>
+        <div class="log-grid" id="log-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE OVERVIEW STRIP -->
+  <section class="ph-arch">
+    <div class="container">
+      <div class="ph-arch-grid">
+        <div class="ph-arch-card">
+          <h3>🛒 Customer Module</h3>
+          <ul><li>Medicine catalogue</li><li>Live search &amp; filters</li><li>Shopping cart</li><li>Order placement &amp; tracking</li></ul>
+        </div>
+        <div class="ph-arch-card">
+          <h3>📊 Admin Module</h3>
+          <ul><li>Pharmacy inventory</li><li>Stock management &amp; alerts</li><li>Order management</li><li>Analytics dashboard</li></ul>
+        </div>
+        <div class="ph-arch-card">
+          <h3>🚚 Logistics Module</h3>
+          <ul><li>Delivery assignment</li><li>Order tracking stepper</li><li>Live delivery status</li><li>Rider workload view</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="ph-toast" id="ph-toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const STORE_KEY = 'nexoravc_pharmacy_demo_v1';
+  const STATUSES = ['Order Confirmed', 'Packed', 'Out for Delivery', 'Delivered'];
+  const RIDERS = [
+    { name: 'Rohan Verma', phone: '98201 44120' },
+    { name: 'Priya Nair', phone: '98112 77834' },
+    { name: 'Arjun Mehta', phone: '97654 22019' },
+    { name: 'Kavita Joshi', phone: '99004 51682' }
+  ];
+
+  const DEFAULT_MEDS = [
+    { id: 'MED-1', name: 'Paracetamol 650mg (15 Tabs)', cat: 'Pain & Fever', mfr: 'GSK', price: 32, stock: 85, rx: false, ico: '💊' },
+    { id: 'MED-2', name: 'Azithromycin 500mg (5 Tabs)', cat: 'Cold & Care', mfr: 'Cipla', price: 120, stock: 8, rx: true, ico: '🩺' },
+    { id: 'MED-3', name: 'Vitamin D3 60K (4 Caps)', cat: 'Vitamins', mfr: 'Sun Pharma', price: 118, stock: 54, rx: false, ico: '☀️' },
+    { id: 'MED-4', name: 'Metformin 500mg (15 Tabs)', cat: 'Diabetes', mfr: 'USV', price: 48, stock: 6, rx: true, ico: '📋' },
+    { id: 'MED-5', name: 'ORS Electrolyte Powder (21g)', cat: 'Digestive', mfr: 'FDC', price: 24, stock: 120, rx: false, ico: '💧' },
+    { id: 'MED-6', name: 'Antiseptic Liquid (250ml)', cat: 'First Aid', mfr: 'Reckitt', price: 145, stock: 34, rx: false, ico: '🩹' },
+    { id: 'MED-7', name: 'Cough Syrup Dry (100ml)', cat: 'Cold & Care', mfr: 'Abbott', price: 96, stock: 28, rx: false, ico: '🧴' },
+    { id: 'MED-8', name: 'Pantoprazole 40mg (15 Tabs)', cat: 'Digestive', mfr: 'Alkem', price: 155, stock: 42, rx: true, ico: '💊' },
+    { id: 'MED-9', name: 'Multivitamin Daily (30 Tabs)', cat: 'Vitamins', mfr: 'HealthKart', price: 299, stock: 19, rx: false, ico: '🌿' },
+    { id: 'MED-10', name: 'Digital Thermometer', cat: 'First Aid', mfr: 'Omron', price: 265, stock: 4, rx: false, ico: '🌡️' }
+  ];
+
+  const DEFAULT_ORDERS = [
+    {
+      id: 'PH-1041', customer: 'Ananya Deshmukh', phone: '98220 11234', addr: '14 Baner Road, Pune',
+      pay: 'UPI', total: 268, status: 'Out for Delivery', rider: 'Rohan Verma', time: 'Today, 10:15 AM',
+      items: [{ id: 'MED-1', name: 'Paracetamol 650mg (15 Tabs)', qty: 2, price: 32 }, { id: 'MED-3', name: 'Vitamin D3 60K (4 Caps)', qty: 1, price: 118 }, { id: 'MED-5', name: 'ORS Electrolyte Powder (21g)', qty: 2, price: 24 }]
+    },
+    {
+      id: 'PH-1042', customer: 'Vikram Kulkarni', phone: '97641 90312', addr: 'Sector 21, Noida',
+      pay: 'Card', total: 240, status: 'Packed', rider: '', time: 'Today, 10:42 AM',
+      items: [{ id: 'MED-2', name: 'Azithromycin 500mg (5 Tabs)', qty: 2, price: 120 }]
+    },
+    {
+      id: 'PH-1043', customer: 'Meera Iyer', phone: '98401 66789', addr: '42 Indiranagar, Bengaluru',
+      pay: 'COD', total: 355, status: 'Delivered', rider: 'Priya Nair', time: 'Today, 09:05 AM',
+      items: [{ id: 'MED-6', name: 'Antiseptic Liquid (250ml)', qty: 1, price: 145 }, { id: 'MED-8', name: 'Pantoprazole 40mg (15 Tabs)', qty: 1, price: 155 }]
+    },
+    {
+      id: 'PH-1044', customer: 'Sandeep Patel', phone: '98980 55412', addr: '7 Navrangpura, Ahmedabad',
+      pay: 'UPI', total: 347, status: 'Order Confirmed', rider: '', time: 'Today, 11:08 AM',
+      items: [{ id: 'MED-9', name: 'Multivitamin Daily (30 Tabs)', qty: 1, price: 299 }, { id: 'MED-4', name: 'Metformin 500mg (15 Tabs)', qty: 1, price: 48 }]
+    }
+  ];
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.meds) && Array.isArray(parsed.orders)) {
+          return { meds: parsed.meds, orders: parsed.orders, cart: Array.isArray(parsed.cart) ? parsed.cart : [], nextOrderNum: parsed.nextOrderNum || 1045 };
+        }
+      }
+    } catch (e) {}
+    return {
+      meds: JSON.parse(JSON.stringify(DEFAULT_MEDS)),
+      orders: JSON.parse(JSON.stringify(DEFAULT_ORDERS)),
+      cart: [],
+      nextOrderNum: 1045
+    };
+  }
+
+  let state = loadState();
+  let activeCat = 'All';
+  let logFilter = 'all';
+  let toastTimer = null;
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('ph-toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function statusBadgeClass(st) {
+    if (st === 'Delivered') return 'b-ok';
+    if (st === 'Out for Delivery') return 'b-info';
+    if (st === 'Packed') return 'b-warn';
+    if (st === 'Cancelled') return 'b-bad';
+    return 'b-slate';
+  }
+
+  function switchTab(tabName) {
+    const valid = ['customer', 'admin', 'logistics'].includes(tabName) ? tabName : 'customer';
+    document.querySelectorAll('.ph-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === valid));
+    document.querySelectorAll('.ph-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${valid}`));
+    if (history.replaceState) history.replaceState(null, '', `#${valid}`);
+  }
+
+  function updateCounters() {
+    const cartQty = state.cart.reduce((s, c) => s + c.qty, 0);
+    const lowCnt = state.meds.filter(m => m.stock <= 10).length;
+    const activeOrders = state.orders.filter(o => o.status !== 'Delivered' && o.status !== 'Cancelled').length;
+    document.getElementById('cnt-cart').textContent = cartQty;
+    document.getElementById('cnt-low').textContent = lowCnt;
+    document.getElementById('cnt-active').textContent = activeOrders;
+    document.getElementById('hero-meds').textContent = state.meds.length;
+    document.getElementById('hero-orders').textContent = state.orders.length;
+    document.getElementById('hero-low').textContent = lowCnt;
+  }
+
+  // CUSTOMER MODULE
+  function renderCategories() {
+    const cats = ['All', ...new Set(state.meds.map(m => m.cat))];
+    document.getElementById('cat-chips').innerHTML = cats.map(c =>
+      `<button type="button" class="cat-chip${activeCat === c ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+    ).join('');
+    document.querySelectorAll('#cat-chips .cat-chip').forEach(b => {
+      b.onclick = () => { activeCat = b.dataset.cat; renderCategories(); renderCatalogue(); };
+    });
+  }
+
+  function renderCatalogue() {
+    const q = (document.getElementById('med-search').value || '').trim().toLowerCase();
+    const sf = document.getElementById('med-stock-filter').value;
+    const filtered = state.meds.filter(m => {
+      if (activeCat !== 'All' && m.cat !== activeCat) return false;
+      if (sf === 'in' && m.stock <= 0) return false;
+      if (sf === 'rx' && !m.rx) return false;
+      if (sf === 'otc' && m.rx) return false;
+      if (q && !(m.name + ' ' + m.cat + ' ' + m.mfr).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const grid = document.getElementById('med-grid');
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="ph-card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No medicines matched your search.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(m => {
+      const stockPill = m.stock === 0 ? `<span class="ph-badge b-bad">Out of Stock</span>`
+        : m.stock <= 10 ? `<span class="ph-badge b-warn">Low: ${m.stock}</span>`
+        : `<span class="ph-badge b-ok">${m.stock} in stock</span>`;
+      const inCart = state.cart.find(c => c.id === m.id);
+      return `
+        <article class="med-card">
+          <div class="med-top">
+            <div style="display:flex;gap:10px;align-items:center;">
+              <span class="med-ico" aria-hidden="true">${esc(m.ico || '💊')}</span>
+              <div>
+                <div class="med-cat">${esc(m.cat)}</div>
+                <div class="med-name">${esc(m.name)}</div>
+                <div class="med-mfr">${esc(m.mfr)} · ${m.rx ? '<strong style="color:#b45309">Rx</strong>' : 'OTC'}</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">${stockPill}</div>
+          <div class="med-foot">
+            <div class="med-price">₹${m.price}<small>Incl. pack</small></div>
+            <button type="button" class="ph-btn sm" data-add="${esc(m.id)}" ${m.stock <= 0 ? 'disabled' : ''}>${inCart ? `+ Add (${inCart.qty})` : '+ Add to Cart'}</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-add]').forEach(btn => {
+      btn.onclick = () => addToCart(btn.dataset.add);
+    });
+  }
+
+  function addToCart(id) {
+    const med = state.meds.find(m => m.id === id);
+    if (!med || med.stock <= 0) return;
+    const item = state.cart.find(c => c.id === id);
+    if (item) {
+      if (item.qty >= med.stock) { toast(`Only ${med.stock} left in stock`); return; }
+      item.qty += 1;
+    } else {
+      state.cart.push({ id: med.id, name: med.name, price: med.price, qty: 1 });
+    }
+    saveState(); renderAll();
+    toast(`Added ${med.name}`);
+  }
+
+  function changeCartQty(id, delta) {
+    const item = state.cart.find(c => c.id === id);
+    if (!item) return;
+    const med = state.meds.find(m => m.id === id);
+    const next = item.qty + delta;
+    if (next <= 0) state.cart = state.cart.filter(c => c.id !== id);
+    else if (med && next > med.stock) { toast(`Only ${med.stock} left in stock`); return; }
+    else item.qty = next;
+    saveState(); renderAll();
+  }
+
+  function renderCart() {
+    const box = document.getElementById('cart-items');
+    const sumEl = document.getElementById('cart-sum');
+    const placeBtn = document.getElementById('place-order-btn');
+    if (!state.cart.length) {
+      box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:16px 8px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;">Your cart is empty. Add medicines from the catalogue.</div>`;
+      sumEl.innerHTML = `<div><span>Subtotal</span><strong>₹0</strong></div>`;
+      placeBtn.disabled = true;
+      return;
+    }
+    box.innerHTML = state.cart.map(c => `
+      <div class="cart-row">
+        <div><strong>${esc(c.name)}</strong><small>₹${c.price} × ${c.qty}</small></div>
+        <div class="qty-box">
+          <button type="button" class="qty-btn" data-qdec="${esc(c.id)}">−</button>
+          <span style="min-width:16px;text-align:center;font-weight:800;">${c.qty}</span>
+          <button type="button" class="qty-btn" data-qinc="${esc(c.id)}">+</button>
+        </div>
+        <strong style="color:var(--navy);">₹${c.price * c.qty}</strong>
+      </div>
+    `).join('');
+    box.querySelectorAll('[data-qdec]').forEach(b => (b.onclick = () => changeCartQty(b.dataset.qdec, -1)));
+    box.querySelectorAll('[data-qinc]').forEach(b => (b.onclick = () => changeCartQty(b.dataset.qinc, 1)));
+
+    const sub = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const delivery = sub >= 300 ? 0 : 29;
+    const gst = Math.round(sub * 0.05);
+    const total = sub + delivery + gst;
+    sumEl.innerHTML = `
+      <div><span>Subtotal</span><span>₹${sub}</span></div>
+      <div><span>Delivery ${sub >= 300 ? '(Free ₹300+)' : ''}</span><span>₹${delivery}</span></div>
+      <div><span>GST (5%)</span><span>₹${gst}</span></div>
+      <div class="tot"><span>Total Payable</span><span>₹${total}</span></div>
+    `;
+    placeBtn.disabled = false;
+  }
+
+  function renderTrackResult(orderId) {
+    const out = document.getElementById('track-result');
+    const clean = (orderId || '').trim().toUpperCase();
+    const o = state.orders.find(x => x.id.toUpperCase() === clean);
+    if (!o) {
+      out.innerHTML = `<span style="color:var(--bad);font-weight:700;">Order “${esc(clean)}” not found. Try PH-1041 or PH-1042.</span>`;
+      return;
+    }
+    const idx = STATUSES.indexOf(o.status);
+    out.innerHTML = `
+      <div style="background:#f4fbfa;border:1px solid #b6e4df;border-radius:10px;padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <strong style="color:var(--navy);">${esc(o.id)}</strong>
+          <span class="ph-badge ${statusBadgeClass(o.status)}">${esc(o.status)}</span>
+        </div>
+        <div style="font-size:11.5px;color:#334155;margin-bottom:6px;">Rider: <strong>${esc(o.rider || 'Awaiting assignment')}</strong> · Total: <strong>₹${o.total}</strong></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;">
+          ${STATUSES.map((s, i) => `<div style="height:6px;border-radius:999px;background:${i <= idx ? 'var(--teal)' : '#d5e0ea'}" title="${esc(s)}"></div>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // ADMIN MODULE
+  function renderAdmin() {
+    const totalRev = state.orders.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + o.total, 0);
+    const lowMeds = state.meds.filter(m => m.stock <= 10).length;
+    const totalStock = state.meds.reduce((s, m) => s + m.stock, 0);
+    document.getElementById('admin-kpis').innerHTML = `
+      <div class="kpi-box"><small>Total SKUs</small><strong>${state.meds.length}</strong><span>${totalStock} units on hand</span></div>
+      <div class="kpi-box ${lowMeds ? 'warn' : ''}"><small>Low-Stock Alerts</small><strong>${lowMeds}</strong><span>Threshold ≤ 10 units</span></div>
+      <div class="kpi-box"><small>Total Orders</small><strong>${state.orders.length}</strong><span>Synced with Logistics</span></div>
+      <div class="kpi-box"><small>Gross Revenue</small><strong>₹${totalRev.toLocaleString('en-IN')}</strong><span>Live order value</span></div>
+    `;
+
+    // Status Chart
+    const stCounts = STATUSES.map(st => ({ label: st, count: state.orders.filter(o => o.status === st).length }));
+    const maxSt = Math.max(1, ...stCounts.map(x => x.count));
+    document.getElementById('chart-status').innerHTML = stCounts.map(x => `
+      <div class="bar-row"><span>${esc(x.label)}</span><div class="bar-track"><div class="bar-fill" style="width:${(x.count / maxSt * 100).toFixed(1)}%"></div></div><strong style="text-align:right">${x.count}</strong></div>
+    `).join('');
+
+    // Category Stock Chart
+    const catMap = {};
+    state.meds.forEach(m => { catMap[m.cat] = (catMap[m.cat] || 0) + m.stock; });
+    const cats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+    const maxCat = Math.max(1, ...cats.map(x => x[1]));
+    document.getElementById('chart-category').innerHTML = cats.map(([c, v]) => `
+      <div class="bar-row"><span>${esc(c)}</span><div class="bar-track"><div class="bar-fill" style="width:${(v / maxCat * 100).toFixed(1)}%"></div></div><strong style="text-align:right">${v}</strong></div>
+    `).join('');
+
+    // Inventory Table
+    const inv = document.getElementById('inv-tbody');
+    inv.innerHTML = state.meds.map(m => {
+      const badge = m.stock === 0 ? `<span class="ph-badge b-bad">Out</span>`
+        : m.stock <= 10 ? `<span class="ph-badge b-warn">Low</span>`
+        : `<span class="ph-badge b-ok">Healthy</span>`;
+      return `
+        <tr>
+          <td><strong>${esc(m.name)}</strong><br><small style="color:var(--muted)">${esc(m.mfr)}</small></td>
+          <td>${esc(m.cat)}</td>
+          <td><span class="ph-badge ${m.rx ? 'b-warn' : 'b-slate'}">${m.rx ? 'Rx' : 'OTC'}</span></td>
+          <td><strong>₹${m.price}</strong></td>
+          <td><strong>${m.stock}</strong></td>
+          <td>${badge}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="ph-btn sec sm" data-stk="${esc(m.id)}" data-delta="10">+10</button>
+            <button type="button" class="ph-btn sec sm" data-stk="${esc(m.id)}" data-delta="-1">−1</button>
+            <button type="button" class="ph-btn danger sm" data-del="${esc(m.id)}">Del</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+    inv.querySelectorAll('[data-stk]').forEach(b => {
+      b.onclick = () => {
+        const med = state.meds.find(x => x.id === b.dataset.stk);
+        if (!med) return;
+        med.stock = Math.max(0, med.stock + Number(b.dataset.delta));
+        saveState(); renderAll();
+        toast(`${med.name} stock: ${med.stock}`);
+      };
+    });
+    inv.querySelectorAll('[data-del]').forEach(b => {
+      b.onclick = () => {
+        state.meds = state.meds.filter(x => x.id !== b.dataset.del);
+        state.cart = state.cart.filter(x => x.id !== b.dataset.del);
+        saveState(); renderAll();
+        toast('Medicine removed from inventory');
+      };
+    });
+
+    // Admin Orders Table
+    const ob = document.getElementById('adm-orders-tbody');
+    ob.innerHTML = state.orders.map(o => `
+      <tr>
+        <td><strong>${esc(o.id)}</strong><br><small style="color:var(--muted)">${esc(o.time)}</small></td>
+        <td><strong>${esc(o.customer)}</strong><br><small style="color:var(--muted)">${esc(o.phone)}</small></td>
+        <td>${o.items.map(i => `${esc(i.name)} ×${i.qty}`).join(', ')}</td>
+        <td><strong>₹${o.total}</strong></td>
+        <td>${esc(o.pay)}</td>
+        <td>${esc(o.rider || 'Unassigned')}</td>
+        <td>
+          <select class="ph-sel" style="min-width:140px;padding:6px 8px;font-size:12px;" data-ost="${esc(o.id)}">
+            ${[...STATUSES, 'Cancelled'].map(s => `<option value="${esc(s)}"${o.status === s ? ' selected' : ''}>${esc(s)}</option>`).join('')}
+          </select>
+        </td>
+      </tr>
+    `).join('');
+    ob.querySelectorAll('[data-ost]').forEach(sel => {
+      sel.onchange = () => {
+        const o = state.orders.find(x => x.id === sel.dataset.ost);
+        if (!o) return;
+        o.status = sel.value;
+        saveState(); renderAll();
+        toast(`${o.id} status → ${o.status}`);
+      };
+    });
+  }
+
+  // LOGISTICS MODULE
+  function renderLogistics() {
+    const unassigned = state.orders.filter(o => !o.rider && o.status !== 'Delivered' && o.status !== 'Cancelled').length;
+    const transit = state.orders.filter(o => o.status === 'Out for Delivery').length;
+    const packed = state.orders.filter(o => o.status === 'Packed').length;
+    const delivered = state.orders.filter(o => o.status === 'Delivered').length;
+    document.getElementById('log-kpis').innerHTML = `
+      <div class="kpi-box ${unassigned ? 'warn' : ''}"><small>Unassigned</small><strong>${unassigned}</strong><span>Need delivery rider</span></div>
+      <div class="kpi-box"><small>Packed / Ready</small><strong>${packed}</strong><span>Awaiting pickup</span></div>
+      <div class="kpi-box"><small>Out for Delivery</small><strong>${transit}</strong><span>In transit now</span></div>
+      <div class="kpi-box"><small>Delivered</small><strong>${delivered}</strong><span>Completed today</span></div>
+    `;
+
+    const list = state.orders.filter(o => {
+      if (logFilter === 'unassigned') return !o.rider && o.status !== 'Delivered' && o.status !== 'Cancelled';
+      if (logFilter === 'transit') return o.status !== 'Delivered' && o.status !== 'Cancelled';
+      if (logFilter === 'delivered') return o.status === 'Delivered';
+      return true;
+    });
+
+    const box = document.getElementById('log-list');
+    if (!list.length) {
+      box.innerHTML = `<div class="ph-card" style="text-align:center;color:var(--muted);">No orders in this delivery filter.</div>`;
+      return;
+    }
+
+    box.innerHTML = list.map(o => {
+      const currIdx = STATUSES.indexOf(o.status);
+      const canAdvance = currIdx >= 0 && currIdx < STATUSES.length - 1;
+      const nextStatus = canAdvance ? STATUSES[currIdx + 1] : '';
+      return `
+        <article class="log-card">
+          <div class="log-head">
+            <div>
+              <h3>${esc(o.id)} — ${esc(o.customer)} <span class="ph-badge ${statusBadgeClass(o.status)}" style="margin-left:6px;">${esc(o.status)}</span></h3>
+              <p>📍 ${esc(o.addr)} · 📞 ${esc(o.phone)} · ₹${o.total} (${esc(o.pay)})</p>
+            </div>
+            <div class="log-ctrl">
+              <select class="ph-sel" style="width:auto;min-width:170px;padding:7px 10px;font-size:12px;" data-rider="${esc(o.id)}">
+                <option value="">— Assign Rider —</option>
+                ${RIDERS.map(r => `<option value="${esc(r.name)}"${o.rider === r.name ? ' selected' : ''}>${esc(r.name)} (${esc(r.phone)})</option>`).join('')}
+              </select>
+              ${canAdvance ? `<button type="button" class="ph-btn sm" data-adv="${esc(o.id)}">Mark “${esc(nextStatus)}” →</button>` : `<span class="ph-badge b-ok">✓ Completed</span>`}
+            </div>
+          </div>
+          <div class="stepper">
+            ${STATUSES.map((s, i) => `
+              <div class="step-node ${i < currIdx ? 'done' : i === currIdx ? 'curr' : ''}">${i < currIdx ? '✓ ' : ''}${esc(s)}</div>
+            `).join('')}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    box.querySelectorAll('[data-rider]').forEach(sel => {
+      sel.onchange = () => {
+        const o = state.orders.find(x => x.id === sel.dataset.rider);
+        if (!o) return;
+        o.rider = sel.value;
+        saveState(); renderAll();
+        toast(o.rider ? `Assigned ${o.rider} to ${o.id}` : `Unassigned rider from ${o.id}`);
+      };
+    });
+    box.querySelectorAll('[data-adv]').forEach(btn => {
+      btn.onclick = () => {
+        const o = state.orders.find(x => x.id === btn.dataset.adv);
+        if (!o) return;
+        const idx = STATUSES.indexOf(o.status);
+        if (idx >= 0 && idx < STATUSES.length - 1) {
+          o.status = STATUSES[idx + 1];
+          saveState(); renderAll();
+          toast(`${o.id} updated → ${o.status}`);
+        }
+      };
+    });
+  }
+
+  function renderAll() {
+    updateCounters();
+    renderCategories();
+    renderCatalogue();
+    renderCart();
+    renderAdmin();
+    renderLogistics();
+  }
+
+  // Events
+  document.querySelectorAll('.ph-tab').forEach(b => (b.onclick = () => switchTab(b.dataset.tab)));
+  document.querySelectorAll('.ph-hero-pill').forEach(b => (b.onclick = () => {
+    switchTab(b.dataset.jump);
+    document.querySelector('.ph-ws').scrollIntoView({ behavior: 'smooth' });
+  }));
+  document.getElementById('med-search').oninput = renderCatalogue;
+  document.getElementById('med-stock-filter').onchange = renderCatalogue;
+  document.getElementById('clear-cart-btn').onclick = () => {
+    state.cart = []; saveState(); renderAll(); toast('Cart cleared');
+  };
+  document.getElementById('track-btn').onclick = () => renderTrackResult(document.getElementById('track-input').value);
+
+  document.getElementById('order-form').onsubmit = e => {
+    e.preventDefault();
+    if (!state.cart.length) { toast('Add at least one medicine first'); return; }
+    for (const c of state.cart) {
+      const m = state.meds.find(x => x.id === c.id);
+      if (!m || m.stock < c.qty) { toast(`Not enough stock for ${c.name}`); return; }
+    }
+    state.cart.forEach(c => {
+      const m = state.meds.find(x => x.id === c.id);
+      if (m) m.stock -= c.qty;
+    });
+    const sub = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const total = sub + (sub >= 300 ? 0 : 29) + Math.round(sub * 0.05);
+    const newId = `PH-${state.nextOrderNum++}`;
+    state.orders.unshift({
+      id: newId,
+      customer: document.getElementById('ord-name').value.trim(),
+      phone: document.getElementById('ord-phone').value.trim(),
+      addr: document.getElementById('ord-addr').value.trim(),
+      pay: document.getElementById('ord-pay').value,
+      total,
+      status: 'Order Confirmed',
+      rider: '',
+      time: 'Just now',
+      items: state.cart.map(c => ({ id: c.id, name: c.name, qty: c.qty, price: c.price }))
+    });
+    state.cart = [];
+    document.getElementById('order-form').reset();
+    document.getElementById('track-input').value = newId;
+    saveState(); renderAll();
+    renderTrackResult(newId);
+    toast(`Order ${newId} placed & synced to Admin + Logistics!`);
+  };
+
+  document.getElementById('add-med-form').onsubmit = e => {
+    e.preventDefault();
+    const newMed = {
+      id: 'MED-' + Date.now(),
+      name: document.getElementById('nm-name').value.trim(),
+      cat: document.getElementById('nm-cat').value,
+      mfr: document.getElementById('nm-mfr').value.trim(),
+      price: Number(document.getElementById('nm-price').value),
+      stock: Number(document.getElementById('nm-stock').value),
+      rx: document.getElementById('nm-rx').value === 'true',
+      ico: '💊'
+    };
+    state.meds.unshift(newMed);
+    document.getElementById('add-med-form').reset();
+    saveState(); renderAll();
+    toast(`Added ${newMed.name} to inventory`);
+  };
+
+  document.querySelectorAll('[data-lfilter]').forEach(b => {
+    b.onclick = () => {
+      logFilter = b.dataset.lfilter;
+      document.querySelectorAll('[data-lfilter]').forEach(x => x.classList.toggle('active', x === b));
+      renderLogistics();
+    };
+  });
+
+  document.getElementById('ph-reset-btn').onclick = () => {
+    state = {
+      meds: JSON.parse(JSON.stringify(DEFAULT_MEDS)),
+      orders: JSON.parse(JSON.stringify(DEFAULT_ORDERS)),
+      cart: [],
+      nextOrderNum: 1045
+    };
+    saveState(); renderAll();
+    toast('Demo data reset');
+  };
+
+  function handleHash() {
+    const h = (window.location.hash || '').replace('#', '').toLowerCase();
+    if (['customer', 'admin', 'logistics'].includes(h)) switchTab(h);
+  }
+  window.addEventListener('hashchange', handleHash);
+
+  renderAll();
+  handleHash();
+})();
+</script>
+</body>
+</html>
