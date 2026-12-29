@@ -562,8 +562,8 @@ a{color:inherit;text-decoration:none}
   <div class="auth-card" id="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
     <button type="button" class="auth-close" id="auth-close" aria-label="Close">×</button>
     <div class="auth-badge">🔒 Authorized Access</div>
-    <h3 id="auth-title">TOPCon Curriculum Login</h3>
-    <p>Enter your NexoraVC ID and password to open the Solar &amp; Semiconductor TOPCon training module.</p>
+    <h3 id="auth-title">NexoraVC Training Login</h3>
+    <p>Enter your NexoraVC ID and password to open this training curriculum module.</p>
     <form id="auth-form" autocomplete="off">
       <div class="auth-field">
         <label for="auth-id">Login ID</label>
@@ -673,7 +673,21 @@ a{color:inherit;text-decoration:none}
     modal.setAttribute('aria-hidden','true');
   }
 
-  document.querySelectorAll('a[href^="solar-semiconductor.html"]').forEach(link=>{
+  const protectedLinks = [
+    'industrial-automation.html',
+    'digital-transformation.html',
+    'manufacturing-automotive.html',
+    'solar-semiconductor.html',
+    'mcb-manufacturing.html',
+    'robotics-automation.html',
+    'gen-ai-agentic-ai.html',
+    'manufacturing-engineering-training.html',
+    'website-development.html',
+    'excel-vba-macro.html',
+    'power-bi-data-visualization.html'
+  ];
+  const selector = protectedLinks.map(p => `a[href^="${p}"]`).join(',');
+  document.querySelectorAll(selector).forEach(link=>{
     link.addEventListener('click', e=>{
       if(sessionStorage.getItem(AUTH_KEY) === '1') return;
       e.preventDefault();

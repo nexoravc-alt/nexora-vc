@@ -257,3 +257,23 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
   body.pdf-exporting > *:not(#print-root){display:none !important}
   body.pdf-exporting #print-root{display:block !important}
 }
+
+/* Direct-Access Login Gate (matches solar-semiconductor.html) */
+body.locked{overflow:hidden}
+body.locked main,body.locked footer{visibility:hidden}
+.gate-overlay{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 70% 25%,#18445f 0%,transparent 52%),linear-gradient(140deg,#071422,#0f2940 75%,#083c4c)}
+.gate-overlay.open{display:flex}
+.gate-card{width:min(420px,100%);background:#0b1f33;color:#f1f5f9;border:1px solid rgba(100,225,223,.32);border-radius:18px;padding:30px 26px;box-shadow:0 26px 70px rgba(0,0,0,.55)}
+.gate-badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--cyan);background:rgba(100,225,223,.12);border:1px solid rgba(100,225,223,.28);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.gate-card h2{margin:0 0 6px;font-size:22px;color:#fff;letter-spacing:-.3px}
+.gate-card p{margin:0 0 18px;font-size:13px;color:#b8cfe0;line-height:1.5}
+.gate-field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.gate-field label{font-size:12px;font-weight:650;color:#dbeafe}
+.gate-wrap{position:relative}
+.gate-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(6,16,28,.75);color:#fff;font-size:14px;outline:none}
+.gate-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(100,225,223,.18)}
+.gate-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;font-size:11.5px;font-weight:700;cursor:pointer;padding:4px}
+.gate-toggle:hover{color:var(--cyan)}
+.gate-err{min-height:18px;font-size:12.5px;font-weight:600;color:#fca5a5;margin-bottom:10px}
+@keyframes gateShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.gate-card.shake{animation:gateShake .32s ease}

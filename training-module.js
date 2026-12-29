@@ -484,4 +484,153 @@
       };
     });
   })();
+
+  // Direct-URL Access Gate (same credentials & session key as solar-semiconductor.html)
+  (function initAuthGate() {
+    const AUTH_KEY = 'nexoravc_topcon_auth';
+    const EXPECTED_HASH = 'f9e0c4d27fcb60fedc982f2f413fa323627d1fca7ba7b0217df457d4482bd69d';
+    const pageTitle = document.querySelector('.hero h1')?.textContent.trim() || 'Training Module';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'gate-overlay';
+    overlay.id = 'gate-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.innerHTML = `
+      <div class="gate-card" id="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+        <div class="gate-badge">🔒 Authorized Access</div>
+        <h2 id="gate-title">NexoraVC Training Login</h2>
+        <p>Enter your NexoraVC ID and password to access <strong>${esc(pageTitle)}</strong>.</p>
+        <form id="gate-form" autocomplete="off">
+          <div class="gate-field">
+            <label for="gate-id">Login ID</label>
+            <input class="gate-input" id="gate-id" type="text" placeholder="Enter your ID" required />
+          </div>
+          <div class="gate-field">
+            <label for="gate-pw">Password</label>
+            <div class="gate-wrap">
+              <input class="gate-input" id="gate-pw" type="password" placeholder="Enter password" required style="padding-right:56px;" />
+              <button type="button" class="gate-toggle" id="gate-toggle">Show</button>
+            </div>
+          </div>
+          <div class="gate-err" id="gate-err"></div>
+          <button type="submit" class="btn" style="width:100%;padding:11px;margin-bottom:10px;">Unlock &amp; Enter →</button>
+          <a class="btn outline sm" href="training.html" style="width:100%;">← Back to Training Programs</a>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const navRight = document.querySelector('.nav-right');
+    let lockBtn = document.getElementById('lock-page-btn');
+    if (navRight && !lockBtn) {
+      lockBtn = document.createElement('button');
+      lockBtn.type = 'button';
+      lockBtn.className = 'btn outline sm';
+      lockBtn.id = 'lock-page-btn';
+      lockBtn.title = 'Lock this page';
+      lockBtn.textContent = '🔒 Lock';
+      const reqLink = navRight.querySelector('a.btn:not(.outline)');
+      if (reqLink) navRight.insertBefore(lockBtn, reqLink);
+      else navRight.appendChild(lockBtn);
+    }
+
+    const card = document.getElementById('gate-card');
+    const form = document.getElementById('gate-form');
+    const idInp = document.getElementById('gate-id');
+    const pwInp = document.getElementById('gate-pw');
+    const errEl = document.getElementById('gate-err');
+    const toggleBtn = document.getElementById('gate-toggle');
+
+    function sha256Fallback(ascii) {
+      function rightRotate(v, n) { return (v >>> n) | (v << (32 - n)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32), lp = 'length';
+      let i, j, result = '', words = [], asciiBitLength = ascii[lp] * 8;
+      let hash = [], k = [], primeCounter = 0, isComposite = {};
+      for (let c = 2; primeCounter < 64; c++) {
+        if (!isComposite[c]) {
+          for (i = 0; i < 313; i += c) isComposite[i] = c;
+          hash[primeCounter] = (mathPow(c, .5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(c, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += '\x80';
+      while (ascii[lp] % 64 - 56) ascii += '\x00';
+      for (i = 0; i < ascii[lp]; i++) {
+        j = ascii.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[lp]] = ((asciiBitLength / maxWord) | 0);
+      words[words[lp]] = (asciiBitLength);
+      for (j = 0; j < words[lp];) {
+        const w = words.slice(j, j += 16), oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const t1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+            (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const t2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(t1 + t2) | 0].concat(hash);
+          hash[4] = (hash[4] + t1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function hashPair(id, pw) {
+      const text = id + '::' + pw;
+      if (window.crypto && window.crypto.subtle) {
+        try {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        } catch (e) {}
+      }
+      return sha256Fallback(text);
+    }
+
+    function showLock() {
+      document.body.classList.add('locked');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      errEl.textContent = '';
+      pwInp.value = '';
+      setTimeout(() => idInp.focus(), 50);
+    }
+
+    function unlock() {
+      document.body.classList.remove('locked');
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    if (sessionStorage.getItem(AUTH_KEY) !== '1') showLock();
+    if (lockBtn) lockBtn.onclick = () => { sessionStorage.removeItem(AUTH_KEY); showLock(); };
+    toggleBtn.onclick = () => {
+      const show = pwInp.type === 'password';
+      pwInp.type = show ? 'text' : 'password';
+      toggleBtn.textContent = show ? 'Hide' : 'Show';
+    };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const digest = await hashPair(idInp.value.trim(), pwInp.value);
+      if (digest === EXPECTED_HASH) {
+        sessionStorage.setItem(AUTH_KEY, '1');
+        unlock();
+      } else {
+        errEl.textContent = 'Invalid ID or password. Please try again.';
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+        pwInp.select();
+      }
+    });
+  })();
 })();
