@@ -185,6 +185,63 @@ a{color:inherit;text-decoration:none}
 .eq-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f0fdfa;border:1px solid #99e2d8;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:750;color:#065f46;margin-top:8px}
 @media(max-width:780px){.pos-cmp,.tr-pipe{grid-template-columns:1fr}}
 
+/* Rich 4M / 8M Curriculum Helper Components */
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:8px}
+.week-card{border:1px solid #cfe0ee;border-radius:12px;padding:12px 14px;background:#f8fbff;display:grid;gap:6px;align-content:start}
+.week-card.accent{border-color:#5eead4;background:#f0fdfa}
+.wk-tag{display:inline-flex;align-self:start;font-size:10px;font-weight:850;letter-spacing:.7px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#0b2f52;color:#64e1df}
+.week-card.accent .wk-tag{background:#0d9488;color:#fff}
+.week-card h6{margin:0;font-size:13.2px;color:#0b2f52;line-height:1.3}
+.week-card ul{margin:0;padding-left:16px;display:grid;gap:4px;font-size:12px;color:#334155;line-height:1.45}
+.lab-tbl-wrap{overflow-x:auto;border:1px solid #d5e2ee;border-radius:11px;margin-top:8px}
+table.lab-tbl{width:100%;border-collapse:collapse;font-size:12px;background:#fff;min-width:460px}
+.lab-tbl th{background:#0b2f52;color:#fff;text-align:left;padding:8px 10px;font-size:11px;letter-spacing:.3px;white-space:nowrap}
+.lab-tbl td{padding:8px 10px;border-top:1px solid #e4ecf3;color:#1e293b;vertical-align:top;line-height:1.42}
+.lab-tbl tbody tr:nth-child(even) td{background:#f8fbff}
+.code-snip{margin:8px 0 0;padding:12px 14px;border-radius:11px;background:#081524;color:#d9f2f0;font-family:Consolas,"Cascadia Code",ui-monospace,monospace;font-size:11.6px;line-height:1.52;overflow-x:auto;white-space:pre;border:1px solid rgba(100,225,223,.24)}
+.chk-list{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.chk-list li{display:flex;gap:8px;align-items:flex-start;font-size:12.2px;color:#1e293b;background:#f7fcfb;border:1px solid #ccece6;border-radius:9px;padding:7px 10px;line-height:1.42}
+.chk-list li::before{content:"✓";color:#059669;font-weight:900;flex-shrink:0}
+.pit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;margin-top:8px}
+.pit-card{border:1px solid #fed7aa;background:#fff7ed;border-radius:11px;padding:10px 12px;font-size:12px;color:#431407;line-height:1.42}
+.pit-card strong{display:block;color:#9a3412;margin-bottom:3px;font-size:12.2px}
+.pit-card span{display:block;color:#065f46;margin-top:4px;font-weight:600}
+.qa-list{margin:6px 0 0;padding-left:18px;display:grid;gap:5px;font-size:12.2px;color:#1e293b;line-height:1.45}
+.qa-list li strong{color:#0b2f52}
+.pr-visual .week-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pr-visual .week-card,.pr-visual .pit-card{padding:7px 8px;break-inside:avoid}
+.pr-visual .week-card ul,.pr-visual .chk-list li,.pr-visual .qa-list,.pr-visual .pit-card{font-size:8.6px;line-height:1.35}
+.pr-visual .lab-tbl{font-size:8.5px;min-width:0}
+.pr-visual .lab-tbl th,.pr-visual .lab-tbl td{padding:4px 6px}
+.pr-visual .code-snip{font-size:8.2px;padding:7px 9px;white-space:pre-wrap;break-inside:avoid}
+.pr-visual .week-card,.pr-visual .wk-tag,.pr-visual .lab-tbl th,.pr-visual .code-snip,.pr-visual .pit-card,.pr-visual .chk-list li{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* Structured Programme Plan (A / B / C / D) */
+.plan-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:22px;box-shadow:0 8px 24px rgba(8,21,36,.04)}
+.plan-eyebrow{font-size:10.5px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase;color:#078e85;background:#e7f8f5;border-radius:999px;padding:4px 10px;display:inline-block;margin-bottom:8px}
+.plan-box h3{margin:0 0 8px;font-size:20px;color:var(--navy);letter-spacing:-.3px}
+.plan-overview{margin:0 0 14px;font-size:13.8px;color:#334155;line-height:1.6}
+.plan-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.plan-subcard{background:#f8fbff;border:1px solid #dbe6f0;border-radius:13px;padding:14px 16px}
+.plan-subcard.warn{background:#fff7ed;border-color:#fed7aa}
+.plan-subcard.ok{background:#f0fdfa;border-color:#99e2d8}
+.plan-subcard h4{margin:0 0 8px;font-size:13.5px;color:#0b2f52}
+.plan-subcard.warn h4{color:#9a3412}
+.plan-subcard.ok h4{color:#065f46}
+.plan-subcard ul{margin:0;padding-left:16px;display:grid;gap:5px;font-size:12.6px;color:#334155;line-height:1.48}
+.plan-honest{margin-top:14px;padding:12px 15px;border-left:4px solid #0b2f52;background:#f1f5f9;border-radius:0 11px 11px 0;font-size:12.8px;color:#1e293b;line-height:1.55}
+.plan-honest strong{color:#0b2f52}
+.mod-depth-badge{font-size:10.5px;font-weight:850;letter-spacing:.5px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#ffffff24;border:1px solid #ffffff4a;color:#fff;white-space:nowrap}
+.mod-head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mod-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 6px;padding:12px;border-radius:12px;background:#f6fafd;border:1px solid #dce7f1;font-size:12.4px;color:#334155;line-height:1.45}
+.mod-meta-grid strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#0b4f6c;margin-bottom:2px}
+.mod-topic-hrs{font-size:11.5px;font-weight:750;color:#0f766e;margin:0 0 10px}
+@media(max-width:860px){.plan-cols,.mod-meta-grid{grid-template-columns:1fr}}
+.pr-plan-box{border:1px solid #d5e0ea;border-radius:10px;padding:10px 12px;margin-bottom:10px;break-inside:avoid;font-size:9.6px;line-height:1.4}
+.pr-plan-box h3{margin:0 0 5px;font-size:11.5px;color:#0b2f52}
+.pr-plan-box ul{margin:4px 0 0;padding-left:15px}
+.pr-mod-meta-row{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:5px 0 7px;padding:6px 8px;border-radius:7px;background:#f4f8fb;font-size:9px;color:#334155;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
 @media(max-width:780px){
   .vs-wrap,.next-flow,.tl-grid{grid-template-columns:1fr}
   .vs-badge,.nf-arrow{justify-self:center;transform:rotate(90deg)}
@@ -411,7 +468,10 @@ body.locked main,body.locked footer{visibility:hidden}
       </div>
 
       <div class="track-bar" id="track-bar"></div>
+      <div id="plan-glance"></div>
       <div class="mod-stack" id="mod-stack"></div>
+      <div id="plan-assessment"></div>
+      <div id="plan-summary"></div>
 
       <div class="grad-banner">
         <p>You graduate as the engineer who can take a business problem, design the right LLM/agent approach, and deploy it safely from end to end.</p>
@@ -579,6 +639,7 @@ body.locked main,body.locked footer{visibility:hidden}
 <script src="genai-2m-lessons.js"></script>
 <script src="genai-4m-lessons.js"></script>
 <script src="genai-8m-lessons.js"></script>
+<script src="genai-track-plans.js"></script>
 <script>
 // Exact Curriculum Data (2 Months · 4 Months · 8 Months)
 const MODULES = [
@@ -752,20 +813,36 @@ function renderTrack(key) {
 
   document.getElementById('mod-stack').innerHTML = MODULES.map((m, i) => {
     const sc = t.schedule[i];
+    const plan = window.GENAI_TRACK_PLANS && window.GENAI_TRACK_PLANS[currentTrack];
+    const pm = plan ? plan.modules.find(x => x.id === m.id) : null;
     const callout = m.calloutTitle ? `
       <div class="mod-peft-callout">
         <strong>${esc(m.calloutTitle[currentTrack])}</strong>
         <span>${esc(m.calloutSub)}</span>
       </div>
     ` : '';
+    const depthBadge = pm ? `<span class="mod-depth-badge">${esc(pm.depth)}</span>` : '';
+    const metaStrip = pm ? `
+      <div class="mod-topic-hrs">Planned live allocation: ${esc(pm.topicHours)}</div>
+      <div class="mod-meta-grid">
+        <div><strong>Module Purpose</strong>${esc(pm.purpose)}</div>
+        <div><strong>What Learners Will Be Able To Do</strong>${esc(pm.canDo)}</div>
+        <div><strong>Live Teaching &amp; Practice</strong>${esc(pm.activities)}</div>
+        <div><strong>Deliverable / Checkpoint</strong>${esc(pm.deliverable)}</div>
+      </div>
+    ` : '';
     return `
       <article class="mod-card">
         <div class="mod-tab-head" style="background:linear-gradient(135deg,#081f38,${m.color})">
           <h3>${esc(m.label)} · ${esc(m.title)}</h3>
-          <span class="mod-meta-pill">${esc(sc.weeks)} · ${sc.hours} Hours Live</span>
+          <div class="mod-head-right">
+            ${depthBadge}
+            <span class="mod-meta-pill">${esc(sc.weeks)} · ${sc.hours} Hours Live</span>
+          </div>
         </div>
         <div class="mod-card-body">
           <p class="mod-tagline">${esc(m.tagline)}</p>
+          ${metaStrip}
           <div class="mod-topics">
             ${m.topics.map(tp => {
               const lessonsMap = getTrackLessons(currentTrack);
@@ -807,7 +884,98 @@ function renderTrack(key) {
     `;
   }).join('');
 
-  // Wire click-heading-to-expand/collapse for visual lesson topics (1.1, 1.2)
+  // Render structured Sections A (Glance), C (Assessment & Project Plan), D (Duration-Specific Summary)
+  const plan = window.GENAI_TRACK_PLANS && window.GENAI_TRACK_PLANS[currentTrack];
+  const glanceEl = document.getElementById('plan-glance');
+  const assessEl = document.getElementById('plan-assessment');
+  const sumEl = document.getElementById('plan-summary');
+  if (plan && glanceEl && assessEl && sumEl) {
+    glanceEl.innerHTML = `
+      <div class="plan-box">
+        <span class="plan-eyebrow">A · Programme at a Glance</span>
+        <h3>${esc(plan.title)}</h3>
+        <p class="plan-overview">${esc(plan.overview)}</p>
+        <div class="plan-cols">
+          <div class="plan-subcard">
+            <h4>Duration &amp; Planning Assumptions</h4>
+            <ul>${plan.assumptions.map(a => `<li>${esc(a)}</li>`).join('')}<li><strong>Intended learner level:</strong> ${esc(plan.audience)}</li></ul>
+          </div>
+          <div class="plan-subcard ok">
+            <h4>Overall Learning Outcomes</h4>
+            <ul>${plan.outcomes.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <div class="lab-tbl-wrap" style="margin-top:12px">
+          <table class="lab-tbl">
+            <thead><tr><th>Module</th><th>Weeks</th><th>Live Hours</th><th>Topic Split</th><th>Depth</th></tr></thead>
+            <tbody>
+              ${plan.modules.map(pm => {
+                const modObj = MODULES.find(x => x.id === pm.id);
+                return `<tr><td><strong>${esc(modObj.label)} · ${esc(modObj.title)}</strong></td><td>${esc(pm.weeks)}</td><td><strong>${pm.hours} hrs</strong></td><td>${esc(pm.topicHours)}</td><td>${esc(pm.depth)}</td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:8px;font-size:12px;font-weight:700;color:#065f46">✓ ${esc(plan.scheduleCheck)}</div>
+      </div>
+    `;
+
+    assessEl.innerHTML = `
+      <div class="plan-box" style="margin-top:22px">
+        <span class="plan-eyebrow">C · Assessment &amp; Project Plan</span>
+        <h3>Evidence of Learning, Capstone Scope &amp; Rubric</h3>
+        <div class="plan-cols">
+          <div class="plan-subcard">
+            <h4>Formative Checks</h4>
+            <p style="margin:0;font-size:12.8px;color:#334155;line-height:1.5">${esc(plan.formative)}</p>
+          </div>
+          <div class="plan-subcard ok">
+            <h4>Capstone Scope — ${esc(plan.capstone.label)}</h4>
+            <p style="margin:0;font-size:12.8px;color:#334155;line-height:1.5">${esc(plan.capstone.scope)}</p>
+          </div>
+        </div>
+        <div class="lab-tbl-wrap" style="margin-top:12px">
+          <table class="lab-tbl">
+            <thead><tr><th>Module</th><th>Module-Level Evidence / Deliverable</th></tr></thead>
+            <tbody>
+              ${plan.modules.map(pm => {
+                const modObj = MODULES.find(x => x.id === pm.id);
+                return `<tr><td><strong>${esc(modObj.label)}</strong> (${esc(pm.weeks)})</td><td>${esc(pm.deliverable)}</td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="lab-tbl-wrap" style="margin-top:12px">
+          <table class="lab-tbl">
+            <thead><tr><th>Assessment Criterion</th><th>Weight</th><th>What Reviewers Look For</th></tr></thead>
+            <tbody>
+              ${plan.rubric.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td><strong>${esc(r[1])}</strong></td><td>${esc(r[2])}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    sumEl.innerHTML = `
+      <div class="plan-box">
+        <span class="plan-eyebrow">D · Duration-Specific Summary</span>
+        <h3>Scope Boundaries &amp; Realistic Outcome (${esc(t.label)})</h3>
+        <div class="plan-cols">
+          <div class="plan-subcard ok">
+            <h4>Intentionally Included</h4>
+            <ul>${plan.included.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          </div>
+          <div class="plan-subcard warn">
+            <h4>Reduced, Deferred or Follow-On Study</h4>
+            <ul>${plan.deferred.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <div class="plan-honest"><strong>Honest capability statement:</strong> ${esc(plan.capability)}</div>
+      </div>
+    `;
+  }
+
+  // Wire click-heading-to-expand/collapse for visual lesson topics
   document.querySelectorAll('.topic-toggle').forEach(tgl => {
     tgl.onclick = () => {
       const drw = document.getElementById(tgl.dataset.target);
@@ -858,6 +1026,7 @@ renderTrack('2m');
 
   function buildModulesHtml() {
     const t = TRACKS[currentTrack];
+    const plan = window.GENAI_TRACK_PLANS && window.GENAI_TRACK_PLANS[currentTrack];
     const paceHtml = `
       <div class="pr-pace">
         <div class="pace-bar">
@@ -868,12 +1037,34 @@ renderTrack('2m');
         </div>
       </div>
     `;
+    const planGlancePrint = plan ? `
+      <div class="pr-plan-box">
+        <h3>A. Programme at a Glance — ${esc(plan.title)}</h3>
+        <p style="margin:0 0 5px">${esc(plan.overview)}</p>
+        <p style="margin:0"><strong>Audience:</strong> ${esc(plan.audience)} &nbsp;|&nbsp; <strong>${esc(plan.scheduleCheck)}</strong></p>
+      </div>
+    ` : '';
+    const planEndPrint = plan ? `
+      <div class="pr-plan-box">
+        <h3>C. Assessment &amp; Capstone Plan — ${esc(plan.capstone.label)}</h3>
+        <p style="margin:0 0 4px">${esc(plan.capstone.scope)}</p>
+        <p style="margin:0"><strong>Formative checks:</strong> ${esc(plan.formative)}</p>
+      </div>
+      <div class="pr-plan-box">
+        <h3>D. Duration-Specific Summary</h3>
+        <p style="margin:0 0 4px"><strong>Capability statement:</strong> ${esc(plan.capability)}</p>
+        <p style="margin:0"><strong>Deferred / follow-on:</strong> ${plan.deferred.map(esc).join(' • ')}</p>
+      </div>
+    ` : '';
     return `<h2 class="pr-sec-title">The Curriculum — ${esc(t.subtitle)}</h2>` +
       paceHtml +
+      planGlancePrint +
       MODULES.map((m, i) => {
+        const pm = plan ? plan.modules.find(x => x.id === m.id) : null;
         const callout = m.calloutTitle
           ? `<div class="mod-peft-callout" style="margin:8px 0 4px;padding:7px 11px;-webkit-print-color-adjust:exact;print-color-adjust:exact"><strong>${esc(m.calloutTitle[currentTrack])}</strong> <span>— ${esc(m.calloutSub)}</span></div>`
           : '';
+        const pmMeta = pm ? `<div class="pr-mod-meta-row"><div><strong>Purpose:</strong> ${esc(pm.purpose)}</div><div><strong>Can Do:</strong> ${esc(pm.canDo)}</div><div><strong>Activities:</strong> ${esc(pm.activities)}</div><div><strong>Deliverable:</strong> ${esc(pm.deliverable)}</div></div>` : '';
         const lessonsMap = getTrackLessons(currentTrack);
         const topicsHtml = m.topics.map(tp => {
           const visual = (lessonsMap && lessonsMap[tp.n])
@@ -884,16 +1075,18 @@ renderTrack('2m');
         return `
           <div class="pr-mod${lessonsMap ? ' has-visuals' : ''}">
             <div class="pr-mod-head">
-              <h3>${esc(m.label)} — ${esc(m.title)}</h3>
-              <span class="pr-mod-meta">${esc(t.schedule[i].weeks)} · ${t.schedule[i].hours} hrs live</span>
+              <h3>${esc(m.label)} — ${esc(m.title)}${pm ? ` [${esc(pm.depth)}]` : ''}</h3>
+              <span class="pr-mod-meta">${esc(t.schedule[i].weeks)} · ${t.schedule[i].hours} hrs live${pm ? ` · ${esc(pm.topicHours)}` : ''}</span>
             </div>
             <p class="pr-tag">${esc(m.tagline)}</p>
+            ${pmMeta}
             <ul>${topicsHtml}</ul>
             ${callout}
             <div class="pr-out">↗ ${esc(m.outcome)}</div>
           </div>
         `;
       }).join('') +
+      planEndPrint +
       `<div class="pr-banner">You graduate as the engineer who can take a business problem, design the right LLM/agent approach, and deploy it safely from end to end.<strong>You become the person your team turns to when AI needs to actually work.</strong></div>`;
   }
 
