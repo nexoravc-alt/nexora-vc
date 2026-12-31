@@ -640,6 +640,7 @@ body.locked main,body.locked footer{visibility:hidden}
 <script src="genai-4m-lessons.js"></script>
 <script src="genai-8m-lessons.js"></script>
 <script src="genai-track-plans.js"></script>
+<script src="pdf-lead-gate.js"></script>
 <script>
 // Exact Curriculum Data (2 Months · 4 Months · 8 Months)
 const MODULES = [
@@ -806,7 +807,10 @@ function renderTrack(key) {
   if (tbExportBtn) {
     tbExportBtn.onclick = () => {
       if (typeof window.exportGenAiTrackPdf === 'function') {
-        window.exportGenAiTrackPdf('full');
+        const go = () => window.exportGenAiTrackPdf('full');
+        if (window.NexoraPdfLeadGate) {
+          window.NexoraPdfLeadGate.open({ module: 'Gen AI & Agentic AI Curriculum', track: TRACKS[currentTrack].label + ' (Direct Export)' }, go);
+        } else { go(); }
       }
     };
   }
@@ -1147,8 +1151,16 @@ renderTrack('2m');
 
   window.exportGenAiTrackPdf = runExport;
 
-  document.getElementById('export-pdf-btn').onclick = openModal;
-  document.getElementById('export-pdf-hero').onclick = openModal;
+  function openModalWithLead() {
+    if (window.NexoraPdfLeadGate) {
+      window.NexoraPdfLeadGate.open({ module: 'Gen AI & Agentic AI Curriculum', track: TRACKS[currentTrack].label }, openModal);
+    } else {
+      openModal();
+    }
+  }
+
+  document.getElementById('export-pdf-btn').onclick = openModalWithLead;
+  document.getElementById('export-pdf-hero').onclick = openModalWithLead;
   document.getElementById('pdf-close').onclick = closeModal;
   document.getElementById('pdf-cancel').onclick = closeModal;
   document.getElementById('pdf-confirm').onclick = runExport;

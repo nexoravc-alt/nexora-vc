@@ -470,7 +470,26 @@
       setTimeout(() => window.print(), 60);
     }
 
-    triggerBtns.forEach(b => (b.onclick = openPdfModal));
+    function loadLeadGate(cb) {
+      if (window.NexoraPdfLeadGate) { cb(); return; }
+      const s = document.createElement('script');
+      s.src = 'pdf-lead-gate.js';
+      s.onload = cb;
+      s.onerror = cb;
+      document.head.appendChild(s);
+    }
+
+    function openPdfWithLead() {
+      loadLeadGate(() => {
+        if (window.NexoraPdfLeadGate) {
+          window.NexoraPdfLeadGate.open({ module: pageTitle, track: eyebrow }, () => openPdfModal());
+        } else {
+          openPdfModal();
+        }
+      });
+    }
+
+    triggerBtns.forEach(b => (b.onclick = openPdfWithLead));
     document.getElementById('pdf-close').onclick = closePdfModal;
     document.getElementById('pdf-cancel').onclick = closePdfModal;
     document.getElementById('pdf-confirm').onclick = runPdfExport;

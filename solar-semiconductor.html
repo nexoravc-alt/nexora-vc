@@ -1364,8 +1364,15 @@ selectFc(0);
     setTimeout(() => window.print(), 60);
   }
 
-  document.getElementById('export-pdf-btn').onclick = openModal;
-  document.getElementById('export-pdf-hero').onclick = openModal;
+  function openModalWithLead() {
+    if (window.NexoraPdfLeadGate) {
+      window.NexoraPdfLeadGate.open({ module: 'Solar & Semiconductor — TOPCon Cell Technology', track: 'Program 04' }, openModal);
+    } else {
+      openModal();
+    }
+  }
+  document.getElementById('export-pdf-btn').onclick = openModalWithLead;
+  document.getElementById('export-pdf-hero').onclick = openModalWithLead;
   document.getElementById('pdf-close').onclick = closeModal;
   document.getElementById('pdf-cancel').onclick = closeModal;
   document.getElementById('pdf-confirm').onclick = runExport;
@@ -1380,5 +1387,6 @@ selectFc(0);
   });
 })();
 </script>
+<script src="pdf-lead-gate.js"></script>
 </body>
 </html>

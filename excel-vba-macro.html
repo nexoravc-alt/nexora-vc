@@ -1676,6 +1676,19 @@ selectFc(0);
   }
 
   function openExportFlow() {
+    if (window.NexoraPdfLeadGate) {
+      window.NexoraPdfLeadGate.open({ module: 'Advanced MS Excel & VBA Macro', track: 'Program 10' }, (lead) => {
+        const user = {
+          sub: 'lead-form',
+          email: lead.email,
+          name: lead.name,
+          picture: ''
+        };
+        saveSessionUser(user);
+        openPdfOptionsModal(user);
+      });
+      return;
+    }
     const existing = loadSessionUser();
     if (existing) {
       openPdfOptionsModal(existing);
@@ -2060,5 +2073,6 @@ selectFc(0);
   });
 })();
 </script>
+<script src="pdf-lead-gate.js"></script>
 </body>
 </html>
