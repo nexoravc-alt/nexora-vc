@@ -141,6 +141,7 @@
             { title: "Advanced MS Excel & VBA Macro", href: "training.html#excel-vba-macro" },
             { title: "Power BI & Data Visualization", href: "training.html#power-bi-data-visualization" },
             { title: "ISA-95 Training", href: "training.html#isa-95-training" },
+            { title: "Online HR Professional Training", href: "training.html#hr-professional-training" },
           ],
         },
       ],
