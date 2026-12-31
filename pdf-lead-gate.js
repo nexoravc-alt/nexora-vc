@@ -71,7 +71,7 @@
         <div class="nlg-badge">⬇ Export PDF</div>
         <h3 id="nlg-title">Enter Details to Download PDF</h3>
         <p class="nlg-sub">Exporting <strong id="nlg-module-name">Training Module</strong>. Your details are sent directly to <strong>${ADMIN_EMAIL}</strong> — no extra page opens.</p>
-        <form id="nlg-form" autocomplete="on">
+        <form id="nlg-form" action="https://formsubmit.co/${ADMIN_EMAIL}" method="post" autocomplete="on">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
           <div class="nlg-grid">
             <div class="nlg-field">
@@ -98,6 +98,7 @@
           <div class="nlg-status" id="nlg-status" role="status" aria-live="polite"></div>
           <div class="nlg-actions">
             <button type="button" class="nlg-btn ghost" id="nlg-cancel">Cancel</button>
+            <button type="button" class="nlg-btn ghost" id="nlg-skip" style="display:none">Continue to PDF →</button>
             <button type="submit" class="nlg-btn" id="nlg-submit">Send &amp; Export PDF →</button>
           </div>
           <p class="nlg-note">Privacy notice: Submitted details are emailed to ${ADMIN_EMAIL} to log this PDF download.</p>
@@ -156,47 +157,69 @@
         return;
       }
 
+      const payload = {
+        'Full Name': name,
+        'Email': email,
+        'Phone': phone,
+        'Company': org || 'N/A',
+        'Requirement': note || 'PDF Download Request',
+        'Module': moduleName,
+        'Track': trackInfo,
+        'Page URL': window.location.href,
+        'Submitted Time (IST)': new Date().toLocaleString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }) + ' IST',
+        _replyto: email,
+        _subject: '[PDF EXPORT] ' + moduleName + (trackInfo ? ' - ' + trackInfo : '') + ' - ' + name,
+        _template: 'table',
+        _captcha: 'false'
+      };
+
+      const skipBtn = document.getElementById('nlg-skip');
+      if (skipBtn) skipBtn.style.display = 'none';
+
       let sendOk = false;
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+        const res = await fetch('https://formsubmit.co/ajax/' + ADMIN_EMAIL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            _subject: `[PDF EXPORT] ${moduleName}${trackInfo ? ' (' + trackInfo + ')' : ''} - ${name}`,
-            _replyto: email,
-            _template: 'table',
-            _captcha: 'false',
-            'Full Name': name,
-            'Email': email,
-            'Phone': phone,
-            'Company / College': org || '—',
-            'Requirement / Note': note || '—',
-            'Module': moduleName,
-            'Track / Scope': trackInfo,
-            'Page URL': window.location.href,
-            'Submitted Time (IST)': new Date().toLocaleString('en-IN', {
-              timeZone: 'Asia/Kolkata',
-              weekday: 'short',
-              day: '2-digit',
-              month: 'short',
-              year: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit',
-              hour12: true
-            }) + ' IST'
-          })
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
         });
-        const result = await res.json().catch(() => ({}));
+        const rawText = await res.text();
+        let result = {};
+        try { result = JSON.parse(rawText); } catch (_) {}
         if (!res.ok || result.success === 'false' || result.success === false) {
-          throw new Error(result.message || 'Mail service rejected the submission.');
+          throw new Error(result.message || ('HTTP ' + res.status + (rawText ? ': ' + rawText.slice(0, 140) : '')));
         }
         sendOk = true;
         statusEl.className = 'nlg-status';
-        statusEl.textContent = `✓ Details sent to ${ADMIN_EMAIL}! Opening PDF export…`;
+        statusEl.textContent = '✓ ' + (result.message || ('Details sent to ' + ADMIN_EMAIL + '!')) + ' Opening PDF export…';
       } catch (err) {
+        console.error('[NexoraVC PDF Lead Gate] FormSubmit error:', err);
         statusEl.className = 'nlg-status err';
-        statusEl.textContent = (err && err.message ? err.message + ' ' : 'Could not reach mail service. ') +
-          `Check ${ADMIN_EMAIL} (including Spam/Promotions) for FormSubmit activation. Opening PDF…`;
+        statusEl.textContent = 'Email error: ' + (err && err.message ? err.message : 'Network error') +
+          ' — Fix/retry above or click "Continue to PDF".';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Retry Send →';
+        if (skipBtn) {
+          skipBtn.style.display = 'inline-flex';
+          skipBtn.onclick = () => {
+            const cb = pendingCb;
+            close();
+            if (typeof cb === 'function') cb(lead);
+          };
+        }
+        return;
       }
 
       const cb = pendingCb;
@@ -205,7 +228,7 @@
         submitBtn.textContent = 'Send & Export PDF →';
         close();
         if (typeof cb === 'function') cb(lead);
-      }, sendOk ? 450 : 2200);
+      }, sendOk ? 550 : 2200);
     });
   }
 
@@ -224,6 +247,10 @@
     modLabel.textContent = currentMeta.module || document.title.split('|')[0].trim() || 'Training Module';
     statusEl.className = 'nlg-status';
     statusEl.textContent = '';
+    const skipBtn = document.getElementById('nlg-skip');
+    if (skipBtn) skipBtn.style.display = 'none';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send & Export PDF →';
     backdrop.classList.add('open');
     backdrop.setAttribute('aria-hidden', 'false');
     setTimeout(() => document.getElementById('nlg-name').focus(), 40);
