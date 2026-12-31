@@ -14,12 +14,25 @@
 html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 78% 18%,rgba(16,183,165,.22),transparent 48%),radial-gradient(ellipse at 18% 85%,rgba(14,116,144,.22),transparent 48%),linear-gradient(145deg,#06101c 0%,#0b2036 60%,#083440 100%)}
 a{color:inherit;text-decoration:none}
 
-.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,44px);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(6,16,28,.55);backdrop-filter:blur(10px)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;color:#fff}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center}
-.brand small{display:block;color:var(--cyan);font-size:9.5px;letter-spacing:1.6px;font-weight:600}
-.back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#dbeafe;font-size:13px;font-weight:600;transition:.18s}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(18px,4vw,44px);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(6,16,28,.65);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px;color:#fff;min-width:0}
+.logo{position:relative;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(6,16,28,.4)}
+.logo-tag{display:none;position:absolute;right:-5px;bottom:-4px;padding:1px 4px;border-radius:5px;background:#061526;border:1px solid rgba(100,225,223,.55);color:var(--cyan);font-size:8px;font-weight:800;letter-spacing:.5px;line-height:1.15}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-name{font-size:15px;font-weight:800;letter-spacing:.2px;color:#fff;white-space:nowrap}
+.brand-sub{color:var(--cyan);font-size:9.5px;letter-spacing:1.5px;font-weight:650;text-transform:uppercase;white-space:nowrap;margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.session-pill{display:none;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.32);color:#a7f3d0;font-size:12px;font-weight:700;white-space:nowrap}
+.session-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.75)}
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#dbeafe;font-size:12.5px;font-weight:600;transition:.18s;white-space:nowrap}
 .back-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(100,225,223,.08)}
+.logout-btn{display:none;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e2e8f0;font-size:12.5px;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap}
+.logout-btn:hover{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.45);color:#fecaca}
+
+body.is-authenticated .logo-tag{display:inline-block}
+body.is-authenticated .session-pill,
+body.is-authenticated .logout-btn{display:inline-flex}
+body.is-authenticated .wrap{display:block;align-items:initial;justify-content:initial;padding:30px clamp(18px,4vw,44px) 48px}
 
 .wrap{min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;padding:32px 18px}
 
@@ -48,36 +61,57 @@ a{color:inherit;text-decoration:none}
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .shake{animation:shake .32s ease}
 
-/* Authenticated Dashboard Panel */
-.panel-card{width:min(500px,100%);background:rgba(11,31,51,.9);border:1px solid rgba(100,225,223,.28);border-radius:22px;padding:34px 32px;box-shadow:0 26px 70px rgba(0,0,0,.5);backdrop-filter:blur(12px)}
-.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.panel-head h1{margin:6px 0 4px;font-size:26px;letter-spacing:-.5px;color:#fff}
+/* Authenticated Workspace Layout (Upper-Left Anchored) */
+.panel-card{width:100%;max-width:1240px;margin:0}
+.panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,.09)}
+.panel-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+.panel-head h1{margin:0 0 4px;font-size:24px;letter-spacing:-.4px;color:#fff}
 .panel-head p{margin:0;font-size:13.5px;color:var(--muted)}
-.logout-btn{padding:9px 15px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e2e8f0;font-size:12.5px;font-weight:700;cursor:pointer;transition:.18s}
-.logout-btn:hover{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.45);color:#fecaca}
+.panel-status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:var(--cyan);background:rgba(100,225,223,.1);border:1px solid rgba(100,225,223,.26);padding:6px 12px;border-radius:999px;white-space:nowrap}
 
-.tool-grid{display:grid;grid-template-columns:1fr;gap:14px}
-.tool-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid var(--line);transition:.2s}
-.tool-card:hover{background:rgba(16,183,165,.14);border-color:var(--cyan);transform:translateY(-3px)}
-.tool-ico{width:40px;height:40px;border-radius:11px;background:rgba(100,225,223,.14);border:1px solid rgba(100,225,223,.28);color:var(--cyan);display:grid;place-items:center;font-size:18px;font-weight:800}
-.tool-card h3{margin:2px 0 0;font-size:16px;color:#fff}
-.tool-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45;flex:1}
-.tool-go{font-size:12.5px;font-weight:750;color:var(--cyan);margin-top:4px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,340px));gap:18px;justify-content:start}
+.tool-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:16px;background:rgba(11,31,51,.84);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.32);overflow:hidden;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.tool-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--cyan));opacity:.85}
+.tool-card:hover{background:rgba(14,42,66,.92);border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 22px 48px rgba(0,0,0,.42)}
+.tool-brand{display:flex;align-items:center;gap:14px}
+.tool-ico{position:relative;width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px rgba(6,16,28,.45)}
+.tool-ico-tag{position:absolute;right:-5px;bottom:-4px;padding:1.5px 5px;border-radius:5px;background:#061526;border:1px solid rgba(100,225,223,.55);color:var(--cyan);font-size:8.5px;font-weight:800;letter-spacing:.5px;line-height:1.15}
+.tool-meta{display:flex;flex-direction:column;min-width:0}
+.tool-card h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.2px;color:#fff;line-height:1.2}
+.tool-sub{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-top:3px}
+.tool-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.5;flex:1}
+.tool-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.tool-env{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#9db6ca}
+.tool-env::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px rgba(16,183,165,.75)}
+.tool-go{font-size:12.5px;font-weight:750;color:var(--cyan);white-space:nowrap}
 
-@media(max-width:600px){
+@media(max-width:680px){
+  .topbar{height:auto;min-height:66px;padding:12px 16px;flex-wrap:wrap}
+  .topbar-actions{gap:8px;flex-wrap:wrap}
+  .session-pill{display:none!important}
   .tool-grid{grid-template-columns:1fr}
-  .auth-card,.panel-card{padding:24px 20px}
+  .auth-card{padding:24px 20px}
 }
 </style>
 <script src="ats-config.js"></script>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html">
-    <span class="logo"><img src="assets/nexoravc-logo-mark.svg" alt="" width="26" height="22"></span>
-    <span>NEXORAVC<small>ADMIN PORTAL</small></span>
+  <a class="brand" id="brand-link" href="index.html">
+    <span class="logo">
+      <img src="assets/nexoravc-logo-mark.svg" alt="NexoraVC" width="26" height="22">
+      <span class="logo-tag">ATS</span>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name" id="brand-name">NEXORAVC</span>
+      <span class="brand-sub" id="brand-sub">ADMIN PORTAL</span>
+    </span>
   </a>
-  <a class="back-btn" href="index.html">← Back to Website</a>
+  <div class="topbar-actions">
+    <span class="session-pill" id="session-pill"><span class="session-dot"></span><span id="session-user">Admin</span></span>
+    <a class="back-btn" href="index.html">← Back to Website</a>
+    <button type="button" class="logout-btn" id="logout-btn">🔒 Sign Out</button>
+  </div>
 </header>
 
 <main class="wrap">
@@ -107,22 +141,33 @@ a{color:inherit;text-decoration:none}
   </section>
 
   <!-- Authenticated Panel View -->
-  <section class="panel-card" id="panel-view" style="display:none;">
+  <section class="panel-card" id="panel-view" style="display:none;" aria-label="Admin Workspace">
     <div class="panel-head">
       <div>
-        <div class="badge">✓ Authenticated Session</div>
-        <h1>NexoraVC Admin Control Panel</h1>
-        <p id="welcome-line">Signed in as Administrator. Choose an internal workspace below.</p>
+        <div class="panel-eyebrow">Admin Workspace</div>
+        <h1>Applications</h1>
+        <p id="welcome-line">Signed in as Administrator. Select a module below to launch.</p>
       </div>
-      <button type="button" class="logout-btn" id="logout-btn">🔒 Lock / Sign Out</button>
+      <div class="panel-status">✓ Authenticated Session</div>
     </div>
 
     <div class="tool-grid">
       <a class="tool-card" id="ats-link" href="http://127.0.0.1:3456/" target="_blank" rel="noopener noreferrer">
-        <div class="tool-ico">📋</div>
-        <h3>ATSNexoraVC</h3>
+        <div class="tool-brand">
+          <span class="tool-ico" aria-hidden="true">
+            <img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25">
+            <span class="tool-ico-tag">ATS</span>
+          </span>
+          <div class="tool-meta">
+            <h3>NexoraVC ATS</h3>
+            <span class="tool-sub">Applicant Tracking System</span>
+          </div>
+        </div>
         <p>Applicant tracking pipeline, CV screening, interview scheduling &amp; candidate analytics.</p>
-        <span class="tool-go">Open ATS Workspace ↗</span>
+        <div class="tool-foot">
+          <span class="tool-env" id="ats-env">Local Workspace</span>
+          <span class="tool-go">Open ATS Workspace ↗</span>
+        </div>
       </a>
     </div>
   </section>
@@ -149,9 +194,13 @@ a{color:inherit;text-decoration:none}
 
   const atsBase = ((window.NEXORAVC_ATS_CONFIG && window.NEXORAVC_ATS_CONFIG.apiBaseUrl) || "").trim().replace(/\/+$/, "");
   document.getElementById("ats-link").href = atsBase ? atsBase + "/" : "http://127.0.0.1:3456/";
+  document.getElementById("ats-env").textContent = atsBase ? "Connected Workspace" : "Local Workspace";
 
   const loginView = document.getElementById("login-view");
   const panelView = document.getElementById("panel-view");
+  const brandName = document.getElementById("brand-name");
+  const brandSub = document.getElementById("brand-sub");
+  const sessionUser = document.getElementById("session-user");
   const modeNote = document.getElementById("mode-note");
   const form = document.getElementById("login-form");
   const idInp = document.getElementById("admin-id");
@@ -198,14 +247,21 @@ a{color:inherit;text-decoration:none}
   }
 
   function showPanel(user) {
+    document.body.classList.add("is-authenticated");
+    brandName.textContent = "NexoraVC ATS";
+    brandSub.textContent = "APPLICANT TRACKING SYSTEM";
+    sessionUser.textContent = user || "Admin";
     loginView.style.display = "none";
     panelView.style.display = "block";
     welcomeLine.textContent = user
-      ? `Signed in as ${user}. Choose an internal workspace below.`
-      : "Signed in as Administrator. Choose an internal workspace below.";
+      ? `Signed in as ${user}. Select an internal workspace below to launch.`
+      : "Signed in as Administrator. Select an internal workspace below to launch.";
   }
 
   function showLogin() {
+    document.body.classList.remove("is-authenticated");
+    brandName.textContent = "NEXORAVC";
+    brandSub.textContent = "ADMIN PORTAL";
     panelView.style.display = "none";
     loginView.style.display = "block";
     errEl.textContent = "";
