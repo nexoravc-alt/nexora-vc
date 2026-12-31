@@ -473,7 +473,7 @@
     function loadLeadGate(cb) {
       if (window.NexoraPdfLeadGate) { cb(); return; }
       const s = document.createElement('script');
-      s.src = 'pdf-lead-gate.js';
+      s.src = 'pdf-lead-gate.js?v=2';
       s.onload = cb;
       s.onerror = cb;
       document.head.appendChild(s);

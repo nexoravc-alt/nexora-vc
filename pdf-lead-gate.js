@@ -143,12 +143,27 @@
       const moduleName = currentMeta.module || document.title.split('|')[0].trim() || 'Training Module';
       const trackInfo = currentMeta.track || 'Standard Curriculum';
 
+      if (window.location.protocol === 'file:') {
+        statusEl.className = 'nlg-status err';
+        statusEl.textContent = 'Email sending requires the live website (https://) or a local server (http://) — cannot send from file://. Opening PDF export…';
+        const cb = pendingCb;
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send & Export PDF →';
+          close();
+          if (typeof cb === 'function') cb(lead);
+        }, 1600);
+        return;
+      }
+
+      let sendOk = false;
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ADMIN_EMAIL)}`, {
+        const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            _subject: `PDF Export Request — ${moduleName}${trackInfo ? ' (' + trackInfo + ')' : ''}`,
+            _subject: `[PDF EXPORT] ${moduleName}${trackInfo ? ' (' + trackInfo + ')' : ''} - ${name}`,
+            _replyto: email,
             _template: 'table',
             _captcha: 'false',
             'Full Name': name,
@@ -159,16 +174,29 @@
             'Module': moduleName,
             'Track / Scope': trackInfo,
             'Page URL': window.location.href,
-            'Timestamp': new Date().toISOString()
+            'Submitted Time (IST)': new Date().toLocaleString('en-IN', {
+              timeZone: 'Asia/Kolkata',
+              weekday: 'short',
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: true
+            }) + ' IST'
           })
         });
-        if (!res.ok) throw new Error('Request failed');
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || result.success === 'false' || result.success === false) {
+          throw new Error(result.message || 'Mail service rejected the submission.');
+        }
+        sendOk = true;
         statusEl.className = 'nlg-status';
-        statusEl.textContent = '✓ Details sent! Opening PDF export…';
+        statusEl.textContent = `✓ Details sent to ${ADMIN_EMAIL}! Opening PDF export…`;
       } catch (err) {
-        // Still allow PDF export if network/offline blocks FormSubmit (e.g. file:// preview)
         statusEl.className = 'nlg-status err';
-        statusEl.textContent = 'Could not reach mail service — opening PDF export now.';
+        statusEl.textContent = (err && err.message ? err.message + ' ' : 'Could not reach mail service. ') +
+          `Check ${ADMIN_EMAIL} (including Spam/Promotions) for FormSubmit activation. Opening PDF…`;
       }
 
       const cb = pendingCb;
@@ -177,7 +205,7 @@
         submitBtn.textContent = 'Send & Export PDF →';
         close();
         if (typeof cb === 'function') cb(lead);
-      }, 420);
+      }, sendOk ? 450 : 2200);
     });
   }
 

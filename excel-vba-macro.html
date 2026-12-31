@@ -1566,7 +1566,7 @@ selectFc(0);
       formPayload.Orientation = payloadDetails.orientation || 'portrait';
       formPayload['Code Snippets'] = payloadDetails.includeCode ? 'Included' : 'Hidden';
     }
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(adminEmail)}`, {
+    const res = await fetch(`https://formsubmit.co/ajax/${adminEmail}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(formPayload)
@@ -1872,13 +1872,15 @@ selectFc(0);
       projects: 'Capstone_Projects'
     }[scope];
 
-    // Non-blocking admin alert with selected PDF export details
-    notifyAdmin('export', user, {
-      scope,
-      scopeLabel: scopeLabelMap[scope],
-      orientation,
-      includeCode
-    }).catch(() => {});
+    // Non-blocking admin alert with selected PDF export details (skip if lead form already notified)
+    if (user.sub !== 'lead-form') {
+      notifyAdmin('export', user, {
+        scope,
+        scopeLabel: scopeLabelMap[scope],
+        orientation,
+        includeCode
+      }).catch(() => {});
+    }
 
     printRoot.innerHTML = buildPrintHtml(scope, includeCode, user);
     savedTitle = document.title;
@@ -2073,6 +2075,6 @@ selectFc(0);
   });
 })();
 </script>
-<script src="pdf-lead-gate.js"></script>
+<script src="pdf-lead-gate.js?v=2"></script>
 </body>
 </html>
