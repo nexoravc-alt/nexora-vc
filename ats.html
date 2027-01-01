@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NexoraVC ATS | Applicant Tracking System</title>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+:root{
+  --bg:#06101c;--navy:#081524;--panel:rgba(11,31,51,.88);
+  --teal:#10b7a5;--cyan:#64e1df;--emerald:#10b981;--sky:#38bdf8;
+  --amber:#fbbf24;--violet:#a78bfa;--red:#f87171;
+  --text:#f1f5f9;--muted:#9db6ca;--line:rgba(100,225,223,.24);--line-soft:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 78% 12%,rgba(16,183,165,.2),transparent 46%),radial-gradient(ellipse at 14% 86%,rgba(14,116,144,.22),transparent 48%),linear-gradient(145deg,#06101c 0%,#0b2036 60%,#083440 100%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+select option{background:#0b1f33;color:#f1f5f9}
+
+/* Topbar */
+.topbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px clamp(16px,3vw,38px);border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.75);backdrop-filter:blur(12px);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{position:relative;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(6,16,28,.4)}
+.logo-tag{position:absolute;right:-6px;bottom:-4px;padding:1px 4px;border-radius:5px;background:#061526;border:1px solid rgba(100,225,223,.62);color:var(--cyan);font-size:8px;font-weight:800;letter-spacing:.45px;line-height:1.15}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:15px;font-weight:800;color:#fff;white-space:nowrap}
+.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--cyan);margin-top:2px;white-space:nowrap}
+.suite-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.suite-link{padding:7px 11px;border-radius:9px;font-size:12px;font-weight:650;color:#cbd5e1;border:1px solid transparent;transition:.16s;white-space:nowrap}
+.suite-link:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
+.suite-link.active{background:rgba(16,183,165,.18);border-color:rgba(100,225,223,.45);color:var(--cyan)}
+.session-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.3);color:#a7f3d0;font-size:11.5px;font-weight:700}
+.session-pill.is-preview{background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.32);color:#fde68a}
+.session-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* Shell */
+.wrap{max-width:1460px;margin:0 auto;padding:22px clamp(16px,3vw,38px) 52px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.page-head h1{margin:0 0 3px;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.4px}
+.page-head p{margin:0;font-size:13.5px;color:var(--muted)}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e2e8f0;font-size:12.5px;font-weight:700;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--cyan);color:#fff;background:rgba(100,225,223,.12)}
+.btn-primary{border:none;background:linear-gradient(135deg,#10b7a5,#0e7490);color:#042028;box-shadow:0 8px 20px rgba(16,183,165,.25)}
+.btn-primary:hover{filter:brightness(1.08);color:#02161c}
+.btn-danger{border-color:rgba(248,113,113,.38);background:rgba(239,68,68,.12);color:#fecaca}
+.btn-danger:hover{background:rgba(239,68,68,.24)}
+.btn-sm{padding:5px 10px;font-size:11.5px;border-radius:8px}
+
+/* KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.kpi-label{font-size:10.5px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.kpi-val{font-size:26px;font-weight:800;color:#fff;margin-top:4px;letter-spacing:-.4px}
+.kpi-sub{font-size:11.5px;color:var(--cyan);margin-top:2px}
+.kpi.green .kpi-sub{color:#6ee7b7}
+.kpi.amber .kpi-sub{color:#fde68a}
+.kpi.violet .kpi-sub{color:#c4b5fd}
+
+/* Controls */
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tabs{display:inline-flex;background:rgba(6,16,28,.72);border:1px solid var(--line-soft);border-radius:11px;padding:4px;gap:4px;flex-wrap:wrap}
+.tab-btn{padding:8px 14px;border-radius:8px;border:none;background:transparent;color:#cbd5e1;font-size:12.5px;font-weight:700;transition:.15s;white-space:nowrap}
+.tab-btn.active{background:rgba(16,183,165,.2);color:var(--cyan);border:1px solid rgba(100,225,223,.35)}
+.filter-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.input,.select,.textarea{padding:8px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(6,16,28,.82);font-size:12.5px;outline:none}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(100,225,223,.2)}
+.textarea{width:100%;resize:vertical;min-height:76px;line-height:1.45}
+
+/* Kanban */
+.board{display:grid;grid-template-columns:repeat(6,minmax(225px,1fr));gap:12px;overflow-x:auto;padding-bottom:12px;align-items:start}
+.col{background:rgba(6,16,28,.5);border:1px solid var(--line-soft);border-radius:14px;display:flex;flex-direction:column;min-height:360px;transition:.15s}
+.col.drag-over{border-color:var(--cyan);background:rgba(16,183,165,.09)}
+.col-head{padding:11px 13px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;position:relative}
+.col-head::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:14px 14px 0 0;background:var(--col-c,var(--cyan))}
+.col-title{font-size:11.5px;font-weight:800;letter-spacing:.45px;text-transform:uppercase;color:#fff}
+.col-count{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--col-c,var(--cyan))}
+.col-body{padding:10px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cand-card{background:var(--panel);border:1px solid rgba(255,255,255,.11);border-radius:11px;padding:11px 12px;cursor:grab;transition:.14s;display:flex;flex-direction:column;gap:7px}
+.cand-card:hover{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.32)}
+.cand-card.dragging{opacity:.4}
+.cc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.cc-name{font-size:13.5px;font-weight:750;color:#fff;line-height:1.25}
+.star-btn{background:none;border:none;color:#475569;font-size:14px;padding:0;line-height:1}
+.star-btn.on{color:#fbbf24}
+.score-pill{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.sc-hi{background:rgba(16,185,129,.16);border-color:rgba(110,231,183,.38);color:#6ee7b7}
+.sc-mid{background:rgba(245,158,11,.15);border-color:rgba(251,191,36,.35);color:#fde68a}
+.sc-lo{background:rgba(239,68,68,.15);border-color:rgba(248,113,113,.35);color:#fca5a5}
+.cc-role{font-size:11.5px;color:#7dd3fc;font-weight:600;line-height:1.3}
+.cc-meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.cc-tags{display:flex;gap:4px;flex-wrap:wrap}
+.mini-tag{font-size:10px;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.07);color:#cbd5e1}
+.cc-iv{font-size:10.5px;padding:4px 7px;border-radius:6px;background:rgba(139,92,246,.16);border:1px solid rgba(167,139,250,.32);color:#ddd6fe;font-weight:650}
+.col-empty{text-align:center;font-size:11.5px;color:#64748b;padding:22px 8px}
+
+/* Panels & Tables */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.table-wrap{overflow-x:auto}
+table.data-table{width:100%;border-collapse:collapse;font-size:12.5px}
+table.data-table th{text-align:left;padding:11px 14px;font-size:10.5px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);background:rgba(6,16,28,.48);border-bottom:1px solid var(--line-soft);white-space:nowrap}
+table.data-table td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+table.data-table tr:hover td{background:rgba(255,255,255,.03)}
+.st-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;white-space:nowrap}
+.st-applied{background:rgba(56,189,248,.16);color:#7dd3fc}
+.st-screening{background:rgba(245,158,11,.16);color:#fde68a}
+.st-shortlisted{background:rgba(139,92,246,.2);color:#ddd6fe}
+.st-interview{background:rgba(99,102,241,.22);color:#c7d2fe}
+.st-hired,.st-open,.st-completed{background:rgba(16,185,129,.2);color:#6ee7b7}
+.st-rejected,.st-noshow{background:rgba(239,68,68,.18);color:#fca5a5}
+.st-paused,.st-scheduled{background:rgba(245,158,11,.18);color:#fde68a}
+.st-closed{background:rgba(148,163,184,.18);color:#cbd5e1}
+
+/* Jobs */
+.jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.job-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.job-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.job-card h3{margin:0;font-size:15.5px;color:#fff;line-height:1.3}
+.job-meta{font-size:12px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap}
+.job-stats{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12px;flex-wrap:wrap}
+
+/* Slide-over Drawer */
+.drawer-bg{position:fixed;inset:0;background:rgba(3,9,18,.74);backdrop-filter:blur(5px);display:none;justify-content:flex-end;z-index:60}
+.drawer-bg.open{display:flex}
+.drawer{width:min(600px,100%);height:100%;background:#0a1c30;border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.55)}
+.dr-head{padding:18px 20px;border-bottom:1px solid var(--line-soft);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:rgba(6,16,28,.5)}
+.dr-avatar{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#2563eb);display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;flex-shrink:0}
+.dr-tabs{display:flex;gap:4px;padding:10px 20px 0;border-bottom:1px solid var(--line-soft);overflow-x:auto}
+.dr-tab{padding:8px 12px;border:none;background:none;color:var(--muted);font-size:12.5px;font-weight:700;border-bottom:2px solid transparent;white-space:nowrap}
+.dr-tab.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+.dr-body{padding:18px 20px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+.dr-foot{padding:12px 20px;border-top:1px solid var(--line-soft);display:flex;gap:8px;align-items:center;background:rgba(6,16,28,.5)}
+
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:rgba(6,16,28,.48);border:1px solid var(--line-soft);border-radius:12px;padding:12px}
+.dg-item label{display:block;font-size:10px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:#7f9bb2}
+.dg-item span,.dg-item a{display:block;font-size:12.5px;color:#e2e8f0;margin-top:2px;word-break:break-word}
+.dg-item a:hover{color:var(--cyan)}
+.sub-box{border:1px solid var(--line-soft);border-radius:12px;padding:13px;background:rgba(6,16,28,.35)}
+.sub-box h4{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--cyan)}
+.cv-view{background:rgba(6,16,28,.65);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.55;max-height:240px;overflow-y:auto;white-space:pre-wrap;color:#dbeafe}
+mark.kw{background:rgba(16,185,129,.28);color:#a7f3d0;padding:1px 3px;border-radius:4px;font-weight:700}
+
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12.5px}
+.score-row:last-child{border-bottom:none}
+.rating-dots{display:flex;gap:4px}
+.r-dot{width:26px;height:26px;border-radius:7px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#cbd5e1;font-size:11.5px;font-weight:700}
+.r-dot.on{background:var(--teal);border-color:var(--cyan);color:#042028}
+
+.note-list{display:flex;flex-direction:column;gap:7px;max-height:180px;overflow-y:auto;margin-bottom:8px}
+.note-item{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:12px}
+.note-item small{display:block;color:#7f9bb2;font-size:10.5px;margin-top:3px}
+
+/* Modal */
+.backdrop{position:fixed;inset:0;background:rgba(3,9,18,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:70}
+.backdrop.open{display:flex}
+.modal{width:min(680px,100%);max-height:92vh;overflow-y:auto;background:#0b1f33;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 28px 80px rgba(0,0,0,.6)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.modal-head h2{margin:0;font-size:19px}
+.modal-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.close-x{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cbd5e1;width:32px;height:32px;border-radius:8px;font-size:18px;flex-shrink:0}
+.close-x:hover{color:#fff;border-color:var(--red)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:11.5px;font-weight:650;color:#cbd5e1}
+.field .input,.field .select{width:100%}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);flex-wrap:wrap}
+
+.toast{position:fixed;bottom:22px;right:22px;padding:11px 16px;border-radius:10px;background:#0f2b44;border:1px solid var(--cyan);color:#fff;font-size:13px;font-weight:650;box-shadow:0 16px 36px rgba(0,0,0,.45);transform:translateY(16px);opacity:0;pointer-events:none;transition:.2s;z-index:90}
+.toast.show{transform:translateY(0);opacity:1}
+.empty-msg{padding:36px 20px;text-align:center;color:var(--muted);font-size:13px}
+
+@media(max-width:1100px){
+  .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid,.detail-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="admin.html">
+    <span class="logo">
+      <img src="assets/nexoravc-logo-mark.svg" alt="NexoraVC" width="26" height="22">
+      <span class="logo-tag">ATS</span>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">NexoraVC ATS</span>
+      <span class="brand-sub">Applicant Tracking System</span>
+    </span>
+  </a>
+  <nav class="suite-nav" aria-label="Workspace navigation">
+    <a class="suite-link" href="admin.html">← Admin Hub</a>
+    <a class="suite-link active" href="ats.html">ATS</a>
+    <a class="suite-link" href="hrms.html">HRMS</a>
+    <a class="suite-link" href="employee-portal.html">Employee</a>
+    <a class="suite-link" href="talent-acquisition.html">Talent Acq.</a>
+    <a class="suite-link" href="client-onboarding.html">Onboarding</a>
+    <a class="suite-link" href="invoice.html">Invoice</a>
+    <a class="suite-link" href="quotation.html">Quotation</a>
+    <span class="session-pill is-preview" id="session-pill"><span class="session-dot"></span><span id="session-label">Local Workspace</span></span>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow">Talent Acquisition</div>
+      <h1>Applicant Tracking System</h1>
+      <p>Track candidates, auto-score CVs, manage interviews, send email templates, and publish open NexoraVC roles — all inside your website.</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="btn" id="btn-export-csv">↓ Export CSV</button>
+      <button type="button" class="btn" id="btn-backup-json">↓ Backup JSON</button>
+      <button type="button" class="btn" id="btn-reset-demo">Reset Samples</button>
+      <button type="button" class="btn" id="btn-paste-cv">Paste CV</button>
+      <button type="button" class="btn" id="btn-new-job">+ Add Role</button>
+      <button type="button" class="btn btn-primary" id="btn-new-cand">+ Add Candidate</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="ATS metrics">
+    <div class="kpi"><div class="kpi-label">Total Applicants</div><div class="kpi-val" id="k-total">0</div><div class="kpi-sub" id="k-avg">Avg match: 0%</div></div>
+    <div class="kpi"><div class="kpi-label">Active Pipeline</div><div class="kpi-val" id="k-active">0</div><div class="kpi-sub">In review &amp; stages</div></div>
+    <div class="kpi violet"><div class="kpi-label">Interviews</div><div class="kpi-val" id="k-interviews">0</div><div class="kpi-sub" id="k-iv-sub">Scheduled</div></div>
+    <div class="kpi green"><div class="kpi-label">Offer / Hired</div><div class="kpi-val" id="k-hired">0</div><div class="kpi-sub" id="k-star-sub">0 starred</div></div>
+    <div class="kpi amber"><div class="kpi-label">Open Roles</div><div class="kpi-val" id="k-jobs">0</div><div class="kpi-sub">Hiring positions</div></div>
+  </section>
+
+  <div class="nav-row">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="pipeline">Pipeline Board</button>
+      <button type="button" class="tab-btn" data-tab="table">Candidates (<span id="tab-cand-count">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="interviews">Interviews (<span id="tab-iv-count">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="jobs">Open Roles (<span id="tab-job-count">0</span>)</button>
+    </div>
+    <div class="filter-row">
+      <input class="input" type="search" id="search-input" placeholder="Search name, skill, college, role…" style="min-width:220px" />
+      <select class="select" id="role-filter"><option value="all">All Roles</option></select>
+      <select class="select" id="stage-filter"><option value="all">All Stages</option></select>
+      <button type="button" class="btn btn-sm" id="btn-star-filter" title="Show starred candidates only">☆ Starred</button>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <section id="tab-pipeline"><div class="board" id="kanban-board"></div></section>
+
+  <!-- TABLE -->
+  <section id="tab-table" style="display:none">
+    <div class="panel">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>★</th>
+              <th>Candidate</th>
+              <th>Role</th>
+              <th>Location / Source</th>
+              <th>Match</th>
+              <th>Stage</th>
+              <th>Interview</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="cand-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERVIEWS -->
+  <section id="tab-interviews" style="display:none">
+    <div class="panel">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Candidate</th>
+              <th>Role</th>
+              <th>Round / Mode</th>
+              <th>Interviewer</th>
+              <th>Status</th>
+              <th>Link / Actions</th>
+            </tr>
+          </thead>
+          <tbody id="iv-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN ROLES -->
+  <section id="tab-jobs" style="display:none">
+    <div class="jobs-grid" id="jobs-grid"></div>
+  </section>
+</main>
+
+<!-- CANDIDATE DRAWER -->
+<div class="drawer-bg" id="drawer-bg">
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true"></aside>
+</div>
+
+<!-- PASTE CV MODAL -->
+<div class="backdrop" id="paste-modal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-head">
+      <div><h2>Paste CV / Email Application</h2><p>Auto-extracts name, email, phone, LinkedIn, skills &amp; match score.</p></div>
+      <button type="button" class="close-x" id="paste-close">×</button>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="p-role">Target Role</label><select class="select" id="p-role"></select></div>
+      <div class="field">
+        <label for="p-source">Source</label>
+        <select class="select" id="p-source">
+          <option>Career Page</option>
+          <option>Email (nexoravc@gmail.com)</option>
+          <option>LinkedIn</option>
+          <option>Referral</option>
+          <option>Campus</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="p-text">Paste CV or Email Body</label>
+        <textarea class="textarea" id="p-text" style="min-height:170px" placeholder="Paste resume text or application email here…"></textarea>
+      </div>
+      <div class="field full" id="p-preview" style="display:none"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="paste-cancel">Cancel</button>
+      <button type="button" class="btn" id="btn-analyze-cv">Preview Extraction</button>
+      <button type="button" class="btn btn-primary" id="btn-save-parsed">Save &amp; Score Candidate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT CANDIDATE MODAL -->
+<div class="backdrop" id="cand-modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2 id="cand-modal-title">Add Candidate</h2><p>Record applicant details, CV text, match score, and interview schedule.</p></div>
+      <button type="button" class="close-x" id="cand-close">×</button>
+    </div>
+    <form id="cand-form">
+      <input type="hidden" id="c-id" />
+      <div class="form-grid">
+        <div class="field"><label for="c-name">Full Name *</label><input class="input" id="c-name" required placeholder="Full name" /></div>
+        <div class="field"><label for="c-email">Email *</label><input class="input" type="email" id="c-email" required placeholder="candidate@email.com" /></div>
+        <div class="field"><label for="c-phone">Phone / WhatsApp</label><input class="input" id="c-phone" placeholder="+91 98XXXXXXXX" /></div>
+        <div class="field"><label for="c-role">Applied Role *</label><select class="select" id="c-role" required></select></div>
+        <div class="field"><label for="c-stage">Stage</label><select class="select" id="c-stage"></select></div>
+        <div class="field"><label for="c-exp">Experience</label><input class="input" id="c-exp" placeholder="e.g., 2 yrs / Fresher" /></div>
+        <div class="field"><label for="c-location">Location</label><input class="input" id="c-location" placeholder="e.g., Noida / Remote" /></div>
+        <div class="field"><label for="c-company">College / Current Company</label><input class="input" id="c-company" /></div>
+        <div class="field">
+          <label for="c-source">Source</label>
+          <select class="select" id="c-source">
+            <option>Career Page</option>
+            <option>LinkedIn</option>
+            <option>Email (nexoravc@gmail.com)</option>
+            <option>Referral</option>
+            <option>Campus</option>
+            <option>Direct</option>
+          </select>
+        </div>
+        <div class="field"><label for="c-linkedin">LinkedIn URL</label><input class="input" id="c-linkedin" placeholder="https://www.linkedin.com/in/..." /></div>
+        <div class="field full"><label for="c-skills">Skills (comma separated)</label><input class="input" id="c-skills" placeholder="e.g., Excel, Google Sheets, Lead Generation, LinkedIn" /></div>
+        <div class="field full">
+          <label for="c-resume-name">CV Filename (auto-reads .txt/.md files)</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input class="input" id="c-resume-name" placeholder="Resume.pdf" />
+            <input type="file" id="c-resume-file" accept=".pdf,.doc,.docx,.txt,.md" hidden />
+            <button type="button" class="btn btn-sm" id="btn-pick-cv">Browse</button>
+          </div>
+        </div>
+        <div class="field full"><label for="c-cv-text">Resume / Summary Text (used for live keyword scoring)</label><textarea class="textarea" id="c-cv-text" placeholder="Key experience, projects, tools, notice period…"></textarea></div>
+        <div class="field"><label for="c-iv-date">Interview Date &amp; Time</label><input class="input" type="datetime-local" id="c-iv-date" /></div>
+        <div class="field"><label for="c-iv-round">Round / Mode</label><input class="input" id="c-iv-round" placeholder="e.g., Screening · Google Meet" /></div>
+        <div class="field"><label for="c-iv-owner">Interviewer</label><input class="input" id="c-iv-owner" placeholder="e.g., Priya" /></div>
+        <div class="field"><label for="c-iv-link">Meeting Link</label><input class="input" id="c-iv-link" placeholder="https://meet.google.com/..." /></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="cand-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Candidate</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ADD/EDIT ROLE MODAL -->
+<div class="backdrop" id="job-modal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-head">
+      <div><h2 id="job-modal-title">Add Open Role</h2><p>Keywords power automatic CV match scoring for this position.</p></div>
+      <button type="button" class="close-x" id="job-close">×</button>
+    </div>
+    <form id="job-form">
+      <input type="hidden" id="j-id" />
+      <div class="form-grid">
+        <div class="field full"><label for="j-title">Role Title *</label><input class="input" id="j-title" required placeholder="e.g., SCADA / MES Engineer" /></div>
+        <div class="field"><label for="j-dept">Department</label><input class="input" id="j-dept" placeholder="Engineering / Sales / HR" /></div>
+        <div class="field">
+          <label for="j-mode">Work Mode</label>
+          <select class="select" id="j-mode">
+            <option>Remote (Work from Home)</option>
+            <option>Hybrid · Noida</option>
+            <option>On-site · Noida</option>
+            <option>Field / Client Site</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="j-status">Status</label>
+          <select class="select" id="j-status">
+            <option value="open">Open</option>
+            <option value="paused">Paused</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div class="field"><label for="j-openings">Openings</label><input class="input" type="number" min="1" id="j-openings" value="1" /></div>
+        <div class="field full"><label for="j-keywords">Scoring Keywords (comma separated)</label><input class="input" id="j-keywords" placeholder="e.g., mes, plc, scada, python, sql, opc-ua" /></div>
+        <div class="field full"><label for="j-summary">Role Summary / JD Snippet</label><textarea class="textarea" id="j-summary" placeholder="Short description used when copying the job post…"></textarea></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="job-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Role</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const CAND_KEY = "nexoravc_web_ats_candidates_v1";
+  const JOBS_KEY = "nexoravc_web_ats_jobs_v1";
+
+  const STAGES = [
+    { id: "applied", label: "Applied", color: "#38bdf8", cls: "st-applied" },
+    { id: "screening", label: "Screening", color: "#fbbf24", cls: "st-screening" },
+    { id: "shortlisted", label: "Shortlisted", color: "#a78bfa", cls: "st-shortlisted" },
+    { id: "interview", label: "Interview", color: "#818cf8", cls: "st-interview" },
+    { id: "hired", label: "Offer / Hired", color: "#34d399", cls: "st-hired" },
+    { id: "rejected", label: "Rejected", color: "#f87171", cls: "st-rejected" }
+  ];
+
+  const RUBRIC_CRITERIA = [
+    { key: "comm", label: "Communication & Articulation" },
+    { key: "domain", label: "Role & Technical Fit" },
+    { key: "execution", label: "Execution & Tools Fluency" },
+    { key: "problem", label: "Research / Problem Solving" },
+    { key: "culture", label: "Ownership & Coachability" }
+  ];
+
+  const EMAIL_TEMPLATES = [
+    {
+      name: "Application Received",
+      subject: "Application Received — {{role}} at NexoraVC",
+      body: "Hi {{name}},\n\nThank you for applying for the {{role}} role at NexoraVC.\n\nWe have received your application and our team will review it shortly.\n\nRegards,\nHiring Team, NexoraVC\nnexoravc@gmail.com"
+    },
+    {
+      name: "Shortlist Invite",
+      subject: "Shortlisted — {{role}} at NexoraVC",
+      body: "Hi {{name}},\n\nCongratulations! You have been shortlisted for the {{role}} position at NexoraVC. Please reply with your availability for a quick screening call.\n\nRegards,\nHiring Team, NexoraVC"
+    },
+    {
+      name: "Interview Invitation",
+      subject: "Interview Invitation — {{role}} | NexoraVC",
+      body: "Hi {{name}},\n\nWe would like to invite you for an interview for the {{role}} role at NexoraVC.\n{{iv_line}}\nPlease reply to confirm your availability.\n\nRegards,\nHiring Team, NexoraVC"
+    },
+    {
+      name: "Offer Letter",
+      subject: "Offer — {{role}} | NexoraVC",
+      body: "Hi {{name}},\n\nWe are pleased to offer you the {{role}} position at NexoraVC. Please reply to confirm your acceptance and earliest joining date.\n\nRegards,\nHiring Team, NexoraVC"
+    },
+    {
+      name: "Application Update",
+      subject: "Update on your {{role}} application — NexoraVC",
+      body: "Hi {{name}},\n\nThank you for your interest in the {{role}} role at NexoraVC. We won't be moving forward at this stage, and we wish you the very best in your career.\n\nRegards,\nHiring Team, NexoraVC"
+    }
+  ];
+
+  function uid(p) {
+    return (p || "id") + "_" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function safeUrl(u) {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+  function initials(name) {
+    return String(name || "?").trim().split(/\s+/).slice(0, 2).map(x => x[0] || "").join("").toUpperCase() || "?";
+  }
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2500);
+  }
+  function readJSON(k, fb) {
+    try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; }
+  }
+  function nowStamp() {
+    return new Date().toISOString().slice(0, 16).replace("T", " ");
+  }
+  function fmtDT(v) {
+    return v ? v.replace("T", " · ") : "—";
+  }
+  function stageInfo(id) {
+    return STAGES.find(s => s.id === id) || STAGES[0];
+  }
+  function scoreCls(s) {
+    const n = Number(s) || 0;
+    return n >= 75 ? "sc-hi" : n >= 45 ? "sc-mid" : "sc-lo";
+  }
+
+  function defaultJobs() {
+    return [
+      {
+        id: "bd-intern",
+        title: "Business Development Intern",
+        dept: "Sales & Growth",
+        mode: "Remote (Work from Home)",
+        status: "open",
+        openings: 2,
+        keywords: ["lead generation", "business development", "sales", "linkedin", "excel", "google sheets", "outreach", "research", "follow-up", "communication", "proposal", "startup", "college"],
+        summary: "Support website development and technical training growth through lead generation, research, LinkedIn/email outreach, and daily tracker follow-ups."
+      },
+      {
+        id: "auto-eng",
+        title: "Industrial Automation & Field Engineer",
+        dept: "Automation",
+        mode: "Field / Client Site",
+        status: "open",
+        openings: 3,
+        keywords: ["plc", "scada", "hmi", "siemens", "allen bradley", "commissioning", "opc-ua", "profinet", "modbus", "ignition", "automation", "troubleshooting"],
+        summary: "Design, integrate, commission, and support PLC/SCADA automation systems across industrial client sites."
+      },
+      {
+        id: "mes-dev",
+        title: "Enterprise Software / MES / AI Developer",
+        dept: "Software",
+        mode: "Hybrid · Noida",
+        status: "open",
+        openings: 2,
+        keywords: ["mes", "isa-95", "javascript", "node.js", "python", "sql", "react", "api", "mqtt", "opc-ua", "ai", "rag", "llm"],
+        summary: "Build connected manufacturing execution applications, integrations, dashboards, and AI-assisted workflows."
+      },
+      {
+        id: "opex-eng",
+        title: "Operational Excellence / Robotics Engineer",
+        dept: "Operations",
+        mode: "On-site · Noida",
+        status: "open",
+        openings: 1,
+        keywords: ["robotics", "fanuc", "abb", "oee", "lean", "six sigma", "kaizen", "cycle time", "quality", "manufacturing"],
+        summary: "Drive line efficiency, robotic cell optimization, OEE improvements, and lean manufacturing transformation."
+      },
+      {
+        id: "ta-spec",
+        title: "Talent Acquisition & Training Specialist",
+        dept: "HR & Training",
+        mode: "Hybrid · Noida",
+        status: "open",
+        openings: 1,
+        keywords: ["recruitment", "hiring", "sourcing", "linkedin", "screening", "onboarding", "hrms", "training", "interview", "campus"],
+        summary: "Own end-to-end technical hiring, screening pipelines, campus drives, and internal training coordination."
+      }
+    ];
+  }
+
+  function scoreCandidate(cand, job) {
+    const kws = (job && Array.isArray(job.keywords) && job.keywords.length) ? job.keywords : [];
+    if (!kws.length) return { score: 0, matched: [], missing: [] };
+    const corpus = [
+      cand.cvText || "",
+      (cand.skills || []).join(" "),
+      cand.company || "",
+      cand.exp || ""
+    ].join(" ").toLowerCase();
+    const matched = [];
+    const missing = [];
+    kws.forEach(kw => {
+      const clean = kw.trim();
+      if (!clean) return;
+      const rx = new RegExp(`(^|[^a-z0-9])${clean.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[^a-z0-9]|$)`, "i");
+      if (rx.test(corpus)) matched.push(clean);
+      else missing.push(clean);
+    });
+    const target = Math.max(1, Math.min(kws.length, 6));
+    const score = corpus.trim() ? Math.min(100, Math.round((matched.length / target) * 100)) : 0;
+    return { score, matched, missing };
+  }
+
+  function highlightKw(text, kws) {
+    let out = esc(text || "");
+    const sorted = [...new Set((kws || []).filter(Boolean))].sort((a, b) => b.length - a.length);
+    if (!sorted.length) return out;
+    const rx = new RegExp(`(^|[^A-Za-z0-9])(${sorted.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?=[^A-Za-z0-9]|$)`, "gi");
+    return out.replace(rx, '$1<mark class="kw">$2</mark>');
+  }
+
+  function parseRawCv(raw) {
+    const text = String(raw || "").trim();
+    const email = (text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/) || [""])[0];
+    const phone = (text.match(/(?:\+?\d[\d\s\-()]{8,15}\d)/) || [""])[0].trim();
+    const linkedin = (text.match(/https?:\/\/(?:www\.)?linkedin\.com\/in\/[^\s)>,;]+/i) || [""])[0];
+    const firstLine = text.split(/\r?\n/).map(l => l.trim()).find(l => l.length > 2 && l.length < 48 && !/@/.test(l)) || "New Applicant";
+    const name = firstLine.replace(/^(name|from|candidate)\s*[:\-]\s*/i, "").trim();
+    return { name, email, phone, linkedin, cvText: text };
+  }
+
+  function defaultCandidates(jobList) {
+    const make = (obj) => {
+      const job = jobList.find(j => j.title === obj.role);
+      const sc = scoreCandidate(obj, job);
+      return {
+        id: uid("cnd"),
+        starred: false,
+        scorecard: {},
+        recommendation: "",
+        ivStatus: obj.ivDate ? "scheduled" : "",
+        notes: [],
+        appliedAt: new Date().toISOString().slice(0, 10),
+        isSample: true,
+        ...obj,
+        score: sc.score,
+        matched: sc.matched,
+        missing: sc.missing
+      };
+    };
+    return [
+      make({
+        name: "Riya Sharma (Sample)",
+        email: "riya.sample@example.com",
+        phone: "+91 98100 11223",
+        role: "Business Development Intern",
+        stage: "shortlisted",
+        starred: true,
+        exp: "Fresher",
+        location: "Noida",
+        company: "Galgotias University",
+        source: "Career Page",
+        linkedin: "https://www.linkedin.com/",
+        skills: ["Lead Generation", "LinkedIn", "Google Sheets", "Excel", "Research"],
+        resumeName: "Riya_Sharma_Sample.pdf",
+        cvText: "Final year BBA student focused on business development, startup research, lead generation, LinkedIn outreach, Excel and Google Sheets trackers, and strong communication.",
+        ivDate: "2027-01-04T15:00",
+        ivRound: "Intro Screening · Google Meet",
+        ivOwner: "Priya",
+        ivLink: "https://meet.google.com/",
+        notes: [{ text: "Sample record — edit or click Reset/Delete anytime.", at: nowStamp() }],
+        recommendation: "Hire"
+      }),
+      make({
+        name: "Arjun Mehta (Sample)",
+        email: "arjun.sample@example.com",
+        phone: "+91 98211 44556",
+        role: "Enterprise Software / MES / AI Developer",
+        stage: "interview",
+        starred: true,
+        exp: "3 yrs",
+        location: "Hybrid · Noida",
+        company: "SmartPlant Tech",
+        source: "LinkedIn",
+        linkedin: "",
+        skills: ["MES", "Node.js", "Python", "SQL", "OPC-UA", "React"],
+        resumeName: "Arjun_Mehta_Sample.pdf",
+        cvText: "Software engineer building MES dashboards, ISA-95 workflows, Node.js APIs, Python services, SQL databases, MQTT & OPC-UA integrations.",
+        ivDate: "2027-01-06T11:30",
+        ivRound: "Technical Round · Google Meet",
+        ivOwner: "Vivek",
+        ivLink: "https://meet.google.com/",
+        notes: [{ text: "Strong industrial data integration portfolio.", at: nowStamp() }]
+      }),
+      make({
+        name: "Neha Gupta (Sample)",
+        email: "neha.sample@example.com",
+        phone: "+91 99100 77889",
+        role: "Industrial Automation & Field Engineer",
+        stage: "hired",
+        exp: "4 yrs",
+        location: "Pune",
+        company: "AutoControls Pvt. Ltd.",
+        source: "Referral",
+        linkedin: "",
+        skills: ["PLC", "SCADA", "HMI", "Siemens", "Commissioning"],
+        resumeName: "Neha_Gupta_Sample.pdf",
+        cvText: "Field automation engineer experienced in Siemens PLC, SCADA, HMI commissioning, Profinet, Modbus, Ignition, and plant troubleshooting.",
+        ivDate: "",
+        ivRound: "",
+        ivOwner: "Vivek",
+        ivLink: "",
+        notes: [{ text: "Offer accepted — ready for HRMS onboarding.", at: nowStamp() }]
+      }),
+      make({
+        name: "Siddharth Rao (Sample)",
+        email: "sid.sample@example.com",
+        phone: "+91 97111 33445",
+        role: "Talent Acquisition & Training Specialist",
+        stage: "applied",
+        exp: "2 yrs",
+        location: "Greater Noida",
+        company: "TalentAxis",
+        source: "Career Page",
+        linkedin: "",
+        skills: ["Recruitment", "Screening", "LinkedIn", "Onboarding"],
+        resumeName: "Siddharth_Rao_Sample.pdf",
+        cvText: "HR associate handling recruitment, sourcing on LinkedIn, screening calls, interview coordination, onboarding, and HRMS updates.",
+        ivDate: "",
+        ivRound: "",
+        ivOwner: "",
+        ivLink: "",
+        notes: []
+      })
+    ];
+  }
+
+  // Session indicator synced with admin.html
+  const pill = document.getElementById("session-pill");
+  const sLabel = document.getElementById("session-label");
+  if (sessionStorage.getItem("nexoravc_topcon_auth") === "1") {
+    pill.classList.remove("is-preview");
+    sLabel.textContent = "Signed in: " + (sessionStorage.getItem("nexoravc_admin_user") || "Admin");
+  } else {
+    sLabel.textContent = "Local Preview";
+  }
+
+  let jobs = readJSON(JOBS_KEY, null);
+  if (!Array.isArray(jobs)) { jobs = defaultJobs(); localStorage.setItem(JOBS_KEY, JSON.stringify(jobs)); }
+  let candidates = readJSON(CAND_KEY, null);
+  if (!Array.isArray(candidates)) { candidates = defaultCandidates(jobs); localStorage.setItem(CAND_KEY, JSON.stringify(candidates)); }
+
+  let activeTab = "pipeline";
+  let starOnly = false;
+  let draggedId = null;
+
+  function saveAll() {
+    localStorage.setItem(JOBS_KEY, JSON.stringify(jobs));
+    localStorage.setItem(CAND_KEY, JSON.stringify(candidates));
+  }
+
+  function rescore(c) {
+    const job = jobs.find(j => j.title === c.role);
+    const sc = scoreCandidate(c, job);
+    c.score = sc.score;
+    c.matched = sc.matched;
+    c.missing = sc.missing;
+  }
+
+  function populateDropdowns() {
+    const rf = document.getElementById("role-filter");
+    const prevR = rf.value || "all";
+    const titles = Array.from(new Set([...jobs.map(j => j.title), ...candidates.map(c => c.role)])).filter(Boolean);
+    rf.innerHTML = `<option value="all">All Roles</option>` + titles.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    if ([...rf.options].some(o => o.value === prevR)) rf.value = prevR;
+
+    const sf = document.getElementById("stage-filter");
+    const prevS = sf.value || "all";
+    sf.innerHTML = `<option value="all">All Stages</option>` + STAGES.map(s => `<option value="${s.id}">${esc(s.label)}</option>`).join("");
+    sf.value = prevS;
+
+    document.getElementById("c-role").innerHTML = titles.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    document.getElementById("p-role").innerHTML = titles.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    document.getElementById("c-stage").innerHTML = STAGES.map(s => `<option value="${s.id}">${esc(s.label)}</option>`).join("");
+  }
+
+  function filtered() {
+    const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+    const role = document.getElementById("role-filter").value;
+    const stage = document.getElementById("stage-filter").value;
+    return candidates.filter(c => {
+      if (starOnly && !c.starred) return false;
+      if (role !== "all" && c.role !== role) return false;
+      if (stage !== "all" && c.stage !== stage) return false;
+      if (!q) return true;
+      return [c.name, c.email, c.role, c.location, c.company, c.source, (c.skills || []).join(" "), c.cvText].some(v =>
+        String(v || "").toLowerCase().includes(q)
+      );
+    });
+  }
+
+  function renderKPIs() {
+    const total = candidates.length;
+    const avg = total ? Math.round(candidates.reduce((a, c) => a + (Number(c.score) || 0), 0) / total) : 0;
+    const active = candidates.filter(c => !["hired", "rejected"].includes(c.stage)).length;
+    const ivs = candidates.filter(c => c.ivDate).length;
+    const hired = candidates.filter(c => c.stage === "hired").length;
+    const starred = candidates.filter(c => c.starred).length;
+    const openJobs = jobs.filter(j => j.status === "open").length;
+
+    document.getElementById("k-total").textContent = total;
+    document.getElementById("k-avg").textContent = `Avg match: ${avg}%`;
+    document.getElementById("k-active").textContent = active;
+    document.getElementById("k-interviews").textContent = ivs;
+    document.getElementById("k-iv-sub").textContent = `${candidates.filter(c => c.ivDate && c.ivStatus !== "completed").length} upcoming`;
+    document.getElementById("k-hired").textContent = hired;
+    document.getElementById("k-star-sub").textContent = `${starred} starred`;
+    document.getElementById("k-jobs").textContent = openJobs;
+    document.getElementById("tab-cand-count").textContent = total;
+    document.getElementById("tab-iv-count").textContent = ivs;
+    document.getElementById("tab-job-count").textContent = jobs.length;
+  }
+
+  function renderKanban() {
+    const board = document.getElementById("kanban-board");
+    const list = filtered();
+    board.innerHTML = STAGES.map(st => {
+      const items = list.filter(c => c.stage === st.id);
+      return `
+        <div class="col" data-stage="${st.id}" style="--col-c:${st.color}">
+          <div class="col-head"><span class="col-title">${esc(st.label)}</span><span class="col-count">${items.length}</span></div>
+          <div class="col-body">
+            ${items.length ? items.map(c => `
+              <article class="cand-card" draggable="true" data-id="${esc(c.id)}">
+                <div class="cc-top">
+                  <div class="cc-name">${esc(c.name)}</div>
+                  <div style="display:flex;align-items:center;gap:5px">
+                    <button type="button" class="star-btn ${c.starred ? "on" : ""}" data-star="${esc(c.id)}" title="Star candidate">${c.starred ? "★" : "☆"}</button>
+                    <span class="score-pill ${scoreCls(c.score)}">${Number(c.score) || 0}%</span>
+                  </div>
+                </div>
+                <div class="cc-role">${esc(c.role)}</div>
+                <div class="cc-meta"><span>${esc(c.location || "—")} · ${esc(c.exp || "—")}</span><span>${esc(c.source || "")}</span></div>
+                ${(c.skills && c.skills.length) ? `<div class="cc-tags">${c.skills.slice(0, 3).map(sk => `<span class="mini-tag">${esc(sk)}</span>`).join("")}${c.skills.length > 3 ? `<span class="mini-tag">+${c.skills.length - 3}</span>` : ""}</div>` : ""}
+                ${c.ivDate ? `<div class="cc-iv">📅 ${esc(fmtDT(c.ivDate))}</div>` : ""}
+              </article>`).join("") : `<div class="col-empty">Drop candidates here</div>`}
+          </div>
+        </div>`;
+    }).join("");
+
+    board.querySelectorAll("[data-star]").forEach(b => {
+      b.onclick = (e) => {
+        e.stopPropagation();
+        const c = candidates.find(x => x.id === b.dataset.star);
+        if (c) { c.starred = !c.starred; saveAll(); renderAll(); }
+      };
+    });
+    board.querySelectorAll(".cand-card").forEach(card => {
+      card.onclick = () => openDrawer(card.dataset.id, "overview");
+      card.ondragstart = () => { draggedId = card.dataset.id; card.classList.add("dragging"); };
+      card.ondragend = () => {
+        card.classList.remove("dragging");
+        board.querySelectorAll(".col").forEach(col => col.classList.remove("drag-over"));
+      };
+    });
+    board.querySelectorAll(".col").forEach(col => {
+      col.ondragover = (e) => { e.preventDefault(); col.classList.add("drag-over"); };
+      col.ondragleave = () => col.classList.remove("drag-over");
+      col.ondrop = (e) => {
+        e.preventDefault();
+        col.classList.remove("drag-over");
+        const c = candidates.find(x => x.id === draggedId);
+        if (c && c.stage !== col.dataset.stage) {
+          c.stage = col.dataset.stage;
+          c.notes = c.notes || [];
+          c.notes.unshift({ text: `Moved to ${stageInfo(c.stage).label}`, at: nowStamp() });
+          saveAll(); renderAll();
+          toast(`${c.name} → ${stageInfo(c.stage).label}`);
+        }
+        draggedId = null;
+      };
+    });
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById("cand-tbody");
+    const list = filtered();
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="8" class="empty-msg">No candidates match your filters.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(c => {
+      const st = stageInfo(c.stage);
+      return `
+        <tr>
+          <td><button type="button" class="star-btn ${c.starred ? "on" : ""}" data-star="${esc(c.id)}">${c.starred ? "★" : "☆"}</button></td>
+          <td><strong>${esc(c.name)}</strong><br><span style="font-size:11px;color:#9db6ca">${esc(c.email)}</span></td>
+          <td>${esc(c.role)}<br><span style="font-size:11px;color:#9db6ca">${esc(c.exp || "—")} · ${esc(c.company || "")}</span></td>
+          <td>${esc(c.location || "—")}<br><span style="font-size:11px;color:#9db6ca">${esc(c.source || "")}</span></td>
+          <td><span class="score-pill ${scoreCls(c.score)}">${Number(c.score) || 0}%</span></td>
+          <td><span class="st-pill ${st.cls}">${esc(st.label)}</span></td>
+          <td style="font-size:11.5px">${c.ivDate ? esc(fmtDT(c.ivDate)) : "—"}</td>
+          <td style="white-space:nowrap">
+            <button type="button" class="btn btn-sm" data-view="${esc(c.id)}">Open</button>
+            <button type="button" class="btn btn-sm" data-edit="${esc(c.id)}">Edit</button>
+            <button type="button" class="btn btn-sm btn-danger" data-del="${esc(c.id)}">Delete</button>
+          </td>
+        </tr>`;
+    }).join("");
+    tbody.querySelectorAll("[data-star]").forEach(b => b.onclick = () => {
+      const c = candidates.find(x => x.id === b.dataset.star);
+      if (c) { c.starred = !c.starred; saveAll(); renderAll(); }
+    });
+    tbody.querySelectorAll("[data-view]").forEach(b => b.onclick = () => openDrawer(b.dataset.view, "overview"));
+    tbody.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openCandModal(b.dataset.edit));
+    tbody.querySelectorAll("[data-del]").forEach(b => b.onclick = () => deleteCand(b.dataset.del));
+  }
+
+  function renderInterviews() {
+    const tbody = document.getElementById("iv-tbody");
+    const list = candidates.filter(c => c.ivDate).sort((a, b) => a.ivDate.localeCompare(b.ivDate));
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-msg">No interviews scheduled. Edit a candidate or open their drawer to schedule one.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(c => {
+      const link = safeUrl(c.ivLink);
+      const st = c.ivStatus || "scheduled";
+      return `
+        <tr>
+          <td><strong>${esc(fmtDT(c.ivDate))}</strong></td>
+          <td><strong>${esc(c.name)}</strong><br><span style="font-size:11px;color:#9db6ca">${esc(c.phone || c.email)}</span></td>
+          <td>${esc(c.role)}</td>
+          <td>${esc(c.ivRound || "Interview")}</td>
+          <td>${esc(c.ivOwner || "—")}</td>
+          <td>
+            <select class="select" data-ivst="${esc(c.id)}" style="padding:4px 8px;font-size:11.5px">
+              <option value="scheduled" ${st === "scheduled" ? "selected" : ""}>Scheduled</option>
+              <option value="completed" ${st === "completed" ? "selected" : ""}>Completed</option>
+              <option value="noshow" ${st === "noshow" ? "selected" : ""}>No-Show</option>
+            </select>
+          </td>
+          <td style="white-space:nowrap">
+            ${link ? `<a class="btn btn-sm" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Join ↗</a>` : ""}
+            <button type="button" class="btn btn-sm" data-view="${esc(c.id)}">Open</button>
+            <button type="button" class="btn btn-sm" data-edit="${esc(c.id)}">Reschedule</button>
+          </td>
+        </tr>`;
+    }).join("");
+    tbody.querySelectorAll("[data-ivst]").forEach(sel => sel.onchange = () => {
+      const c = candidates.find(x => x.id === sel.dataset.ivst);
+      if (c) { c.ivStatus = sel.value; saveAll(); renderKPIs(); toast("Interview status updated"); }
+    });
+    tbody.querySelectorAll("[data-view]").forEach(b => b.onclick = () => openDrawer(b.dataset.view, "overview"));
+    tbody.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openCandModal(b.dataset.edit));
+  }
+
+  function renderJobs() {
+    const grid = document.getElementById("jobs-grid");
+    if (!jobs.length) {
+      grid.innerHTML = `<div class="panel empty-msg" style="grid-column:1/-1">No open roles yet. Click <strong>+ Add Role</strong>.</div>`;
+      return;
+    }
+    grid.innerHTML = jobs.map(j => {
+      const cnt = candidates.filter(c => c.role === j.title).length;
+      const hires = candidates.filter(c => c.role === j.title && c.stage === "hired").length;
+      return `
+        <article class="job-card">
+          <div class="job-head">
+            <h3>${esc(j.title)}</h3>
+            <span class="st-pill st-${esc(j.status)}">${esc(j.status)}</span>
+          </div>
+          <div class="job-meta">
+            <span>${esc(j.dept || "General")}</span>·
+            <span>${esc(j.mode || "Hybrid")}</span>·
+            <span>${Number(j.openings) || 1} opening${Number(j.openings) === 1 ? "" : "s"}</span>
+          </div>
+          ${j.summary ? `<p style="margin:0;font-size:12px;color:#cbd5e1;line-height:1.45">${esc(j.summary)}</p>` : ""}
+          ${(j.keywords && j.keywords.length) ? `<div class="cc-tags">${j.keywords.slice(0, 6).map(k => `<span class="mini-tag">${esc(k)}</span>`).join("")}${j.keywords.length > 6 ? `<span class="mini-tag">+${j.keywords.length - 6}</span>` : ""}</div>` : ""}
+          <div class="job-stats">
+            <span style="color:var(--cyan);font-weight:700">${cnt} applicant${cnt === 1 ? "" : "s"} · ${hires} hired</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-sm" data-copy-job="${esc(j.id)}">Copy JD</button>
+              <button type="button" class="btn btn-sm" data-edit-job="${esc(j.id)}">Edit</button>
+              <button type="button" class="btn btn-sm btn-danger" data-del-job="${esc(j.id)}">Delete</button>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+    grid.querySelectorAll("[data-copy-job]").forEach(b => b.onclick = async () => {
+      const j = jobs.find(x => x.id === b.dataset.copyJob);
+      if (!j) return;
+      const post = `We're Hiring: ${j.title} | NexoraVC\nMode: ${j.mode}\nOpenings: ${j.openings}\n\n${j.summary || ""}\n\nApply: nexoravc@gmail.com (Subject: ${j.title})`;
+      try { await navigator.clipboard.writeText(post); toast("JD post copied!"); } catch (_) { toast("Copy blocked by browser"); }
+    });
+    grid.querySelectorAll("[data-edit-job]").forEach(b => b.onclick = () => openJobModal(b.dataset.editJob));
+    grid.querySelectorAll("[data-del-job]").forEach(b => b.onclick = () => {
+      const j = jobs.find(x => x.id === b.dataset.delJob);
+      if (!j || !confirm(`Delete role "${j.title}"?`)) return;
+      jobs = jobs.filter(x => x.id !== j.id);
+      saveAll(); renderAll(); toast("Role removed");
+    });
+  }
+
+  function openDrawer(id, tab) {
+    const c = candidates.find(x => x.id === id);
+    if (!c) return;
+    rescore(c);
+    const bg = document.getElementById("drawer-bg");
+    const dr = document.getElementById("drawer");
+    const li = safeUrl(c.linkedin);
+    const ivLink = safeUrl(c.ivLink);
+    const waDigits = String(c.phone || "").replace(/\D/g, "");
+    const t = tab || "overview";
+
+    let bodyHtml = "";
+    if (t === "overview") {
+      bodyHtml = `
+        <div class="detail-grid">
+          <div class="dg-item"><label>Email</label><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>
+          <div class="dg-item"><label>Phone</label><span>${esc(c.phone || "—")}</span></div>
+          <div class="dg-item"><label>Experience</label><span>${esc(c.exp || "—")}</span></div>
+          <div class="dg-item"><label>Location</label><span>${esc(c.location || "—")}</span></div>
+          <div class="dg-item"><label>College / Company</label><span>${esc(c.company || "—")}</span></div>
+          <div class="dg-item"><label>Source</label><span>${esc(c.source || "—")}</span></div>
+          <div class="dg-item"><label>Applied Date</label><span>${esc(c.appliedAt || "—")}</span></div>
+          <div class="dg-item"><label>LinkedIn</label>${li ? `<a href="${esc(li)}" target="_blank" rel="noopener noreferrer">Open Profile ↗</a>` : `<span>—</span>`}</div>
+        </div>
+        <div class="sub-box">
+          <h4>Stage &amp; Quick Outreach</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <select class="select" id="dr-stage" style="min-width:165px">${STAGES.map(s => `<option value="${s.id}" ${c.stage === s.id ? "selected" : ""}>${esc(s.label)}</option>`).join("")}</select>
+            <a class="btn btn-sm" href="mailto:${esc(c.email)}">✉ Email</a>
+            ${waDigits ? `<a class="btn btn-sm" href="https://wa.me/${waDigits}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>` : ""}
+          </div>
+        </div>
+        <div class="sub-box">
+          <h4>Keyword Match Breakdown (${Number(c.score) || 0}%)</h4>
+          <div class="cc-tags" style="margin-bottom:8px">${(c.matched || []).map(k => `<span class="mini-tag" style="background:rgba(16,185,129,.2);color:#a7f3d0">✓ ${esc(k)}</span>`).join("") || `<span style="font-size:12px;color:#7f9bb2">No matched keywords yet.</span>`}</div>
+          ${(c.missing && c.missing.length) ? `<div class="cc-tags">${c.missing.slice(0, 8).map(k => `<span class="mini-tag" style="background:rgba(245,158,11,.14);color:#fde68a">Missing: ${esc(k)}</span>`).join("")}</div>` : ""}
+        </div>
+        ${c.ivDate ? `<div class="sub-box"><h4>Scheduled Interview</h4><div style="font-size:12.5px;color:#ddd6fe">📅 <strong>${esc(fmtDT(c.ivDate))}</strong> · ${esc(c.ivRound || "Interview")} · Interviewer: ${esc(c.ivOwner || "—")} ${ivLink ? `· <a href="${esc(ivLink)}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">Join ↗</a>` : ""}</div></div>` : ""}
+      `;
+    } else if (t === "cv") {
+      bodyHtml = `
+        <div class="sub-box">
+          <h4>CV Text with Keyword Highlighting (${esc(c.resumeName || "Pasted Text")})</h4>
+          <div class="cv-view">${c.cvText ? highlightKw(c.cvText, c.matched) : `<span style="color:#7f9bb2">No CV text recorded yet. Paste it below to run live keyword scoring.</span>`}</div>
+        </div>
+        <div class="field">
+          <label for="dr-cv-edit">Update / Paste CV Text</label>
+          <textarea class="textarea" id="dr-cv-edit" style="min-height:130px">${esc(c.cvText || "")}</textarea>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="dr-save-cv" style="align-self:flex-end">Save &amp; Re-score CV</button>
+      `;
+    } else if (t === "scorecard") {
+      const sc = c.scorecard || {};
+      bodyHtml = `
+        <div class="sub-box">
+          <h4>Interview Scorecard</h4>
+          ${RUBRIC_CRITERIA.map(cr => `
+            <div class="score-row">
+              <span>${esc(cr.label)}</span>
+              <div class="rating-dots">
+                ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="r-dot ${sc[cr.key] === n ? "on" : ""}" data-sc-k="${cr.key}" data-sc-v="${n}">${n}</button>`).join("")}
+              </div>
+            </div>`).join("")}
+        </div>
+        <div class="sub-box">
+          <h4>Hiring Recommendation</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${["Strong Hire", "Hire", "Hold", "No Hire"].map(r => `<button type="button" class="btn btn-sm ${c.recommendation === r ? "btn-primary" : ""}" data-rec="${r}">${r}</button>`).join("")}
+          </div>
+        </div>
+      `;
+    } else if (t === "notes") {
+      const notes = c.notes || [];
+      const fillTpl = (txt) => txt
+        .replace(/\{\{name\}\}/g, c.name.replace(/\s*\(Sample\)$/i, ""))
+        .replace(/\{\{role\}\}/g, c.role)
+        .replace(/\{\{iv_line\}\}/g, c.ivDate ? `Scheduled: ${fmtDT(c.ivDate)} (${c.ivRound || "Google Meet"})\n` : "");
+      bodyHtml = `
+        <div class="sub-box">
+          <h4>Recruiter Notes &amp; Activity</h4>
+          <div class="note-list">${notes.length ? notes.map(n => `<div class="note-item">${esc(n.text)}<small>${esc(n.at || "")}</small></div>`).join("") : `<div style="font-size:12px;color:#7f9bb2">No notes yet.</div>`}</div>
+          <div style="display:flex;gap:8px">
+            <input class="input" id="dr-note-inp" placeholder="Add screening note or feedback…" style="flex:1" />
+            <button type="button" class="btn btn-sm" id="dr-note-add">Add</button>
+          </div>
+        </div>
+        <div class="sub-box">
+          <h4>Email Templates</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${EMAIL_TEMPLATES.map((tpl, i) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04)">
+                <strong style="font-size:12.5px">${esc(tpl.name)}</strong>
+                <div style="display:flex;gap:6px">
+                  <button type="button" class="btn btn-sm" data-copy-tpl="${i}">Copy</button>
+                  <a class="btn btn-sm" href="mailto:${esc(c.email)}?subject=${encodeURIComponent(fillTpl(tpl.subject))}&body=${encodeURIComponent(fillTpl(tpl.body))}">Send ↗</a>
+                </div>
+              </div>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    dr.innerHTML = `
+      <div class="dr-head">
+        <div style="display:flex;gap:12px;align-items:center;min-width:0">
+          <div class="dr-avatar">${esc(initials(c.name))}</div>
+          <div style="min-width:0">
+            <h2 style="margin:0;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              ${esc(c.name)} <span class="score-pill ${scoreCls(c.score)}">${Number(c.score) || 0}%</span>
+            </h2>
+            <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted)">${esc(c.role)}</p>
+          </div>
+        </div>
+        <button type="button" class="close-x" id="dr-close">×</button>
+      </div>
+      <div class="dr-tabs">
+        ${[["overview", "Overview"], ["cv", "CV & Keywords"], ["scorecard", "Scorecard"], ["notes", "Notes & Email"]].map(([k, lbl]) =>
+          `<button type="button" class="dr-tab ${t === k ? "active" : ""}" data-dt="${k}">${lbl}</button>`
+        ).join("")}
+      </div>
+      <div class="dr-body">${bodyHtml}</div>
+      <div class="dr-foot">
+        <button type="button" class="btn btn-danger btn-sm" id="dr-del" style="margin-right:auto">Delete</button>
+        <button type="button" class="btn btn-sm" id="dr-star">${c.starred ? "★ Starred" : "☆ Star"}</button>
+        <button type="button" class="btn btn-sm" id="dr-edit">Edit Details</button>
+        <button type="button" class="btn btn-primary btn-sm" id="dr-done">Done</button>
+      </div>`;
+
+    bg.classList.add("open");
+    const close = () => bg.classList.remove("open");
+    document.getElementById("dr-close").onclick = close;
+    document.getElementById("dr-done").onclick = close;
+    dr.querySelectorAll("[data-dt]").forEach(b => b.onclick = () => openDrawer(c.id, b.dataset.dt));
+    document.getElementById("dr-star").onclick = () => { c.starred = !c.starred; saveAll(); renderAll(); openDrawer(c.id, t); };
+    document.getElementById("dr-edit").onclick = () => { close(); openCandModal(c.id); };
+    document.getElementById("dr-del").onclick = () => { if (deleteCand(c.id)) close(); };
+
+    const stSel = document.getElementById("dr-stage");
+    if (stSel) stSel.onchange = () => {
+      c.stage = stSel.value;
+      c.notes = c.notes || [];
+      c.notes.unshift({ text: `Stage updated to ${stageInfo(c.stage).label}`, at: nowStamp() });
+      saveAll(); renderAll(); toast(`Moved to ${stageInfo(c.stage).label}`);
+    };
+    const saveCvBtn = document.getElementById("dr-save-cv");
+    if (saveCvBtn) saveCvBtn.onclick = () => {
+      c.cvText = document.getElementById("dr-cv-edit").value;
+      rescore(c); saveAll(); renderAll(); openDrawer(c.id, "cv"); toast(`Re-scored: ${c.score}% match`);
+    };
+    dr.querySelectorAll("[data-sc-k]").forEach(b => b.onclick = () => {
+      c.scorecard = c.scorecard || {};
+      c.scorecard[b.dataset.scK] = Number(b.dataset.scV);
+      saveAll(); openDrawer(c.id, "scorecard");
+    });
+    dr.querySelectorAll("[data-rec]").forEach(b => b.onclick = () => {
+      c.recommendation = b.dataset.rec;
+      saveAll(); openDrawer(c.id, "scorecard"); toast(`Recommendation: ${c.recommendation}`);
+    });
+    const addNoteBtn = document.getElementById("dr-note-add");
+    if (addNoteBtn) {
+      const addFn = () => {
+        const inp = document.getElementById("dr-note-inp");
+        const val = inp.value.trim();
+        if (!val) return;
+        c.notes = c.notes || [];
+        c.notes.unshift({ text: val, at: nowStamp() });
+        saveAll(); openDrawer(c.id, "notes"); toast("Note added");
+      };
+      addNoteBtn.onclick = addFn;
+      document.getElementById("dr-note-inp").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); addFn(); } };
+    }
+    dr.querySelectorAll("[data-copy-tpl]").forEach(b => b.onclick = async () => {
+      const tpl = EMAIL_TEMPLATES[Number(b.dataset.copyTpl)];
+      const fillTpl = (txt) => txt
+        .replace(/\{\{name\}\}/g, c.name.replace(/\s*\(Sample\)$/i, ""))
+        .replace(/\{\{role\}\}/g, c.role)
+        .replace(/\{\{iv_line\}\}/g, c.ivDate ? `Scheduled: ${fmtDT(c.ivDate)} (${c.ivRound || "Google Meet"})\n` : "");
+      try {
+        await navigator.clipboard.writeText(`Subject: ${fillTpl(tpl.subject)}\n\n${fillTpl(tpl.body)}`);
+        toast(`Copied "${tpl.name}"`);
+      } catch (_) { toast("Copy blocked by browser"); }
+    });
+  }
+  document.getElementById("drawer-bg").onclick = (e) => { if (e.target.id === "drawer-bg") e.target.classList.remove("open"); };
+
+  function deleteCand(id) {
+    const c = candidates.find(x => x.id === id);
+    if (!c || !confirm(`Delete "${c.name}"?`)) return false;
+    candidates = candidates.filter(x => x.id !== id);
+    saveAll(); renderAll(); toast("Candidate removed");
+    return true;
+  }
+
+  // Paste CV Modal
+  const pasteModal = document.getElementById("paste-modal");
+  document.getElementById("btn-paste-cv").onclick = () => {
+    populateDropdowns();
+    document.getElementById("p-text").value = "";
+    document.getElementById("p-preview").style.display = "none";
+    pasteModal.classList.add("open");
+  };
+  document.getElementById("paste-close").onclick = () => pasteModal.classList.remove("open");
+  document.getElementById("paste-cancel").onclick = () => pasteModal.classList.remove("open");
+  pasteModal.onclick = (e) => { if (e.target === pasteModal) pasteModal.classList.remove("open"); };
+
+  document.getElementById("btn-analyze-cv").onclick = () => {
+    const parsed = parseRawCv(document.getElementById("p-text").value);
+    const role = document.getElementById("p-role").value;
+    const sc = scoreCandidate({ cvText: parsed.cvText }, jobs.find(j => j.title === role));
+    const pv = document.getElementById("p-preview");
+    pv.style.display = "block";
+    pv.innerHTML = `<div class="sub-box" style="margin:0"><h4>Auto-Extracted Preview</h4><div style="font-size:12.5px;color:#e2e8f0"><strong>${esc(parsed.name)}</strong> · ${esc(parsed.email || "No email found")} · ${esc(parsed.phone || "No phone found")} · <span class="score-pill ${scoreCls(sc.score)}">${sc.score}% match</span></div><div class="cc-tags" style="margin-top:6px">${sc.matched.map(k => `<span class="mini-tag" style="background:rgba(16,185,129,.2);color:#a7f3d0">${esc(k)}</span>`).join("")}</div></div>`;
+  };
+  document.getElementById("btn-save-parsed").onclick = () => {
+    const text = document.getElementById("p-text").value.trim();
+    if (!text) return toast("Paste CV or email text first");
+    const parsed = parseRawCv(text);
+    const role = document.getElementById("p-role").value;
+    const cand = {
+      id: uid("cnd"),
+      name: parsed.name,
+      email: parsed.email || "pending@example.com",
+      phone: parsed.phone,
+      linkedin: parsed.linkedin,
+      role,
+      stage: "applied",
+      starred: false,
+      exp: "",
+      location: "",
+      company: "",
+      source: document.getElementById("p-source").value,
+      skills: [],
+      resumeName: "Pasted_CV.txt",
+      cvText: parsed.cvText,
+      ivDate: "",
+      ivRound: "",
+      ivOwner: "",
+      ivLink: "",
+      ivStatus: "",
+      scorecard: {},
+      recommendation: "",
+      notes: [{ text: "Imported via Paste CV", at: nowStamp() }],
+      appliedAt: new Date().toISOString().slice(0, 10)
+    };
+    rescore(cand);
+    cand.skills = cand.matched.slice(0, 6);
+    candidates.unshift(cand);
+    saveAll(); pasteModal.classList.remove("open"); renderAll(); openDrawer(cand.id, "cv");
+    toast(`Saved ${cand.name} (${cand.score}% match)`);
+  };
+
+  // Add/Edit Candidate Modal
+  const candModal = document.getElementById("cand-modal");
+  function openCandModal(id) {
+    populateDropdowns();
+    const c = id ? candidates.find(x => x.id === id) : null;
+    document.getElementById("cand-modal-title").textContent = c ? "Edit Candidate" : "Add Candidate";
+    document.getElementById("c-id").value = c ? c.id : "";
+    document.getElementById("c-name").value = c ? c.name : "";
+    document.getElementById("c-email").value = c ? c.email : "";
+    document.getElementById("c-phone").value = c ? c.phone || "" : "";
+    if (c && c.role) document.getElementById("c-role").value = c.role;
+    document.getElementById("c-stage").value = c ? c.stage : "applied";
+    document.getElementById("c-exp").value = c ? c.exp || "" : "";
+    document.getElementById("c-location").value = c ? c.location || "" : "";
+    document.getElementById("c-company").value = c ? c.company || "" : "";
+    document.getElementById("c-source").value = c ? c.source || "Career Page" : "Career Page";
+    document.getElementById("c-linkedin").value = c ? c.linkedin || "" : "";
+    document.getElementById("c-skills").value = c ? (c.skills || []).join(", ") : "";
+    document.getElementById("c-resume-name").value = c ? c.resumeName || "" : "";
+    document.getElementById("c-cv-text").value = c ? c.cvText || "" : "";
+    document.getElementById("c-iv-date").value = c ? c.ivDate || "" : "";
+    document.getElementById("c-iv-round").value = c ? c.ivRound || "" : "";
+    document.getElementById("c-iv-owner").value = c ? c.ivOwner || "" : "";
+    document.getElementById("c-iv-link").value = c ? c.ivLink || "" : "";
+    candModal.classList.add("open");
+  }
+  document.getElementById("btn-new-cand").onclick = () => openCandModal(null);
+  document.getElementById("cand-close").onclick = () => candModal.classList.remove("open");
+  document.getElementById("cand-cancel").onclick = () => candModal.classList.remove("open");
+  candModal.onclick = (e) => { if (e.target === candModal) candModal.classList.remove("open"); };
+  document.getElementById("btn-pick-cv").onclick = () => document.getElementById("c-resume-file").click();
+  document.getElementById("c-resume-file").onchange = async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    document.getElementById("c-resume-name").value = f.name;
+    if (/\.(txt|md)$/i.test(f.name) && typeof f.text === "function") {
+      document.getElementById("c-cv-text").value = (await f.text()).slice(0, 15000);
+    }
+  };
+  document.getElementById("cand-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("c-id").value;
+    const payload = {
+      name: document.getElementById("c-name").value.trim(),
+      email: document.getElementById("c-email").value.trim(),
+      phone: document.getElementById("c-phone").value.trim(),
+      role: document.getElementById("c-role").value,
+      stage: document.getElementById("c-stage").value,
+      exp: document.getElementById("c-exp").value.trim(),
+      location: document.getElementById("c-location").value.trim(),
+      company: document.getElementById("c-company").value.trim(),
+      source: document.getElementById("c-source").value,
+      linkedin: document.getElementById("c-linkedin").value.trim(),
+      skills: document.getElementById("c-skills").value.split(",").map(s => s.trim()).filter(Boolean),
+      resumeName: document.getElementById("c-resume-name").value.trim(),
+      cvText: document.getElementById("c-cv-text").value.trim(),
+      ivDate: document.getElementById("c-iv-date").value,
+      ivRound: document.getElementById("c-iv-round").value.trim(),
+      ivOwner: document.getElementById("c-iv-owner").value.trim(),
+      ivLink: document.getElementById("c-iv-link").value.trim()
+    };
+    if (id) {
+      const idx = candidates.findIndex(x => x.id === id);
+      if (idx >= 0) { candidates[idx] = { ...candidates[idx], ...payload }; rescore(candidates[idx]); }
+      toast("Candidate updated");
+    } else {
+      const c = { id: uid("cnd"), ...payload, starred: false, scorecard: {}, recommendation: "", ivStatus: payload.ivDate ? "scheduled" : "", notes: [{ text: "Added to pipeline", at: nowStamp() }], appliedAt: new Date().toISOString().slice(0, 10) };
+      rescore(c);
+      candidates.unshift(c);
+      toast(`Added ${c.name} (${c.score}% match)`);
+    }
+    saveAll(); candModal.classList.remove("open"); renderAll();
+  });
+
+  // Add/Edit Job Modal
+  const jobModal = document.getElementById("job-modal");
+  function openJobModal(id) {
+    const j = id ? jobs.find(x => x.id === id) : null;
+    document.getElementById("job-modal-title").textContent = j ? "Edit Open Role" : "Add Open Role";
+    document.getElementById("j-id").value = j ? j.id : "";
+    document.getElementById("j-title").value = j ? j.title : "";
+    document.getElementById("j-dept").value = j ? j.dept || "" : "";
+    document.getElementById("j-mode").value = j ? j.mode || "Hybrid · Noida" : "Hybrid · Noida";
+    document.getElementById("j-status").value = j ? j.status : "open";
+    document.getElementById("j-openings").value = j ? j.openings || 1 : 1;
+    document.getElementById("j-keywords").value = j ? (j.keywords || []).join(", ") : "";
+    document.getElementById("j-summary").value = j ? j.summary || "" : "";
+    jobModal.classList.add("open");
+  }
+  document.getElementById("btn-new-job").onclick = () => openJobModal(null);
+  document.getElementById("job-close").onclick = () => jobModal.classList.remove("open");
+  document.getElementById("job-cancel").onclick = () => jobModal.classList.remove("open");
+  jobModal.onclick = (e) => { if (e.target === jobModal) jobModal.classList.remove("open"); };
+  document.getElementById("job-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("j-id").value;
+    const payload = {
+      title: document.getElementById("j-title").value.trim(),
+      dept: document.getElementById("j-dept").value.trim(),
+      mode: document.getElementById("j-mode").value,
+      status: document.getElementById("j-status").value,
+      openings: Math.max(1, Number(document.getElementById("j-openings").value) || 1),
+      keywords: document.getElementById("j-keywords").value.split(",").map(s => s.trim()).filter(Boolean),
+      summary: document.getElementById("j-summary").value.trim()
+    };
+    if (id) {
+      const idx = jobs.findIndex(x => x.id === id);
+      if (idx >= 0) jobs[idx] = { ...jobs[idx], ...payload };
+      toast("Role updated & candidates re-scored");
+    } else {
+      jobs.unshift({ id: uid("job"), ...payload });
+      toast("Role added");
+    }
+    candidates.forEach(rescore);
+    saveAll(); jobModal.classList.remove("open"); renderAll();
+  });
+
+  // Tabs & filters
+  document.querySelectorAll(".tab-btn").forEach(btn => btn.onclick = () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    ["pipeline", "table", "interviews", "jobs"].forEach(t => {
+      document.getElementById("tab-" + t).style.display = t === activeTab ? "block" : "none";
+    });
+  });
+  ["search-input", "role-filter", "stage-filter"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => { renderKanban(); renderTable(); });
+    document.getElementById(id).addEventListener("change", () => { renderKanban(); renderTable(); });
+  });
+  document.getElementById("btn-star-filter").onclick = (e) => {
+    starOnly = !starOnly;
+    e.currentTarget.textContent = starOnly ? "★ Starred" : "☆ Starred";
+    e.currentTarget.classList.toggle("btn-primary", starOnly);
+    renderKanban(); renderTable();
+  };
+
+  document.getElementById("btn-export-csv").onclick = () => {
+    const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const headers = ["Name", "Email", "Phone", "Role", "Stage", "Match %", "Starred", "Experience", "Location", "Company", "Source", "Skills", "Interview", "Recommendation", "Applied Date"];
+    const rows = candidates.map(c => [
+      c.name, c.email, c.phone, c.role, stageInfo(c.stage).label, c.score, c.starred ? "Yes" : "No", c.exp, c.location, c.company, c.source, (c.skills || []).join("; "), fmtDT(c.ivDate), c.recommendation, c.appliedAt
+    ].map(csvEsc).join(","));
+    const blob = new Blob([[headers.join(","), ...rows].join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nexoravc-ats-candidates.csv"; a.click(); URL.revokeObjectURL(a.href);
+    toast("Exported CSV");
+  };
+  document.getElementById("btn-backup-json").onclick = () => {
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), jobs, candidates }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nexoravc-ats-backup.json"; a.click(); URL.revokeObjectURL(a.href);
+    toast("Backup JSON downloaded");
+  };
+  document.getElementById("btn-reset-demo").onclick = () => {
+    if (!confirm("Restore default sample roles and sample candidates?")) return;
+    jobs = defaultJobs();
+    candidates = defaultCandidates(jobs);
+    saveAll(); renderAll(); toast("Samples restored");
+  };
+
+  function renderAll() {
+    populateDropdowns();
+    renderKPIs();
+    renderKanban();
+    renderTable();
+    renderInterviews();
+    renderJobs();
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>

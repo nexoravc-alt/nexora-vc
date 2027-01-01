@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quotation Studio | NexoraVC</title>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+:root{
+  --bg:#06101c;--panel:rgba(11,31,51,.88);--teal:#10b7a5;--cyan:#64e1df;
+  --violet:#8b5cf6;--lavender:#c4b5fd;--emerald:#10b981;--red:#f87171;
+  --text:#f1f5f9;--muted:#9db6ca;--line:rgba(196,181,253,.24);--line-soft:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 78% 12%,rgba(139,92,246,.2),transparent 46%),radial-gradient(ellipse at 14% 86%,rgba(14,116,144,.2),transparent 48%),linear-gradient(145deg,#06101c 0%,#0f1f3a 58%,#132044 100%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+select option{background:#0b1f33;color:#f1f5f9}
+
+/* Topbar */
+.topbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px clamp(16px,3vw,36px);border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.75);backdrop-filter:blur(12px);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{position:relative;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#8b5cf6,#4f46e5);display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(6,16,28,.4)}
+.logo-tag{position:absolute;right:-6px;bottom:-4px;padding:1px 4px;border-radius:5px;background:#061526;border:1px solid rgba(196,181,253,.65);color:var(--lavender);font-size:8px;font-weight:800;letter-spacing:.4px;line-height:1.15}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:15px;font-weight:800;color:#fff}
+.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--lavender);margin-top:2px}
+.suite-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.suite-link{padding:7px 11px;border-radius:9px;font-size:12px;font-weight:650;color:#cbd5e1;border:1px solid transparent;transition:.16s;white-space:nowrap}
+.suite-link:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
+.suite-link.active{background:rgba(139,92,246,.2);border-color:rgba(196,181,253,.45);color:var(--lavender)}
+.session-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.3);color:#a7f3d0;font-size:11.5px;font-weight:700}
+.session-pill.is-preview{background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.32);color:#fde68a}
+.session-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* Shell */
+.wrap{max-width:1460px;margin:0 auto;padding:20px clamp(16px,3vw,36px) 48px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--lavender);margin-bottom:4px}
+.page-head h1{margin:0 0 3px;font-size:clamp(22px,2.5vw,27px);letter-spacing:-.4px}
+.page-head p{margin:0;font-size:13px;color:var(--muted)}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.tabs{display:inline-flex;background:rgba(6,16,28,.7);border:1px solid var(--line-soft);border-radius:11px;padding:4px;gap:4px;margin-bottom:18px}
+.tab-btn{padding:8px 15px;border-radius:8px;border:none;background:transparent;color:#cbd5e1;font-size:13px;font-weight:700;transition:.15s}
+.tab-btn.active{background:rgba(139,92,246,.22);color:var(--lavender);border:1px solid rgba(196,181,253,.38)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e2e8f0;font-size:12.5px;font-weight:700;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--lavender);color:#fff;background:rgba(139,92,246,.14)}
+.btn-primary{border:none;background:linear-gradient(135deg,#8b5cf6,#4f46e5);color:#fff;box-shadow:0 8px 20px rgba(99,102,241,.28)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-convert{border:1px solid rgba(252,211,77,.45);background:rgba(245,158,11,.14);color:#fde68a}
+.btn-convert:hover{background:rgba(245,158,11,.24);color:#fff}
+.btn-danger{border-color:rgba(248,113,113,.38);background:rgba(239,68,68,.12);color:#fecaca}
+.btn-danger:hover{background:rgba(239,68,68,.24)}
+.btn-sm{padding:5px 10px;font-size:11.5px;border-radius:8px}
+
+/* Builder split */
+.studio-grid{display:grid;grid-template-columns:minmax(360px,500px) minmax(0,1fr);gap:20px;align-items:start}
+.editor{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.ed-section{border:1px solid var(--line-soft);border-radius:12px;background:rgba(6,16,28,.4);overflow:hidden}
+.ed-section summary{padding:10px 14px;font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--lavender);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03)}
+.ed-section summary::-webkit-details-marker{display:none}
+.ed-body{padding:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:11px;font-weight:650;color:#9db6ca}
+.input,.select,.textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(6,16,28,.82);font-size:12.5px;outline:none}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--lavender);box-shadow:0 0 0 2px rgba(139,92,246,.22)}
+.textarea{resize:vertical;min-height:66px;line-height:1.4}
+
+.item-card{border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px;background:rgba(11,31,51,.55);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;grid-column:1 / -1}
+.item-card .span-4{grid-column:1 / -1}
+.item-card .span-2{grid-column:span 2}
+.item-card-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:750;color:#cbd5e1;grid-column:1 / -1}
+.icon-del{background:none;border:none;color:#94a3b8;font-size:14px;padding:2px 6px}
+.icon-del:hover{color:var(--red)}
+
+/* Preview A4 sheet */
+.preview-shell{background:rgba(6,16,28,.5);border:1px solid var(--line-soft);border-radius:16px;padding:18px;overflow-x:auto}
+.sheet{background:#fff;color:#0f172a;width:100%;max-width:794px;min-height:980px;margin:0 auto;padding:38px 42px;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:18px;font-size:12.5px;line-height:1.45}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:18px;border-bottom:2px solid #312e81}
+.sh-brand{display:flex;align-items:flex-start;gap:12px}
+.sh-logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#0f766e);display:grid;place-items:center;flex-shrink:0}
+.sh-company h2{margin:0;font-size:18px;font-weight:800;color:#1e1b4b;letter-spacing:-.2px}
+.sh-company p{margin:3px 0 0;font-size:11px;color:#475569;max-width:300px}
+.sh-doc{text-align:right}
+.sh-doc .sh-type{font-size:24px;font-weight:900;letter-spacing:1.2px;color:#312e81;line-height:1}
+.sh-doc .sh-tag{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd}
+.sh-doc .sh-tag.accepted,.sh-doc .sh-tag.converted{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+.sh-doc .sh-tag.declined{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.sh-doc .sh-tag.sent{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.sh-subject{background:#f5f3ff;border-left:3px solid #4f46e5;padding:9px 13px;border-radius:0 6px 6px 0;font-size:12.5px;color:#1e1b4b}
+.sh-subject b{display:block;font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:#6366f1;margin-bottom:2px}
+.sh-meta{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.sh-box{border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px;background:#f8fafc}
+.sh-box h4{margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#4f46e5}
+.sh-box strong{display:block;font-size:13.5px;color:#0f172a;margin-bottom:2px}
+.sh-box p{margin:2px 0;font-size:11.5px;color:#334155}
+.sh-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:11.5px}
+.sh-kv span{color:#64748b;font-weight:600}
+.sh-kv b{text-align:right;color:#0f172a}
+
+.sh-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.sh-table th{background:#312e81;color:#fff;padding:8px 8px;text-align:left;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase}
+.sh-table th.num,.sh-table td.num{text-align:right;white-space:nowrap}
+.sh-table td{padding:9px 8px;border-bottom:1px solid #e2e8f0;vertical-align:top;color:#1e293b}
+.sh-table tbody tr:nth-child(even){background:#f8fafc}
+.sh-item-desc{font-weight:700;color:#0f172a}
+.sh-item-sub{font-size:10.5px;color:#64748b;margin-top:2px}
+
+.sh-totals-row{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.sh-words{font-size:11.5px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px}
+.sh-words b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#64748b;margin-bottom:3px}
+.sh-sum{width:100%;border-collapse:collapse;font-size:12px}
+.sh-sum td{padding:5px 8px;border-bottom:1px solid #e2e8f0}
+.sh-sum td:last-child{text-align:right;font-weight:650;white-space:nowrap}
+.sh-sum tr.grand td{background:#312e81;color:#fff;font-size:14px;font-weight:800;border-bottom:none;padding:9px 10px}
+
+.sh-foot-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:auto;padding-top:14px;border-top:1px solid #cbd5e1}
+.sh-terms h4{margin:0 0 4px;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#4f46e5}
+.sh-terms p{margin:2px 0;font-size:11px;color:#334155;white-space:pre-line}
+.sh-sign{text-align:right;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end}
+.sh-sign-line{width:180px;border-bottom:1px solid #334155;margin:34px 0 5px}
+.sh-sign b{font-size:11.5px;color:#1e1b4b}
+.sh-sign span{font-size:10.5px;color:#64748b}
+
+/* Register Tab */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:15px 18px}
+.kpi-label{font-size:10.5px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.kpi-val{font-size:24px;font-weight:800;color:#fff;margin-top:5px}
+.kpi-sub{font-size:11.5px;color:var(--lavender);margin-top:2px}
+.kpi.green .kpi-sub{color:#6ee7b7}
+.kpi.amber .kpi-sub{color:#fde68a}
+.reg-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.reg-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+.table-wrap{overflow-x:auto}
+table.reg-table{width:100%;border-collapse:collapse;font-size:13px}
+table.reg-table th{text-align:left;padding:11px 14px;font-size:11px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);background:rgba(6,16,28,.45);border-bottom:1px solid var(--line-soft)}
+table.reg-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+table.reg-table tr:hover td{background:rgba(255,255,255,.03)}
+.st-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.st-draft{background:rgba(148,163,184,.16);color:#cbd5e1}
+.st-sent{background:rgba(59,130,246,.18);color:#93c5fd}
+.st-accepted,.st-converted{background:rgba(16,185,129,.18);color:#6ee7b7}
+.st-declined{background:rgba(239,68,68,.18);color:#fca5a5}
+.empty-msg{padding:38px 20px;text-align:center;color:var(--muted);font-size:13.5px}
+
+.toast{position:fixed;bottom:22px;right:22px;padding:11px 16px;border-radius:10px;background:#0f2b44;border:1px solid var(--lavender);color:#fff;font-size:13px;font-weight:650;box-shadow:0 16px 36px rgba(0,0,0,.45);transform:translateY(16px);opacity:0;pointer-events:none;transition:.2s;z-index:80}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(max-width:1080px){
+  .studio-grid{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .ed-body,.sh-meta,.sh-totals-row,.sh-foot-grid,.kpi-grid{grid-template-columns:1fr}
+  .sheet{padding:22px 18px}
+}
+
+@page{size:A4;margin:10mm}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  .topbar,.page-head,.tabs,.editor,#tab-register,.toast{display:none!important}
+  .wrap{padding:0!important;max-width:none!important}
+  .studio-grid{display:block!important}
+  .preview-shell{background:none!important;border:none!important;padding:0!important}
+  .sheet{box-shadow:none!important;border:none!important;border-radius:0!important;padding:4mm 6mm!important;max-width:none!important;min-height:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="admin.html">
+    <span class="logo">
+      <img src="assets/nexoravc-logo-mark.svg" alt="NexoraVC" width="26" height="22">
+      <span class="logo-tag">QTN</span>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">Quotation Studio</span>
+      <span class="brand-sub">NexoraVC Portal Suite</span>
+    </span>
+  </a>
+  <nav class="suite-nav" aria-label="Workspace navigation">
+    <a class="suite-link" href="admin.html">← Admin Hub</a>
+    <a class="suite-link" href="ats.html">ATS</a>
+    <a class="suite-link" href="hrms.html">HRMS</a>
+    <a class="suite-link" href="employee-portal.html">Employee</a>
+    <a class="suite-link" href="talent-acquisition.html">Talent Acq.</a>
+    <a class="suite-link" href="client-onboarding.html">Onboarding</a>
+    <a class="suite-link" href="invoice.html">Invoice</a>
+    <a class="suite-link active" href="quotation.html">Quotation</a>
+    <span class="session-pill is-preview" id="session-pill"><span class="session-dot"></span><span id="session-label">Local Workspace</span></span>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow">Sales &amp; Proposals</div>
+      <h1>Quotation Studio</h1>
+      <p>Prepare commercial quotations with scope, validity &amp; terms, export crisp A4 PDFs, and convert accepted quotes straight to invoices.</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="btn" id="btn-new-q">+ New Quote</button>
+      <button type="button" class="btn" id="btn-save-q">Save Quote</button>
+      <button type="button" class="btn btn-convert" id="btn-convert-q">Convert to Invoice →</button>
+      <button type="button" class="btn btn-primary" id="btn-print-q">🖨 Print / Save PDF</button>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="editor">Quotation Builder</button>
+    <button type="button" class="tab-btn" data-tab="register">Saved Quotations (<span id="saved-count">0</span>)</button>
+  </div>
+
+  <!-- BUILDER TAB -->
+  <section id="tab-editor" class="studio-grid">
+    <div class="editor">
+      <details class="ed-section" open>
+        <summary><span>Quotation Details</span><span>▾</span></summary>
+        <div class="ed-body">
+          <div class="field"><label for="q-no">Quotation Number</label><input class="input" id="q-no" /></div>
+          <div class="field">
+            <label for="q-status">Status</label>
+            <select class="select" id="q-status">
+              <option value="draft">Draft</option>
+              <option value="sent">Sent</option>
+              <option value="accepted">Accepted</option>
+              <option value="declined">Declined</option>
+              <option value="converted">Converted</option>
+            </select>
+          </div>
+          <div class="field"><label for="q-date">Quote Date</label><input class="input" type="date" id="q-date" /></div>
+          <div class="field"><label for="q-valid">Valid Until</label><input class="input" type="date" id="q-valid" /></div>
+          <div class="field"><label for="q-rfq">RFQ / Enquiry Ref</label><input class="input" id="q-rfq" placeholder="Optional reference" /></div>
+          <div class="field">
+            <label for="q-currency">Currency</label>
+            <select class="select" id="q-currency">
+              <option value="INR">INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="q-tax-mode">Tax Mode</label>
+            <select class="select" id="q-tax-mode">
+              <option value="intra">Intra-State GST (CGST + SGST)</option>
+              <option value="inter">Inter-State GST (IGST)</option>
+              <option value="none">Excluding Tax / Export (0%)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="q-subject">Proposal Subject</label>
+            <input class="input" id="q-subject" placeholder="e.g., Commercial Proposal for MES Pilot Implementation" />
+          </div>
+        </div>
+      </details>
+
+      <details class="ed-section" open>
+        <summary><span>Prepared For (Client)</span><span>▾</span></summary>
+        <div class="ed-body">
+          <div class="field full">
+            <label for="client-picker">Quick Fill from Client Onboarding</label>
+            <select class="select" id="client-picker"><option value="">— Select saved client or type below —</option></select>
+          </div>
+          <div class="field full"><label for="c-name">Company Name</label><input class="input" id="c-name" placeholder="Client Company Pvt. Ltd." /></div>
+          <div class="field"><label for="c-contact">Contact Person</label><input class="input" id="c-contact" /></div>
+          <div class="field"><label for="c-gstin">Client GSTIN</label><input class="input" id="c-gstin" style="text-transform:uppercase" /></div>
+          <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" /></div>
+          <div class="field"><label for="c-phone">Phone</label><input class="input" id="c-phone" /></div>
+          <div class="field full"><label for="c-address">Address</label><textarea class="textarea" id="c-address"></textarea></div>
+        </div>
+      </details>
+
+      <details class="ed-section" open>
+        <summary><span>Scope &amp; Pricing Items</span><span>▾</span></summary>
+        <div class="ed-body" id="items-editor"></div>
+        <div style="padding:0 14px 12px">
+          <button type="button" class="btn btn-sm" id="btn-add-item" style="width:100%">+ Add Line Item</button>
+        </div>
+      </details>
+
+      <details class="ed-section">
+        <summary><span>Terms, Payment Schedule &amp; Delivery</span><span>▾</span></summary>
+        <div class="ed-body">
+          <div class="field full"><label for="q-terms">Commercial Terms</label><textarea class="textarea" id="q-terms" style="min-height:110px"></textarea></div>
+        </div>
+      </details>
+
+      <details class="ed-section">
+        <summary><span>NexoraVC Company Details</span><span>▾</span></summary>
+        <div class="ed-body">
+          <div class="field full"><label for="s-name">Legal Entity Name</label><input class="input" id="s-name" /></div>
+          <div class="field full"><label for="s-addr">Address</label><textarea class="textarea" id="s-addr"></textarea></div>
+          <div class="field"><label for="s-gstin">GSTIN</label><input class="input" id="s-gstin" /></div>
+          <div class="field"><label for="s-pan">PAN</label><input class="input" id="s-pan" /></div>
+          <div class="field"><label for="s-email">Email</label><input class="input" id="s-email" /></div>
+          <div class="field"><label for="s-phone">Phone</label><input class="input" id="s-phone" /></div>
+          <div class="field full"><button type="button" class="btn btn-sm" id="btn-save-profile">Save as Default Company Profile</button></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="preview-shell">
+      <div class="sheet" id="quote-sheet"></div>
+    </div>
+  </section>
+
+  <!-- SAVED REGISTER TAB -->
+  <section id="tab-register" style="display:none">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Total Quoted</div><div class="kpi-val" id="rk-total">₹0</div><div class="kpi-sub" id="rk-count">0 quotations</div></div>
+      <div class="kpi green"><div class="kpi-label">Accepted / Won</div><div class="kpi-val" id="rk-won">₹0</div><div class="kpi-sub">Accepted or converted</div></div>
+      <div class="kpi amber"><div class="kpi-label">Open Pipeline</div><div class="kpi-val" id="rk-open">₹0</div><div class="kpi-sub">Draft &amp; sent</div></div>
+      <div class="kpi"><div class="kpi-label">Converted to Invoice</div><div class="kpi-val" id="rk-conv">0</div><div class="kpi-sub">Completed handoffs</div></div>
+    </div>
+    <div class="reg-panel">
+      <div class="reg-toolbar">
+        <input class="input" id="reg-search" placeholder="Search quote #, client, subject…" style="max-width:300px" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select class="select" id="reg-filter" style="width:auto">
+            <option value="all">All Statuses</option>
+            <option value="draft">Draft</option>
+            <option value="sent">Sent</option>
+            <option value="accepted">Accepted</option>
+            <option value="declined">Declined</option>
+            <option value="converted">Converted</option>
+          </select>
+          <button type="button" class="btn btn-sm" id="btn-export-json">↓ Export JSON</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="reg-table">
+          <thead>
+            <tr>
+              <th>Quote #</th>
+              <th>Client / Subject</th>
+              <th>Date / Valid Until</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reg-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const Q_KEY = "nexoravc_quotations_v1";
+  const PROFILE_KEY = "nexoravc_company_profile_v1";
+  const CLIENTS_KEY = "nexoravc_clients_v1";
+  const HANDOFF_KEY = "nexoravc_doc_handoff_v1";
+
+  const DEFAULT_PROFILE = {
+    name: "NEXORAVC PRIVATE LIMITED",
+    address: "6th Floor, Tower B, Bhutani Alphathum,\nSector 90, Noida, Uttar Pradesh - 201305",
+    gstin: "",
+    pan: "",
+    email: "nexoravc@gmail.com",
+    phone: "+91 89201 19581"
+  };
+
+  function uid() {
+    return "qtn_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function todayISO(addDays) {
+    const d = new Date();
+    if (addDays) d.setDate(d.getDate() + addDays);
+    return d.toISOString().slice(0, 10);
+  }
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2500);
+  }
+  function readJSON(key, fallback) {
+    try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (_) { return fallback; }
+  }
+  function money(val, cur) {
+    const locale = cur === "INR" ? "en-IN" : "en-US";
+    try {
+      return new Intl.NumberFormat(locale, { style: "currency", currency: cur || "INR", maximumFractionDigits: 2 }).format(Number(val) || 0);
+    } catch (_) {
+      return (cur || "INR") + " " + (Number(val) || 0).toFixed(2);
+    }
+  }
+  function amountInWords(num, cur) {
+    const n = Math.round((Number(num) || 0) * 100) / 100;
+    const whole = Math.floor(n), frac = Math.round((n - whole) * 100);
+    const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+    const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+    const two = (x) => x < 20 ? ones[x] : (tens[Math.floor(x / 10)] + (x % 10 ? " " + ones[x % 10] : ""));
+    const three = (x) => { const h = Math.floor(x / 100), r = x % 100; return (h ? ones[h] + " Hundred" + (r ? " " : "") : "") + (r ? two(r) : ""); };
+    const inrWords = (x) => {
+      if (!x) return "Zero";
+      const parts = [];
+      const cr = Math.floor(x / 10000000); x %= 10000000;
+      const lk = Math.floor(x / 100000); x %= 100000;
+      const th = Math.floor(x / 1000); x %= 1000;
+      if (cr) parts.push(inrWords(cr) + " Crore");
+      if (lk) parts.push(two(lk) + " Lakh");
+      if (th) parts.push(two(th) + " Thousand");
+      if (x) parts.push(three(x));
+      return parts.join(" ");
+    };
+    const intlWords = (x) => {
+      if (!x) return "Zero";
+      const scales = ["", "Thousand", "Million", "Billion"];
+      const parts = []; let i = 0;
+      while (x > 0 && i < scales.length) {
+        const chunk = x % 1000;
+        if (chunk) parts.unshift(three(chunk) + (scales[i] ? " " + scales[i] : ""));
+        x = Math.floor(x / 1000); i++;
+      }
+      return parts.join(" ");
+    };
+    if (cur === "INR") return "Rupees " + inrWords(whole) + (frac ? " and " + two(frac) + " Paise" : "") + " Only";
+    const label = cur === "EUR" ? ["Euros", "Cents"] : ["Dollars", "Cents"];
+    return label[0] + " " + intlWords(whole) + (frac ? " and " + two(frac) + " " + label[1] : "") + " Only";
+  }
+
+  // Session indicator
+  const pill = document.getElementById("session-pill");
+  const sLabel = document.getElementById("session-label");
+  if (sessionStorage.getItem("nexoravc_topcon_auth") === "1") {
+    pill.classList.remove("is-preview");
+    sLabel.textContent = "Signed in: " + (sessionStorage.getItem("nexoravc_admin_user") || "Admin");
+  } else {
+    sLabel.textContent = "Local Preview";
+  }
+
+  let quotes = readJSON(Q_KEY, []);
+  let profile = { ...DEFAULT_PROFILE, ...readJSON(PROFILE_KEY, {}) };
+
+  function nextQuoteNo() {
+    const yr = new Date().getFullYear();
+    const prefix = `NVC/QTN/${yr}/`;
+    let max = 0;
+    quotes.forEach(q => {
+      if (String(q.number || "").startsWith(prefix)) {
+        const n = parseInt(q.number.slice(prefix.length), 10);
+        if (!isNaN(n) && n > max) max = n;
+      }
+    });
+    return prefix + String(max + 1).padStart(3, "0");
+  }
+
+  function blankQuote() {
+    return {
+      id: uid(),
+      number: nextQuoteNo(),
+      status: "draft",
+      date: todayISO(0),
+      validUntil: todayISO(15),
+      rfq: "",
+      currency: "INR",
+      taxMode: "intra",
+      subject: "Commercial Proposal — Industrial Digitalization & MES Implementation",
+      seller: { ...profile },
+      client: { name: "", contact: "", gstin: "", email: "", phone: "", address: "" },
+      items: [
+        { desc: "Discovery & Solution Blueprinting", sub: "ISA-95 gap assessment, line mapping & integration spec", hsn: "998313", qty: 1, unit: "Lot", rate: 45000, disc: 0, gst: 18 },
+        { desc: "MES Pilot Deployment & Configuration", sub: "Traceability, OEE dashboard & operator station rollout", hsn: "998314", qty: 1, unit: "Lot", rate: 120000, disc: 0, gst: 18 }
+      ],
+      terms: "1. Validity: This quotation is valid for 15 days from the date of issue.\n2. Payment Terms: 40% advance with PO, 40% on UAT deployment, 20% on Go-Live sign-off.\n3. Delivery Timeline: 4–6 weeks from PO receipt and site readiness.\n4. Taxes: GST charged extra as applicable."
+    };
+  }
+
+  let doc = blankQuote();
+
+  function calc(d) {
+    let subtotal = 0, totalDisc = 0, totalTax = 0;
+    const rows = (d.items || []).map(it => {
+      const qty = Number(it.qty) || 0;
+      const rate = Number(it.rate) || 0;
+      const discPct = Math.max(0, Math.min(100, Number(it.disc) || 0));
+      const gstPct = d.taxMode === "none" ? 0 : (Number(it.gst) || 0);
+      const gross = qty * rate;
+      const discAmt = gross * (discPct / 100);
+      const taxable = gross - discAmt;
+      const taxAmt = taxable * (gstPct / 100);
+      subtotal += gross; totalDisc += discAmt; totalTax += taxAmt;
+      return { ...it, gross, discAmt, taxable, taxAmt, total: taxable + taxAmt, gstPct };
+    });
+    const taxableTotal = subtotal - totalDisc;
+    return { rows, subtotal, totalDisc, taxableTotal, totalTax, grand: taxableTotal + totalTax };
+  }
+
+  function populateClientPicker() {
+    const picker = document.getElementById("client-picker");
+    const clients = readJSON(CLIENTS_KEY, []);
+    picker.innerHTML = `<option value="">— Select saved client or type below —</option>` +
+      clients.map(c => `<option value="${esc(c.id)}">${esc(c.company)} (${esc(c.contact)})</option>`).join("");
+    picker.onchange = () => {
+      const c = clients.find(x => x.id === picker.value);
+      if (!c) return;
+      doc.client = {
+        name: c.company || "",
+        contact: c.contact || "",
+        gstin: c.gstin || "",
+        email: c.email || "",
+        phone: c.phone || "",
+        address: c.address || ""
+      };
+      if (c.track) doc.subject = `Commercial Proposal — ${c.track}`;
+      syncFormFromDoc();
+      renderPreview();
+      toast("Client details filled");
+    };
+  }
+
+  function syncFormFromDoc() {
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? "" : v; };
+    set("q-no", doc.number);
+    set("q-status", doc.status);
+    set("q-date", doc.date);
+    set("q-valid", doc.validUntil);
+    set("q-rfq", doc.rfq);
+    set("q-currency", doc.currency);
+    set("q-tax-mode", doc.taxMode);
+    set("q-subject", doc.subject);
+    set("c-name", doc.client.name);
+    set("c-contact", doc.client.contact);
+    set("c-gstin", doc.client.gstin);
+    set("c-email", doc.client.email);
+    set("c-phone", doc.client.phone);
+    set("c-address", doc.client.address);
+    set("q-terms", doc.terms);
+    set("s-name", doc.seller.name);
+    set("s-addr", doc.seller.address);
+    set("s-gstin", doc.seller.gstin);
+    set("s-pan", doc.seller.pan);
+    set("s-email", doc.seller.email);
+    set("s-phone", doc.seller.phone);
+    renderItemsEditor();
+  }
+
+  function renderItemsEditor() {
+    const wrap = document.getElementById("items-editor");
+    wrap.innerHTML = doc.items.map((it, idx) => `
+      <div class="item-card" data-idx="${idx}">
+        <div class="item-card-head">
+          <span>Item #${idx + 1}</span>
+          <button type="button" class="icon-del" data-rm="${idx}">Remove</button>
+        </div>
+        <div class="field span-4"><label>Deliverable / Service</label><input class="input" data-k="desc" value="${esc(it.desc)}" /></div>
+        <div class="field span-4"><label>Scope Description</label><input class="input" data-k="sub" value="${esc(it.sub || "")}" /></div>
+        <div class="field"><label>HSN/SAC</label><input class="input" data-k="hsn" value="${esc(it.hsn || "")}" /></div>
+        <div class="field"><label>Qty</label><input class="input" type="number" step="any" min="0" data-k="qty" value="${esc(it.qty)}" /></div>
+        <div class="field"><label>Unit</label><input class="input" data-k="unit" value="${esc(it.unit || "Lot")}" /></div>
+        <div class="field"><label>Rate</label><input class="input" type="number" step="any" min="0" data-k="rate" value="${esc(it.rate)}" /></div>
+        <div class="field span-2"><label>Discount %</label><input class="input" type="number" step="any" min="0" max="100" data-k="disc" value="${esc(it.disc || 0)}" /></div>
+        <div class="field span-2">
+          <label>GST %</label>
+          <select class="select" data-k="gst">
+            ${[0, 5, 12, 18, 28].map(r => `<option value="${r}" ${Number(it.gst) === r ? "selected" : ""}>${r}%</option>`).join("")}
+          </select>
+        </div>
+      </div>`).join("");
+
+    wrap.querySelectorAll(".item-card").forEach(card => {
+      const idx = Number(card.dataset.idx);
+      card.querySelectorAll("[data-k]").forEach(inp => {
+        inp.oninput = () => {
+          const k = inp.dataset.k;
+          doc.items[idx][k] = (k === "qty" || k === "rate" || k === "disc" || k === "gst") ? Number(inp.value) : inp.value;
+          renderPreview();
+        };
+      });
+    });
+    wrap.querySelectorAll("[data-rm]").forEach(btn => {
+      btn.onclick = () => {
+        if (doc.items.length <= 1) return toast("Keep at least one line item");
+        doc.items.splice(Number(btn.dataset.rm), 1);
+        renderItemsEditor();
+        renderPreview();
+      };
+    });
+  }
+
+  function renderPreview() {
+    const c = calc(doc);
+    const cur = doc.currency || "INR";
+    const taxRowsHtml = doc.taxMode === "none"
+      ? ""
+      : doc.taxMode === "intra"
+        ? `<tr><td>CGST</td><td>${money(c.totalTax / 2, cur)}</td></tr><tr><td>SGST</td><td>${money(c.totalTax / 2, cur)}</td></tr>`
+        : `<tr><td>IGST</td><td>${money(c.totalTax, cur)}</td></tr>`;
+
+    document.getElementById("quote-sheet").innerHTML = `
+      <div class="sh-top">
+        <div class="sh-brand">
+          <div class="sh-logo"><img src="assets/nexoravc-logo-mark.svg" alt="NexoraVC" width="26" height="22"></div>
+          <div class="sh-company">
+            <h2>${esc(doc.seller.name || "NEXORAVC PRIVATE LIMITED")}</h2>
+            <p>${esc(doc.seller.address || "").replace(/\n/g, "<br>")}</p>
+            <p>${doc.seller.gstin ? "<b>GSTIN:</b> " + esc(doc.seller.gstin) + " &nbsp; " : ""}${doc.seller.pan ? "<b>PAN:</b> " + esc(doc.seller.pan) : ""}</p>
+            <p>${esc(doc.seller.email || "")}${doc.seller.phone ? " · " + esc(doc.seller.phone) : ""}</p>
+          </div>
+        </div>
+        <div class="sh-doc">
+          <div class="sh-type">QUOTATION</div>
+          <span class="sh-tag ${esc(doc.status)}">${esc(doc.status.toUpperCase())}</span>
+        </div>
+      </div>
+
+      ${doc.subject ? `<div class="sh-subject"><b>Subject</b>${esc(doc.subject)}</div>` : ""}
+
+      <div class="sh-meta">
+        <div class="sh-box">
+          <h4>Prepared For</h4>
+          <strong>${esc(doc.client.name || "Client Company Name")}</strong>
+          ${doc.client.contact ? `<p>Attn: ${esc(doc.client.contact)}</p>` : ""}
+          ${doc.client.address ? `<p>${esc(doc.client.address).replace(/\n/g, "<br>")}</p>` : ""}
+          ${doc.client.gstin ? `<p><b>GSTIN:</b> ${esc(doc.client.gstin)}</p>` : ""}
+          ${(doc.client.email || doc.client.phone) ? `<p>${esc(doc.client.email || "")}${doc.client.phone ? " · " + esc(doc.client.phone) : ""}</p>` : ""}
+        </div>
+        <div class="sh-box">
+          <h4>Quotation Details</h4>
+          <div class="sh-kv">
+            <span>Quote No.</span><b>${esc(doc.number)}</b>
+            <span>Date</span><b>${esc(doc.date || "—")}</b>
+            <span>Valid Until</span><b>${esc(doc.validUntil || "—")}</b>
+            ${doc.rfq ? `<span>RFQ Ref</span><b>${esc(doc.rfq)}</b>` : ""}
+            <span>Currency</span><b>${esc(cur)}</b>
+          </div>
+        </div>
+      </div>
+
+      <table class="sh-table">
+        <thead>
+          <tr>
+            <th style="width:28px">#</th>
+            <th>Deliverable / Scope</th>
+            <th style="width:70px">HSN/SAC</th>
+            <th class="num" style="width:68px">Qty / Unit</th>
+            <th class="num">Rate</th>
+            ${doc.taxMode === "none" ? "" : `<th class="num" style="width:48px">GST</th>`}
+            <th class="num">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${c.rows.map((r, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>
+                <div class="sh-item-desc">${esc(r.desc || "Line Item")}</div>
+                ${r.sub ? `<div class="sh-item-sub">${esc(r.sub)}</div>` : ""}
+                ${r.discAmt > 0 ? `<div class="sh-item-sub">Discount: ${r.disc}% (−${money(r.discAmt, cur)})</div>` : ""}
+              </td>
+              <td>${esc(r.hsn || "—")}</td>
+              <td class="num">${r.qty} ${esc(r.unit || "")}</td>
+              <td class="num">${money(r.rate, cur)}</td>
+              ${doc.taxMode === "none" ? "" : `<td class="num">${r.gstPct}%</td>`}
+              <td class="num"><b>${money(r.total, cur)}</b></td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+
+      <div class="sh-totals-row">
+        <div class="sh-words">
+          <b>Quoted Amount in Words</b>
+          ${esc(amountInWords(c.grand, cur))}
+        </div>
+        <table class="sh-sum">
+          <tr><td>Subtotal</td><td>${money(c.subtotal, cur)}</td></tr>
+          ${c.totalDisc > 0 ? `<tr><td>Total Discount</td><td>−${money(c.totalDisc, cur)}</td></tr>` : ""}
+          <tr><td>Taxable Value</td><td>${money(c.taxableTotal, cur)}</td></tr>
+          ${taxRowsHtml}
+          <tr class="grand"><td>Total Estimate</td><td>${money(c.grand, cur)}</td></tr>
+        </table>
+      </div>
+
+      <div class="sh-foot-grid">
+        <div class="sh-terms">
+          <h4>Terms &amp; Conditions</h4>
+          <p>${esc(doc.terms || "")}</p>
+        </div>
+        <div class="sh-sign">
+          <div class="sh-sign-line"></div>
+          <b>For ${esc(doc.seller.name || "NEXORAVC PRIVATE LIMITED")}</b>
+          <span>Authorized Signatory</span>
+        </div>
+      </div>`;
+  }
+
+  function bindField(id, fn) {
+    document.getElementById(id).addEventListener("input", (e) => {
+      fn(e.target.value);
+      renderPreview();
+    });
+  }
+  bindField("q-no", v => doc.number = v);
+  bindField("q-status", v => doc.status = v);
+  bindField("q-date", v => doc.date = v);
+  bindField("q-valid", v => doc.validUntil = v);
+  bindField("q-rfq", v => doc.rfq = v);
+  bindField("q-currency", v => doc.currency = v);
+  bindField("q-tax-mode", v => doc.taxMode = v);
+  bindField("q-subject", v => doc.subject = v);
+  bindField("c-name", v => doc.client.name = v);
+  bindField("c-contact", v => doc.client.contact = v);
+  bindField("c-gstin", v => doc.client.gstin = v.toUpperCase());
+  bindField("c-email", v => doc.client.email = v);
+  bindField("c-phone", v => doc.client.phone = v);
+  bindField("c-address", v => doc.client.address = v);
+  bindField("q-terms", v => doc.terms = v);
+  bindField("s-name", v => doc.seller.name = v);
+  bindField("s-addr", v => doc.seller.address = v);
+  bindField("s-gstin", v => doc.seller.gstin = v.toUpperCase());
+  bindField("s-pan", v => doc.seller.pan = v.toUpperCase());
+  bindField("s-email", v => doc.seller.email = v);
+  bindField("s-phone", v => doc.seller.phone = v);
+
+  document.getElementById("btn-add-item").onclick = () => {
+    doc.items.push({ desc: "", sub: "", hsn: "998313", qty: 1, unit: "Lot", rate: 0, disc: 0, gst: 18 });
+    renderItemsEditor();
+    renderPreview();
+  };
+
+  document.getElementById("btn-save-profile").onclick = () => {
+    const existing = readJSON(PROFILE_KEY, {});
+    profile = { ...existing, ...doc.seller };
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    toast("Company profile saved as default");
+  };
+
+  function saveCurrent() {
+    const c = calc(doc);
+    const snapshot = JSON.parse(JSON.stringify(doc));
+    snapshot.grandTotal = c.grand;
+    snapshot.updatedAt = new Date().toISOString();
+    const idx = quotes.findIndex(x => x.id === snapshot.id);
+    if (idx >= 0) quotes[idx] = snapshot;
+    else quotes.unshift(snapshot);
+    localStorage.setItem(Q_KEY, JSON.stringify(quotes));
+    renderRegister();
+    toast(`Saved ${snapshot.number}`);
+  }
+
+  function convertToInvoice(sourceDoc) {
+    sourceDoc.status = "converted";
+    const idx = quotes.findIndex(x => x.id === sourceDoc.id);
+    const snapshot = JSON.parse(JSON.stringify(sourceDoc));
+    snapshot.grandTotal = calc(sourceDoc).grand;
+    if (idx >= 0) quotes[idx] = snapshot;
+    else quotes.unshift(snapshot);
+    localStorage.setItem(Q_KEY, JSON.stringify(quotes));
+    localStorage.setItem(HANDOFF_KEY, JSON.stringify({
+      type: "quote",
+      refNumber: sourceDoc.number,
+      currency: sourceDoc.currency,
+      taxMode: sourceDoc.taxMode,
+      client: sourceDoc.client,
+      items: sourceDoc.items
+    }));
+    location.href = "invoice.html?fromQuote=1";
+  }
+
+  document.getElementById("btn-save-q").onclick = saveCurrent;
+  document.getElementById("btn-convert-q").onclick = () => convertToInvoice(doc);
+  document.getElementById("btn-print-q").onclick = () => window.print();
+  document.getElementById("btn-new-q").onclick = () => {
+    doc = blankQuote();
+    syncFormFromDoc();
+    renderPreview();
+    switchTab("editor");
+    toast("Started new quotation");
+  };
+
+  function switchTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.getElementById("tab-editor").style.display = name === "editor" ? "grid" : "none";
+    document.getElementById("tab-register").style.display = name === "register" ? "block" : "none";
+    if (name === "register") renderRegister();
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+  function renderRegister() {
+    document.getElementById("saved-count").textContent = quotes.length;
+    const q = (document.getElementById("reg-search").value || "").trim().toLowerCase();
+    const flt = document.getElementById("reg-filter").value;
+
+    let sumAll = 0, sumWon = 0, sumOpen = 0, convCount = 0;
+    quotes.forEach(item => {
+      const val = Number(item.grandTotal != null ? item.grandTotal : calc(item).grand) || 0;
+      sumAll += val;
+      if (item.status === "accepted" || item.status === "converted") sumWon += val;
+      if (item.status === "draft" || item.status === "sent") sumOpen += val;
+      if (item.status === "converted") convCount++;
+    });
+    document.getElementById("rk-total").textContent = money(sumAll, "INR");
+    document.getElementById("rk-count").textContent = `${quotes.length} quotation${quotes.length === 1 ? "" : "s"}`;
+    document.getElementById("rk-won").textContent = money(sumWon, "INR");
+    document.getElementById("rk-open").textContent = money(sumOpen, "INR");
+    document.getElementById("rk-conv").textContent = convCount;
+
+    const list = quotes.filter(item => {
+      if (flt !== "all" && item.status !== flt) return false;
+      if (!q) return true;
+      return [item.number, item.client && item.client.name, item.subject].some(v => String(v || "").toLowerCase().includes(q));
+    });
+
+    const tbody = document.getElementById("reg-tbody");
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty-msg">No saved quotations yet. Build one in <strong>Quotation Builder</strong> and click <strong>Save Quote</strong>.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(item => {
+      const val = Number(item.grandTotal != null ? item.grandTotal : calc(item).grand) || 0;
+      return `
+        <tr>
+          <td><strong>${esc(item.number)}</strong></td>
+          <td><strong>${esc((item.client && item.client.name) || "—")}</strong><br><span style="font-size:11px;color:#9db6ca">${esc(item.subject || "")}</span></td>
+          <td>${esc(item.date || "—")}<br><span style="font-size:11px;color:#9db6ca">Valid: ${esc(item.validUntil || "—")}</span></td>
+          <td><strong>${money(val, item.currency || "INR")}</strong></td>
+          <td><span class="st-pill st-${esc(item.status)}">${esc(item.status)}</span></td>
+          <td style="white-space:nowrap">
+            <button type="button" class="btn btn-sm" data-open="${esc(item.id)}">Open</button>
+            <button type="button" class="btn btn-sm btn-convert" data-conv="${esc(item.id)}">→ Invoice</button>
+            <button type="button" class="btn btn-sm btn-danger" data-del="${esc(item.id)}">Delete</button>
+          </td>
+        </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("[data-open]").forEach(btn => {
+      btn.onclick = () => {
+        const found = quotes.find(x => x.id === btn.dataset.open);
+        if (!found) return;
+        doc = JSON.parse(JSON.stringify(found));
+        syncFormFromDoc();
+        renderPreview();
+        switchTab("editor");
+      };
+    });
+    tbody.querySelectorAll("[data-conv]").forEach(btn => {
+      btn.onclick = () => {
+        const found = quotes.find(x => x.id === btn.dataset.conv);
+        if (found) convertToInvoice(found);
+      };
+    });
+    tbody.querySelectorAll("[data-del]").forEach(btn => {
+      btn.onclick = () => {
+        const found = quotes.find(x => x.id === btn.dataset.del);
+        if (!found || !confirm(`Delete quotation ${found.number}?`)) return;
+        quotes = quotes.filter(x => x.id !== found.id);
+        localStorage.setItem(Q_KEY, JSON.stringify(quotes));
+        renderRegister();
+        toast("Quotation deleted");
+      };
+    });
+  }
+
+  document.getElementById("reg-search").oninput = renderRegister;
+  document.getElementById("reg-filter").onchange = renderRegister;
+  document.getElementById("btn-export-json").onclick = () => {
+    const blob = new Blob([JSON.stringify(quotes, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nexoravc-quotations.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("Exported quotations JSON");
+  };
+
+  // Handle handoff from Client Onboarding
+  function checkHandoff() {
+    const params = new URLSearchParams(location.search);
+    if (!params.get("fromClient")) return;
+    const payload = readJSON(HANDOFF_KEY, null);
+    if (!payload || payload.type !== "client") return;
+    doc.client = {
+      ...doc.client,
+      name: payload.company || "",
+      contact: payload.contact || "",
+      email: payload.email || "",
+      phone: payload.phone || "",
+      gstin: payload.gstin || "",
+      address: payload.address || ""
+    };
+    if (payload.track) doc.subject = `Commercial Proposal — ${payload.track}`;
+    toast(`Loaded client: ${payload.company}`);
+    localStorage.removeItem(HANDOFF_KEY);
+  }
+
+  populateClientPicker();
+  checkHandoff();
+  syncFormFromDoc();
+  renderPreview();
+  renderRegister();
+})();
+</script>
+</body>
+</html>

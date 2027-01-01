@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Client Onboarding Portal | NexoraVC</title>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+:root{
+  --bg:#06101c;--navy:#081524;--panel:rgba(11,31,51,.88);--panel-strong:#0d2238;
+  --teal:#10b7a5;--emerald:#10b981;--mint:#6ee7b7;--cyan:#64e1df;
+  --amber:#fbbf24;--red:#f87171;--violet:#a78bfa;--sky:#38bdf8;
+  --text:#f1f5f9;--muted:#9db6ca;--line:rgba(100,225,223,.2);--line-soft:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 78% 12%,rgba(16,185,129,.18),transparent 46%),radial-gradient(ellipse at 14% 86%,rgba(14,116,144,.2),transparent 48%),linear-gradient(145deg,#06101c 0%,#0b2036 60%,#07303b 100%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+select option{background:#0b1f33;color:#f1f5f9}
+
+/* Topbar */
+.topbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px clamp(16px,3.5vw,40px);border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.72);backdrop-filter:blur(12px);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{position:relative;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--emerald),#0d9488);display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(6,16,28,.4)}
+.logo-tag{position:absolute;right:-6px;bottom:-4px;padding:1px 4px;border-radius:5px;background:#061526;border:1px solid rgba(110,231,183,.6);color:var(--mint);font-size:8px;font-weight:800;letter-spacing:.4px;line-height:1.15}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:15px;font-weight:800;color:#fff;white-space:nowrap}
+.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint);margin-top:2px;white-space:nowrap}
+.suite-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.suite-link{padding:7px 11px;border-radius:9px;font-size:12px;font-weight:650;color:#cbd5e1;border:1px solid transparent;transition:.16s;white-space:nowrap}
+.suite-link:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
+.suite-link.active{background:rgba(16,185,129,.16);border-color:rgba(110,231,183,.42);color:var(--mint)}
+.session-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.3);color:#a7f3d0;font-size:11.5px;font-weight:700}
+.session-pill.is-preview{background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.32);color:#fde68a}
+.session-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* Layout */
+.wrap{max-width:1360px;margin:0 auto;padding:24px clamp(16px,3.5vw,40px) 48px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint);margin-bottom:5px}
+.page-head h1{margin:0 0 4px;font-size:clamp(22px,2.8vw,28px);letter-spacing:-.4px}
+.page-head p{margin:0;font-size:13.5px;color:var(--muted)}
+.head-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e2e8f0;font-size:13px;font-weight:700;transition:.16s;white-space:nowrap}
+.btn:hover{border-color:var(--cyan);color:#fff;background:rgba(100,225,223,.1)}
+.btn-primary{border:none;background:linear-gradient(135deg,#10b981,#0d9488);color:#052e2b;box-shadow:0 8px 20px rgba(16,185,129,.25)}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);color:#042422}
+.btn-danger{border-color:rgba(248,113,113,.38);background:rgba(239,68,68,.12);color:#fecaca}
+.btn-danger:hover{background:rgba(239,68,68,.24);border-color:rgba(248,113,113,.6)}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:8px}
+
+/* KPI Strip */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.kpi{background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.kpi-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.kpi-val{font-size:28px;font-weight:800;color:#fff;margin-top:6px;letter-spacing:-.5px}
+.kpi-sub{font-size:12px;color:var(--mint);margin-top:2px}
+.kpi.amber .kpi-sub{color:var(--amber)}
+.kpi.sky .kpi-sub{color:var(--sky)}
+
+/* Toolbar */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.search-box{position:relative;flex:1;min-width:220px;max-width:340px}
+.search-box input{width:100%;padding:9px 12px 9px 36px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(6,16,28,.75);font-size:13px;outline:none}
+.search-box input:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#7f9bb2;pointer-events:none}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cbd5e1;font-size:12px;font-weight:650;transition:.15s}
+.chip:hover{border-color:var(--mint);color:#fff}
+.chip.active{background:rgba(16,185,129,.18);border-color:var(--mint);color:var(--mint)}
+
+/* Master-detail workspace */
+.workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.45)}
+.panel-bar h2{margin:0;font-size:14px;font-weight:800;letter-spacing:.2px}
+.panel-count{font-size:11.5px;color:var(--muted);font-weight:650}
+
+.client-list{display:flex;flex-direction:column}
+.client-row{padding:15px 18px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px}
+.client-row:last-child{border-bottom:none}
+.client-row:hover{background:rgba(255,255,255,.04)}
+.client-row.selected{background:rgba(16,185,129,.1);box-shadow:inset 3px 0 0 var(--emerald)}
+.row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.row-title{font-size:15px;font-weight:750;color:#fff}
+.row-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.row-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:#cbd5e1}
+.track-pill{padding:2px 8px;border-radius:6px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.28);color:#bae6fd;font-size:11px;font-weight:650}
+.stage-badge{padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;border:1px solid transparent}
+.st-discovery{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.35);color:#7dd3fc}
+.st-kyc{background:rgba(245,158,11,.14);border-color:rgba(251,191,36,.35);color:#fde68a}
+.st-setup{background:rgba(139,92,246,.16);border-color:rgba(167,139,250,.38);color:#ddd6fe}
+.st-golive{background:rgba(20,184,166,.16);border-color:rgba(45,212,191,.38);color:#99f6e4}
+.st-completed{background:rgba(16,185,129,.18);border-color:rgba(110,231,183,.42);color:#a7f3d0}
+
+.prog-wrap{display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--emerald),var(--cyan));transition:width .25s ease}
+.prog-pct{font-size:11.5px;font-weight:750;color:var(--mint);min-width:34px;text-align:right}
+
+/* Detail panel */
+.detail-body{padding:18px;display:flex;flex-direction:column;gap:16px}
+.detail-empty{padding:44px 24px;text-align:center;color:var(--muted);font-size:13.5px}
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.detail-head h3{margin:0;font-size:19px;letter-spacing:-.2px}
+.detail-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:rgba(6,16,28,.45);border:1px solid var(--line-soft);border-radius:12px;padding:12px}
+.info-item label{display:block;font-size:10px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;color:#7f9bb2}
+.info-item span,.info-item a{display:block;font-size:12.5px;color:#e2e8f0;margin-top:2px;word-break:break-word}
+.info-item a:hover{color:var(--mint)}
+
+.stage-select-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stage-select-row label{font-size:12px;font-weight:700;color:#cbd5e1}
+.input,.select,.textarea{padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(6,16,28,.8);font-size:13px;outline:none;width:100%}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.textarea{resize:vertical;min-height:70px;line-height:1.45}
+
+.check-group{border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:rgba(6,16,28,.35)}
+.check-group-head{padding:9px 12px;font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--cyan);background:rgba(255,255,255,.04);border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between}
+.check-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
+.check-item:last-child{border-bottom:none}
+.check-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--emerald);cursor:pointer;flex-shrink:0}
+.check-item.done span{color:#7f9bb2;text-decoration:line-through}
+.check-item .del-item{margin-left:auto;background:none;border:none;color:#64748b;font-size:15px;padding:0 4px}
+.check-item .del-item:hover{color:var(--red)}
+.add-check-row{display:flex;gap:8px}
+
+.quick-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line-soft)}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(3,9,18,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
+.modal-backdrop.open{display:flex}
+.modal{width:min(620px,100%);max-height:90vh;overflow-y:auto;background:#0b1f33;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 28px 80px rgba(0,0,0,.6)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-head h2{margin:0;font-size:19px}
+.close-x{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cbd5e1;width:32px;height:32px;border-radius:8px;font-size:18px}
+.close-x:hover{color:#fff;border-color:var(--red)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:12px;font-weight:650;color:#cbd5e1}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line-soft)}
+
+.toast{position:fixed;bottom:22px;right:22px;padding:11px 16px;border-radius:10px;background:#0f2b44;border:1px solid var(--mint);color:#e2e8f0;font-size:13px;font-weight:650;box-shadow:0 16px 36px rgba(0,0,0,.45);transform:translateY(16px);opacity:0;pointer-events:none;transition:.2s;z-index:80}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(max-width:980px){
+  .workspace{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .kpi-grid{grid-template-columns:1fr}
+  .form-grid,.info-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="admin.html">
+    <span class="logo">
+      <img src="assets/nexoravc-logo-mark.svg" alt="NexoraVC" width="26" height="22">
+      <span class="logo-tag">COP</span>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">Client Onboarding</span>
+      <span class="brand-sub">NexoraVC Portal Suite</span>
+    </span>
+  </a>
+  <nav class="suite-nav" aria-label="Workspace navigation">
+    <a class="suite-link" href="admin.html">← Admin Hub</a>
+    <a class="suite-link" href="ats.html">ATS</a>
+    <a class="suite-link" href="hrms.html">HRMS</a>
+    <a class="suite-link" href="employee-portal.html">Employee</a>
+    <a class="suite-link" href="talent-acquisition.html">Talent Acq.</a>
+    <a class="suite-link active" href="client-onboarding.html">Onboarding</a>
+    <a class="suite-link" href="invoice.html">Invoice</a>
+    <a class="suite-link" href="quotation.html">Quotation</a>
+    <span class="session-pill is-preview" id="session-pill"><span class="session-dot"></span><span id="session-label">Local Workspace</span></span>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow">Operations &amp; Delivery</div>
+      <h1>Client Onboarding Portal</h1>
+      <p>Track client KYC, legal agreements, technical kickoff milestones, and go-live readiness in one local workspace.</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="btn" id="btn-export-csv">↓ Export CSV</button>
+      <button type="button" class="btn" id="btn-reset-demo" title="Restore sample clients">Reset Samples</button>
+      <button type="button" class="btn btn-primary" id="btn-new-client">+ New Client</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Onboarding metrics">
+    <div class="kpi"><div class="kpi-label">Total Clients</div><div class="kpi-val" id="kpi-total">0</div><div class="kpi-sub">Active &amp; completed</div></div>
+    <div class="kpi sky"><div class="kpi-label">Active Onboarding</div><div class="kpi-val" id="kpi-active">0</div><div class="kpi-sub">In progress</div></div>
+    <div class="kpi amber"><div class="kpi-label">Pending Items</div><div class="kpi-val" id="kpi-pending">0</div><div class="kpi-sub">Checklist tasks left</div></div>
+    <div class="kpi"><div class="kpi-label">Completed / Ready</div><div class="kpi-val" id="kpi-done">0</div><div class="kpi-sub" id="kpi-avg">0% avg completion</div></div>
+  </section>
+
+  <section class="toolbar">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="search-input" placeholder="Search company, contact, owner or track…" />
+    </div>
+    <div class="chip-row" id="stage-chips"></div>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div class="panel-bar">
+        <h2>Onboarding Pipeline</h2>
+        <span class="panel-count" id="list-count">0 clients</span>
+      </div>
+      <div class="client-list" id="client-list"></div>
+    </div>
+
+    <div class="panel" id="detail-panel">
+      <div class="panel-bar">
+        <h2>Client Workspace</h2>
+        <span class="panel-count" id="detail-id">—</span>
+      </div>
+      <div id="detail-content">
+        <div class="detail-empty">Select a client from the pipeline to view and manage their onboarding checklist, documents, and handoffs.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Add / Edit Client Modal -->
+<div class="modal-backdrop" id="client-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modal-title">New Client Onboarding</h2>
+      <button type="button" class="close-x" id="modal-close" aria-label="Close">×</button>
+    </div>
+    <form id="client-form">
+      <input type="hidden" id="f-id" />
+      <div class="form-grid">
+        <div class="field full">
+          <label for="f-company">Company Name *</label>
+          <input class="input" id="f-company" required placeholder="e.g., Bharat Precision Drives Pvt. Ltd." />
+        </div>
+        <div class="field">
+          <label for="f-contact">Primary Contact *</label>
+          <input class="input" id="f-contact" required placeholder="Full name" />
+        </div>
+        <div class="field">
+          <label for="f-email">Contact Email *</label>
+          <input class="input" id="f-email" type="email" required placeholder="name@company.com" />
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone / WhatsApp</label>
+          <input class="input" id="f-phone" placeholder="+91 98XXXXXXXX" />
+        </div>
+        <div class="field">
+          <label for="f-gstin">GSTIN (Optional)</label>
+          <input class="input" id="f-gstin" placeholder="09ABCDE1234F1Z5" style="text-transform:uppercase" />
+        </div>
+        <div class="field">
+          <label for="f-track">Service Track</label>
+          <select class="select" id="f-track">
+            <option>MES Implementation</option>
+            <option>Industrial Automation</option>
+            <option>Enterprise Software</option>
+            <option>Talent Acquisition</option>
+            <option>Corporate Training</option>
+            <option>IoT &amp; Analytics</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-stage">Current Stage</label>
+          <select class="select" id="f-stage">
+            <option value="discovery">Discovery</option>
+            <option value="kyc">KYC &amp; Legal</option>
+            <option value="setup">Technical Setup</option>
+            <option value="golive">Go-Live</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-owner">Account Owner</label>
+          <input class="input" id="f-owner" placeholder="e.g., Priya" />
+        </div>
+        <div class="field">
+          <label for="f-golive">Target Go-Live Date</label>
+          <input class="input" id="f-golive" type="date" />
+        </div>
+        <div class="field full">
+          <label for="f-address">Billing / Site Address</label>
+          <input class="input" id="f-address" placeholder="Street, City, State, PIN" />
+        </div>
+        <div class="field full">
+          <label for="f-notes">Onboarding Notes</label>
+          <textarea class="textarea" id="f-notes" placeholder="Scope summary, plant locations, special requirements…"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="modal-save">Save Client</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const STORAGE_KEY = "nexoravc_clients_v1";
+  const HANDOFF_KEY = "nexoravc_doc_handoff_v1";
+
+  const STAGES = [
+    { id: "all", label: "All" },
+    { id: "discovery", label: "Discovery", cls: "st-discovery" },
+    { id: "kyc", label: "KYC & Legal", cls: "st-kyc" },
+    { id: "setup", label: "Technical Setup", cls: "st-setup" },
+    { id: "golive", label: "Go-Live", cls: "st-golive" },
+    { id: "completed", label: "Completed", cls: "st-completed" }
+  ];
+
+  const DEFAULT_CHECKLIST = () => [
+    { id: uid(), group: "Commercial & Legal", text: "NDA & MSA signed by both parties", done: false },
+    { id: uid(), group: "Commercial & Legal", text: "GST certificate, PAN & billing KYC verified", done: false },
+    { id: uid(), group: "Commercial & Legal", text: "Purchase Order (PO) & advance invoice settled", done: false },
+    { id: uid(), group: "Technical & Access", text: "Kickoff meeting & RACI owners finalized", done: false },
+    { id: uid(), group: "Technical & Access", text: "BRD / scope & success KPIs signed off", done: false },
+    { id: uid(), group: "Technical & Access", text: "VPN, API / OPC-UA credentials & sandbox ready", done: false },
+    { id: uid(), group: "Go-Live & Handover", text: "UAT sign-off from plant / business head", done: false },
+    { id: uid(), group: "Go-Live & Handover", text: "Operator & admin enablement training completed", done: false },
+    { id: uid(), group: "Go-Live & Handover", text: "SLA & support escalation matrix shared", done: false }
+  ];
+
+  function uid() {
+    return "id_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+  }
+
+  function sampleClients() {
+    const mk = (overrides, doneCount) => {
+      const list = DEFAULT_CHECKLIST().map((item, idx) => ({ ...item, done: idx < doneCount }));
+      return {
+        id: uid(),
+        code: overrides.code,
+        company: overrides.company,
+        contact: overrides.contact,
+        email: overrides.email,
+        phone: overrides.phone,
+        gstin: overrides.gstin || "",
+        address: overrides.address || "",
+        track: overrides.track,
+        stage: overrides.stage,
+        owner: overrides.owner,
+        goLive: overrides.goLive,
+        notes: overrides.notes || "",
+        checklist: list,
+        createdAt: new Date().toISOString()
+      };
+    };
+    return [
+      mk({
+        code: "NVC-CL-101",
+        company: "Kaveri Solar Modules Ltd. (Sample)",
+        contact: "Rohan Deshmukh",
+        email: "rohan.d@kaverisolar.example",
+        phone: "+91 98200 11223",
+        gstin: "09AAACK1234F1Z2",
+        address: "Plot 18, Ecotech III, Greater Noida, UP - 201306",
+        track: "MES Implementation",
+        stage: "setup",
+        owner: "Priya",
+        goLive: "2027-02-15",
+        notes: "Line 1 & Line 2 stringer traceability rollout. Sample record — edit or delete anytime."
+      }, 5),
+      mk({
+        code: "NVC-CL-102",
+        company: "Vindhya Auto Components (Sample)",
+        contact: "Meera Nair",
+        email: "meera.nair@vindhyaauto.example",
+        phone: "+91 98111 44556",
+        gstin: "27AABCV9876M1Z8",
+        address: "MIDC Chakan Phase II, Pune, MH - 410501",
+        track: "Industrial Automation",
+        stage: "kyc",
+        owner: "Vivek",
+        goLive: "2027-03-01",
+        notes: "PLC SCADA commissioning and OEE dashboard pilot."
+      }, 2),
+      mk({
+        code: "NVC-CL-103",
+        company: "Horizon Precision Labs (Sample)",
+        contact: "Ankur Sharma",
+        email: "ankur@horizonlabs.example",
+        phone: "+91 99100 77889",
+        gstin: "07AADCH4421P1Z5",
+        address: "Sector 62, Noida, UP - 201309",
+        track: "Corporate Training",
+        stage: "completed",
+        owner: "Priya",
+        goLive: "2026-12-20",
+        notes: "ISA-95 & Industrial AI batch of 24 engineers completed."
+      }, 9)
+    ];
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function loadClients() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (_) {}
+    const seed = sampleClients();
+    saveClients(seed);
+    return seed;
+  }
+
+  function saveClients(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function stageMeta(stageId) {
+    return STAGES.find(s => s.id === stageId) || STAGES[1];
+  }
+
+  function progressOf(client) {
+    const list = client.checklist || [];
+    if (!list.length) return { done: 0, total: 0, pct: 0 };
+    const done = list.filter(i => i.done).length;
+    return { done, total: list.length, pct: Math.round((done / list.length) * 100) };
+  }
+
+  // Session indicator (light UX indicator synced with admin.html)
+  const pill = document.getElementById("session-pill");
+  const label = document.getElementById("session-label");
+  if (sessionStorage.getItem("nexoravc_topcon_auth") === "1") {
+    const u = sessionStorage.getItem("nexoravc_admin_user") || "Admin";
+    pill.classList.remove("is-preview");
+    label.textContent = "Signed in: " + u;
+  } else {
+    label.textContent = "Local Preview";
+  }
+
+  let clients = loadClients();
+  let selectedId = clients[0] ? clients[0].id : null;
+  let activeStage = "all";
+  let searchQuery = "";
+
+  function renderChips() {
+    const el = document.getElementById("stage-chips");
+    el.innerHTML = STAGES.map(s => {
+      const count = s.id === "all" ? clients.length : clients.filter(c => c.stage === s.id).length;
+      return `<button type="button" class="chip ${activeStage === s.id ? "active" : ""}" data-stage="${s.id}">${esc(s.label)} (${count})</button>`;
+    }).join("");
+    el.querySelectorAll(".chip").forEach(btn => {
+      btn.onclick = () => {
+        activeStage = btn.dataset.stage;
+        renderChips();
+        renderList();
+      };
+    });
+  }
+
+  function renderKPIs() {
+    const total = clients.length;
+    const doneClients = clients.filter(c => c.stage === "completed").length;
+    const active = total - doneClients;
+    let pendingTasks = 0;
+    let sumPct = 0;
+    clients.forEach(c => {
+      const p = progressOf(c);
+      pendingTasks += (p.total - p.done);
+      sumPct += p.pct;
+    });
+    const avg = total ? Math.round(sumPct / total) : 0;
+    document.getElementById("kpi-total").textContent = total;
+    document.getElementById("kpi-active").textContent = active;
+    document.getElementById("kpi-pending").textContent = pendingTasks;
+    document.getElementById("kpi-done").textContent = doneClients;
+    document.getElementById("kpi-avg").textContent = `${avg}% avg completion`;
+  }
+
+  function filteredClients() {
+    const q = searchQuery.trim().toLowerCase();
+    return clients.filter(c => {
+      if (activeStage !== "all" && c.stage !== activeStage) return false;
+      if (!q) return true;
+      return [c.company, c.contact, c.email, c.owner, c.track, c.code].some(v =>
+        String(v || "").toLowerCase().includes(q)
+      );
+    });
+  }
+
+  function renderList() {
+    const listEl = document.getElementById("client-list");
+    const items = filteredClients();
+    document.getElementById("list-count").textContent = `${items.length} client${items.length === 1 ? "" : "s"}`;
+    if (!items.length) {
+      listEl.innerHTML = `<div class="detail-empty">No matching clients found. Try another filter or click <strong>+ New Client</strong>.</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(c => {
+      const st = stageMeta(c.stage);
+      const p = progressOf(c);
+      return `
+        <article class="client-row ${c.id === selectedId ? "selected" : ""}" data-id="${esc(c.id)}">
+          <div class="row-top">
+            <div>
+              <div class="row-title">${esc(c.company)}</div>
+              <div class="row-meta">${esc(c.code || "")} · ${esc(c.contact)} · Owner: ${esc(c.owner || "Unassigned")}</div>
+            </div>
+            <span class="stage-badge ${st.cls}">${esc(st.label)}</span>
+          </div>
+          <div class="row-tags">
+            <span class="track-pill">${esc(c.track)}</span>
+            <span>${c.goLive ? "Target Go-Live: " + esc(c.goLive) : "No target date"}</span>
+            <span>${p.done}/${p.total} tasks</span>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-bar"><div class="prog-fill" style="width:${p.pct}%"></div></div>
+            <span class="prog-pct">${p.pct}%</span>
+          </div>
+        </article>`;
+    }).join("");
+
+    listEl.querySelectorAll(".client-row").forEach(row => {
+      row.onclick = () => {
+        selectedId = row.dataset.id;
+        renderList();
+        renderDetail();
+      };
+    });
+  }
+
+  function renderDetail() {
+    const box = document.getElementById("detail-content");
+    const idLabel = document.getElementById("detail-id");
+    const c = clients.find(x => x.id === selectedId);
+    if (!c) {
+      idLabel.textContent = "—";
+      box.innerHTML = `<div class="detail-empty">Select a client from the pipeline to view and manage their onboarding checklist, documents, and handoffs.</div>`;
+      return;
+    }
+    idLabel.textContent = c.code || "Client";
+    const p = progressOf(c);
+    const groups = {};
+    (c.checklist || []).forEach(item => {
+      const g = item.group || "Custom Tasks";
+      if (!groups[g]) groups[g] = [];
+      groups[g].push(item);
+    });
+
+    const checklistHtml = Object.keys(groups).map(g => {
+      const gItems = groups[g];
+      const gDone = gItems.filter(i => i.done).length;
+      return `
+        <div class="check-group">
+          <div class="check-group-head"><span>${esc(g)}</span><span>${gDone}/${gItems.length}</span></div>
+          ${gItems.map(it => `
+            <label class="check-item ${it.done ? "done" : ""}">
+              <input type="checkbox" data-check="${esc(it.id)}" ${it.done ? "checked" : ""} />
+              <span>${esc(it.text)}</span>
+              <button type="button" class="del-item" data-del-check="${esc(it.id)}" title="Remove task">×</button>
+            </label>`).join("")}
+        </div>`;
+    }).join("");
+
+    box.innerHTML = `
+      <div class="detail-body">
+        <div class="detail-head">
+          <div>
+            <h3>${esc(c.company)}</h3>
+            <p>${esc(c.track)} · ${p.done}/${p.total} onboarding items complete (${p.pct}%)</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-edit-client">Edit</button>
+        </div>
+
+        <div class="prog-wrap">
+          <div class="prog-bar"><div class="prog-fill" style="width:${p.pct}%"></div></div>
+          <span class="prog-pct">${p.pct}%</span>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item"><label>Primary Contact</label><span>${esc(c.contact)}</span></div>
+          <div class="info-item"><label>Email</label><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>
+          <div class="info-item"><label>Phone</label><span>${esc(c.phone || "—")}</span></div>
+          <div class="info-item"><label>GSTIN</label><span>${esc(c.gstin || "—")}</span></div>
+          <div class="info-item"><label>Account Owner</label><span>${esc(c.owner || "—")}</span></div>
+          <div class="info-item"><label>Target Go-Live</label><span>${esc(c.goLive || "—")}</span></div>
+          <div class="info-item" style="grid-column:1 / -1"><label>Billing / Site Address</label><span>${esc(c.address || "—")}</span></div>
+        </div>
+
+        <div class="stage-select-row">
+          <label for="detail-stage">Stage:</label>
+          <select class="select" id="detail-stage" style="width:auto;min-width:170px">
+            ${STAGES.filter(s => s.id !== "all").map(s => `<option value="${s.id}" ${c.stage === s.id ? "selected" : ""}>${esc(s.label)}</option>`).join("")}
+          </select>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">${checklistHtml}</div>
+
+        <div class="add-check-row">
+          <input class="input" id="new-check-input" placeholder="Add custom onboarding task…" />
+          <button type="button" class="btn btn-sm" id="btn-add-check">+ Add</button>
+        </div>
+
+        <div class="field">
+          <label for="detail-notes">Notes</label>
+          <textarea class="textarea" id="detail-notes" placeholder="Meeting notes, blockers, next steps…">${esc(c.notes || "")}</textarea>
+        </div>
+
+        <div class="quick-actions">
+          <button type="button" class="btn btn-sm" id="btn-handoff-quote">Create Quotation →</button>
+          <button type="button" class="btn btn-sm" id="btn-handoff-inv">Create Invoice →</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-delete-client" style="margin-left:auto">Delete</button>
+        </div>
+      </div>`;
+
+    document.getElementById("btn-edit-client").onclick = () => openModal(c);
+    document.getElementById("detail-stage").onchange = (e) => {
+      c.stage = e.target.value;
+      saveClients(clients);
+      renderAll();
+      toast(`Stage updated to ${stageMeta(c.stage).label}`);
+    };
+    document.getElementById("detail-notes").onchange = (e) => {
+      c.notes = e.target.value;
+      saveClients(clients);
+      toast("Notes saved");
+    };
+    box.querySelectorAll("input[data-check]").forEach(cb => {
+      cb.onchange = () => {
+        const item = c.checklist.find(i => i.id === cb.dataset.check);
+        if (item) {
+          item.done = cb.checked;
+          if (c.checklist.length && c.checklist.every(i => i.done) && c.stage !== "completed") {
+            c.stage = "completed";
+            toast("All tasks done — marked Completed!");
+          }
+          saveClients(clients);
+          renderAll();
+        }
+      };
+    });
+    box.querySelectorAll("button[data-del-check]").forEach(btn => {
+      btn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        c.checklist = c.checklist.filter(i => i.id !== btn.dataset.delCheck);
+        saveClients(clients);
+        renderAll();
+      };
+    });
+    const addTask = () => {
+      const inp = document.getElementById("new-check-input");
+      const text = inp.value.trim();
+      if (!text) return;
+      c.checklist.push({ id: uid(), group: "Custom Tasks", text, done: false });
+      saveClients(clients);
+      renderAll();
+      toast("Task added");
+    };
+    document.getElementById("btn-add-check").onclick = addTask;
+    document.getElementById("new-check-input").onkeydown = (e) => {
+      if (e.key === "Enter") { e.preventDefault(); addTask(); }
+    };
+
+    const sendHandoff = (target) => {
+      localStorage.setItem(HANDOFF_KEY, JSON.stringify({
+        type: "client",
+        company: c.company,
+        contact: c.contact,
+        email: c.email,
+        phone: c.phone,
+        gstin: c.gstin,
+        address: c.address,
+        track: c.track
+      }));
+      location.href = target + "?fromClient=1";
+    };
+    document.getElementById("btn-handoff-quote").onclick = () => sendHandoff("quotation.html");
+    document.getElementById("btn-handoff-inv").onclick = () => sendHandoff("invoice.html");
+    document.getElementById("btn-delete-client").onclick = () => {
+      if (!confirm(`Delete "${c.company}" from onboarding?`)) return;
+      clients = clients.filter(x => x.id !== c.id);
+      selectedId = clients[0] ? clients[0].id : null;
+      saveClients(clients);
+      renderAll();
+      toast("Client removed");
+    };
+  }
+
+  function renderAll() {
+    renderKPIs();
+    renderChips();
+    renderList();
+    renderDetail();
+  }
+
+  // Modal controls
+  const modal = document.getElementById("client-modal");
+  const form = document.getElementById("client-form");
+  function openModal(existing) {
+    document.getElementById("modal-title").textContent = existing ? "Edit Client Details" : "New Client Onboarding";
+    document.getElementById("f-id").value = existing ? existing.id : "";
+    document.getElementById("f-company").value = existing ? existing.company : "";
+    document.getElementById("f-contact").value = existing ? existing.contact : "";
+    document.getElementById("f-email").value = existing ? existing.email : "";
+    document.getElementById("f-phone").value = existing ? existing.phone || "" : "";
+    document.getElementById("f-gstin").value = existing ? existing.gstin || "" : "";
+    document.getElementById("f-track").value = existing ? existing.track : "MES Implementation";
+    document.getElementById("f-stage").value = existing ? existing.stage : "discovery";
+    document.getElementById("f-owner").value = existing ? existing.owner || "" : (sessionStorage.getItem("nexoravc_admin_user") || "Priya");
+    document.getElementById("f-golive").value = existing ? existing.goLive || "" : "";
+    document.getElementById("f-address").value = existing ? existing.address || "" : "";
+    document.getElementById("f-notes").value = existing ? existing.notes || "" : "";
+    modal.classList.add("open");
+    setTimeout(() => document.getElementById("f-company").focus(), 40);
+  }
+  function closeModal() { modal.classList.remove("open"); }
+
+  document.getElementById("btn-new-client").onclick = () => openModal(null);
+  document.getElementById("modal-close").onclick = closeModal;
+  document.getElementById("modal-cancel").onclick = closeModal;
+  modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("f-id").value;
+    const payload = {
+      company: document.getElementById("f-company").value.trim(),
+      contact: document.getElementById("f-contact").value.trim(),
+      email: document.getElementById("f-email").value.trim(),
+      phone: document.getElementById("f-phone").value.trim(),
+      gstin: document.getElementById("f-gstin").value.trim().toUpperCase(),
+      track: document.getElementById("f-track").value,
+      stage: document.getElementById("f-stage").value,
+      owner: document.getElementById("f-owner").value.trim(),
+      goLive: document.getElementById("f-golive").value,
+      address: document.getElementById("f-address").value.trim(),
+      notes: document.getElementById("f-notes").value.trim()
+    };
+    if (id) {
+      const idx = clients.findIndex(c => c.id === id);
+      if (idx >= 0) clients[idx] = { ...clients[idx], ...payload };
+      selectedId = id;
+      toast("Client updated");
+    } else {
+      const nextNum = 101 + clients.length;
+      const newClient = {
+        id: uid(),
+        code: `NVC-CL-${nextNum}`,
+        ...payload,
+        checklist: DEFAULT_CHECKLIST(),
+        createdAt: new Date().toISOString()
+      };
+      clients.unshift(newClient);
+      selectedId = newClient.id;
+      toast("Client added to onboarding");
+    }
+    saveClients(clients);
+    closeModal();
+    renderAll();
+  });
+
+  document.getElementById("search-input").oninput = (e) => {
+    searchQuery = e.target.value;
+    renderList();
+  };
+
+  document.getElementById("btn-export-csv").onclick = () => {
+    const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const headers = ["Code", "Company", "Contact", "Email", "Phone", "GSTIN", "Track", "Stage", "Owner", "Target Go-Live", "Progress %", "Address"];
+    const rows = clients.map(c => [
+      c.code, c.company, c.contact, c.email, c.phone, c.gstin, c.track, stageMeta(c.stage).label, c.owner, c.goLive, progressOf(c).pct, c.address
+    ].map(csvEsc).join(","));
+    const csv = [headers.join(","), ...rows].join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nexoravc-client-onboarding.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("Exported CSV");
+  };
+
+  document.getElementById("btn-reset-demo").onclick = () => {
+    if (!confirm("Replace current onboarding records with the 3 sample clients?")) return;
+    clients = sampleClients();
+    selectedId = clients[0].id;
+    activeStage = "all";
+    saveClients(clients);
+    renderAll();
+    toast("Sample clients restored");
+  };
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

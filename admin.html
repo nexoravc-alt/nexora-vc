@@ -62,28 +62,41 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
 .shake{animation:shake .32s ease}
 
 /* Authenticated Workspace Layout (Upper-Left Anchored) */
-.panel-card{width:100%;max-width:1240px;margin:0}
+.panel-card{width:100%;max-width:1280px;margin:0}
 .panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,.09)}
 .panel-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
 .panel-head h1{margin:0 0 4px;font-size:24px;letter-spacing:-.4px;color:#fff}
 .panel-head p{margin:0;font-size:13.5px;color:var(--muted)}
 .panel-status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:var(--cyan);background:rgba(100,225,223,.1);border:1px solid rgba(100,225,223,.26);padding:6px 12px;border-radius:999px;white-space:nowrap}
 
-.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,340px));gap:18px;justify-content:start}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;justify-content:start}
 .tool-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:16px;background:rgba(11,31,51,.84);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.32);overflow:hidden;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
-.tool-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--cyan));opacity:.85}
-.tool-card:hover{background:rgba(14,42,66,.92);border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 22px 48px rgba(0,0,0,.42)}
+.tool-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--card-a,var(--teal)),var(--card-b,var(--cyan)));opacity:.9}
+.tool-card:hover{background:rgba(14,42,66,.92);border-color:var(--card-b,var(--cyan));transform:translateY(-3px);box-shadow:0 22px 48px rgba(0,0,0,.42)}
+.tool-card.mod-hrms{--card-a:#0ea5e9;--card-b:#67e8f9}
+.tool-card.mod-onboard{--card-a:#10b981;--card-b:#6ee7b7}
+.tool-card.mod-invoice{--card-a:#f59e0b;--card-b:#fcd34d}
+.tool-card.mod-quote{--card-a:#8b5cf6;--card-b:#c4b5fd}
+.tool-card.mod-ta{--card-a:#f43f5e;--card-b:#fda4af}
+.tool-card.mod-ess{--card-a:#6366f1;--card-b:#a5b4fc}
 .tool-brand{display:flex;align-items:center;gap:14px}
-.tool-ico{position:relative;width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,var(--teal),#1685bd);display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px rgba(6,16,28,.45)}
-.tool-ico-tag{position:absolute;right:-5px;bottom:-4px;padding:1.5px 5px;border-radius:5px;background:#061526;border:1px solid rgba(100,225,223,.55);color:var(--cyan);font-size:8.5px;font-weight:800;letter-spacing:.5px;line-height:1.15}
+.tool-ico{position:relative;width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,var(--card-a,var(--teal)),var(--card-ico-b,#1685bd));display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px rgba(6,16,28,.45);color:#fff}
+.tool-card.mod-hrms .tool-ico{--card-ico-b:#2563eb}
+.tool-card.mod-onboard .tool-ico{--card-ico-b:#0d9488}
+.tool-card.mod-invoice .tool-ico{--card-ico-b:#ea580c}
+.tool-card.mod-quote .tool-ico{--card-ico-b:#4f46e5}
+.tool-card.mod-ta .tool-ico{--card-ico-b:#be123c}
+.tool-card.mod-ess .tool-ico{--card-ico-b:#0d9488}
+.tool-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tool-ico-tag{position:absolute;right:-6px;bottom:-4px;padding:1.5px 5px;border-radius:5px;background:#061526;border:1px solid var(--card-b,rgba(100,225,223,.55));color:var(--card-b,var(--cyan));font-size:8px;font-weight:800;letter-spacing:.45px;line-height:1.15}
 .tool-meta{display:flex;flex-direction:column;min-width:0}
 .tool-card h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.2px;color:#fff;line-height:1.2}
-.tool-sub{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-top:3px}
+.tool-sub{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--card-b,var(--cyan));margin-top:3px}
 .tool-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.5;flex:1}
 .tool-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
 .tool-env{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#9db6ca}
-.tool-env::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px rgba(16,183,165,.75)}
-.tool-go{font-size:12.5px;font-weight:750;color:var(--cyan);white-space:nowrap}
+.tool-env::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--card-a,var(--teal));box-shadow:0 0 8px var(--card-a,rgba(16,183,165,.75))}
+.tool-go{font-size:12.5px;font-weight:750;color:var(--card-b,var(--cyan));white-space:nowrap}
 
 @media(max-width:680px){
   .topbar{height:auto;min-height:66px;padding:12px 16px;flex-wrap:wrap}
@@ -93,14 +106,13 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
   .auth-card{padding:24px 20px}
 }
 </style>
-<script src="ats-config.js"></script>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" id="brand-link" href="index.html">
     <span class="logo">
       <img src="assets/nexoravc-logo-mark.svg" alt="NexoraVC" width="26" height="22">
-      <span class="logo-tag">ATS</span>
+      <span class="logo-tag">HUB</span>
     </span>
     <span class="brand-text">
       <span class="brand-name" id="brand-name">NEXORAVC</span>
@@ -152,7 +164,7 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
     </div>
 
     <div class="tool-grid">
-      <a class="tool-card" id="ats-link" href="http://127.0.0.1:3456/" target="_blank" rel="noopener noreferrer">
+      <a class="tool-card" href="ats.html">
         <div class="tool-brand">
           <span class="tool-ico" aria-hidden="true">
             <img src="assets/nexoravc-logo-mark.svg" alt="" width="30" height="25">
@@ -163,10 +175,118 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
             <span class="tool-sub">Applicant Tracking System</span>
           </div>
         </div>
-        <p>Applicant tracking pipeline, CV screening, interview scheduling &amp; candidate analytics.</p>
+        <p>Kanban hiring pipeline, CV paste &amp; keyword scoring, interview scheduler, email templates &amp; open roles.</p>
         <div class="tool-foot">
-          <span class="tool-env" id="ats-env">Local Workspace</span>
-          <span class="tool-go">Open ATS Workspace ↗</span>
+          <span class="tool-env">Local Workspace</span>
+          <span class="tool-go">Open ATS Module →</span>
+        </div>
+      </a>
+
+      <a class="tool-card mod-hrms" href="hrms.html">
+        <div class="tool-brand">
+          <span class="tool-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="tool-ico-tag">HRMS</span>
+          </span>
+          <div class="tool-meta">
+            <h3>NexoraVC HRMS</h3>
+            <span class="tool-sub">Human Resource Management</span>
+          </div>
+        </div>
+        <p>Employee directory, daily attendance, leave approvals, monthly payroll, printable payslips &amp; HR policies.</p>
+        <div class="tool-foot">
+          <span class="tool-env">Local Workspace</span>
+          <span class="tool-go">Open HRMS Portal →</span>
+        </div>
+      </a>
+
+      <a class="tool-card mod-ess" href="employee-portal.html">
+        <div class="tool-brand">
+          <span class="tool-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="tool-ico-tag">ESS</span>
+          </span>
+          <div class="tool-meta">
+            <h3>Employee Portal</h3>
+            <span class="tool-sub">Employee Self-Service</span>
+          </div>
+        </div>
+        <p>Clock in/out, apply for leaves, download monthly payslips, read HR policies &amp; raise helpdesk tickets.</p>
+        <div class="tool-foot">
+          <span class="tool-env">Synced with HRMS</span>
+          <span class="tool-go">Open Employee Portal →</span>
+        </div>
+      </a>
+
+      <a class="tool-card mod-ta" href="talent-acquisition.html">
+        <div class="tool-brand">
+          <span class="tool-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 8v6M8 11h6"/></svg>
+            <span class="tool-ico-tag">TA</span>
+          </span>
+          <div class="tool-meta">
+            <h3>Talent Acquisition</h3>
+            <span class="tool-sub">Staffing &amp; Client Mandates</span>
+          </div>
+        </div>
+        <p>Track client hiring mandates, SLA targets, candidate submissions, placement fees &amp; billing handoffs.</p>
+        <div class="tool-foot">
+          <span class="tool-env">Local Workspace</span>
+          <span class="tool-go">Open Talent Acq. →</span>
+        </div>
+      </a>
+
+      <a class="tool-card mod-onboard" href="client-onboarding.html">
+        <div class="tool-brand">
+          <span class="tool-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span class="tool-ico-tag">COP</span>
+          </span>
+          <div class="tool-meta">
+            <h3>Client Onboarding</h3>
+            <span class="tool-sub">Client Onboarding Portal</span>
+          </div>
+        </div>
+        <p>Track client KYC, NDA &amp; SLA checklists, kickoff milestones, owners &amp; go-live readiness.</p>
+        <div class="tool-foot">
+          <span class="tool-env">Local Workspace</span>
+          <span class="tool-go">Open Onboarding Portal →</span>
+        </div>
+      </a>
+
+      <a class="tool-card mod-invoice" href="invoice.html">
+        <div class="tool-brand">
+          <span class="tool-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 2 2 3-2 3 2 2-2 3 2V8z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/><line x1="15" y1="13" x2="16" y2="13"/></svg>
+            <span class="tool-ico-tag">INV</span>
+          </span>
+          <div class="tool-meta">
+            <h3>Invoice Studio</h3>
+            <span class="tool-sub">GST Billing &amp; Receivables</span>
+          </div>
+        </div>
+        <p>Create GST-ready invoices with CGST/SGST/IGST, live A4 preview, status tracking &amp; PDF print.</p>
+        <div class="tool-foot">
+          <span class="tool-env">Local Workspace</span>
+          <span class="tool-go">Open Invoice Studio →</span>
+        </div>
+      </a>
+
+      <a class="tool-card mod-quote" href="quotation.html">
+        <div class="tool-brand">
+          <span class="tool-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
+            <span class="tool-ico-tag">QTN</span>
+          </span>
+          <div class="tool-meta">
+            <h3>Quotation Studio</h3>
+            <span class="tool-sub">Proposals &amp; Estimates</span>
+          </div>
+        </div>
+        <p>Build branded client quotations, manage validity &amp; terms, and convert accepted quotes to invoices.</p>
+        <div class="tool-foot">
+          <span class="tool-env">Local Workspace</span>
+          <span class="tool-go">Open Quotation Studio →</span>
         </div>
       </a>
     </div>
@@ -186,15 +306,11 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
   // Note: static browser-side checks are a light UI gate only, not server-side security.
   const USERS = [
     {
-      id: "Priya",
-      salt: "cf6c24e7552fc4b0debd01f721192c63",
-      hash: "71f1912d2ae55c343cf7b4a9ce52656d81c177731db2253e78b6c40e1d7b617e"
+      id: "Banaras",
+      salt: "fd4351d6d927870b7823a2e1f7b3de4a",
+      hash: "8dc4a85db6e3d297e553cc1761a1525491b1f89f74f5dbdf03b6704d2626a08a"
     }
   ];
-
-  const atsBase = ((window.NEXORAVC_ATS_CONFIG && window.NEXORAVC_ATS_CONFIG.apiBaseUrl) || "").trim().replace(/\/+$/, "");
-  document.getElementById("ats-link").href = atsBase ? atsBase + "/" : "http://127.0.0.1:3456/";
-  document.getElementById("ats-env").textContent = atsBase ? "Connected Workspace" : "Local Workspace";
 
   const loginView = document.getElementById("login-view");
   const panelView = document.getElementById("panel-view");
@@ -248,8 +364,8 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
 
   function showPanel(user) {
     document.body.classList.add("is-authenticated");
-    brandName.textContent = "NexoraVC ATS";
-    brandSub.textContent = "APPLICANT TRACKING SYSTEM";
+    brandName.textContent = "NexoraVC Admin";
+    brandSub.textContent = "INTERNAL WORKSPACE SUITE";
     sessionUser.textContent = user || "Admin";
     loginView.style.display = "none";
     panelView.style.display = "block";

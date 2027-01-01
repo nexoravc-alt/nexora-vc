@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NexoraVC HRMS | Admin Portal</title>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+:root{
+  --bg:#06101c;--navy:#081524;--panel:rgba(11,31,51,.88);
+  --teal:#10b7a5;--cyan:#64e1df;--sky:#0ea5e9;--ice:#67e8f9;
+  --emerald:#10b981;--amber:#fbbf24;--violet:#a78bfa;--red:#f87171;
+  --text:#f1f5f9;--muted:#9db6ca;--line:rgba(103,232,249,.24);--line-soft:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 78% 12%,rgba(14,165,233,.2),transparent 46%),radial-gradient(ellipse at 14% 86%,rgba(37,99,235,.18),transparent 48%),linear-gradient(145deg,#06101c 0%,#0b2036 60%,#0a2c44 100%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+select option{background:#0b1f33;color:#f1f5f9}
+
+/* Topbar */
+.topbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px clamp(16px,3vw,38px);border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.75);backdrop-filter:blur(12px);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{position:relative;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(6,16,28,.4)}
+.logo-tag{position:absolute;right:-7px;bottom:-4px;padding:1px 4px;border-radius:5px;background:#061526;border:1px solid rgba(103,232,249,.65);color:var(--ice);font-size:7.5px;font-weight:800;letter-spacing:.35px;line-height:1.15}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:15px;font-weight:800;color:#fff;white-space:nowrap}
+.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--ice);margin-top:2px;white-space:nowrap}
+.suite-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.suite-link{padding:7px 11px;border-radius:9px;font-size:12px;font-weight:650;color:#cbd5e1;border:1px solid transparent;transition:.16s;white-space:nowrap}
+.suite-link:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
+.suite-link.active{background:rgba(14,165,233,.2);border-color:rgba(103,232,249,.45);color:var(--ice)}
+.session-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.3);color:#a7f3d0;font-size:11.5px;font-weight:700}
+.session-pill.is-preview{background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.32);color:#fde68a}
+.session-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* Shell */
+.wrap{max-width:1460px;margin:0 auto;padding:22px clamp(16px,3vw,38px) 52px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ice);margin-bottom:4px}
+.page-head h1{margin:0 0 3px;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.4px}
+.page-head p{margin:0;font-size:13.5px;color:var(--muted)}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e2e8f0;font-size:12.5px;font-weight:700;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--ice);color:#fff;background:rgba(14,165,233,.14)}
+.btn-primary{border:none;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;box-shadow:0 8px 20px rgba(14,165,233,.28)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ok{border-color:rgba(110,231,183,.4);background:rgba(16,185,129,.16);color:#a7f3d0}
+.btn-ok:hover{background:rgba(16,185,129,.28)}
+.btn-danger{border-color:rgba(248,113,113,.38);background:rgba(239,68,68,.12);color:#fecaca}
+.btn-danger:hover{background:rgba(239,68,68,.24)}
+.btn-sm{padding:5px 10px;font-size:11.5px;border-radius:8px}
+
+/* KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.kpi-label{font-size:10.5px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.kpi-val{font-size:25px;font-weight:800;color:#fff;margin-top:4px;letter-spacing:-.4px}
+.kpi-sub{font-size:11.5px;color:var(--ice);margin-top:2px}
+.kpi.green .kpi-sub{color:#6ee7b7}
+.kpi.amber .kpi-sub{color:#fde68a}
+.kpi.violet .kpi-sub{color:#c4b5fd}
+
+/* Controls */
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tabs{display:inline-flex;background:rgba(6,16,28,.72);border:1px solid var(--line-soft);border-radius:11px;padding:4px;gap:4px;flex-wrap:wrap}
+.tab-btn{padding:8px 14px;border-radius:8px;border:none;background:transparent;color:#cbd5e1;font-size:12.5px;font-weight:700;transition:.15s;white-space:nowrap}
+.tab-btn.active{background:rgba(14,165,233,.22);color:var(--ice);border:1px solid rgba(103,232,249,.38)}
+.filter-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.input,.select,.textarea{padding:8px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(6,16,28,.82);font-size:12.5px;outline:none}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--ice);box-shadow:0 0 0 2px rgba(14,165,233,.22)}
+.textarea{width:100%;resize:vertical;min-height:76px;line-height:1.45}
+
+/* Panels & Tables */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.45);flex-wrap:wrap}
+.panel-bar h2{margin:0;font-size:14.5px;font-weight:800}
+.table-wrap{overflow-x:auto}
+table.data-table{width:100%;border-collapse:collapse;font-size:12.5px}
+table.data-table th{text-align:left;padding:11px 14px;font-size:10.5px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);background:rgba(6,16,28,.45);border-bottom:1px solid var(--line-soft);white-space:nowrap}
+table.data-table td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+table.data-table tr:hover td{background:rgba(255,255,255,.03)}
+.emp-cell{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0}
+.st-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;white-space:nowrap}
+.st-active,.st-present,.st-approved,.st-paid{background:rgba(16,185,129,.2);color:#6ee7b7}
+.st-onboarding,.st-wfh{background:rgba(56,189,248,.18);color:#7dd3fc}
+.st-onleave,.st-pending,.st-halfday,.st-leave{background:rgba(245,158,11,.18);color:#fde68a}
+.st-exited,.st-absent,.st-rejected{background:rgba(239,68,68,.18);color:#fca5a5}
+
+/* Policy Cards */
+.policy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.policy-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.policy-card h3{margin:0;font-size:15.5px;color:#fff}
+.policy-cat{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ice)}
+.policy-card p{margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.5;flex:1;white-space:pre-line}
+.policy-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--muted)}
+
+/* Drawer & Modal */
+.drawer-bg{position:fixed;inset:0;background:rgba(3,9,18,.74);backdrop-filter:blur(5px);display:none;justify-content:flex-end;z-index:60}
+.drawer-bg.open{display:flex}
+.drawer{width:min(540px,100%);height:100%;background:#0a1c30;border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.55)}
+.dr-head{padding:18px 20px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:rgba(6,16,28,.5)}
+.dr-body{padding:18px 20px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+.dr-foot{padding:12px 20px;border-top:1px solid var(--line-soft);display:flex;gap:8px;align-items:center;background:rgba(6,16,28,.5)}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:rgba(6,16,28,.48);border:1px solid var(--line-soft);border-radius:12px;padding:12px}
+.dg-item label{display:block;font-size:10px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:#7f9bb2}
+.dg-item span,.dg-item a{display:block;font-size:12.5px;color:#e2e8f0;margin-top:2px;word-break:break-word}
+
+.backdrop{position:fixed;inset:0;background:rgba(3,9,18,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:70}
+.backdrop.open{display:flex}
+.modal{width:min(660px,100%);max-height:92vh;overflow-y:auto;background:#0b1f33;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 28px 80px rgba(0,0,0,.6)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.modal-head h2{margin:0;font-size:19px}
+.modal-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.close-x{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cbd5e1;width:32px;height:32px;border-radius:8px;font-size:18px;flex-shrink:0}
+.close-x:hover{color:#fff;border-color:var(--red)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:11.5px;font-weight:650;color:#cbd5e1}
+.field .input,.field .select{width:100%}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);flex-wrap:wrap}
+
+/* Printable Payslip Sheet */
+.slip-sheet{background:#fff;color:#0f172a;border-radius:8px;padding:28px 30px;font-size:12.5px;line-height:1.45}
+.slip-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0b2540;padding-bottom:12px;margin-bottom:14px}
+.slip-head h3{margin:0;font-size:17px;color:#0b2540}
+.slip-head p{margin:2px 0 0;font-size:11px;color:#475569}
+.slip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:11.5px}
+.slip-table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:12px}
+.slip-table th{background:#0b2540;color:#fff;text-align:left;padding:7px 9px;font-size:10.5px;text-transform:uppercase}
+.slip-table td{padding:7px 9px;border-bottom:1px solid #e2e8f0}
+.slip-table td.r,.slip-table th.r{text-align:right}
+.slip-net{display:flex;justify-content:space-between;align-items:center;background:#0b2540;color:#fff;padding:10px 14px;border-radius:6px;font-size:14.5px;font-weight:800}
+
+.toast{position:fixed;bottom:22px;right:22px;padding:11px 16px;border-radius:10px;background:#0f2b44;border:1px solid var(--ice);color:#fff;font-size:13px;font-weight:650;box-shadow:0 16px 36px rgba(0,0,0,.45);transform:translateY(16px);opacity:0;pointer-events:none;transition:.2s;z-index:90}
+.toast.show{transform:translateY(0);opacity:1}
+.empty-msg{padding:36px 20px;text-align:center;color:var(--muted);font-size:13px}
+
+@media(max-width:1100px){
+  .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid,.detail-grid,.slip-grid{grid-template-columns:1fr}
+}
+
+@page{size:A4;margin:12mm}
+@media print{
+  body *{visibility:hidden}
+  #slip-modal.open, #slip-modal.open .slip-sheet, #slip-modal.open .slip-sheet *{visibility:visible}
+  #slip-modal.open{position:fixed;inset:0;background:#fff;padding:0;display:block}
+  #slip-modal .modal{box-shadow:none;border:none;background:#fff;padding:0;max-width:none;width:100%}
+  #slip-modal .modal-head, #slip-modal .modal-foot{display:none!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="admin.html">
+    <span class="logo">
+      <img src="assets/nexoravc-logo-mark.svg" alt="NexoraVC" width="26" height="22">
+      <span class="logo-tag">HRMS</span>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">NexoraVC HRMS</span>
+      <span class="brand-sub">Human Resource Management</span>
+    </span>
+  </a>
+  <nav class="suite-nav" aria-label="Workspace navigation">
+    <a class="suite-link" href="admin.html">← Admin Hub</a>
+    <a class="suite-link" href="ats.html">ATS</a>
+    <a class="suite-link active" href="hrms.html">HRMS</a>
+    <a class="suite-link" href="employee-portal.html">Employee</a>
+    <a class="suite-link" href="talent-acquisition.html">Talent Acq.</a>
+    <a class="suite-link" href="client-onboarding.html">Onboarding</a>
+    <a class="suite-link" href="invoice.html">Invoice</a>
+    <a class="suite-link" href="quotation.html">Quotation</a>
+    <span class="session-pill is-preview" id="session-pill"><span class="session-dot"></span><span id="session-label">Local Workspace</span></span>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow">People &amp; Operations</div>
+      <h1>HRMS Admin Portal</h1>
+      <p>Manage employee records, daily attendance, leave approvals, monthly payroll &amp; printable payslips, and company policies.</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="btn" id="btn-backup-json">↓ Backup JSON</button>
+      <button type="button" class="btn" id="btn-reset-demo">Reset Samples</button>
+      <button type="button" class="btn" id="btn-new-leave">+ Log Leave</button>
+      <button type="button" class="btn btn-primary" id="btn-new-emp">+ Add Employee</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="HR metrics">
+    <div class="kpi"><div class="kpi-label">Employees</div><div class="kpi-val" id="k-total">0</div><div class="kpi-sub" id="k-active-sub">0 active</div></div>
+    <div class="kpi green"><div class="kpi-label">Present Today</div><div class="kpi-val" id="k-present">0</div><div class="kpi-sub" id="k-att-pct">0% attendance</div></div>
+    <div class="kpi amber"><div class="kpi-label">Pending Leaves</div><div class="kpi-val" id="k-leaves">0</div><div class="kpi-sub">Awaiting approval</div></div>
+    <div class="kpi violet"><div class="kpi-label">Monthly Payroll</div><div class="kpi-val" id="k-payroll">₹0</div><div class="kpi-sub" id="k-pay-sub">Net estimate</div></div>
+    <div class="kpi"><div class="kpi-label">HR Policies</div><div class="kpi-val" id="k-policies">0</div><div class="kpi-sub">Published docs</div></div>
+  </section>
+
+  <div class="nav-row">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="employees">Employees (<span id="t-emp">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="attendance">Attendance</button>
+      <button type="button" class="tab-btn" data-tab="leaves">Leave Requests (<span id="t-lv">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="payroll">Payroll &amp; Payslips</button>
+      <button type="button" class="tab-btn" data-tab="policies">Policies (<span id="t-pol">0</span>)</button>
+    </div>
+    <div class="filter-row" id="emp-filters">
+      <input class="input" type="search" id="search-input" placeholder="Search name, ID, role, dept…" style="min-width:210px" />
+      <select class="select" id="dept-filter"><option value="all">All Departments</option></select>
+      <select class="select" id="status-filter">
+        <option value="all">All Statuses</option>
+        <option value="active">Active</option>
+        <option value="onboarding">Onboarding</option>
+        <option value="onleave">On Leave</option>
+        <option value="exited">Exited</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TAB 1: EMPLOYEES -->
+  <section id="tab-employees">
+    <div class="panel">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Emp ID</th>
+              <th>Role / Dept</th>
+              <th>Manager / Location</th>
+              <th>Joined</th>
+              <th>Monthly CTC</th>
+              <th>Status</th>
+              <th>DOB</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="emp-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ATTENDANCE -->
+  <section id="tab-attendance" style="display:none">
+    <div class="panel">
+      <div class="panel-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <h2>Daily Attendance Log</h2>
+          <input class="input" type="date" id="att-date" />
+          <span style="font-size:12px;color:var(--ice);font-weight:700" id="att-summary">—</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm btn-ok" id="btn-mark-all">Mark All Present</button>
+          <button type="button" class="btn btn-sm" id="btn-export-att">↓ Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th>Check-In</th>
+              <th>Check-Out</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="att-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LEAVES -->
+  <section id="tab-leaves" style="display:none">
+    <div class="panel">
+      <div class="panel-bar">
+        <h2>Leave Requests &amp; Approvals</h2>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-add-leave-2">+ Log Leave Request</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Type</th>
+              <th>Dates</th>
+              <th>Days</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="lv-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PAYROLL -->
+  <section id="tab-payroll" style="display:none">
+    <div class="panel">
+      <div class="panel-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <h2>Monthly Payroll Register</h2>
+          <input class="input" type="month" id="pay-month" />
+          <span style="font-size:12px;color:#6ee7b7;font-weight:700" id="pay-summary">—</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm" id="btn-export-pay">↓ Export Payroll CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Monthly CTC</th>
+              <th>Bonus</th>
+              <th>Deductions</th>
+              <th>Net Pay</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="pay-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: POLICIES -->
+  <section id="tab-policies" style="display:none">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+      <button type="button" class="btn btn-primary btn-sm" id="btn-new-policy">+ Add Policy</button>
+    </div>
+    <div class="policy-grid" id="policy-grid"></div>
+  </section>
+</main>
+
+<!-- EMPLOYEE DRAWER -->
+<div class="drawer-bg" id="drawer-bg">
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true"></aside>
+</div>
+
+<!-- ADD/EDIT EMPLOYEE MODAL -->
+<div class="backdrop" id="emp-modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2 id="emp-modal-title">Add Employee</h2><p>Employee ID and monthly payroll entries are auto-linked.</p></div>
+      <button type="button" class="close-x" id="emp-close">×</button>
+    </div>
+    <form id="emp-form">
+      <input type="hidden" id="e-id" />
+      <div class="form-grid">
+        <div class="field"><label for="e-name">Full Name *</label><input class="input" id="e-name" required placeholder="Full name" /></div>
+        <div class="field"><label for="e-code">Employee ID</label><input class="input" id="e-code" placeholder="Auto (e.g., NVC-EMP-105)" /></div>
+        <div class="field"><label for="e-email">Work Email *</label><input class="input" type="email" id="e-email" required placeholder="name@nexoravc.com" /></div>
+        <div class="field"><label for="e-phone">Phone / WhatsApp</label><input class="input" id="e-phone" placeholder="+91 98XXXXXXXX" /></div>
+        <div class="field"><label for="e-role">Job Title *</label><input class="input" id="e-role" required placeholder="e.g., Automation Engineer" /></div>
+        <div class="field">
+          <label for="e-dept">Department</label>
+          <select class="select" id="e-dept">
+            <option>Engineering</option>
+            <option>Automation</option>
+            <option>Software &amp; AI</option>
+            <option>Sales &amp; Growth</option>
+            <option>HR &amp; Operations</option>
+            <option>Training</option>
+          </select>
+        </div>
+        <div class="field"><label for="e-manager">Reporting Manager</label><input class="input" id="e-manager" placeholder="e.g., Vivek" /></div>
+        <div class="field"><label for="e-location">Work Location</label><input class="input" id="e-location" placeholder="Noida / Hybrid / Remote" /></div>
+        <div class="field"><label for="e-joined">Joining Date</label><input class="input" type="date" id="e-joined" /></div>
+        <div class="field"><label for="e-ctc">Monthly Gross / CTC (₹)</label><input class="input" type="number" min="0" step="100" id="e-ctc" value="40000" /></div>
+        <div class="field">
+          <label for="e-status">Employment Status</label>
+          <select class="select" id="e-status">
+            <option value="active">Active</option>
+            <option value="onboarding">Onboarding</option>
+            <option value="onleave">On Leave</option>
+            <option value="exited">Exited</option>
+          </select>
+        </div>
+        <div class="field"><label for="e-dob">Date of Birth</label><input class="input" type="date" id="e-dob" /></div>
+        <div class="field"><label for="e-pan">PAN / Tax ID (Optional)</label><input class="input" id="e-pan" style="text-transform:uppercase" placeholder="ABCDE1234F" /></div>
+        <div class="field"><label for="e-bank">Bank Details / Account Note</label><input class="input" id="e-bank" placeholder="Bank name · A/C ending / IFSC" /></div>
+        <div class="field full"><label for="e-emergency">Emergency Contact</label><input class="input" id="e-emergency" placeholder="Name &amp; phone number" /></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="emp-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Employee</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- LEAVE MODAL -->
+<div class="backdrop" id="lv-modal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-head">
+      <div><h2>Log Leave Request</h2><p>Record employee leave and approve or reject directly in HRMS.</p></div>
+      <button type="button" class="close-x" id="lv-close">×</button>
+    </div>
+    <form id="lv-form">
+      <div class="form-grid">
+        <div class="field full"><label for="l-emp">Employee *</label><select class="select" id="l-emp" required></select></div>
+        <div class="field">
+          <label for="l-type">Leave Type</label>
+          <select class="select" id="l-type">
+            <option>Casual Leave</option>
+            <option>Sick Leave</option>
+            <option>Earned Leave</option>
+            <option>Work From Home</option>
+            <option>Unpaid Leave</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="l-status">Initial Status</label>
+          <select class="select" id="l-status">
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="field"><label for="l-from">From Date *</label><input class="input" type="date" id="l-from" required /></div>
+        <div class="field"><label for="l-to">To Date *</label><input class="input" type="date" id="l-to" required /></div>
+        <div class="field full"><label for="l-reason">Reason</label><textarea class="textarea" id="l-reason" placeholder="Reason for leave request…"></textarea></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="lv-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit Leave</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- POLICY MODAL -->
+<div class="backdrop" id="pol-modal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:540px">
+    <div class="modal-head">
+      <div><h2 id="pol-modal-title">Add HR Policy</h2><p>Internal policy notes accessible to HR admins.</p></div>
+      <button type="button" class="close-x" id="pol-close">×</button>
+    </div>
+    <form id="pol-form">
+      <input type="hidden" id="p-id" />
+      <div class="form-grid">
+        <div class="field full"><label for="p-title">Policy Title *</label><input class="input" id="p-title" required /></div>
+        <div class="field">
+          <label for="p-cat">Category</label>
+          <select class="select" id="p-cat">
+            <option>Leave &amp; Attendance</option>
+            <option>Workplace &amp; WFH</option>
+            <option>Payroll &amp; Expenses</option>
+            <option>Compliance &amp; NDA</option>
+            <option>Growth &amp; Reviews</option>
+          </select>
+        </div>
+        <div class="field"><label for="p-ver">Version / Updated</label><input class="input" id="p-ver" placeholder="v1.0 · Jan 2027" /></div>
+        <div class="field full"><label for="p-body">Policy Summary *</label><textarea class="textarea" id="p-body" style="min-height:120px" required></textarea></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="pol-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Policy</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PAYSLIP MODAL -->
+<div class="backdrop" id="slip-modal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:720px">
+    <div class="modal-head">
+      <div><h2>Payslip Preview</h2><p>Print or save directly as a clean A4 PDF.</p></div>
+      <button type="button" class="close-x" id="slip-close">×</button>
+    </div>
+    <div class="slip-sheet" id="slip-sheet"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="slip-cancel">Close</button>
+      <button type="button" class="btn btn-primary" id="slip-print">🖨 Print / Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const STORE_KEY = "nexoravc_admin_hrms_v1";
+
+  function uid(p) {
+    return (p || "id") + "_" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function initials(name) {
+    return String(name || "?").trim().split(/\s+/).slice(0, 2).map(x => x[0] || "").join("").toUpperCase() || "?";
+  }
+  function todayISO() { return new Date().toISOString().slice(0, 10); }
+  function monthISO() { return new Date().toISOString().slice(0, 7); }
+  function money(n) {
+    try { return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(n) || 0); }
+    catch (_) { return "₹" + Math.round(Number(n) || 0); }
+  }
+  function dayDiff(from, to) {
+    if (!from || !to) return 1;
+    const d = Math.round((new Date(to) - new Date(from)) / 86400000) + 1;
+    return Math.max(1, d);
+  }
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2500);
+  }
+
+  function defaultStore() {
+    const t = todayISO();
+    const m = monthISO();
+    return {
+      employees: [
+        { id: "e1", code: "NVC-EMP-101", name: "Priya Nair (Sample)", email: "priya.sample@nexoravc.example", phone: "+91 98100 10001", role: "HR & Operations Lead", dept: "HR & Operations", manager: "Director", location: "Hybrid · Noida", joined: "2025-04-01", dob: "1996-05-14", ctc: 65000, status: "active", pan: "ABCDE1234F", bank: "HDFC Bank · XXXX4321", emergency: "Family · +91 98100 90001" },
+        { id: "e2", code: "NVC-EMP-102", name: "Vivek Verma (Sample)", email: "vivek.sample@nexoravc.example", phone: "+91 98100 10002", role: "Principal Automation Engineer", dept: "Automation", manager: "Director", location: "On-site · Noida", joined: "2025-02-15", dob: "1992-08-22", ctc: 95000, status: "active", pan: "FGHIJ5678K", bank: "ICICI Bank · XXXX7812", emergency: "Family · +91 98100 90002" },
+        { id: "e3", code: "NVC-EMP-103", name: "Ananya Rao (Sample)", email: "ananya.sample@nexoravc.example", phone: "+91 98100 10003", role: "MES & Full-Stack Developer", dept: "Software & AI", manager: "Vivek Verma", location: "Hybrid · Noida", joined: "2026-01-10", dob: "1998-11-03", ctc: 70000, status: "active", pan: "LMNOP9012Q", bank: "SBI · XXXX9901", emergency: "Family · +91 98100 90003" },
+        { id: "e4", code: "NVC-EMP-104", name: "Rohan Kapoor (Sample)", email: "rohan.sample@nexoravc.example", phone: "+91 98100 10004", role: "Business Development Intern", dept: "Sales & Growth", manager: "Priya Nair", location: "Remote", joined: "2026-12-15", dob: "2003-02-19", ctc: 15000, status: "onboarding", pan: "", bank: "Axis Bank · XXXX1145", emergency: "Family · +91 98100 90004" }
+      ],
+      attendance: {
+        [t]: {
+          e1: { status: "present", inTime: "09:30", outTime: "18:30", note: "Office" },
+          e2: { status: "present", inTime: "09:15", outTime: "18:45", note: "Client site prep" },
+          e3: { status: "wfh", inTime: "09:45", outTime: "18:30", note: "Remote sprint" },
+          e4: { status: "wfh", inTime: "10:00", outTime: "18:00", note: "Onboarding tasks" }
+        }
+      },
+      leaves: [
+        { id: uid("lv"), empId: "e3", type: "Casual Leave", from: t, to: t, days: 1, reason: "Personal appointment (Sample)", status: "pending" },
+        { id: uid("lv"), empId: "e2", type: "Earned Leave", from: "2027-01-12", to: "2027-01-13", days: 2, reason: "Family travel (Sample)", status: "approved" }
+      ],
+      payroll: {
+        [m]: {
+          e1: { bonus: 0, deduction: 1800, status: "pending" },
+          e2: { bonus: 5000, deduction: 1800, status: "pending" },
+          e3: { bonus: 0, deduction: 1800, status: "pending" },
+          e4: { bonus: 0, deduction: 0, status: "pending" }
+        }
+      },
+      policies: [
+        { id: uid("pol"), title: "Leave & Holiday Policy", cat: "Leave & Attendance", ver: "v1.0 · Jan 2027", body: "Full-time employees receive 12 Casual Leaves, 12 Sick Leaves, and 15 Earned Leaves annually. Submit requests at least 2 days ahead when planned." },
+        { id: uid("pol"), title: "Remote & Hybrid Work Guidelines", cat: "Workplace & WFH", ver: "v1.0 · Jan 2027", body: "Core collaboration hours are 10:00 AM – 6:00 PM IST. Mark WFH in Attendance before 10:00 AM and keep daily standup status updated." },
+        { id: uid("pol"), title: "Payroll & Expense Reimbursement", cat: "Payroll & Expenses", ver: "v1.0 · Jan 2027", body: "Salaries are processed on the last working day of each month. Client travel and approved tool expenses are reimbursed against GST receipts." },
+        { id: uid("pol"), title: "NDA, IP & Information Security", cat: "Compliance & NDA", ver: "v1.0 · Jan 2027", body: "All client plant data, PLC/MES configurations, and source repositories must stay inside authorized NexoraVC accounts and devices." },
+        { id: uid("pol"), title: "Performance Review Cycle", cat: "Growth & Reviews", ver: "v1.0 · Jan 2027", body: "Semi-annual check-ins occur in June and December covering delivery quality, client feedback, learning milestones, and career growth goals." }
+      ]
+    };
+  }
+
+  function loadStore() {
+    try {
+      const r = localStorage.getItem(STORE_KEY);
+      if (r) {
+        const p = JSON.parse(r);
+        if (p && Array.isArray(p.employees)) return p;
+      }
+    } catch (_) {}
+    const fresh = defaultStore();
+    localStorage.setItem(STORE_KEY, JSON.stringify(fresh));
+    return fresh;
+  }
+  function saveStore() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(store));
+  }
+
+  // Session pill synced with admin.html
+  const pill = document.getElementById("session-pill");
+  const sLabel = document.getElementById("session-label");
+  if (sessionStorage.getItem("nexoravc_topcon_auth") === "1") {
+    pill.classList.remove("is-preview");
+    sLabel.textContent = "Signed in: " + (sessionStorage.getItem("nexoravc_admin_user") || "Admin");
+  } else {
+    sLabel.textContent = "Local Preview";
+  }
+
+  let store = loadStore();
+  let activeTab = "employees";
+  document.getElementById("att-date").value = todayISO();
+  document.getElementById("pay-month").value = monthISO();
+
+  function empById(id) { return store.employees.find(e => e.id === id); }
+  function netOf(emp, row) {
+    const ctc = Number(emp.ctc) || 0;
+    const bonus = Number((row && row.bonus) || 0);
+    const ded = Number((row && row.deduction) || 0);
+    return Math.max(0, ctc + bonus - ded);
+  }
+
+  function renderKPIs() {
+    const activeEmps = store.employees.filter(e => e.status !== "exited");
+    const todayRec = store.attendance[todayISO()] || {};
+    const presentToday = activeEmps.filter(e => ["present", "wfh", "halfday"].includes((todayRec[e.id] || {}).status)).length;
+    const attPct = activeEmps.length ? Math.round((presentToday / activeEmps.length) * 100) : 0;
+    const pendingLeaves = store.leaves.filter(l => l.status === "pending").length;
+    const m = document.getElementById("pay-month").value || monthISO();
+    const pRec = store.payroll[m] || {};
+    const totalNet = activeEmps.reduce((sum, e) => sum + netOf(e, pRec[e.id]), 0);
+
+    document.getElementById("k-total").textContent = store.employees.length;
+    document.getElementById("k-active-sub").textContent = `${activeEmps.length} active`;
+    document.getElementById("k-present").textContent = presentToday;
+    document.getElementById("k-att-pct").textContent = `${attPct}% attendance today`;
+    document.getElementById("k-leaves").textContent = pendingLeaves;
+    document.getElementById("k-payroll").textContent = money(totalNet);
+    document.getElementById("k-pay-sub").textContent = `Month: ${m}`;
+    document.getElementById("k-policies").textContent = store.policies.length;
+    document.getElementById("t-emp").textContent = store.employees.length;
+    document.getElementById("t-lv").textContent = store.leaves.length;
+    document.getElementById("t-pol").textContent = store.policies.length;
+  }
+
+  function populateDeptFilter() {
+    const sel = document.getElementById("dept-filter");
+    const prev = sel.value || "all";
+    const depts = Array.from(new Set(store.employees.map(e => e.dept))).filter(Boolean);
+    sel.innerHTML = `<option value="all">All Departments</option>` + depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
+
+  function renderEmployees() {
+    populateDeptFilter();
+    const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+    const dept = document.getElementById("dept-filter").value;
+    const st = document.getElementById("status-filter").value;
+    const list = store.employees.filter(e => {
+      if (dept !== "all" && e.dept !== dept) return false;
+      if (st !== "all" && e.status !== st) return false;
+      if (!q) return true;
+      return [e.name, e.code, e.email, e.role, e.dept, e.location].some(v => String(v || "").toLowerCase().includes(q));
+    });
+    const tbody = document.getElementById("emp-tbody");
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="9" class="empty-msg">No matching employees found.</td></tr>`;
+      return;
+    }
+    const statusLabel = { active: "Active", onboarding: "Onboarding", onleave: "On Leave", exited: "Exited" };
+    tbody.innerHTML = list.map(e => `
+      <tr>
+        <td><div class="emp-cell"><div class="avatar">${esc(initials(e.name))}</div><div><strong>${esc(e.name)}</strong><br><span style="font-size:11px;color:#9db6ca">${esc(e.email)}</span></div></div></td>
+        <td><strong>${esc(e.code)}</strong></td>
+        <td>${esc(e.role)}<br><span style="font-size:11px;color:#7dd3fc">${esc(e.dept)}</span></td>
+        <td>${esc(e.manager || "—")}<br><span style="font-size:11px;color:#9db6ca">${esc(e.location || "—")}</span></td>
+        <td>${esc(e.joined || "—")}</td>
+        <td><strong>${money(e.ctc)}</strong></td>
+        <td><span class="st-pill st-${esc(e.status)}">${esc(statusLabel[e.status] || e.status)}</span></td>
+        <td style="white-space:nowrap">${esc(e.dob || "—")}</td>
+        <td style="white-space:nowrap">
+          <button type="button" class="btn btn-sm" data-open="${esc(e.id)}">Profile</button>
+          <button type="button" class="btn btn-sm" data-edit="${esc(e.id)}">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger" data-del="${esc(e.id)}">Delete</button>
+        </td>
+      </tr>`).join("");
+
+    tbody.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDrawer(b.dataset.open));
+    tbody.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openEmpModal(b.dataset.edit));
+    tbody.querySelectorAll("[data-del]").forEach(b => b.onclick = () => deleteEmp(b.dataset.del));
+  }
+
+  function renderAttendance() {
+    const dt = document.getElementById("att-date").value || todayISO();
+    store.attendance[dt] = store.attendance[dt] || {};
+    const dayMap = store.attendance[dt];
+    const emps = store.employees.filter(e => e.status !== "exited");
+    let present = 0, wfh = 0, absent = 0;
+    emps.forEach(e => {
+      const s = (dayMap[e.id] || {}).status || "";
+      if (s === "present" || s === "halfday") present++;
+      else if (s === "wfh") wfh++;
+      else if (s === "absent" || s === "leave") absent++;
+    });
+    document.getElementById("att-summary").textContent = `${present} Office · ${wfh} WFH · ${absent} Off/Absent`;
+
+    const tbody = document.getElementById("att-tbody");
+    if (!emps.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty-msg">No active employees.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = emps.map(e => {
+      const rec = dayMap[e.id] || { status: "", inTime: "", outTime: "", note: "" };
+      return `
+        <tr data-emp="${esc(e.id)}">
+          <td><strong>${esc(e.name)}</strong><br><span style="font-size:11px;color:#9db6ca">${esc(e.code)}</span></td>
+          <td>${esc(e.dept)}</td>
+          <td>
+            <select class="select" data-att="status" style="padding:5px 8px;font-size:12px">
+              <option value="" ${!rec.status ? "selected" : ""}>— Unmarked —</option>
+              <option value="present" ${rec.status === "present" ? "selected" : ""}>Present</option>
+              <option value="wfh" ${rec.status === "wfh" ? "selected" : ""}>WFH</option>
+              <option value="halfday" ${rec.status === "halfday" ? "selected" : ""}>Half Day</option>
+              <option value="leave" ${rec.status === "leave" ? "selected" : ""}>On Leave</option>
+              <option value="absent" ${rec.status === "absent" ? "selected" : ""}>Absent</option>
+            </select>
+          </td>
+          <td><input class="input" type="time" data-att="inTime" value="${esc(rec.inTime || "")}" style="padding:5px 7px;width:118px" /></td>
+          <td><input class="input" type="time" data-att="outTime" value="${esc(rec.outTime || "")}" style="padding:5px 7px;width:118px" /></td>
+          <td><input class="input" data-att="note" value="${esc(rec.note || "")}" placeholder="Optional note" style="padding:5px 8px;min-width:140px" /></td>
+        </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("tr[data-emp]").forEach(tr => {
+      const eid = tr.dataset.emp;
+      tr.querySelectorAll("[data-att]").forEach(inp => {
+        inp.onchange = () => {
+          dayMap[eid] = dayMap[eid] || { status: "", inTime: "", outTime: "", note: "" };
+          dayMap[eid][inp.dataset.att] = inp.value;
+          saveStore(); renderKPIs();
+          toast("Attendance updated");
+          renderAttendance();
+        };
+      });
+    });
+  }
+
+  function renderLeaves() {
+    const tbody = document.getElementById("lv-tbody");
+    if (!store.leaves.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-msg">No leave requests logged yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = store.leaves.map(l => {
+      const emp = empById(l.empId);
+      return `
+        <tr>
+          <td><strong>${esc(emp ? emp.name : "Removed Employee")}</strong></td>
+          <td>${esc(l.type)}</td>
+          <td>${esc(l.from)} → ${esc(l.to)}</td>
+          <td><strong>${l.days}d</strong></td>
+          <td style="max-width:240px">${esc(l.reason || "—")}</td>
+          <td><span class="st-pill st-${esc(l.status)}">${esc(l.status)}</span></td>
+          <td style="white-space:nowrap">
+            ${l.status === "pending" ? `<button type="button" class="btn btn-sm btn-ok" data-approve="${esc(l.id)}">Approve</button> <button type="button" class="btn btn-sm btn-danger" data-reject="${esc(l.id)}">Reject</button>` : ""}
+            <button type="button" class="btn btn-sm btn-danger" data-del-lv="${esc(l.id)}">Delete</button>
+          </td>
+        </tr>`;
+    }).join("");
+    tbody.querySelectorAll("[data-approve]").forEach(b => b.onclick = () => {
+      const l = store.leaves.find(x => x.id === b.dataset.approve);
+      if (l) { l.status = "approved"; saveStore(); renderAll(); toast("Leave approved"); }
+    });
+    tbody.querySelectorAll("[data-reject]").forEach(b => b.onclick = () => {
+      const l = store.leaves.find(x => x.id === b.dataset.reject);
+      if (l) { l.status = "rejected"; saveStore(); renderAll(); toast("Leave rejected"); }
+    });
+    tbody.querySelectorAll("[data-del-lv]").forEach(b => b.onclick = () => {
+      store.leaves = store.leaves.filter(x => x.id !== b.dataset.delLv);
+      saveStore(); renderAll(); toast("Leave removed");
+    });
+  }
+
+  function renderPayroll() {
+    const m = document.getElementById("pay-month").value || monthISO();
+    store.payroll[m] = store.payroll[m] || {};
+    const mMap = store.payroll[m];
+    const emps = store.employees.filter(e => e.status !== "exited");
+    const totalNet = emps.reduce((a, e) => a + netOf(e, mMap[e.id]), 0);
+    const paidCnt = emps.filter(e => (mMap[e.id] || {}).status === "paid").length;
+    document.getElementById("pay-summary").textContent = `Total Net: ${money(totalNet)} · ${paidCnt}/${emps.length} Paid`;
+
+    const tbody = document.getElementById("pay-tbody");
+    if (!emps.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-msg">No active employees for payroll.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = emps.map(e => {
+      const row = mMap[e.id] || { bonus: 0, deduction: 0, status: "pending" };
+      const net = netOf(e, row);
+      return `
+        <tr data-emp="${esc(e.id)}">
+          <td><strong>${esc(e.name)}</strong><br><span style="font-size:11px;color:#9db6ca">${esc(e.code)} · ${esc(e.dept)}</span></td>
+          <td>${money(e.ctc)}</td>
+          <td><input class="input" type="number" min="0" data-pay="bonus" value="${Number(row.bonus) || 0}" style="width:98px;padding:5px 7px" /></td>
+          <td><input class="input" type="number" min="0" data-pay="deduction" value="${Number(row.deduction) || 0}" style="width:98px;padding:5px 7px" /></td>
+          <td><strong style="color:#6ee7b7">${money(net)}</strong></td>
+          <td><span class="st-pill st-${esc(row.status)}">${esc(row.status)}</span></td>
+          <td style="white-space:nowrap">
+            <button type="button" class="btn btn-sm" data-slip="${esc(e.id)}">Payslip</button>
+            <button type="button" class="btn btn-sm ${row.status === "paid" ? "" : "btn-ok"}" data-toggle-paid="${esc(e.id)}">${row.status === "paid" ? "Mark Pending" : "Mark Paid"}</button>
+          </td>
+        </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("tr[data-emp]").forEach(tr => {
+      const eid = tr.dataset.emp;
+      tr.querySelectorAll("[data-pay]").forEach(inp => {
+        inp.onchange = () => {
+          mMap[eid] = mMap[eid] || { bonus: 0, deduction: 0, status: "pending" };
+          mMap[eid][inp.dataset.pay] = Math.max(0, Number(inp.value) || 0);
+          saveStore(); renderPayroll(); renderKPIs();
+        };
+      });
+    });
+    tbody.querySelectorAll("[data-toggle-paid]").forEach(b => b.onclick = () => {
+      const eid = b.dataset.togglePaid;
+      mMap[eid] = mMap[eid] || { bonus: 0, deduction: 0, status: "pending" };
+      mMap[eid].status = mMap[eid].status === "paid" ? "pending" : "paid";
+      saveStore(); renderPayroll(); toast("Payroll status updated");
+    });
+    tbody.querySelectorAll("[data-slip]").forEach(b => b.onclick = () => openPayslip(b.dataset.slip, m));
+  }
+
+  function openPayslip(empId, month) {
+    const e = empById(empId);
+    if (!e) return;
+    const row = ((store.payroll[month] || {})[empId]) || { bonus: 0, deduction: 0, status: "pending" };
+    const ctc = Number(e.ctc) || 0;
+    const basic = Math.round(ctc * 0.5);
+    const hra = Math.round(ctc * 0.2);
+    const allow = Math.max(0, ctc - basic - hra);
+    const bonus = Number(row.bonus) || 0;
+    const ded = Number(row.deduction) || 0;
+    const gross = ctc + bonus;
+    const net = Math.max(0, gross - ded);
+
+    document.getElementById("slip-sheet").innerHTML = `
+      <div class="slip-head">
+        <div>
+          <h3>NEXORAVC PRIVATE LIMITED</h3>
+          <p>6th Floor, Tower B, Bhutani Alphathum, Sector 90, Noida, UP – 201305<br>nexoravc@gmail.com · www.nexoravc.com</p>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:15px;font-weight:900;color:#0b2540">SALARY SLIP</div>
+          <div style="font-size:11.5px;color:#475569">Pay Period: <strong>${esc(month)}</strong></div>
+          <div style="font-size:10.5px;color:${row.status === "paid" ? "#059669" : "#d97706"};font-weight:800;text-transform:uppercase">${esc(row.status)}</div>
+        </div>
+      </div>
+      <div class="slip-grid">
+        <div><strong>Employee Name:</strong> ${esc(e.name)}</div>
+        <div><strong>Employee ID:</strong> ${esc(e.code)}</div>
+        <div><strong>Designation:</strong> ${esc(e.role)}</div>
+        <div><strong>Department:</strong> ${esc(e.dept)}</div>
+        <div><strong>Date of Joining:</strong> ${esc(e.joined || "—")}</div>
+        <div><strong>PAN:</strong> ${esc(e.pan || "—")}</div>
+        <div style="grid-column:1/-1"><strong>Bank:</strong> ${esc(e.bank || "—")}</div>
+      </div>
+      <table class="slip-table">
+        <thead><tr><th>Earnings</th><th class="r">Amount</th><th>Deductions</th><th class="r">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Basic Salary (50%)</td><td class="r">${money(basic)}</td><td>PF / Tax / Other</td><td class="r">${money(ded)}</td></tr>
+          <tr><td>HRA (20%)</td><td class="r">${money(hra)}</td><td></td><td class="r"></td></tr>
+          <tr><td>Special Allowance (30%)</td><td class="r">${money(allow)}</td><td></td><td class="r"></td></tr>
+          <tr><td>Bonus / Incentives</td><td class="r">${money(bonus)}</td><td></td><td class="r"></td></tr>
+          <tr style="font-weight:700;background:#f8fafc"><td>Total Earnings</td><td class="r">${money(gross)}</td><td>Total Deductions</td><td class="r">${money(ded)}</td></tr>
+        </tbody>
+      </table>
+      <div class="slip-net"><span>Net Payable Salary</span><span>${money(net)}</span></div>
+      <p style="margin:14px 0 0;font-size:10.5px;color:#64748b;text-align:center">This is a system-generated payslip from NexoraVC HRMS Admin Portal.</p>
+    `;
+    document.getElementById("slip-modal").classList.add("open");
+  }
+
+  function renderPolicies() {
+    const grid = document.getElementById("policy-grid");
+    if (!store.policies.length) {
+      grid.innerHTML = `<div class="panel empty-msg" style="grid-column:1/-1">No HR policies added yet.</div>`;
+      return;
+    }
+    grid.innerHTML = store.policies.map(p => `
+      <article class="policy-card">
+        <div class="policy-cat">${esc(p.cat)}</div>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.body)}</p>
+        <div class="policy-foot">
+          <span>${esc(p.ver || "Active")}</span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-sm" data-edit-pol="${esc(p.id)}">Edit</button>
+            <button type="button" class="btn btn-sm btn-danger" data-del-pol="${esc(p.id)}">Delete</button>
+          </div>
+        </div>
+      </article>`).join("");
+    grid.querySelectorAll("[data-edit-pol]").forEach(b => b.onclick = () => openPolicyModal(b.dataset.editPol));
+    grid.querySelectorAll("[data-del-pol]").forEach(b => b.onclick = () => {
+      if (!confirm("Delete this HR policy?")) return;
+      store.policies = store.policies.filter(x => x.id !== b.dataset.delPol);
+      saveStore(); renderAll(); toast("Policy removed");
+    });
+  }
+
+  function openDrawer(id) {
+    const e = empById(id);
+    if (!e) return;
+    const empLeaves = store.leaves.filter(l => l.empId === e.id);
+    const dr = document.getElementById("drawer");
+    dr.innerHTML = `
+      <div class="dr-head">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="avatar" style="width:46px;height:46px;font-size:16px">${esc(initials(e.name))}</div>
+          <div>
+            <h2 style="margin:0;font-size:18px">${esc(e.name)}</h2>
+            <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted)">${esc(e.role)} · ${esc(e.code)}</p>
+          </div>
+        </div>
+        <button type="button" class="close-x" id="dr-close">×</button>
+      </div>
+      <div class="dr-body">
+        <div class="detail-grid">
+          <div class="dg-item"><label>Email</label><a href="mailto:${esc(e.email)}" style="color:var(--ice)">${esc(e.email)}</a></div>
+          <div class="dg-item"><label>Phone</label><span>${esc(e.phone || "—")}</span></div>
+          <div class="dg-item"><label>Department</label><span>${esc(e.dept)}</span></div>
+          <div class="dg-item"><label>Reporting Manager</label><span>${esc(e.manager || "—")}</span></div>
+          <div class="dg-item"><label>Location</label><span>${esc(e.location || "—")}</span></div>
+          <div class="dg-item"><label>Date of Birth</label><span>${esc(e.dob || "—")}</span></div>
+          <div class="dg-item"><label>Joining Date</label><span>${esc(e.joined || "—")}</span></div>
+          <div class="dg-item"><label>Monthly CTC</label><span><strong>${money(e.ctc)}</strong></span></div>
+          <div class="dg-item"><label>PAN</label><span>${esc(e.pan || "—")}</span></div>
+          <div class="dg-item"><label>Connecting</label><span><a href="employee-portal.html?emp=${encodeURIComponent(e.id)}" style="color:var(--ice)">Open Employee Portal →</a></span></div>
+          <div class="dg-item" style="grid-column:1/-1"><label>Bank Details</label><span>${esc(e.bank || "—")}</span></div>
+          <div class="dg-item" style="grid-column:1/-1"><label>Emergency Contact</label><span>${esc(e.emergency || "—")}</span></div>
+        </div>
+        <div style="border:1px solid var(--line-soft);border-radius:12px;padding:12px;background:rgba(6,16,28,.35)">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--ice);margin-bottom:8px">Leave History (${empLeaves.length})</div>
+          ${empLeaves.length ? empLeaves.map(l => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span>${esc(l.type)} · ${esc(l.from)} (${l.days}d)</span><span class="st-pill st-${esc(l.status)}">${esc(l.status)}</span></div>`).join("") : `<div style="font-size:12px;color:#7f9bb2">No leave requests logged.</div>`}
+        </div>
+      </div>
+      <div class="dr-foot">
+        <button type="button" class="btn btn-danger btn-sm" id="dr-del" style="margin-right:auto">Delete</button>
+        <button type="button" class="btn btn-sm" id="dr-slip">View Payslip</button>
+        <button type="button" class="btn btn-primary btn-sm" id="dr-edit">Edit Employee</button>
+      </div>`;
+    const bg = document.getElementById("drawer-bg");
+    bg.classList.add("open");
+    document.getElementById("dr-close").onclick = () => bg.classList.remove("open");
+    document.getElementById("dr-edit").onclick = () => { bg.classList.remove("open"); openEmpModal(e.id); };
+    document.getElementById("dr-slip").onclick = () => { bg.classList.remove("open"); openPayslip(e.id, document.getElementById("pay-month").value || monthISO()); };
+    document.getElementById("dr-del").onclick = () => { if (deleteEmp(e.id)) bg.classList.remove("open"); };
+  }
+  document.getElementById("drawer-bg").onclick = (e) => { if (e.target.id === "drawer-bg") e.target.classList.remove("open"); };
+
+  function deleteEmp(id) {
+    const e = empById(id);
+    if (!e || !confirm(`Delete employee "${e.name}"?`)) return false;
+    store.employees = store.employees.filter(x => x.id !== id);
+    saveStore(); renderAll(); toast("Employee removed");
+    return true;
+  }
+
+  // Employee modal
+  const empModal = document.getElementById("emp-modal");
+  function openEmpModal(id) {
+    const e = id ? empById(id) : null;
+    document.getElementById("emp-modal-title").textContent = e ? "Edit Employee" : "Add Employee";
+    document.getElementById("e-id").value = e ? e.id : "";
+    document.getElementById("e-name").value = e ? e.name : "";
+    document.getElementById("e-code").value = e ? e.code : "";
+    document.getElementById("e-email").value = e ? e.email : "";
+    document.getElementById("e-phone").value = e ? e.phone || "" : "";
+    document.getElementById("e-role").value = e ? e.role : "";
+    document.getElementById("e-dept").value = e ? e.dept : "Engineering";
+    document.getElementById("e-manager").value = e ? e.manager || "" : "";
+    document.getElementById("e-location").value = e ? e.location || "" : "Hybrid · Noida";
+    document.getElementById("e-joined").value = e ? e.joined || "" : todayISO();
+    document.getElementById("e-ctc").value = e ? e.ctc : 40000;
+    document.getElementById("e-status").value = e ? e.status : "active";
+    document.getElementById("e-dob").value = e ? e.dob || "" : "";
+    document.getElementById("e-pan").value = e ? e.pan || "" : "";
+    document.getElementById("e-bank").value = e ? e.bank || "" : "";
+    document.getElementById("e-emergency").value = e ? e.emergency || "" : "";
+    empModal.classList.add("open");
+  }
+  document.getElementById("btn-new-emp").onclick = () => openEmpModal(null);
+  document.getElementById("emp-close").onclick = () => empModal.classList.remove("open");
+  document.getElementById("emp-cancel").onclick = () => empModal.classList.remove("open");
+  empModal.onclick = (e) => { if (e.target === empModal) empModal.classList.remove("open"); };
+  document.getElementById("emp-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("e-id").value;
+    const autoCode = `NVC-EMP-${101 + store.employees.length}`;
+    const payload = {
+      name: document.getElementById("e-name").value.trim(),
+      code: document.getElementById("e-code").value.trim() || autoCode,
+      email: document.getElementById("e-email").value.trim(),
+      phone: document.getElementById("e-phone").value.trim(),
+      role: document.getElementById("e-role").value.trim(),
+      dept: document.getElementById("e-dept").value,
+      manager: document.getElementById("e-manager").value.trim(),
+      location: document.getElementById("e-location").value.trim(),
+      joined: document.getElementById("e-joined").value,
+      ctc: Math.max(0, Number(document.getElementById("e-ctc").value) || 0),
+      status: document.getElementById("e-status").value,
+      dob: document.getElementById("e-dob").value,
+      pan: document.getElementById("e-pan").value.trim().toUpperCase(),
+      bank: document.getElementById("e-bank").value.trim(),
+      emergency: document.getElementById("e-emergency").value.trim()
+    };
+    if (id) {
+      const idx = store.employees.findIndex(x => x.id === id);
+      if (idx >= 0) store.employees[idx] = { ...store.employees[idx], ...payload };
+      toast("Employee updated");
+    } else {
+      store.employees.unshift({ id: uid("emp"), ...payload });
+      toast("Employee added");
+    }
+    saveStore(); empModal.classList.remove("open"); renderAll();
+  });
+
+  // Leave modal
+  const lvModal = document.getElementById("lv-modal");
+  function openLeaveModal() {
+    const sel = document.getElementById("l-emp");
+    sel.innerHTML = store.employees.map(e => `<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.code)})</option>`).join("");
+    document.getElementById("l-from").value = todayISO();
+    document.getElementById("l-to").value = todayISO();
+    document.getElementById("l-reason").value = "";
+    lvModal.classList.add("open");
+  }
+  document.getElementById("btn-new-leave").onclick = openLeaveModal;
+  document.getElementById("btn-add-leave-2").onclick = openLeaveModal;
+  document.getElementById("lv-close").onclick = () => lvModal.classList.remove("open");
+  document.getElementById("lv-cancel").onclick = () => lvModal.classList.remove("open");
+  lvModal.onclick = (e) => { if (e.target === lvModal) lvModal.classList.remove("open"); };
+  document.getElementById("lv-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const from = document.getElementById("l-from").value;
+    const to = document.getElementById("l-to").value;
+    store.leaves.unshift({
+      id: uid("lv"),
+      empId: document.getElementById("l-emp").value,
+      type: document.getElementById("l-type").value,
+      from, to,
+      days: dayDiff(from, to),
+      reason: document.getElementById("l-reason").value.trim(),
+      status: document.getElementById("l-status").value
+    });
+    saveStore(); lvModal.classList.remove("open"); renderAll(); toast("Leave request logged");
+  });
+
+  // Policy modal
+  const polModal = document.getElementById("pol-modal");
+  function openPolicyModal(id) {
+    const p = id ? store.policies.find(x => x.id === id) : null;
+    document.getElementById("pol-modal-title").textContent = p ? "Edit HR Policy" : "Add HR Policy";
+    document.getElementById("p-id").value = p ? p.id : "";
+    document.getElementById("p-title").value = p ? p.title : "";
+    document.getElementById("p-cat").value = p ? p.cat : "Leave & Attendance";
+    document.getElementById("p-ver").value = p ? p.ver || "" : "v1.0 · Jan 2027";
+    document.getElementById("p-body").value = p ? p.body : "";
+    polModal.classList.add("open");
+  }
+  document.getElementById("btn-new-policy").onclick = () => openPolicyModal(null);
+  document.getElementById("pol-close").onclick = () => polModal.classList.remove("open");
+  document.getElementById("pol-cancel").onclick = () => polModal.classList.remove("open");
+  polModal.onclick = (e) => { if (e.target === polModal) polModal.classList.remove("open"); };
+  document.getElementById("pol-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("p-id").value;
+    const payload = {
+      title: document.getElementById("p-title").value.trim(),
+      cat: document.getElementById("p-cat").value,
+      ver: document.getElementById("p-ver").value.trim(),
+      body: document.getElementById("p-body").value.trim()
+    };
+    if (id) {
+      const idx = store.policies.findIndex(x => x.id === id);
+      if (idx >= 0) store.policies[idx] = { ...store.policies[idx], ...payload };
+      toast("Policy updated");
+    } else {
+      store.policies.unshift({ id: uid("pol"), ...payload });
+      toast("Policy added");
+    }
+    saveStore(); polModal.classList.remove("open"); renderAll();
+  });
+
+  // Payslip modal
+  document.getElementById("slip-close").onclick = () => document.getElementById("slip-modal").classList.remove("open");
+  document.getElementById("slip-cancel").onclick = () => document.getElementById("slip-modal").classList.remove("open");
+  document.getElementById("slip-modal").onclick = (e) => { if (e.target.id === "slip-modal") e.target.classList.remove("open"); };
+  document.getElementById("slip-print").onclick = () => window.print();
+
+  // Tabs & controls
+  document.querySelectorAll(".tab-btn").forEach(btn => btn.onclick = () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    ["employees", "attendance", "leaves", "payroll", "policies"].forEach(t => {
+      document.getElementById("tab-" + t).style.display = t === activeTab ? "block" : "none";
+    });
+    document.getElementById("emp-filters").style.display = activeTab === "employees" ? "flex" : "none";
+  });
+  ["search-input", "dept-filter", "status-filter"].forEach(id => {
+    document.getElementById(id).addEventListener("input", renderEmployees);
+    document.getElementById(id).addEventListener("change", renderEmployees);
+  });
+  document.getElementById("att-date").onchange = renderAttendance;
+  document.getElementById("pay-month").onchange = () => { renderPayroll(); renderKPIs(); };
+  document.getElementById("btn-mark-all").onclick = () => {
+    const dt = document.getElementById("att-date").value || todayISO();
+    store.attendance[dt] = store.attendance[dt] || {};
+    store.employees.filter(e => e.status !== "exited").forEach(e => {
+      store.attendance[dt][e.id] = { status: "present", inTime: "09:30", outTime: "18:30", note: "Office" };
+    });
+    saveStore(); renderAttendance(); renderKPIs(); toast("All active employees marked Present");
+  };
+
+  function downloadCsv(name, headers, rows) {
+    const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const body = [headers.join(","), ...rows.map(r => r.map(csvEsc).join(","))].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([body], { type: "text/csv;charset=utf-8;" }));
+    a.download = name; a.click(); URL.revokeObjectURL(a.href);
+  }
+  document.getElementById("btn-export-att").onclick = () => {
+    const dt = document.getElementById("att-date").value || todayISO();
+    const map = store.attendance[dt] || {};
+    downloadCsv(`nexoravc-attendance-${dt}.csv`, ["Date", "Emp ID", "Name", "Department", "Status", "In", "Out", "Note"],
+      store.employees.filter(e => e.status !== "exited").map(e => {
+        const r = map[e.id] || {};
+        return [dt, e.code, e.name, e.dept, r.status || "unmarked", r.inTime || "", r.outTime || "", r.note || ""];
+      }));
+    toast("Attendance CSV exported");
+  };
+  document.getElementById("btn-export-pay").onclick = () => {
+    const m = document.getElementById("pay-month").value || monthISO();
+    const map = store.payroll[m] || {};
+    downloadCsv(`nexoravc-payroll-${m}.csv`, ["Month", "Emp ID", "Name", "Department", "CTC", "Bonus", "Deductions", "Net Pay", "Status"],
+      store.employees.filter(e => e.status !== "exited").map(e => {
+        const r = map[e.id] || { bonus: 0, deduction: 0, status: "pending" };
+        return [m, e.code, e.name, e.dept, e.ctc, r.bonus, r.deduction, netOf(e, r), r.status];
+      }));
+    toast("Payroll CSV exported");
+  };
+  document.getElementById("btn-backup-json").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), ...store }, null, 2)], { type: "application/json" }));
+    a.download = "nexoravc-hrms-backup.json"; a.click(); URL.revokeObjectURL(a.href);
+    toast("HRMS backup downloaded");
+  };
+  document.getElementById("btn-reset-demo").onclick = () => {
+    if (!confirm("Restore default sample employees, leaves, payroll, and policies?")) return;
+    store = defaultStore(); saveStore(); renderAll(); toast("Samples restored");
+  };
+
+  function renderAll() {
+    renderKPIs();
+    renderEmployees();
+    renderAttendance();
+    renderLeaves();
+    renderPayroll();
+    renderPolicies();
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>

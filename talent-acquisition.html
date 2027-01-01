@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Talent Acquisition | NexoraVC Admin</title>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+:root{
+  --bg:#06101c;--navy:#081524;--panel:rgba(11,31,51,.88);
+  --teal:#10b7a5;--cyan:#64e1df;--rose:#f43f5e;--pink:#fda4af;
+  --emerald:#10b981;--amber:#fbbf24;--sky:#38bdf8;--violet:#a78bfa;--red:#f87171;
+  --text:#f1f5f9;--muted:#9db6ca;--line:rgba(253,164,175,.24);--line-soft:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 78% 12%,rgba(244,63,94,.16),transparent 46%),radial-gradient(ellipse at 14% 86%,rgba(14,116,144,.2),transparent 48%),linear-gradient(145deg,#06101c 0%,#0f1c33 60%,#25142d 100%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+select option{background:#0b1f33;color:#f1f5f9}
+
+/* Topbar */
+.topbar{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,2.8vw,34px);border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.76);backdrop-filter:blur(12px);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{position:relative;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#f43f5e,#e11d48);display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(6,16,28,.4)}
+.logo-tag{position:absolute;right:-6px;bottom:-4px;padding:1px 4px;border-radius:5px;background:#061526;border:1px solid rgba(253,164,175,.65);color:var(--pink);font-size:8px;font-weight:800;letter-spacing:.4px;line-height:1.15}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:14.5px;font-weight:800;color:#fff;white-space:nowrap}
+.brand-sub{font-size:9px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--pink);margin-top:2px;white-space:nowrap}
+.suite-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.suite-link{padding:6px 9px;border-radius:8px;font-size:11.5px;font-weight:650;color:#cbd5e1;border:1px solid transparent;transition:.16s;white-space:nowrap}
+.suite-link:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
+.suite-link.active{background:rgba(244,63,94,.2);border-color:rgba(253,164,175,.45);color:var(--pink)}
+.session-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.3);color:#a7f3d0;font-size:11px;font-weight:700}
+.session-pill.is-preview{background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.32);color:#fde68a}
+.session-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* Shell */
+.wrap{max-width:1440px;margin:0 auto;padding:22px clamp(14px,3vw,36px) 52px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--pink);margin-bottom:4px}
+.page-head h1{margin:0 0 3px;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.4px}
+.page-head p{margin:0;font-size:13.5px;color:var(--muted)}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e2e8f0;font-size:12.5px;font-weight:700;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--pink);color:#fff;background:rgba(244,63,94,.14)}
+.btn-primary{border:none;background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff;box-shadow:0 8px 20px rgba(244,63,94,.28)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-danger{border-color:rgba(248,113,113,.38);background:rgba(239,68,68,.12);color:#fecaca}
+.btn-danger:hover{background:rgba(239,68,68,.24)}
+.btn-sm{padding:5px 10px;font-size:11.5px;border-radius:8px}
+
+/* KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.kpi-label{font-size:10.5px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.kpi-val{font-size:25px;font-weight:800;color:#fff;margin-top:4px;letter-spacing:-.4px}
+.kpi-sub{font-size:11.5px;color:var(--pink);margin-top:2px}
+.kpi.green .kpi-sub{color:#6ee7b7}
+.kpi.sky .kpi-sub{color:#7dd3fc}
+.kpi.amber .kpi-sub{color:#fde68a}
+
+/* Controls */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tabs{display:inline-flex;background:rgba(6,16,28,.72);border:1px solid var(--line-soft);border-radius:11px;padding:4px;gap:4px;flex-wrap:wrap}
+.tab-btn{padding:8px 14px;border-radius:8px;border:none;background:transparent;color:#cbd5e1;font-size:12.5px;font-weight:700;transition:.15s;white-space:nowrap}
+.tab-btn.active{background:rgba(244,63,94,.22);color:var(--pink);border:1px solid rgba(253,164,175,.38)}
+.filter-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.input,.select,.textarea{padding:8px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(6,16,28,.82);font-size:12.5px;outline:none}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--pink);box-shadow:0 0 0 2px rgba(244,63,94,.2)}
+.textarea{width:100%;resize:vertical;min-height:70px;line-height:1.45}
+
+/* Layout */
+.workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.45)}
+.panel-bar h2{margin:0;font-size:14px;font-weight:800}
+.req-row{padding:15px 18px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:8px}
+.req-row:last-child{border-bottom:none}
+.req-row:hover{background:rgba(255,255,255,.04)}
+.req-row.selected{background:rgba(244,63,94,.11);box-shadow:inset 3px 0 0 var(--rose)}
+.row-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.row-title{font-size:15px;font-weight:750;color:#fff}
+.row-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.row-tags{display:flex;gap:7px;flex-wrap:wrap;font-size:11.5px;color:#cbd5e1;align-items:center}
+.tag-pill{padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.07);font-size:11px}
+.prio-high{color:#fca5a5;background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.35)}
+.prio-med{color:#fde68a;background:rgba(245,158,11,.15);border:1px solid rgba(251,191,36,.32)}
+.prio-low{color:#bae6fd;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.3)}
+.st-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;white-space:nowrap}
+.st-sourcing{background:rgba(56,189,248,.16);color:#7dd3fc}
+.st-shortlisting{background:rgba(245,158,11,.16);color:#fde68a}
+.st-interviewing{background:rgba(139,92,246,.2);color:#ddd6fe}
+.st-offer{background:rgba(20,184,166,.2);color:#99f6e4}
+.st-closed,.st-joined,.st-selected{background:rgba(16,185,129,.2);color:#6ee7b7}
+.st-rejected,.st-dropped{background:rgba(239,68,68,.18);color:#fca5a5}
+.st-submitted,.st-interview{background:rgba(167,139,250,.18);color:#ddd6fe}
+
+.detail-body{padding:18px;display:flex;flex-direction:column;gap:14px}
+.detail-empty{padding:44px 22px;text-align:center;color:var(--muted);font-size:13px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:rgba(6,16,28,.45);border:1px solid var(--line-soft);border-radius:12px;padding:12px}
+.info-item label{display:block;font-size:10px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:#7f9bb2}
+.info-item span{display:block;font-size:12.5px;color:#e2e8f0;margin-top:2px}
+.sub-card{border:1px solid var(--line-soft);border-radius:11px;padding:10px 12px;background:rgba(6,16,28,.38);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.table-wrap{overflow-x:auto}
+table.data-table{width:100%;border-collapse:collapse;font-size:12.5px}
+table.data-table th{text-align:left;padding:11px 14px;font-size:10.5px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);background:rgba(6,16,28,.45);border-bottom:1px solid var(--line-soft);white-space:nowrap}
+table.data-table td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+
+.backdrop{position:fixed;inset:0;background:rgba(3,9,18,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:70}
+.backdrop.open{display:flex}
+.modal{width:min(620px,100%);max-height:92vh;overflow-y:auto;background:#0b1f33;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 28px 80px rgba(0,0,0,.6)}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.modal-head h2{margin:0;font-size:19px}
+.close-x{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cbd5e1;width:32px;height:32px;border-radius:8px;font-size:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:11.5px;font-weight:650;color:#cbd5e1}
+.field .input,.field .select{width:100%}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft)}
+
+.toast{position:fixed;bottom:22px;right:22px;padding:11px 16px;border-radius:10px;background:#0f2b44;border:1px solid var(--pink);color:#fff;font-size:13px;font-weight:650;box-shadow:0 16px 36px rgba(0,0,0,.45);transform:translateY(16px);opacity:0;pointer-events:none;transition:.2s;z-index:90}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(max-width:1020px){
+  .workspace{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid,.info-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="admin.html">
+    <span class="logo">
+      <img src="assets/nexoravc-logo-mark.svg" alt="NexoraVC" width="24" height="20">
+      <span class="logo-tag">TA</span>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">Talent Acquisition</span>
+      <span class="brand-sub">NexoraVC Admin Suite</span>
+    </span>
+  </a>
+  <nav class="suite-nav" aria-label="Workspace navigation">
+    <a class="suite-link" href="admin.html">← Hub</a>
+    <a class="suite-link" href="ats.html">ATS</a>
+    <a class="suite-link" href="hrms.html">HRMS</a>
+    <a class="suite-link" href="employee-portal.html">Employee</a>
+    <a class="suite-link active" href="talent-acquisition.html">Talent Acq.</a>
+    <a class="suite-link" href="client-onboarding.html">Onboarding</a>
+    <a class="suite-link" href="invoice.html">Invoice</a>
+    <a class="suite-link" href="quotation.html">Quotation</a>
+    <span class="session-pill is-preview" id="session-pill"><span class="session-dot"></span><span id="session-label">Local</span></span>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow">Staffing &amp; Client Hiring</div>
+      <h1>Talent Acquisition Hub</h1>
+      <p>Manage client hiring mandates, technical staffing requisitions, candidate submissions, SLA targets, and placements.</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="btn" id="btn-export-csv">↓ Export CSV</button>
+      <button type="button" class="btn" id="btn-reset-demo">Reset Samples</button>
+      <button type="button" class="btn" id="btn-new-sub">+ Submit Candidate</button>
+      <button type="button" class="btn btn-primary" id="btn-new-req">+ New Mandate</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Active Mandates</div><div class="kpi-val" id="k-mandates">0</div><div class="kpi-sub">Open client searches</div></div>
+    <div class="kpi sky"><div class="kpi-label">Open Positions</div><div class="kpi-val" id="k-positions">0</div><div class="kpi-sub">Total headcount</div></div>
+    <div class="kpi"><div class="kpi-label">Submissions</div><div class="kpi-val" id="k-subs">0</div><div class="kpi-sub">Profiles shared</div></div>
+    <div class="kpi green"><div class="kpi-label">Placements</div><div class="kpi-val" id="k-filled">0</div><div class="kpi-sub">Selected / Joined</div></div>
+    <div class="kpi amber"><div class="kpi-label">High Priority</div><div class="kpi-val" id="k-urgent">0</div><div class="kpi-sub">Urgent SLA mandates</div></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="mandates">Client Mandates</button>
+      <button type="button" class="tab-btn" data-tab="submissions">All Submissions (<span id="t-subs">0</span>)</button>
+    </div>
+    <div class="filter-row">
+      <input class="input" type="search" id="search-input" placeholder="Search client, role, recruiter…" style="min-width:210px" />
+      <select class="select" id="status-filter">
+        <option value="all">All Statuses</option>
+        <option value="sourcing">Sourcing</option>
+        <option value="shortlisting">Shortlisting</option>
+        <option value="interviewing">Interviewing</option>
+        <option value="offer">Offer</option>
+        <option value="closed">Closed</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TAB 1: MANDATES -->
+  <section id="tab-mandates" class="workspace">
+    <div class="panel">
+      <div class="panel-bar"><h2>Hiring Mandates Pipeline</h2><span style="font-size:11.5px;color:var(--muted)" id="req-count">0 mandates</span></div>
+      <div id="req-list"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-bar"><h2>Mandate Details &amp; Submissions</h2><span style="font-size:11.5px;color:var(--muted)" id="detail-code">—</span></div>
+      <div id="detail-box"><div class="detail-empty">Select a hiring mandate to view SLA, client details, submitted candidates, and actions.</div></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ALL SUBMISSIONS -->
+  <section id="tab-submissions" style="display:none">
+    <div class="panel">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>Mandate / Client</th>
+              <th>Experience / CTC</th>
+              <th>Submitted</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="sub-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MANDATE MODAL -->
+<div class="backdrop" id="req-modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="req-modal-title">New Hiring Mandate</h2>
+      <button type="button" class="close-x" id="req-close">×</button>
+    </div>
+    <form id="req-form">
+      <input type="hidden" id="r-id" />
+      <div class="form-grid">
+        <div class="field full"><label for="r-role">Position / Role Title *</label><input class="input" id="r-role" required placeholder="e.g., Senior PLC / SCADA Commissioning Engineer" /></div>
+        <div class="field"><label for="r-client">Client Company *</label><input class="input" id="r-client" required placeholder="Client name" /></div>
+        <div class="field"><label for="r-location">Location / Mode</label><input class="input" id="r-location" placeholder="e.g., Noida / On-site" /></div>
+        <div class="field"><label for="r-openings">Headcount</label><input class="input" type="number" min="1" id="r-openings" value="1" /></div>
+        <div class="field"><label for="r-budget">Budget / CTC Range</label><input class="input" id="r-budget" placeholder="e.g., ₹8–12 LPA" /></div>
+        <div class="field"><label for="r-fee">Placement Fee / Terms</label><input class="input" id="r-fee" placeholder="e.g., 8.33% Annual CTC" /></div>
+        <div class="field"><label for="r-owner">Lead Recruiter</label><input class="input" id="r-owner" placeholder="e.g., Priya" /></div>
+        <div class="field">
+          <label for="r-priority">Priority</label>
+          <select class="select" id="r-priority"><option value="high">High</option><option value="med" selected>Medium</option><option value="low">Low</option></select>
+        </div>
+        <div class="field">
+          <label for="r-status">Status</label>
+          <select class="select" id="r-status">
+            <option value="sourcing">Sourcing</option>
+            <option value="shortlisting">Shortlisting</option>
+            <option value="interviewing">Interviewing</option>
+            <option value="offer">Offer</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div class="field"><label for="r-target">SLA Target Date</label><input class="input" type="date" id="r-target" /></div>
+        <div class="field"><label for="r-contact">Client Contact</label><input class="input" id="r-contact" placeholder="Hiring manager name/email" /></div>
+        <div class="field full"><label for="r-notes">Key Skills / Mandate Notes</label><textarea class="textarea" id="r-notes" placeholder="Must-have skills, shift timings, interview panel…"></textarea></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="req-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Mandate</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SUBMISSION MODAL -->
+<div class="backdrop" id="sub-modal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-head">
+      <h2>Submit Candidate to Mandate</h2>
+      <button type="button" class="close-x" id="sub-close">×</button>
+    </div>
+    <form id="sub-form">
+      <div class="form-grid">
+        <div class="field full"><label for="s-req">Mandate *</label><select class="select" id="s-req" required></select></div>
+        <div class="field full"><label for="s-name">Candidate Name *</label><input class="input" id="s-name" required /></div>
+        <div class="field"><label for="s-exp">Experience</label><input class="input" id="s-exp" placeholder="e.g., 4 yrs" /></div>
+        <div class="field"><label for="s-ctc">Expected CTC</label><input class="input" id="s-ctc" placeholder="e.g., ₹10 LPA" /></div>
+        <div class="field"><label for="s-notice">Notice Period</label><input class="input" id="s-notice" placeholder="e.g., 30 days" /></div>
+        <div class="field">
+          <label for="s-status">Status</label>
+          <select class="select" id="s-status">
+            <option value="submitted">Submitted</option>
+            <option value="interview">Interview</option>
+            <option value="selected">Selected</option>
+            <option value="joined">Joined</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="field full"><label for="s-note">Feedback / Recruiter Note</label><textarea class="textarea" id="s-note"></textarea></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="sub-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Submission</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const STORE_KEY = "nexoravc_admin_ta_v1";
+  const HANDOFF_KEY = "nexoravc_doc_handoff_v1";
+
+  function uid(p) { return (p || "id") + "_" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function toast(msg) {
+    const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2500);
+  }
+
+  function defaultStore() {
+    return {
+      mandates: [
+        { id: "m1", code: "NVC-TA-201", role: "PLC / SCADA Commissioning Engineer", client: "Kaveri Solar Modules (Sample)", contact: "Rohan D.", location: "Greater Noida · On-site", openings: 3, budget: "₹7–11 LPA", fee: "8.33% Annual CTC", owner: "Priya", priority: "high", status: "interviewing", target: "2027-01-25", notes: "Siemens TIA Portal, Profinet, solar cell line commissioning experience." },
+        { id: "m2", code: "NVC-TA-202", role: "MES Application Specialist", client: "Vindhya Auto Components (Sample)", contact: "Meera N.", location: "Pune · Hybrid", openings: 2, budget: "₹10–15 LPA", fee: "10% Annual CTC", owner: "Vivek", priority: "med", status: "sourcing", target: "2027-02-10", notes: "ISA-95, SQL, REST APIs, automotive discrete line exposure." },
+        { id: "m3", code: "NVC-TA-203", role: "Robotics Cell Programmer", client: "Horizon Precision (Sample)", contact: "Ankur S.", location: "Manesar · On-site", openings: 1, budget: "₹9–13 LPA", fee: "8.33% Annual CTC", owner: "Priya", priority: "low", status: "offer", target: "2027-01-18", notes: "FANUC/ABB robot path tuning & weld cell safety." }
+      ],
+      submissions: [
+        { id: uid("sub"), reqId: "m1", name: "Karan Tiwari (Sample)", exp: "4.5 yrs", ctc: "₹9.5 LPA", notice: "30 days", date: "2026-12-28", status: "interview", note: "Panel round scheduled with plant head." },
+        { id: uid("sub"), reqId: "m1", name: "Pooja Singh (Sample)", exp: "3 yrs", ctc: "₹8 LPA", notice: "Immediate", date: "2026-12-30", status: "submitted", note: "Strong Siemens TIA background." },
+        { id: uid("sub"), reqId: "m3", name: "Manish Yadav (Sample)", exp: "5 yrs", ctc: "₹11.5 LPA", notice: "15 days", date: "2026-12-22", status: "selected", note: "Offer rollout approved by client." }
+      ]
+    };
+  }
+
+  function loadStore() {
+    try {
+      const r = localStorage.getItem(STORE_KEY);
+      if (r) { const p = JSON.parse(r); if (p && Array.isArray(p.mandates)) return p; }
+    } catch (_) {}
+    const fresh = defaultStore();
+    localStorage.setItem(STORE_KEY, JSON.stringify(fresh));
+    return fresh;
+  }
+  function saveStore() { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+
+  const pill = document.getElementById("session-pill");
+  const sLabel = document.getElementById("session-label");
+  if (sessionStorage.getItem("nexoravc_topcon_auth") === "1") {
+    pill.classList.remove("is-preview");
+    sLabel.textContent = sessionStorage.getItem("nexoravc_admin_user") || "Admin";
+  } else {
+    sLabel.textContent = "Preview";
+  }
+
+  let store = loadStore();
+  let selectedId = store.mandates[0] ? store.mandates[0].id : null;
+
+  function renderKPIs() {
+    const active = store.mandates.filter(m => m.status !== "closed");
+    const positions = active.reduce((a, m) => a + (Number(m.openings) || 1), 0);
+    const filled = store.submissions.filter(s => s.status === "selected" || s.status === "joined").length;
+    const urgent = active.filter(m => m.priority === "high").length;
+
+    document.getElementById("k-mandates").textContent = active.length;
+    document.getElementById("k-positions").textContent = positions;
+    document.getElementById("k-subs").textContent = store.submissions.length;
+    document.getElementById("k-filled").textContent = filled;
+    document.getElementById("k-urgent").textContent = urgent;
+    document.getElementById("t-subs").textContent = store.submissions.length;
+  }
+
+  function filteredMandates() {
+    const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+    const st = document.getElementById("status-filter").value;
+    return store.mandates.filter(m => {
+      if (st !== "all" && m.status !== st) return false;
+      if (!q) return true;
+      return [m.role, m.client, m.owner, m.location, m.code, m.notes].some(v => String(v || "").toLowerCase().includes(q));
+    });
+  }
+
+  function renderMandates() {
+    const list = filteredMandates();
+    document.getElementById("req-count").textContent = `${list.length} mandate${list.length === 1 ? "" : "s"}`;
+    const box = document.getElementById("req-list");
+    if (!list.length) {
+      box.innerHTML = `<div class="detail-empty">No matching mandates. Click <strong>+ New Mandate</strong> to add one.</div>`;
+      return;
+    }
+    box.innerHTML = list.map(m => {
+      const subs = store.submissions.filter(s => s.reqId === m.id).length;
+      const pCls = m.priority === "high" ? "prio-high" : m.priority === "low" ? "prio-low" : "prio-med";
+      return `
+        <article class="req-row ${m.id === selectedId ? "selected" : ""}" data-id="${esc(m.id)}">
+          <div class="row-top">
+            <div>
+              <div class="row-title">${esc(m.role)}</div>
+              <div class="row-meta">${esc(m.code)} · ${esc(m.client)} · Owner: ${esc(m.owner || "—")}</div>
+            </div>
+            <span class="st-pill st-${esc(m.status)}">${esc(m.status)}</span>
+          </div>
+          <div class="row-tags">
+            <span class="tag-pill ${pCls}">${m.priority.toUpperCase()} SLA</span>
+            <span class="tag-pill">${Number(m.openings) || 1} pos.</span>
+            <span class="tag-pill">${esc(m.budget || "TBD")}</span>
+            <span class="tag-pill">${subs} submitted</span>
+            ${m.target ? `<span>Target: ${esc(m.target)}</span>` : ""}
+          </div>
+        </article>`;
+    }).join("");
+    box.querySelectorAll(".req-row").forEach(el => el.onclick = () => { selectedId = el.dataset.id; renderMandates(); renderDetail(); });
+  }
+
+  function renderDetail() {
+    const box = document.getElementById("detail-box");
+    const m = store.mandates.find(x => x.id === selectedId);
+    if (!m) {
+      document.getElementById("detail-code").textContent = "—";
+      box.innerHTML = `<div class="detail-empty">Select a hiring mandate to view details.</div>`;
+      return;
+    }
+    document.getElementById("detail-code").textContent = m.code;
+    const subs = store.submissions.filter(s => s.reqId === m.id);
+    box.innerHTML = `
+      <div class="detail-body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+          <div><h3 style="margin:0;font-size:18px">${esc(m.role)}</h3><p style="margin:3px 0 0;font-size:12.5px;color:var(--muted)">${esc(m.client)}</p></div>
+          <button type="button" class="btn btn-sm" id="btn-edit-req">Edit</button>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><label>Location</label><span>${esc(m.location || "—")}</span></div>
+          <div class="info-item"><label>Budget / CTC</label><span>${esc(m.budget || "—")}</span></div>
+          <div class="info-item"><label>Placement Fee</label><span>${esc(m.fee || "—")}</span></div>
+          <div class="info-item"><label>Client Contact</label><span>${esc(m.contact || "—")}</span></div>
+          <div class="info-item"><label>Recruiter</label><span>${esc(m.owner || "—")}</span></div>
+          <div class="info-item"><label>SLA Target</label><span>${esc(m.target || "—")}</span></div>
+          <div class="info-item" style="grid-column:1/-1"><label>Requirements / Notes</label><span>${esc(m.notes || "—")}</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--pink)">Submitted Candidates (${subs.length})</strong>
+          <button type="button" class="btn btn-sm" id="btn-add-sub-inline">+ Submit</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${subs.length ? subs.map(s => `
+            <div class="sub-card">
+              <div><strong style="font-size:13px">${esc(s.name)}</strong><div style="font-size:11.5px;color:var(--muted)">${esc(s.exp || "—")} · ${esc(s.ctc || "—")} · Notice: ${esc(s.notice || "—")}</div></div>
+              <div style="display:flex;gap:6px;align-items:center">
+                <select class="select" data-sub-st="${esc(s.id)}" style="padding:4px 7px;font-size:11px">
+                  ${["submitted", "interview", "selected", "joined", "rejected"].map(st => `<option value="${st}" ${s.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+                <button type="button" class="btn btn-sm btn-danger" data-del-sub="${esc(s.id)}">×</button>
+              </div>
+            </div>`).join("") : `<div style="font-size:12px;color:#7f9bb2">No submissions for this mandate yet.</div>`}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line-soft)">
+          <a class="btn btn-sm" href="ats.html">Open ATS →</a>
+          <button type="button" class="btn btn-sm" id="btn-to-quote">Create Quotation →</button>
+          <button type="button" class="btn btn-sm" id="btn-to-inv">Create Invoice →</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-del-req" style="margin-left:auto">Delete</button>
+        </div>
+      </div>`;
+    document.getElementById("btn-edit-req").onclick = () => openReqModal(m.id);
+    document.getElementById("btn-add-sub-inline").onclick = () => openSubModal(m.id);
+    document.getElementById("btn-del-req").onclick = () => {
+      if (!confirm(`Delete mandate "${m.role}"?`)) return;
+      store.mandates = store.mandates.filter(x => x.id !== m.id);
+      store.submissions = store.submissions.filter(s => s.reqId !== m.id);
+      selectedId = store.mandates[0] ? store.mandates[0].id : null;
+      saveStore(); renderAll(); toast("Mandate removed");
+    };
+    const send = (target) => {
+      localStorage.setItem(HANDOFF_KEY, JSON.stringify({ type: "client", company: m.client, contact: m.contact || "", track: `Talent Acquisition — ${m.role}` }));
+      location.href = target + "?fromClient=1";
+    };
+    document.getElementById("btn-to-quote").onclick = () => send("quotation.html");
+    document.getElementById("btn-to-inv").onclick = () => send("invoice.html");
+    box.querySelectorAll("[data-sub-st]").forEach(sel => sel.onchange = () => {
+      const s = store.submissions.find(x => x.id === sel.dataset.subSt);
+      if (s) { s.status = sel.value; saveStore(); renderAll(); toast("Submission status updated"); }
+    });
+    box.querySelectorAll("[data-del-sub]").forEach(b => b.onclick = () => {
+      store.submissions = store.submissions.filter(x => x.id !== b.dataset.delSub);
+      saveStore(); renderAll(); toast("Submission removed");
+    });
+  }
+
+  function renderSubmissions() {
+    const tbody = document.getElementById("sub-tbody");
+    if (!store.submissions.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="detail-empty">No submissions recorded yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = store.submissions.map(s => {
+      const m = store.mandates.find(x => x.id === s.reqId);
+      return `
+        <tr>
+          <td><strong>${esc(s.name)}</strong><br><span style="font-size:11px;color:#9db6ca">${esc(s.note || "")}</span></td>
+          <td>${esc(m ? m.role : "—")}<br><span style="font-size:11px;color:#fda4af">${esc(m ? m.client : "")}</span></td>
+          <td>${esc(s.exp || "—")} · ${esc(s.ctc || "—")}<br><span style="font-size:11px;color:#9db6ca">Notice: ${esc(s.notice || "—")}</span></td>
+          <td>${esc(s.date || "—")}</td>
+          <td><span class="st-pill st-${esc(s.status)}">${esc(s.status)}</span></td>
+          <td><button type="button" class="btn btn-sm btn-danger" data-del-s="${esc(s.id)}">Delete</button></td>
+        </tr>`;
+    }).join("");
+    tbody.querySelectorAll("[data-del-s]").forEach(b => b.onclick = () => {
+      store.submissions = store.submissions.filter(x => x.id !== b.dataset.delS);
+      saveStore(); renderAll(); toast("Submission removed");
+    });
+  }
+
+  // Modals
+  const reqModal = document.getElementById("req-modal");
+  function openReqModal(id) {
+    const m = id ? store.mandates.find(x => x.id === id) : null;
+    document.getElementById("req-modal-title").textContent = m ? "Edit Hiring Mandate" : "New Hiring Mandate";
+    document.getElementById("r-id").value = m ? m.id : "";
+    document.getElementById("r-role").value = m ? m.role : "";
+    document.getElementById("r-client").value = m ? m.client : "";
+    document.getElementById("r-location").value = m ? m.location || "" : "";
+    document.getElementById("r-openings").value = m ? m.openings || 1 : 1;
+    document.getElementById("r-budget").value = m ? m.budget || "" : "";
+    document.getElementById("r-fee").value = m ? m.fee || "" : "8.33% Annual CTC";
+    document.getElementById("r-owner").value = m ? m.owner || "" : (sessionStorage.getItem("nexoravc_admin_user") || "Priya");
+    document.getElementById("r-priority").value = m ? m.priority : "med";
+    document.getElementById("r-status").value = m ? m.status : "sourcing";
+    document.getElementById("r-target").value = m ? m.target || "" : "";
+    document.getElementById("r-contact").value = m ? m.contact || "" : "";
+    document.getElementById("r-notes").value = m ? m.notes || "" : "";
+    reqModal.classList.add("open");
+  }
+  document.getElementById("btn-new-req").onclick = () => openReqModal(null);
+  document.getElementById("req-close").onclick = () => reqModal.classList.remove("open");
+  document.getElementById("req-cancel").onclick = () => reqModal.classList.remove("open");
+  reqModal.onclick = (e) => { if (e.target === reqModal) reqModal.classList.remove("open"); };
+  document.getElementById("req-form").onsubmit = (e) => {
+    e.preventDefault();
+    const id = document.getElementById("r-id").value;
+    const payload = {
+      role: document.getElementById("r-role").value.trim(),
+      client: document.getElementById("r-client").value.trim(),
+      location: document.getElementById("r-location").value.trim(),
+      openings: Math.max(1, Number(document.getElementById("r-openings").value) || 1),
+      budget: document.getElementById("r-budget").value.trim(),
+      fee: document.getElementById("r-fee").value.trim(),
+      owner: document.getElementById("r-owner").value.trim(),
+      priority: document.getElementById("r-priority").value,
+      status: document.getElementById("r-status").value,
+      target: document.getElementById("r-target").value,
+      contact: document.getElementById("r-contact").value.trim(),
+      notes: document.getElementById("r-notes").value.trim()
+    };
+    if (id) {
+      const idx = store.mandates.findIndex(x => x.id === id);
+      if (idx >= 0) store.mandates[idx] = { ...store.mandates[idx], ...payload };
+      toast("Mandate updated");
+    } else {
+      const m = { id: uid("m"), code: `NVC-TA-${201 + store.mandates.length}`, ...payload };
+      store.mandates.unshift(m); selectedId = m.id;
+      toast("Mandate created");
+    }
+    saveStore(); reqModal.classList.remove("open"); renderAll();
+  };
+
+  const subModal = document.getElementById("sub-modal");
+  function openSubModal(reqId) {
+    const sel = document.getElementById("s-req");
+    sel.innerHTML = store.mandates.map(m => `<option value="${esc(m.id)}">${esc(m.role)} — ${esc(m.client)}</option>`).join("");
+    if (reqId) sel.value = reqId;
+    document.getElementById("s-name").value = "";
+    document.getElementById("s-exp").value = "";
+    document.getElementById("s-ctc").value = "";
+    document.getElementById("s-notice").value = "";
+    document.getElementById("s-note").value = "";
+    subModal.classList.add("open");
+  }
+  document.getElementById("btn-new-sub").onclick = () => openSubModal(selectedId);
+  document.getElementById("sub-close").onclick = () => subModal.classList.remove("open");
+  document.getElementById("sub-cancel").onclick = () => subModal.classList.remove("open");
+  subModal.onclick = (e) => { if (e.target === subModal) subModal.classList.remove("open"); };
+  document.getElementById("sub-form").onsubmit = (e) => {
+    e.preventDefault();
+    store.submissions.unshift({
+      id: uid("sub"),
+      reqId: document.getElementById("s-req").value,
+      name: document.getElementById("s-name").value.trim(),
+      exp: document.getElementById("s-exp").value.trim(),
+      ctc: document.getElementById("s-ctc").value.trim(),
+      notice: document.getElementById("s-notice").value.trim(),
+      status: document.getElementById("s-status").value,
+      note: document.getElementById("s-note").value.trim(),
+      date: new Date().toISOString().slice(0, 10)
+    });
+    saveStore(); subModal.classList.remove("open"); renderAll(); toast("Candidate submitted");
+  };
+
+  document.querySelectorAll(".tab-btn").forEach(btn => btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.getElementById("tab-mandates").style.display = btn.dataset.tab === "mandates" ? "grid" : "none";
+    document.getElementById("tab-submissions").style.display = btn.dataset.tab === "submissions" ? "block" : "none";
+  });
+  document.getElementById("search-input").oninput = renderMandates;
+  document.getElementById("status-filter").onchange = renderMandates;
+  document.getElementById("btn-export-csv").onclick = () => {
+    const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const headers = ["Code", "Role", "Client", "Location", "Openings", "Budget", "Fee", "Owner", "Priority", "Status", "Target SLA"];
+    const rows = store.mandates.map(m => [m.code, m.role, m.client, m.location, m.openings, m.budget, m.fee, m.owner, m.priority, m.status, m.target].map(csvEsc).join(","));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([[headers.join(","), ...rows].join("\r\n")], { type: "text/csv;charset=utf-8;" }));
+    a.download = "nexoravc-talent-acquisition.csv"; a.click(); URL.revokeObjectURL(a.href);
+    toast("Exported CSV");
+  };
+  document.getElementById("btn-reset-demo").onclick = () => {
+    if (!confirm("Restore default sample mandates and submissions?")) return;
+    store = defaultStore(); selectedId = store.mandates[0].id;
+    saveStore(); renderAll(); toast("Samples restored");
+  };
+
+  function renderAll() { renderKPIs(); renderMandates(); renderDetail(); renderSubmissions(); }
+  renderAll();
+})();
+</script>
+</body>
+</html>
