@@ -132,7 +132,6 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
     <div class="badge">🔒 Restricted Access</div>
     <h1 id="login-title">Admin Sign In</h1>
     <p class="sub">Enter your NexoraVC administrator ID and password to unlock internal dashboards and training modules.</p>
-    <div class="mode-note local" id="mode-note"></div>
 
     <form id="login-form" autocomplete="off">
       <div class="field">
@@ -317,16 +316,12 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
   const brandName = document.getElementById("brand-name");
   const brandSub = document.getElementById("brand-sub");
   const sessionUser = document.getElementById("session-user");
-  const modeNote = document.getElementById("mode-note");
   const form = document.getElementById("login-form");
   const idInp = document.getElementById("admin-id");
   const pwInp = document.getElementById("admin-pw");
   const errEl = document.getElementById("login-err");
   const submitBtn = document.getElementById("submit-btn");
   const welcomeLine = document.getElementById("welcome-line");
-
-  modeNote.className = "mode-note local";
-  modeNote.innerHTML = "<span>🔐</span><span>Direct browser authentication (PBKDF2-SHA256). No external auth server required.</span>";
 
   function hexToBytes(hex) {
     const clean = (hex || "").trim();
