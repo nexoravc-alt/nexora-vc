@@ -17,5 +17,5 @@
 window.NEXORAVC_CANDIDATE_SHEET_CONFIG = {
   sheetId: "1-rXmtvbTJa1RSSDwD4E3LpZ0j_qlnt4IpSdkrLgZanc",
   sheetUrl: "https://docs.google.com/spreadsheets/d/1-rXmtvbTJa1RSSDwD4E3LpZ0j_qlnt4IpSdkrLgZanc/edit?usp=sharing",
-  webAppUrl: "https://script.google.com/macros/s/AKfycbw06Mv9UIRsTiD1vqjqMGaghkujA4CGlzKi0Ly8h_JilMIT4eveYrVnL1nunKMhkB5eJw/exec"
+  webAppUrl: "https://script.google.com/macros/s/AKfycbyUQ4UPyv4ZB2mHTWZEQkpUzezDj4TcHPX4AWPiAec84479g0VdWTEWMhsi9C84aIC38A/exec"
 };
