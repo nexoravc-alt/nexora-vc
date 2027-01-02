@@ -694,6 +694,10 @@ table.data-table tr:hover td{background:rgba(255,255,255,.03)}
         body: payload
       });
       if (!res.ok) return { status: "error", message: "HTTP " + res.status };
+      try {
+        const body = await res.json();
+        if (body && body.ok === false) return { status: "error", message: body.error || "Apps Script error" };
+      } catch (_) {}
       return { status: "synced" };
     } catch (err) {
       return { status: "error", message: err && err.message ? err.message : "Network error" };
