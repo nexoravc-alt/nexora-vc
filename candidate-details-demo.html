@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Candidate Details Demo | NexoraVC Admin</title>
+<link rel="icon" type="image/svg+xml" href="assets/nexoravc-logo-badge.svg">
+<style>
+:root{
+  --bg:#06101c;--navy:#081524;--panel:rgba(11,31,51,.88);
+  --teal:#14b8a6;--aqua:#5eead4;--cyan:#64e1df;--sky:#38bdf8;
+  --emerald:#10b981;--amber:#fbbf24;--violet:#a78bfa;--red:#f87171;
+  --text:#f1f5f9;--muted:#9db6ca;--line:rgba(94,234,212,.24);--line-soft:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 78% 12%,rgba(20,184,166,.2),transparent 46%),radial-gradient(ellipse at 14% 86%,rgba(14,116,144,.22),transparent 48%),linear-gradient(145deg,#06101c 0%,#0b2036 60%,#06303d 100%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+select option{background:#0b1f33;color:#f1f5f9}
+
+/* Topbar */
+.topbar{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,2.8vw,34px);border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.76);backdrop-filter:blur(12px);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{position:relative;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#14b8a6,#0284c7);display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(6,16,28,.4)}
+.logo-tag{position:absolute;right:-6px;bottom:-4px;padding:1px 4px;border-radius:5px;background:#061526;border:1px solid rgba(94,234,212,.65);color:var(--aqua);font-size:8px;font-weight:800;letter-spacing:.4px;line-height:1.15}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:14.5px;font-weight:800;color:#fff;white-space:nowrap}
+.brand-sub{font-size:9px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--aqua);margin-top:2px;white-space:nowrap}
+.suite-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.suite-link{padding:6px 9px;border-radius:8px;font-size:11.5px;font-weight:650;color:#cbd5e1;border:1px solid transparent;transition:.16s;white-space:nowrap}
+.suite-link:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
+.suite-link.active{background:rgba(20,184,166,.2);border-color:rgba(94,234,212,.45);color:var(--aqua)}
+.session-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.3);color:#a7f3d0;font-size:11px;font-weight:700}
+.session-pill.is-preview{background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.32);color:#fde68a}
+.session-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* Shell */
+.wrap{max-width:1460px;margin:0 auto;padding:22px clamp(14px,3vw,36px) 52px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--aqua);margin-bottom:5px}
+.demo-chip{padding:2px 8px;border-radius:999px;background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.4);color:#fde68a;font-size:9.5px;letter-spacing:.7px}
+.page-head h1{margin:0 0 3px;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.4px}
+.page-head p{margin:0;font-size:13.5px;color:var(--muted)}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e2e8f0;font-size:12.5px;font-weight:700;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--aqua);color:#fff;background:rgba(20,184,166,.14)}
+.btn-primary{border:none;background:linear-gradient(135deg,#14b8a6,#0284c7);color:#042028;box-shadow:0 8px 20px rgba(20,184,166,.26)}
+.btn-primary:hover{filter:brightness(1.08);color:#02151c}
+.btn-danger{border-color:rgba(248,113,113,.38);background:rgba(239,68,68,.12);color:#fecaca}
+.btn-danger:hover{background:rgba(239,68,68,.24)}
+.btn-sm{padding:5px 10px;font-size:11.5px;border-radius:8px}
+
+/* KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.kpi-label{font-size:10.5px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.kpi-val{font-size:26px;font-weight:800;color:#fff;margin-top:4px;letter-spacing:-.4px}
+.kpi-sub{font-size:11.5px;color:var(--aqua);margin-top:2px}
+.kpi.green .kpi-sub{color:#6ee7b7}
+.kpi.amber .kpi-sub{color:#fde68a}
+
+/* Toolbar */
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.filter-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1}
+.input,.select,.textarea{padding:8px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(6,16,28,.82);font-size:12.5px;outline:none}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--aqua);box-shadow:0 0 0 2px rgba(20,184,166,.22)}
+.textarea{width:100%;resize:vertical;min-height:70px;line-height:1.45}
+
+/* Split Layout */
+.workspace{display:grid;grid-template-columns:minmax(310px,400px) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.45)}
+.panel-bar h2{margin:0;font-size:13.5px;font-weight:800}
+
+.cand-list{max-height:calc(100vh - 220px);overflow-y:auto}
+.c-row{padding:14px 16px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:.14s;display:flex;flex-direction:column;gap:8px}
+.c-row:last-child{border-bottom:none}
+.c-row:hover{background:rgba(255,255,255,.04)}
+.c-row.selected{background:rgba(20,184,166,.12);box-shadow:inset 3px 0 0 var(--teal)}
+.c-row-top{display:flex;align-items:center;gap:11px}
+.avatar{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#14b8a6,#0284c7);display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;flex-shrink:0}
+.c-row-meta{min-width:0;flex:1}
+.c-name{font-size:14.5px;font-weight:750;color:#fff;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.c-role{font-size:12px;color:#7dd3fc;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score-pill{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.sc-hi{background:rgba(16,185,129,.16);border-color:rgba(110,231,183,.38);color:#6ee7b7}
+.sc-mid{background:rgba(245,158,11,.15);border-color:rgba(251,191,36,.35);color:#fde68a}
+.sc-lo{background:rgba(239,68,68,.15);border-color:rgba(248,113,113,.35);color:#fca5a5}
+.c-row-sub{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:10px;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.07);color:#cbd5e1}
+.st-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;white-space:nowrap}
+.st-shortlisted{background:rgba(16,185,129,.2);color:#6ee7b7}
+.st-interview{background:rgba(139,92,246,.22);color:#ddd6fe}
+.st-offer{background:rgba(20,184,166,.22);color:#99f6e4}
+.st-review{background:rgba(245,158,11,.18);color:#fde68a}
+
+/* Dossier Detail */
+.dossier{padding:22px 24px;display:flex;flex-direction:column;gap:18px}
+.dos-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line-soft)}
+.dos-id{display:flex;gap:15px;align-items:center;min-width:0}
+.dos-avatar{width:62px;height:62px;border-radius:15px;background:linear-gradient(135deg,#14b8a6,#0284c7);display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 10px 24px rgba(20,184,166,.28)}
+.dos-id h2{margin:0;font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.dos-id p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.dos-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+
+.info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:rgba(6,16,28,.48);border:1px solid var(--line-soft);border-radius:12px;padding:13px}
+.info-item label{display:block;font-size:10px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:#7f9bb2}
+.info-item span,.info-item a{display:block;font-size:12.5px;color:#e2e8f0;margin-top:3px;word-break:break-word;font-weight:600}
+.info-item a:hover{color:var(--aqua)}
+
+.section-card{border:1px solid var(--line-soft);border-radius:13px;padding:15px 16px;background:rgba(6,16,28,.35)}
+.section-card h3{margin:0 0 10px;font-size:11.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--aqua)}
+.summary-text{margin:0;font-size:13px;color:#dbeafe;line-height:1.58}
+
+.skill-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.sb-item{display:flex;flex-direction:column;gap:4px}
+.sb-top{display:flex;justify-content:space-between;font-size:12px;font-weight:650}
+.sb-track{height:7px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
+.sb-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--sky))}
+
+.timeline{display:flex;flex-direction:column;gap:12px}
+.tl-item{position:relative;padding-left:16px;border-left:2px solid rgba(94,234,212,.38)}
+.tl-item::before{content:"";position:absolute;left:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.tl-item h4{margin:0;font-size:13.5px;color:#fff}
+.tl-meta{font-size:11.5px;color:var(--muted);margin:2px 0 5px}
+.tl-item ul{margin:0;padding-left:16px;font-size:12.5px;color:#cbd5e1;line-height:1.48}
+
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.eval-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rating-dots{display:flex;gap:5px}
+.r-dot{width:28px;height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#cbd5e1;font-size:12px;font-weight:700}
+.r-dot.on{background:var(--teal);border-color:var(--aqua);color:#042028}
+
+.star-btn{background:none;border:none;color:#64748b;font-size:18px;padding:2px 4px;line-height:1}
+.star-btn.on{color:#fbbf24}
+
+/* Modal */
+.backdrop{position:fixed;inset:0;background:rgba(3,9,18,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:70}
+.backdrop.open{display:flex}
+.modal{width:min(660px,100%);max-height:92vh;overflow-y:auto;background:#0b1f33;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 28px 80px rgba(0,0,0,.6)}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.modal-head h2{margin:0;font-size:19px}
+.close-x{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cbd5e1;width:32px;height:32px;border-radius:8px;font-size:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:11.5px;font-weight:650;color:#cbd5e1}
+.field .input,.field .select{width:100%}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft)}
+
+.toast{position:fixed;bottom:22px;right:22px;padding:11px 16px;border-radius:10px;background:#0f2b44;border:1px solid var(--aqua);color:#fff;font-size:13px;font-weight:650;box-shadow:0 16px 36px rgba(0,0,0,.45);transform:translateY(16px);opacity:0;pointer-events:none;transition:.2s;z-index:90}
+.toast.show{transform:translateY(0);opacity:1}
+.empty-msg{padding:38px 20px;text-align:center;color:var(--muted);font-size:13px}
+
+/* View Tabs & Enquiry Form */
+.tabs{display:inline-flex;background:rgba(6,16,28,.72);border:1px solid var(--line-soft);border-radius:11px;padding:4px;gap:4px;flex-wrap:wrap;margin-bottom:18px}
+.tab-btn{padding:8px 15px;border-radius:8px;border:none;background:transparent;color:#cbd5e1;font-size:12.5px;font-weight:700;transition:.15s;white-space:nowrap}
+.tab-btn.active{background:rgba(20,184,166,.22);color:var(--aqua);border:1px solid rgba(94,234,212,.4)}
+.enq-wrap{max-width:940px;margin:0 auto}
+.enq-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 46px rgba(0,0,0,.35)}
+.enq-head{padding:20px 24px;border-bottom:1px solid var(--line-soft);background:rgba(6,16,28,.45);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.enq-head h2{margin:0;font-size:19px}
+.enq-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.enq-body{padding:22px 24px;display:flex;flex-direction:column;gap:20px}
+.enq-sec{border:1px solid var(--line-soft);border-radius:13px;padding:16px 18px;background:rgba(6,16,28,.34)}
+.enq-sec h3{margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.95px;text-transform:uppercase;color:var(--aqua)}
+.enq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.enq-grid .full{grid-column:1 / -1}
+.enq-foot{display:flex;justify-content:flex-end;gap:10px;padding-top:6px;flex-wrap:wrap}
+.enq-ok{margin-top:16px;padding:18px 20px;border-radius:14px;background:rgba(16,185,129,.14);border:1px solid rgba(110,231,183,.42);color:#d1fae5;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.enq-ok.show{display:flex}
+.table-wrap{overflow-x:auto}
+table.data-table{width:100%;border-collapse:collapse;font-size:12.5px}
+table.data-table th{text-align:left;padding:11px 14px;font-size:10.5px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);background:rgba(6,16,28,.45);border-bottom:1px solid var(--line-soft);white-space:nowrap}
+table.data-table td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+table.data-table tr:hover td{background:rgba(255,255,255,.03)}
+@media(max-width:680px){ .enq-grid{grid-template-columns:1fr} .enq-body{padding:16px} }
+
+@media(max-width:1080px){
+  .workspace{grid-template-columns:1fr}
+  .cand-list{max-height:360px}
+  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .kpi-grid,.skill-bars,.two-col,.form-grid{grid-template-columns:1fr}
+  .dossier{padding:16px}
+}
+
+/* Crisp A4 Print Dossier */
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff!important;color:#0f172a!important}
+  .topbar,.page-head,.tabs,.kpi-grid,.toolbar,.workspace > .panel:first-child,#view-enquiry,#view-submissions,.no-print,.toast{display:none!important}
+  .wrap{padding:0!important;max-width:none!important}
+  .workspace{display:block!important}
+  .panel,.section-card,.info-grid{background:#fff!important;border-color:#cbd5e1!important;box-shadow:none!important;color:#0f172a!important}
+  .dos-id h2,.tl-item h4,.info-item span,.info-item a,.summary-text,.tl-item ul,.sb-top{color:#0f172a!important}
+  .section-card h3{color:#0f766e!important}
+  .dos-id p,.tl-meta,.info-item label{color:#475569!important}
+  .tag,.score-pill,.st-pill{border:1px solid #94a3b8!important;background:#f1f5f9!important;color:#0f172a!important}
+}
+</style>
+<script src="candidate-sheet-config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="admin.html">
+    <span class="logo">
+      <img src="assets/nexoravc-logo-mark.svg" alt="NexoraVC" width="24" height="20">
+      <span class="logo-tag">CD</span>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">Candidate Details Demo</span>
+      <span class="brand-sub">NexoraVC Admin Showcase</span>
+    </span>
+  </a>
+  <nav class="suite-nav" aria-label="Workspace navigation">
+    <a class="suite-link" href="admin.html">← Hub</a>
+    <a class="suite-link" href="ats.html">ATS</a>
+    <a class="suite-link" href="hrms.html">HRMS</a>
+    <a class="suite-link" href="employee-portal.html">Employee</a>
+    <a class="suite-link" href="talent-acquisition.html">Talent Acq.</a>
+    <a class="suite-link active" href="candidate-details-demo.html">Candidate Demo</a>
+    <a class="suite-link" href="client-onboarding.html">Onboarding</a>
+    <a class="suite-link" href="invoice.html">Invoice</a>
+    <a class="suite-link" href="quotation.html">Quotation</a>
+    <span class="session-pill is-preview" id="session-pill"><span class="session-dot"></span><span id="session-label">Local</span></span>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow">Recruitment Showcase <span class="demo-chip">DEMO DATA</span></div>
+      <h1>Candidate Details Demo</h1>
+      <p>Interactive candidate dossier preview featuring structured profiles, skill match bars, experience timelines, evaluations, and printable PDF resumes.</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="btn" id="btn-export-csv">↓ Export CSV</button>
+      <button type="button" class="btn" id="btn-reset-demo">Reset Demo</button>
+      <button type="button" class="btn btn-primary" id="btn-new-cand">+ Add Demo Profile</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Demo Profiles</div><div class="kpi-val" id="k-total">0</div><div class="kpi-sub">Sample dossiers</div></div>
+    <div class="kpi green"><div class="kpi-label">Shortlisted / Offer</div><div class="kpi-val" id="k-short">0</div><div class="kpi-sub">Ready for client review</div></div>
+    <div class="kpi"><div class="kpi-label">Avg Match Score</div><div class="kpi-val" id="k-avg">0%</div><div class="kpi-sub">Skill alignment</div></div>
+    <div class="kpi amber"><div class="kpi-label">Fast Joiners</div><div class="kpi-val" id="k-fast">0</div><div class="kpi-sub">Immediate / ≤15 days</div></div>
+  </section>
+
+  <div class="tabs no-print" role="tablist">
+    <button type="button" class="tab-btn active" data-view="dossiers">Candidate Dossiers</button>
+    <button type="button" class="tab-btn" data-view="enquiry">Candidate Enquiry Form</button>
+    <button type="button" class="tab-btn" data-view="submissions">Submitted Enquiries (<span id="enq-count">0</span>)</button>
+  </div>
+
+  <div id="view-dossiers">
+  <section class="toolbar">
+    <div class="filter-group">
+      <input class="input" type="search" id="search-input" placeholder="Search name, skill, company, city…" style="min-width:230px;flex:1;max-width:340px" />
+      <select class="select" id="role-filter"><option value="all">All Roles</option></select>
+      <select class="select" id="stage-filter">
+        <option value="all">All Stages</option>
+        <option value="shortlisted">Shortlisted</option>
+        <option value="interview">Interview</option>
+        <option value="offer">Offer Ready</option>
+        <option value="review">Under Review</option>
+      </select>
+      <select class="select" id="notice-filter">
+        <option value="all">Any Availability</option>
+        <option value="fast">Immediate / ≤15 Days</option>
+        <option value="30">30 Days</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div class="panel-bar"><h2>Candidates</h2><span style="font-size:11.5px;color:var(--muted)" id="list-count">0 profiles</span></div>
+      <div class="cand-list" id="cand-list"></div>
+    </div>
+
+    <div class="panel" id="detail-panel">
+      <div class="panel-bar no-print"><h2>Candidate Dossier</h2><span style="font-size:11.5px;color:var(--muted)" id="detail-code">—</span></div>
+      <div id="dossier-box"><div class="empty-msg">Select a candidate profile on the left to inspect full details.</div></div>
+    </div>
+  </section>
+  </div>
+
+  <!-- CANDIDATE ENQUIRY FORM VIEW -->
+  <section id="view-enquiry" style="display:none">
+    <div class="enq-wrap">
+      <div class="enq-card">
+        <div class="enq-head">
+          <div>
+            <h2>Candidate Details Enquiry Form</h2>
+            <p>Submit candidate profile, experience, job role, expected package, and notice period. Automatically added to Dossiers.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="session-pill is-preview" id="sheet-status-pill"><span class="session-dot"></span><span id="sheet-status-text">Sheet Setup Pending</span></span>
+            <a class="btn btn-sm" id="btn-open-sheet" href="https://docs.google.com/spreadsheets/d/1-rXmtvbTJa1RSSDwD4E3LpZ0j_qlnt4IpSdkrLgZanc/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open Google Sheet ↗</a>
+            <button type="button" class="btn btn-sm" id="btn-copy-form-link">Copy Form Link</button>
+          </div>
+        </div>
+        <form class="enq-body" id="enq-form">
+          <div class="enq-sec">
+            <h3>1. Personal &amp; Contact Details</h3>
+            <div class="enq-grid">
+              <div class="field"><label for="q-name">Full Name *</label><input class="input" id="q-name" required placeholder="e.g., Rohan Sharma" /></div>
+              <div class="field"><label for="q-email">Email Address *</label><input class="input" type="email" id="q-email" required placeholder="name@example.com" /></div>
+              <div class="field"><label for="q-phone">Phone / WhatsApp *</label><input class="input" type="tel" id="q-phone" required placeholder="+91 98XXXXXXXX" /></div>
+              <div class="field"><label for="q-location">Current Location *</label><input class="input" id="q-location" required placeholder="e.g., Noida / Pune / Bangalore" /></div>
+              <div class="field full"><label for="q-linkedin">LinkedIn / Portfolio URL (Optional)</label><input class="input" type="url" id="q-linkedin" placeholder="https://www.linkedin.com/in/..." /></div>
+            </div>
+          </div>
+
+          <div class="enq-sec">
+            <h3>2. Job Profile &amp; Experience</h3>
+            <div class="enq-grid">
+              <div class="field">
+                <label for="q-role">Job Profile / Position *</label>
+                <select class="select" id="q-role" required>
+                  <option value="">— Select Job Profile —</option>
+                  <option>PLC / SCADA Automation Engineer</option>
+                  <option>MES &amp; Full-Stack Developer</option>
+                  <option>Robotics &amp; OpEx Engineer</option>
+                  <option>Industrial IoT / IIoT Engineer</option>
+                  <option>Gen AI / Agentic AI Engineer</option>
+                  <option>Business Development Executive / Intern</option>
+                  <option>Talent Acquisition / HR Specialist</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field" id="q-other-wrap" style="display:none"><label for="q-role-other">Specify Job Profile *</label><input class="input" id="q-role-other" placeholder="Enter role title" /></div>
+              <div class="field"><label for="q-exp">Total Experience *</label><input class="input" id="q-exp" required placeholder="e.g., 4.5 yrs / Fresher" /></div>
+              <div class="field"><label for="q-company">Current / Last Company</label><input class="input" id="q-company" placeholder="Organization or College" /></div>
+              <div class="field"><label for="q-edu">Highest Qualification</label><input class="input" id="q-edu" placeholder="e.g., B.Tech (EEE) · 2021" /></div>
+            </div>
+          </div>
+
+          <div class="enq-sec">
+            <h3>3. Package (CTC) &amp; Availability</h3>
+            <div class="enq-grid">
+              <div class="field"><label for="q-curr-ctc">Current Package / CTC *</label><input class="input" id="q-curr-ctc" required placeholder="e.g., ₹8.5 LPA (or Fresher)" /></div>
+              <div class="field"><label for="q-exp-ctc">Expected Package / CTC *</label><input class="input" id="q-exp-ctc" required placeholder="e.g., ₹11.5 LPA" /></div>
+              <div class="field">
+                <label for="q-notice">Notice Period *</label>
+                <select class="select" id="q-notice" required>
+                  <option value="Immediate">Immediate</option>
+                  <option value="15 Days">15 Days</option>
+                  <option value="30 Days" selected>30 Days</option>
+                  <option value="60 Days">60 Days</option>
+                  <option value="90 Days">90 Days</option>
+                  <option value="Serving Notice">Serving Notice</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="q-mode">Preferred Work Mode</label>
+                <select class="select" id="q-mode">
+                  <option>On-site</option>
+                  <option selected>Hybrid</option>
+                  <option>Remote</option>
+                  <option>Field / Client Site</option>
+                  <option>Open to Relocate</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="enq-sec">
+            <h3>4. Skills, Summary &amp; Resume</h3>
+            <div class="enq-grid">
+              <div class="field full"><label for="q-skills">Key Technical / Domain Skills *</label><input class="input" id="q-skills" required placeholder="e.g., PLC, SCADA, Siemens TIA, SQL, OPC-UA" /></div>
+              <div class="field"><label for="q-certs">Certifications (Optional)</label><input class="input" id="q-certs" placeholder="e.g., ISA-95, Six Sigma Green Belt" /></div>
+              <div class="field">
+                <label for="q-cv-name">Resume Filename (Optional)</label>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <input class="input" id="q-cv-name" placeholder="Resume.pdf" />
+                  <input type="file" id="q-cv-file" accept=".pdf,.doc,.docx,.txt,.md" hidden />
+                  <button type="button" class="btn btn-sm" id="q-pick-cv">Browse</button>
+                </div>
+              </div>
+              <div class="field full"><label for="q-summary">Brief Career Summary / Notes</label><textarea class="textarea" id="q-summary" placeholder="Key achievements, projects, preferred interview time, or relocation notes…"></textarea></div>
+            </div>
+          </div>
+
+          <div class="enq-foot">
+            <input type="text" id="q-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true" />
+            <button type="reset" class="btn">Clear Form</button>
+            <button type="submit" class="btn btn-primary" id="btn-enq-submit" style="padding:10px 22px">Submit Candidate Enquiry →</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="enq-ok" id="enq-ok">
+        <div>
+          <strong style="font-size:14.5px">✓ Enquiry Submitted Successfully</strong>
+          <div id="enq-ok-text" style="font-size:12.5px;margin-top:3px"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm" id="btn-ok-dossier">View Dossier →</button>
+          <button type="button" class="btn btn-sm" id="btn-ok-list">All Submissions</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMITTED ENQUIRIES TABLE -->
+  <section id="view-submissions" style="display:none">
+    <div class="panel">
+      <div class="panel-bar">
+        <h2>Submitted Candidate Enquiries</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm" id="btn-export-enq">↓ Export CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-go-form">+ New Enquiry</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Ref ID</th>
+              <th>Candidate</th>
+              <th>Job Profile</th>
+              <th>Experience</th>
+              <th>Current / Expected Package</th>
+              <th>Notice / Mode</th>
+              <th>Google Sheet</th>
+              <th>Submitted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="enq-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ADD DEMO CANDIDATE MODAL -->
+<div class="backdrop" id="cand-modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Add Demo Candidate Profile</h2>
+      <button type="button" class="close-x" id="cand-close">×</button>
+    </div>
+    <form id="cand-form">
+      <div class="form-grid">
+        <div class="field"><label for="f-name">Full Name *</label><input class="input" id="f-name" required placeholder="e.g., Vikram Singh" /></div>
+        <div class="field"><label for="f-role">Target Role *</label><input class="input" id="f-role" required placeholder="e.g., PLC / SCADA Engineer" /></div>
+        <div class="field"><label for="f-email">Email *</label><input class="input" type="email" id="f-email" required placeholder="name@example.com" /></div>
+        <div class="field"><label for="f-phone">Phone</label><input class="input" id="f-phone" placeholder="+91 98XXXXXXXX" /></div>
+        <div class="field"><label for="f-location">Location</label><input class="input" id="f-location" placeholder="Noida / Pune / Remote" /></div>
+        <div class="field"><label for="f-exp">Experience</label><input class="input" id="f-exp" placeholder="e.g., 4 yrs" /></div>
+        <div class="field"><label for="f-c-ctc">Current CTC</label><input class="input" id="f-c-ctc" placeholder="e.g., ₹8.5 LPA" /></div>
+        <div class="field"><label for="f-e-ctc">Expected CTC</label><input class="input" id="f-e-ctc" placeholder="e.g., ₹11 LPA" /></div>
+        <div class="field"><label for="f-notice">Notice Period</label><input class="input" id="f-notice" placeholder="Immediate / 15 Days / 30 Days" /></div>
+        <div class="field"><label for="f-score">Match Score (%)</label><input class="input" type="number" min="0" max="100" id="f-score" value="84" /></div>
+        <div class="field"><label for="f-edu">Highest Qualification</label><input class="input" id="f-edu" placeholder="B.Tech (ECE) · 2021" /></div>
+        <div class="field">
+          <label for="f-stage">Stage</label>
+          <select class="select" id="f-stage">
+            <option value="shortlisted">Shortlisted</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer Ready</option>
+            <option value="review">Under Review</option>
+          </select>
+        </div>
+        <div class="field full"><label for="f-skills">Skills (comma separated)</label><input class="input" id="f-skills" placeholder="PLC, SCADA, Ignition, SQL, Commissioning" /></div>
+        <div class="field full"><label for="f-summary">Executive Summary</label><textarea class="textarea" id="f-summary" placeholder="Short recruiter highlight of the candidate…"></textarea></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="cand-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Candidate</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const STORE_KEY = "nexoravc_candidate_details_demo_v1";
+  const ENQ_KEY = "nexoravc_candidate_enquiries_v1";
+  const ATS_KEY = "nexoravc_web_ats_candidates_v1";
+
+  function uid(p) { return (p || "id") + "_" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function initials(n) { return String(n || "?").trim().split(/\s+/).slice(0, 2).map(x => x[0] || "").join("").toUpperCase() || "?"; }
+  function scoreCls(s) { const n = Number(s) || 0; return n >= 80 ? "sc-hi" : n >= 60 ? "sc-mid" : "sc-lo"; }
+  function toast(msg) {
+    const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2500);
+  }
+  function stageLabel(st) {
+    return { shortlisted: "Shortlisted", interview: "Interview", offer: "Offer Ready", review: "Under Review" }[st] || st;
+  }
+
+  function defaultProfiles() {
+    return [
+      {
+        id: "cd1", code: "NVC-CD-001", name: "Karan Deshmukh (Demo)", role: "Senior PLC / SCADA Engineer",
+        email: "karan.demo@example.com", phone: "+91 98200 11223", location: "Greater Noida", mode: "On-site / Field",
+        exp: "5.2 yrs", currentCtc: "₹9.2 LPA", expectedCtc: "₹12.0 LPA", notice: "15 Days",
+        education: "B.Tech — Electrical & Electronics, AKTU (2021)", source: "LinkedIn", linkedin: "https://www.linkedin.com/",
+        stage: "shortlisted", score: 92, starred: true, rating: 5, recommendation: "Strong Hire",
+        skills: ["Siemens TIA Portal", "PLC", "SCADA", "WinCC", "Profinet", "Ignition", "OPC-UA", "FAT/SAT"],
+        skillBars: [
+          { label: "PLC & SCADA Engineering", pct: 95 },
+          { label: "Commissioning & Troubleshooting", pct: 92 },
+          { label: "Industrial Protocols (OPC-UA / Profinet)", pct: 88 },
+          { label: "Client Communication & Docs", pct: 86 }
+        ],
+        summary: "Field-tested automation engineer with 5+ years commissioning solar module and automotive assembly lines across North & West India. Led zero-downtime migrations from legacy S7-300 to S7-1500.",
+        experience: [
+          { title: "Senior Automation Engineer", company: "Apex Industrial Controls", period: "2023 – Present", bullets: ["Commissioned 4 automated solar stringer & laminator lines with Siemens S7-1500.", "Built WinCC & Ignition OEE dashboards cutting unplanned stoppages by 18%."] },
+          { title: "Control Systems Engineer", company: "Bharat Drives Pvt. Ltd.", period: "2021 – 2023", bullets: ["Programmed conveyor interlocks, VFD drives, and Modbus RTU telemetry.", "Executed FAT/SAT checklists and operator training across 6 client plants."] }
+        ],
+        certs: ["Siemens TIA Portal Professional", "ISA-95 Fundamentals", "Six Sigma Yellow Belt"],
+        projects: ["Solar Line 2 End-to-End SCADA Integration", "Auto-Weld Cell Safety PLC Retrofit"],
+        note: "Strong hands-on plant exposure. Available for technical panel this week."
+      },
+      {
+        id: "cd2", code: "NVC-CD-002", name: "Ananya Verma (Demo)", role: "MES & Full-Stack Developer",
+        email: "ananya.demo@example.com", phone: "+91 98111 44556", location: "Noida", mode: "Hybrid",
+        exp: "3.5 yrs", currentCtc: "₹10.5 LPA", expectedCtc: "₹13.5 LPA", notice: "30 Days",
+        education: "B.Tech — Computer Science, JSS Noida (2023)", source: "Referral", linkedin: "https://www.linkedin.com/",
+        stage: "interview", score: 89, starred: true, rating: 4, recommendation: "Hire",
+        skills: ["Node.js", "React", "PostgreSQL", "MQTT", "OPC-UA", "REST APIs", "MES", "Docker"],
+        skillBars: [
+          { label: "Full-Stack Development (JS / Node)", pct: 92 },
+          { label: "SQL & Time-Series Data", pct: 88 },
+          { label: "ISA-95 / Shop-Floor APIs", pct: 84 },
+          { label: "Problem Solving & Ownership", pct: 90 }
+        ],
+        summary: "Full-stack engineer specializing in real-time manufacturing dashboards, traceability APIs, and ERP-to-MES connectors. Strong UI polish and rapid prototyping speed.",
+        experience: [
+          { title: "Software Engineer — MES", company: "SmartFactory Digital", period: "2023 – Present", bullets: ["Developed barcode traceability microservices processing 120k+ events/day.", "Integrated MQTT brokers with React live shift-monitoring screens."] }
+        ],
+        certs: ["AWS Cloud Practitioner", "PostgreSQL Performance Tuning"],
+        projects: ["Shop-Floor Downtime & Pareto Analytics App", "Paperless Digital Quality Checksheet"],
+        note: "Clear architecture explanation during intro call. Tech round scheduled."
+      },
+      {
+        id: "cd3", code: "NVC-CD-003", name: "Raghav Kulkarni (Demo)", role: "Robotics & OpEx Engineer",
+        email: "raghav.demo@example.com", phone: "+91 99100 77889", location: "Pune", mode: "On-site",
+        exp: "4.5 yrs", currentCtc: "₹8.8 LPA", expectedCtc: "₹11.5 LPA", notice: "Immediate",
+        education: "B.E. — Mechatronics, MIT Pune (2021)", source: "Career Page", linkedin: "",
+        stage: "offer", score: 87, starred: true, rating: 5, recommendation: "Strong Hire",
+        skills: ["FANUC", "ABB RobotStudio", "Lean", "Six Sigma", "OEE", "Cycle Time", "Kaizen"],
+        skillBars: [
+          { label: "Industrial Robotics (FANUC / ABB)", pct: 91 },
+          { label: "Lean & Cycle-Time Optimization", pct: 89 },
+          { label: "Safety & Cell Layout", pct: 83 },
+          { label: "Cross-Team Coordination", pct: 85 }
+        ],
+        summary: "Mechatronics specialist delivering robotic cell cycle-time reductions and lean layout redesigns in automotive and discrete manufacturing plants.",
+        experience: [
+          { title: "Robotics Engineer", company: "Indus Auto Systems", period: "2022 – Present", bullets: ["Reduced spot-weld cycle time by 14% via ABB path optimization.", "Coordinated cross-functional Kaizen events lifting line OEE from 68% to 79%."] }
+        ],
+        certs: ["FANUC HandlingTool Certified", "Lean Six Sigma Green Belt"],
+        projects: ["Dual-Arm Packaging Cell Simulation", "OEE Loss Tree Standardization"],
+        note: "Immediate joiner. Verbal compensation aligned."
+      },
+      {
+        id: "cd4", code: "NVC-CD-004", name: "Mehak Kapoor (Demo)", role: "Business Development Intern",
+        email: "mehak.demo@example.com", phone: "+91 97111 33445", location: "Greater Noida", mode: "Remote",
+        exp: "Fresher", currentCtc: "—", expectedCtc: "₹15k / mo", notice: "Immediate",
+        education: "BBA (Final Year), Galgotias University (2027)", source: "Career Page", linkedin: "https://www.linkedin.com/",
+        stage: "shortlisted", score: 81, starred: false, rating: 4, recommendation: "Hire",
+        skills: ["Lead Generation", "LinkedIn Outreach", "Google Sheets", "Excel", "Market Research", "Cold Email"],
+        skillBars: [
+          { label: "Lead Research & Prospecting", pct: 84 },
+          { label: "Communication & Pitching", pct: 86 },
+          { label: "Excel / Google Sheets", pct: 78 },
+          { label: "Follow-up Consistency", pct: 82 }
+        ],
+        summary: "Proactive business student with campus fest sponsorship experience and hands-on B2B lead list building using LinkedIn and Google Sheets.",
+        experience: [
+          { title: "Sponsorship & Outreach Coordinator", company: "College Tech Cell", period: "2025 – 2026", bullets: ["Built prospect list of 180+ startups and closed 11 event sponsors.", "Maintained weekly outreach tracker and follow-up cadence."] }
+        ],
+        certs: ["HubSpot Inbound Sales", "Excel for Business"],
+        projects: ["50-Company SaaS Lead Tracker Assignment"],
+        note: "Great energy and crisp written email samples."
+      },
+      {
+        id: "cd5", code: "NVC-CD-005", name: "Divya Menon (Demo)", role: "Talent Acquisition Specialist",
+        email: "divya.demo@example.com", phone: "+91 98990 12345", location: "Noida", mode: "Hybrid",
+        exp: "2.8 yrs", currentCtc: "₹5.6 LPA", expectedCtc: "₹7.2 LPA", notice: "15 Days",
+        education: "MBA — HR, Amity University (2023)", source: "LinkedIn", linkedin: "",
+        stage: "review", score: 74, starred: false, rating: 3, recommendation: "Hold",
+        skills: ["Technical Hiring", "LinkedIn Recruiter", "Screening", "HRMS", "Onboarding", "Campus Drives"],
+        skillBars: [
+          { label: "Technical Sourcing", pct: 76 },
+          { label: "Candidate Screening", pct: 82 },
+          { label: "HRMS & Coordination", pct: 79 },
+          { label: "Stakeholder Management", pct: 72 }
+        ],
+        summary: "HR and talent acquisition specialist experienced in hiring software developers, automation engineers, and campus interns across NCR.",
+        experience: [
+          { title: "Talent Acquisition Executive", company: "PeopleBridge Solutions", period: "2023 – Present", bullets: ["Closed 42+ engineering & operations positions across NCR clients.", "Managed end-to-end interview coordination and onboarding documentation."] }
+        ],
+        certs: ["SHRM Foundation Basics"],
+        projects: ["Campus Hiring Drive — 300+ Applicants Screened"],
+        note: "Solid generalist; probe manufacturing niche sourcing depth."
+      }
+    ];
+  }
+
+  function load() {
+    try {
+      const r = localStorage.getItem(STORE_KEY);
+      if (r) { const p = JSON.parse(r); if (Array.isArray(p) && p.length) return p; }
+    } catch (_) {}
+    const fresh = defaultProfiles();
+    localStorage.setItem(STORE_KEY, JSON.stringify(fresh));
+    return fresh;
+  }
+  function save() { localStorage.setItem(STORE_KEY, JSON.stringify(profiles)); }
+
+  const pill = document.getElementById("session-pill");
+  const sLabel = document.getElementById("session-label");
+  if (sessionStorage.getItem("nexoravc_topcon_auth") === "1") {
+    pill.classList.remove("is-preview");
+    sLabel.textContent = sessionStorage.getItem("nexoravc_admin_user") || "Admin";
+  } else {
+    sLabel.textContent = "Demo View";
+  }
+
+  let profiles = load();
+  let enquiries = (() => { try { const r = localStorage.getItem(ENQ_KEY); return r ? JSON.parse(r) : []; } catch (_) { return []; } })();
+  let selectedId = profiles[0] ? profiles[0].id : null;
+  let lastCreatedDossierId = null;
+
+  function saveEnquiries() { localStorage.setItem(ENQ_KEY, JSON.stringify(enquiries)); }
+
+  function switchView(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+    document.getElementById("view-dossiers").style.display = name === "dossiers" ? "block" : "none";
+    document.getElementById("view-enquiry").style.display = name === "enquiry" ? "block" : "none";
+    document.getElementById("view-submissions").style.display = name === "submissions" ? "block" : "none";
+    if (name === "submissions") renderEnquiries();
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => switchView(b.dataset.view));
+
+  const sheetCfg = window.NEXORAVC_CANDIDATE_SHEET_CONFIG || {};
+  const sheetWebAppUrl = String(sheetCfg.webAppUrl || "").trim();
+  const sheetUrl = String(sheetCfg.sheetUrl || "https://docs.google.com/spreadsheets/d/1-rXmtvbTJa1RSSDwD4E3LpZ0j_qlnt4IpSdkrLgZanc/edit?usp=sharing").trim();
+  document.getElementById("btn-open-sheet").href = sheetUrl;
+  const sheetPill = document.getElementById("sheet-status-pill");
+  const sheetText = document.getElementById("sheet-status-text");
+  if (sheetWebAppUrl) {
+    sheetPill.classList.remove("is-preview");
+    sheetText.textContent = "Google Sheet Connected";
+  } else {
+    sheetPill.classList.add("is-preview");
+    sheetText.textContent = "Sheet: Paste /exec URL";
+  }
+
+  async function postToGoogleSheet(record) {
+    if (!sheetWebAppUrl) return { status: "unconfigured" };
+    try {
+      const payload = JSON.stringify({
+        refId: record.refId,
+        name: record.name,
+        email: record.email,
+        phone: record.phone,
+        location: record.location,
+        linkedin: record.linkedin,
+        role: record.role,
+        exp: record.exp,
+        company: record.company,
+        education: record.education,
+        currentCtc: record.currentCtc,
+        expectedCtc: record.expectedCtc,
+        notice: record.notice,
+        mode: record.mode,
+        skills: (record.skills || []).join(", "),
+        certs: (record.certs || []).join(", "),
+        resumeName: record.resumeName,
+        summary: record.summary,
+        submittedAt: record.submittedAt
+      });
+      // text/plain avoids CORS preflight blocking on Google Apps Script Web Apps
+      const res = await fetch(sheetWebAppUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: payload
+      });
+      if (!res.ok) return { status: "error", message: "HTTP " + res.status };
+      return { status: "synced" };
+    } catch (err) {
+      return { status: "error", message: err && err.message ? err.message : "Network error" };
+    }
+  }
+
+  function renderEnquiries() {
+    document.getElementById("enq-count").textContent = enquiries.length;
+    const tbody = document.getElementById("enq-tbody");
+    if (!enquiries.length) {
+      tbody.innerHTML = `<tr><td colspan="9" class="empty-msg">No enquiries submitted yet. Fill the <strong>Candidate Enquiry Form</strong> to add one.</td></tr>`;
+      return;
+    }
+    const syncBadge = (q) => {
+      if (q.sheetSynced) return `<span class="st-pill st-shortlisted">Synced ✓</span>`;
+      if (sheetWebAppUrl) return `<button type="button" class="btn btn-sm" data-retry-sync="${esc(q.id)}">Sync ↑</button>`;
+      return `<span class="st-pill st-review">Local Only</span>`;
+    };
+    tbody.innerHTML = enquiries.map(q => `
+      <tr>
+        <td><strong>${esc(q.refId)}</strong></td>
+        <td><strong>${esc(q.name)}</strong><br><span style="font-size:11px;color:#9db6ca">${esc(q.email)} · ${esc(q.phone)}</span></td>
+        <td>${esc(q.role)}<br><span style="font-size:11px;color:#7dd3fc">${esc(q.location)}</span></td>
+        <td>${esc(q.exp)}<br><span style="font-size:11px;color:#9db6ca">${esc(q.company || "")}</span></td>
+        <td>${esc(q.currentCtc)} → <strong style="color:#6ee7b7">${esc(q.expectedCtc)}</strong></td>
+        <td>${esc(q.notice)}<br><span style="font-size:11px;color:#9db6ca">${esc(q.mode)}</span></td>
+        <td>${syncBadge(q)}</td>
+        <td>${esc(q.submittedAt)}</td>
+        <td style="white-space:nowrap">
+          <button type="button" class="btn btn-sm" data-view-enq="${esc(q.dossierId || "")}">Dossier</button>
+          <button type="button" class="btn btn-sm btn-danger" data-del-enq="${esc(q.id)}">Delete</button>
+        </td>
+      </tr>`).join("");
+    tbody.querySelectorAll("[data-retry-sync]").forEach(b => b.onclick = async () => {
+      const q = enquiries.find(x => x.id === b.dataset.retrySync);
+      if (!q) return;
+      b.disabled = true; b.textContent = "Syncing…";
+      const res = await postToGoogleSheet(q);
+      if (res.status === "synced") {
+        q.sheetSynced = true; saveEnquiries(); toast(`${q.refId} synced to Google Sheet!`);
+      } else {
+        toast("Sheet sync failed: " + (res.message || "Check Apps Script URL"));
+      }
+      renderEnquiries();
+    });
+    tbody.querySelectorAll("[data-view-enq]").forEach(b => b.onclick = () => {
+      if (b.dataset.viewEnq && profiles.some(p => p.id === b.dataset.viewEnq)) {
+        selectedId = b.dataset.viewEnq; renderAll(); switchView("dossiers");
+      } else {
+        toast("Dossier record not found");
+      }
+    });
+    tbody.querySelectorAll("[data-del-enq]").forEach(b => b.onclick = () => {
+      if (!confirm("Delete this candidate enquiry?")) return;
+      enquiries = enquiries.filter(x => x.id !== b.dataset.delEnq);
+      saveEnquiries(); renderEnquiries(); toast("Enquiry deleted");
+    });
+  }
+
+  document.getElementById("q-role").onchange = (e) => {
+    const showOther = e.target.value === "Other";
+    document.getElementById("q-other-wrap").style.display = showOther ? "flex" : "none";
+    document.getElementById("q-role-other").required = showOther;
+  };
+  document.getElementById("q-pick-cv").onclick = () => document.getElementById("q-cv-file").click();
+  document.getElementById("q-cv-file").onchange = (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) document.getElementById("q-cv-name").value = f.name;
+  };
+  document.getElementById("btn-copy-form-link").onclick = async () => {
+    const url = location.href.split("?")[0] + "?view=form";
+    try { await navigator.clipboard.writeText(url); toast("Enquiry form link copied!"); }
+    catch (_) { toast("Copy blocked by browser"); }
+  };
+  document.getElementById("btn-go-form").onclick = () => switchView("enquiry");
+  document.getElementById("btn-ok-dossier").onclick = () => {
+    if (lastCreatedDossierId) { selectedId = lastCreatedDossierId; renderAll(); }
+    switchView("dossiers");
+  };
+  document.getElementById("btn-ok-list").onclick = () => switchView("submissions");
+  document.getElementById("btn-export-enq").onclick = () => {
+    const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const headers = ["Ref ID", "Name", "Email", "Phone", "Location", "Job Profile", "Experience", "Company", "Qualification", "Current Package", "Expected Package", "Notice", "Work Mode", "Skills", "Submitted"];
+    const rows = enquiries.map(q => [q.refId, q.name, q.email, q.phone, q.location, q.role, q.exp, q.company, q.education, q.currentCtc, q.expectedCtc, q.notice, q.mode, (q.skills || []).join("; "), q.submittedAt].map(csvEsc).join(","));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([[headers.join(","), ...rows].join("\r\n")], { type: "text/csv;charset=utf-8;" }));
+    a.download = "nexoravc-candidate-enquiries.csv"; a.click(); URL.revokeObjectURL(a.href);
+    toast("Enquiries CSV exported");
+  };
+
+  document.getElementById("enq-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (document.getElementById("q-hp").value) return;
+    const submitBtn = document.getElementById("btn-enq-submit");
+    submitBtn.disabled = true;
+    submitBtn.textContent = sheetWebAppUrl ? "Submitting & Syncing…" : "Submitting…";
+    const rolePick = document.getElementById("q-role").value;
+    const role = rolePick === "Other" ? document.getElementById("q-role-other").value.trim() : rolePick;
+    const skills = document.getElementById("q-skills").value.split(",").map(s => s.trim()).filter(Boolean);
+    const certs = document.getElementById("q-certs").value.split(",").map(s => s.trim()).filter(Boolean);
+    const refId = `NVC-ENQ-${String(enquiries.length + 1).padStart(3, "0")}`;
+    const dossierId = uid("cd");
+    const today = new Date().toISOString().slice(0, 10);
+
+    const record = {
+      id: uid("enq"),
+      refId,
+      dossierId,
+      name: document.getElementById("q-name").value.trim(),
+      email: document.getElementById("q-email").value.trim(),
+      phone: document.getElementById("q-phone").value.trim(),
+      location: document.getElementById("q-location").value.trim(),
+      linkedin: document.getElementById("q-linkedin").value.trim(),
+      role,
+      exp: document.getElementById("q-exp").value.trim(),
+      company: document.getElementById("q-company").value.trim(),
+      education: document.getElementById("q-edu").value.trim(),
+      currentCtc: document.getElementById("q-curr-ctc").value.trim(),
+      expectedCtc: document.getElementById("q-exp-ctc").value.trim(),
+      notice: document.getElementById("q-notice").value,
+      mode: document.getElementById("q-mode").value,
+      skills,
+      certs,
+      resumeName: document.getElementById("q-cv-name").value.trim(),
+      summary: document.getElementById("q-summary").value.trim(),
+      submittedAt: today,
+      sheetSynced: false
+    };
+    const syncRes = await postToGoogleSheet(record);
+    if (syncRes.status === "synced") record.sheetSynced = true;
+    enquiries.unshift(record);
+    saveEnquiries();
+
+    const estScore = Math.min(95, 65 + Math.min(skills.length, 6) * 5);
+    profiles.unshift({
+      id: dossierId, code: refId,
+      name: record.name, role: record.role, email: record.email, phone: record.phone,
+      location: record.location, mode: record.mode, exp: record.exp,
+      currentCtc: record.currentCtc, expectedCtc: record.expectedCtc, notice: record.notice,
+      education: record.education || "—", source: "Enquiry Form", linkedin: record.linkedin,
+      stage: "review", score: estScore, starred: false, rating: 0, recommendation: "",
+      skills,
+      skillBars: [
+        { label: "Profile Completeness", pct: 92 },
+        { label: "Skill Coverage", pct: estScore }
+      ],
+      summary: record.summary || `Submitted via Candidate Enquiry Form (${refId}).`,
+      experience: record.company ? [{ title: record.role, company: record.company, period: record.exp, bullets: ["Submitted via Candidate Enquiry Form"] }] : [],
+      certs, projects: record.resumeName ? [`Resume attached: ${record.resumeName}`] : [],
+      note: `Enquiry received on ${today}`
+    });
+    lastCreatedDossierId = dossierId;
+    selectedId = dossierId;
+    save();
+    e.target.reset();
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Candidate Enquiry →";
+    document.getElementById("q-other-wrap").style.display = "none";
+    const syncNote = syncRes.status === "synced"
+      ? " · Synced to Google Sheet ✓"
+      : syncRes.status === "error"
+        ? ` · Saved locally (Sheet sync failed: ${syncRes.message} — retry from Submitted Enquiries)`
+        : " · Saved locally (paste Apps Script /exec URL in candidate-sheet-config.js to auto-sync)";
+    document.getElementById("enq-ok-text").textContent = `Ref ID: ${refId} · ${record.name} (${record.role}, ${record.exp}, Expected: ${record.expectedCtc}) added to Dossiers${syncNote}`;
+    document.getElementById("enq-ok").classList.add("show");
+    renderAll();
+    renderEnquiries();
+    toast(syncRes.status === "synced" ? `Saved & synced to Sheet (${refId})` : `Saved locally (${refId})`);
+  });
+
+  function populateRoleFilter() {
+    const sel = document.getElementById("role-filter");
+    const prev = sel.value || "all";
+    const roles = Array.from(new Set(profiles.map(p => p.role))).filter(Boolean);
+    sel.innerHTML = `<option value="all">All Roles</option>` + roles.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
+
+  function isFastJoiner(notice) {
+    return /immediate|0\s*d|7\s*d|10\s*d|15\s*d/i.test(String(notice || ""));
+  }
+
+  function filtered() {
+    const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+    const role = document.getElementById("role-filter").value;
+    const st = document.getElementById("stage-filter").value;
+    const n = document.getElementById("notice-filter").value;
+    return profiles.filter(p => {
+      if (role !== "all" && p.role !== role) return false;
+      if (st !== "all" && p.stage !== st) return false;
+      if (n === "fast" && !isFastJoiner(p.notice)) return false;
+      if (n === "30" && !/30/i.test(String(p.notice || ""))) return false;
+      if (!q) return true;
+      return [p.name, p.role, p.location, p.email, (p.skills || []).join(" "), p.summary].some(v => String(v || "").toLowerCase().includes(q));
+    });
+  }
+
+  function renderKPIs() {
+    const total = profiles.length;
+    const short = profiles.filter(p => p.stage === "shortlisted" || p.stage === "offer").length;
+    const avg = total ? Math.round(profiles.reduce((a, p) => a + (Number(p.score) || 0), 0) / total) : 0;
+    const fast = profiles.filter(p => isFastJoiner(p.notice)).length;
+    document.getElementById("k-total").textContent = total;
+    document.getElementById("k-short").textContent = short;
+    document.getElementById("k-avg").textContent = `${avg}%`;
+    document.getElementById("k-fast").textContent = fast;
+  }
+
+  function renderList() {
+    const list = filtered();
+    document.getElementById("list-count").textContent = `${list.length} profile${list.length === 1 ? "" : "s"}`;
+    const box = document.getElementById("cand-list");
+    if (!list.length) {
+      box.innerHTML = `<div class="empty-msg">No demo candidates match your filters.</div>`;
+      return;
+    }
+    box.innerHTML = list.map(p => `
+      <article class="c-row ${p.id === selectedId ? "selected" : ""}" data-id="${esc(p.id)}">
+        <div class="c-row-top">
+          <div class="avatar">${esc(initials(p.name))}</div>
+          <div class="c-row-meta">
+            <div class="c-name">${esc(p.name)} ${p.starred ? `<span style="color:#fbbf24">★</span>` : ""}</div>
+            <div class="c-role">${esc(p.role)}</div>
+          </div>
+          <span class="score-pill ${scoreCls(p.score)}">${Number(p.score) || 0}%</span>
+        </div>
+        <div class="c-row-sub">
+          <span>${esc(p.location || "—")}</span>·
+          <span>${esc(p.exp || "—")}</span>·
+          <span>${esc(p.notice || "—")}</span>
+          <span class="st-pill st-${esc(p.stage)}" style="margin-left:auto">${esc(stageLabel(p.stage))}</span>
+        </div>
+        <div class="tags">${(p.skills || []).slice(0, 4).map(sk => `<span class="tag">${esc(sk)}</span>`).join("")}${(p.skills || []).length > 4 ? `<span class="tag">+${p.skills.length - 4}</span>` : ""}</div>
+      </article>`).join("");
+    box.querySelectorAll(".c-row").forEach(el => el.onclick = () => { selectedId = el.dataset.id; renderList(); renderDossier(); });
+  }
+
+  function renderDossier() {
+    const box = document.getElementById("dossier-box");
+    const p = profiles.find(x => x.id === selectedId);
+    if (!p) {
+      document.getElementById("detail-code").textContent = "—";
+      box.innerHTML = `<div class="empty-msg">Select a candidate profile on the left to inspect full details.</div>`;
+      return;
+    }
+    document.getElementById("detail-code").textContent = p.code;
+    const waDigits = String(p.phone || "").replace(/\D/g, "");
+    const safeLi = /^https?:\/\//i.test(p.linkedin || "") ? p.linkedin : "";
+
+    box.innerHTML = `
+      <div class="dossier">
+        <div class="dos-head">
+          <div class="dos-id">
+            <div class="dos-avatar">${esc(initials(p.name))}</div>
+            <div>
+              <h2>
+                ${esc(p.name)}
+                <button type="button" class="star-btn no-print ${p.starred ? "on" : ""}" id="dos-star" title="Shortlist star">${p.starred ? "★" : "☆"}</button>
+                <span class="score-pill ${scoreCls(p.score)}">${Number(p.score) || 0}% Match</span>
+              </h2>
+              <p>${esc(p.role)} · ${esc(p.location || "—")} (${esc(p.mode || "Hybrid")}) · <span class="st-pill st-${esc(p.stage)}">${esc(stageLabel(p.stage))}</span></p>
+            </div>
+          </div>
+          <div class="dos-actions no-print">
+            <a class="btn btn-sm" href="mailto:${esc(p.email)}">✉ Email</a>
+            ${waDigits ? `<a class="btn btn-sm" href="https://wa.me/${waDigits}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>` : ""}
+            <button type="button" class="btn btn-sm" id="btn-to-ats">Send to ATS →</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-print">🖨 Print PDF</button>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item"><label>Experience</label><span>${esc(p.exp || "—")}</span></div>
+          <div class="info-item"><label>Notice Period</label><span>${esc(p.notice || "—")}</span></div>
+          <div class="info-item"><label>Current CTC</label><span>${esc(p.currentCtc || "—")}</span></div>
+          <div class="info-item"><label>Expected CTC</label><span>${esc(p.expectedCtc || "—")}</span></div>
+          <div class="info-item"><label>Email</label><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></div>
+          <div class="info-item"><label>Phone</label><span>${esc(p.phone || "—")}</span></div>
+          <div class="info-item"><label>Source</label><span>${esc(p.source || "—")}</span></div>
+          <div class="info-item"><label>LinkedIn</label>${safeLi ? `<a href="${esc(safeLi)}" target="_blank" rel="noopener noreferrer">View Profile ↗</a>` : `<span>—</span>`}</div>
+        </div>
+
+        <div class="section-card">
+          <h3>Executive Summary</h3>
+          <p class="summary-text">${esc(p.summary || "—")}</p>
+        </div>
+
+        <div class="section-card">
+          <h3>Skills &amp; Role Alignment</h3>
+          <div class="tags" style="margin-bottom:12px">${(p.skills || []).map(sk => `<span class="tag" style="font-size:11px;padding:3px 9px;background:rgba(20,184,166,.16);color:#99f6e4">${esc(sk)}</span>`).join("")}</div>
+          ${(p.skillBars && p.skillBars.length) ? `<div class="skill-bars">${p.skillBars.map(sb => `<div class="sb-item"><div class="sb-top"><span>${esc(sb.label)}</span><span style="color:var(--aqua)">${sb.pct}%</span></div><div class="sb-track"><div class="sb-fill" style="width:${sb.pct}%"></div></div></div>`).join("")}</div>` : ""}
+        </div>
+
+        ${(p.experience && p.experience.length) ? `
+          <div class="section-card">
+            <h3>Work Experience</h3>
+            <div class="timeline">
+              ${p.experience.map(ex => `<div class="tl-item"><h4>${esc(ex.title)} — ${esc(ex.company)}</h4><div class="tl-meta">${esc(ex.period)}</div><ul>${(ex.bullets || []).map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}
+            </div>
+          </div>` : ""}
+
+        <div class="two-col">
+          <div class="section-card">
+            <h3>Education &amp; Certifications</h3>
+            <p style="margin:0 0 8px;font-size:12.5px;color:#e2e8f0"><strong>${esc(p.education || "—")}</strong></p>
+            <div class="tags">${(p.certs || []).map(c => `<span class="tag">${esc(c)}</span>`).join("") || `<span style="font-size:12px;color:var(--muted)">No certifications listed</span>`}</div>
+          </div>
+          <div class="section-card">
+            <h3>Highlighted Projects</h3>
+            ${(p.projects && p.projects.length) ? `<ul style="margin:0;padding-left:16px;font-size:12.5px;color:#cbd5e1;line-height:1.5">${p.projects.map(pr => `<li>${esc(pr)}</li>`).join("")}</ul>` : `<p style="margin:0;font-size:12px;color:var(--muted)">No projects added yet.</p>`}
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>Recruiter Evaluation &amp; Notes</h3>
+          <div class="eval-row">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="font-size:12px;color:var(--muted)">Stage:</span>
+              <select class="select no-print" id="dos-stage" style="padding:5px 9px;font-size:12px">
+                <option value="shortlisted" ${p.stage === "shortlisted" ? "selected" : ""}>Shortlisted</option>
+                <option value="interview" ${p.stage === "interview" ? "selected" : ""}>Interview</option>
+                <option value="offer" ${p.stage === "offer" ? "selected" : ""}>Offer Ready</option>
+                <option value="review" ${p.stage === "review" ? "selected" : ""}>Under Review</option>
+              </select>
+              <span style="font-size:12px;color:var(--muted);margin-left:8px">Rating:</span>
+              <div class="rating-dots">
+                ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="r-dot ${p.rating === n ? "on" : ""}" data-rate="${n}">${n}</button>`).join("")}
+              </div>
+            </div>
+            <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap">
+              ${["Strong Hire", "Hire", "Hold", "Reject"].map(r => `<button type="button" class="btn btn-sm ${p.recommendation === r ? "btn-primary" : ""}" data-rec="${r}">${r}</button>`).join("")}
+            </div>
+          </div>
+          <textarea class="textarea" id="dos-note" placeholder="Add interview observations, salary notes, availability…">${esc(p.note || "")}</textarea>
+          <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-danger btn-sm" id="dos-del">Delete Profile</button>
+            <button type="button" class="btn btn-sm" id="dos-save-note">Save Notes</button>
+          </div>
+        </div>
+      </div>`;
+
+    document.getElementById("dos-star").onclick = () => { p.starred = !p.starred; save(); renderList(); renderDossier(); };
+    document.getElementById("btn-print").onclick = () => window.print();
+    document.getElementById("dos-stage").onchange = (e) => { p.stage = e.target.value; save(); renderAll(); toast(`Stage updated to ${stageLabel(p.stage)}`); };
+    box.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => { p.rating = Number(b.dataset.rate); save(); renderDossier(); });
+    box.querySelectorAll("[data-rec]").forEach(b => b.onclick = () => { p.recommendation = b.dataset.rec; save(); renderDossier(); toast(`Marked: ${p.recommendation}`); });
+    document.getElementById("dos-save-note").onclick = () => { p.note = document.getElementById("dos-note").value; save(); toast("Notes saved"); };
+    document.getElementById("dos-del").onclick = () => {
+      if (!confirm(`Delete demo profile "${p.name}"?`)) return;
+      profiles = profiles.filter(x => x.id !== p.id);
+      selectedId = profiles[0] ? profiles[0].id : null;
+      save(); renderAll(); toast("Profile deleted");
+    };
+    document.getElementById("btn-to-ats").onclick = () => {
+      try {
+        const raw = localStorage.getItem(ATS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        list.unshift({
+          id: uid("cnd"),
+          name: p.name, email: p.email, phone: p.phone, role: p.role,
+          stage: p.stage === "offer" ? "hired" : (p.stage === "review" ? "screening" : p.stage),
+          starred: Boolean(p.starred), score: p.score, exp: p.exp, location: p.location,
+          company: (p.experience && p.experience[0]) ? p.experience[0].company : "",
+          source: "Candidate Demo", linkedin: p.linkedin || "", skills: p.skills || [],
+          resumeName: `${p.code}.pdf`, cvText: p.summary || "", ivDate: "", ivRound: "", ivOwner: "", ivLink: "",
+          ivStatus: "", scorecard: {}, recommendation: p.recommendation || "",
+          notes: [{ text: p.note || "Imported from Candidate Details Demo", at: new Date().toISOString().slice(0, 16).replace("T", " ") }],
+          appliedAt: new Date().toISOString().slice(0, 10)
+        });
+        localStorage.setItem(ATS_KEY, JSON.stringify(list));
+        toast("Sent to ATS! Opening…");
+        setTimeout(() => location.href = "ats.html", 450);
+      } catch (_) { toast("Could not send to ATS"); }
+    };
+  }
+
+  // Modal
+  const modal = document.getElementById("cand-modal");
+  document.getElementById("btn-new-cand").onclick = () => modal.classList.add("open");
+  document.getElementById("cand-close").onclick = () => modal.classList.remove("open");
+  document.getElementById("cand-cancel").onclick = () => modal.classList.remove("open");
+  modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+  document.getElementById("cand-form").onsubmit = (e) => {
+    e.preventDefault();
+    const score = Math.max(0, Math.min(100, Number(document.getElementById("f-score").value) || 0));
+    const skills = document.getElementById("f-skills").value.split(",").map(s => s.trim()).filter(Boolean);
+    const p = {
+      id: uid("cd"), code: `NVC-CD-${String(profiles.length + 1).padStart(3, "0")}`,
+      name: document.getElementById("f-name").value.trim(),
+      role: document.getElementById("f-role").value.trim(),
+      email: document.getElementById("f-email").value.trim(),
+      phone: document.getElementById("f-phone").value.trim(),
+      location: document.getElementById("f-location").value.trim(),
+      mode: "Hybrid",
+      exp: document.getElementById("f-exp").value.trim(),
+      currentCtc: document.getElementById("f-c-ctc").value.trim() || "—",
+      expectedCtc: document.getElementById("f-e-ctc").value.trim() || "—",
+      notice: document.getElementById("f-notice").value.trim() || "30 Days",
+      education: document.getElementById("f-edu").value.trim() || "—",
+      source: "Demo Entry", linkedin: "",
+      stage: document.getElementById("f-stage").value,
+      score, starred: false, rating: 4, recommendation: "",
+      skills,
+      skillBars: [
+        { label: "Core Role Fit", pct: score },
+        { label: "Communication", pct: Math.max(50, Math.min(98, score - 2)) }
+      ],
+      summary: document.getElementById("f-summary").value.trim(),
+      experience: [], certs: [], projects: [], note: ""
+    };
+    profiles.unshift(p); selectedId = p.id;
+    save(); e.target.reset(); modal.classList.remove("open"); renderAll(); toast("Demo profile added");
+  };
+
+  ["search-input", "role-filter", "stage-filter", "notice-filter"].forEach(id => {
+    document.getElementById(id).addEventListener("input", renderList);
+    document.getElementById(id).addEventListener("change", renderList);
+  });
+
+  document.getElementById("btn-export-csv").onclick = () => {
+    const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const headers = ["Code", "Name", "Role", "Email", "Phone", "Location", "Experience", "Current CTC", "Expected CTC", "Notice", "Stage", "Score %", "Skills"];
+    const rows = profiles.map(p => [p.code, p.name, p.role, p.email, p.phone, p.location, p.exp, p.currentCtc, p.expectedCtc, p.notice, stageLabel(p.stage), p.score, (p.skills || []).join("; ")].map(csvEsc).join(","));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([[headers.join(","), ...rows].join("\r\n")], { type: "text/csv;charset=utf-8;" }));
+    a.download = "nexoravc-candidate-details-demo.csv"; a.click(); URL.revokeObjectURL(a.href);
+    toast("Exported CSV");
+  };
+  document.getElementById("btn-reset-demo").onclick = () => {
+    if (!confirm("Restore default 5 demo candidate profiles?")) return;
+    profiles = defaultProfiles(); selectedId = profiles[0].id;
+    save(); renderAll(); toast("Demo profiles restored");
+  };
+
+  function renderAll() { populateRoleFilter(); renderKPIs(); renderList(); renderDossier(); renderEnquiries(); }
+  renderAll();
+  if (new URLSearchParams(location.search).get("view") === "form") switchView("enquiry");
+})();
+</script>
+</body>
+</html>

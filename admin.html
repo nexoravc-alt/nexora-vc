@@ -79,6 +79,7 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
 .tool-card.mod-quote{--card-a:#8b5cf6;--card-b:#c4b5fd}
 .tool-card.mod-ta{--card-a:#f43f5e;--card-b:#fda4af}
 .tool-card.mod-ess{--card-a:#6366f1;--card-b:#a5b4fc}
+.tool-card.mod-cdemo{--card-a:#14b8a6;--card-b:#5eead4}
 .tool-brand{display:flex;align-items:center;gap:14px}
 .tool-ico{position:relative;width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,var(--card-a,var(--teal)),var(--card-ico-b,#1685bd));display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px rgba(6,16,28,.45);color:#fff}
 .tool-card.mod-hrms .tool-ico{--card-ico-b:#2563eb}
@@ -87,6 +88,7 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
 .tool-card.mod-quote .tool-ico{--card-ico-b:#4f46e5}
 .tool-card.mod-ta .tool-ico{--card-ico-b:#be123c}
 .tool-card.mod-ess .tool-ico{--card-ico-b:#0d9488}
+.tool-card.mod-cdemo .tool-ico{--card-ico-b:#0284c7}
 .tool-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tool-ico-tag{position:absolute;right:-6px;bottom:-4px;padding:1.5px 5px;border-radius:5px;background:#061526;border:1px solid var(--card-b,rgba(100,225,223,.55));color:var(--card-b,var(--cyan));font-size:8px;font-weight:800;letter-spacing:.45px;line-height:1.15}
 .tool-meta{display:flex;flex-direction:column;min-width:0}
@@ -286,6 +288,24 @@ body.is-authenticated .wrap{display:block;align-items:initial;justify-content:in
         <div class="tool-foot">
           <span class="tool-env">Local Workspace</span>
           <span class="tool-go">Open Quotation Studio →</span>
+        </div>
+      </a>
+
+      <a class="tool-card mod-cdemo" href="candidate-details-demo.html">
+        <div class="tool-brand">
+          <span class="tool-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 16.5c.8-1.8 2.1-2.5 3.5-2.5s2.7.7 3.5 2.5"/><line x1="14" y1="9" x2="18.5" y2="9"/><line x1="14" y1="13" x2="18.5" y2="13"/></svg>
+            <span class="tool-ico-tag">CD</span>
+          </span>
+          <div class="tool-meta">
+            <h3>Candidate Details Demo</h3>
+            <span class="tool-sub">Sample Dossier Showcase</span>
+          </div>
+        </div>
+        <p>Preview rich candidate dossiers with skill match bars, experience timelines, evaluations, PDF print &amp; ATS send.</p>
+        <div class="tool-foot">
+          <span class="tool-env">Demo Workspace</span>
+          <span class="tool-go">Open Demo Showcase →</span>
         </div>
       </a>
     </div>
